@@ -1,6 +1,8 @@
 import typer
 from rich.console import Console
 
+from app.cli.collect import collect
+
 
 app = typer.Typer(
     name="fantagent",
@@ -32,6 +34,9 @@ def version():
     console.print(
         "[green]FantAgent v0.1.0[/green]"
     )
+
+
+app.command()(collect)
 
 
 if __name__ == "__main__":
