@@ -1,12 +1,41 @@
 from app.collectors.base.base_collector import BaseCollector
+from app.core.browser import BrowserManager
+from app.core.source_resolver import SourceResolver
+from app.collectors.diretta.parser import DirettaParser
+
+class DirettaCollector:
+
+    def __init__(self):
+
+        self.browser = BrowserManager(
+            headless=True
+        )
+
+        self.resolver = SourceResolver()
+
+        self.parser = DirettaParser()
 
 
-class DirettaCollector(BaseCollector):
+    def collect(self, team):
 
-    def collect(self, team_name: str):
+        url = self.resolver.get_source(
+            "diretta"
+        )
 
-        return {
-            "source": "diretta.it",
-            "team": team_name,
-            "status": "collector ready"
-        }
+        self.browser.start()
+
+        self.browser.goto(url)
+
+        html = self.browser.html()
+
+        title = self.browser.title()
+
+        result = self.parser.parse(
+            html,
+            title,
+            url
+        )
+
+        self.browser.close()
+
+        return result
