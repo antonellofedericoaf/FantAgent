@@ -29,9 +29,17 @@ Thumbs.db
 
 # PostgreSQL dumps
 *.sql
+!app/database/migrations/
+!app/database/migrations/*.sql
 
 # Playwright cache
 playwright/.cache/
 
 # Local data
 data/
+network_captures/
+
+# Diretta diagnostic captures
+debug_diretta.html
+profile_*.json
+graphql*.json

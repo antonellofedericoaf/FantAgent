@@ -30,7 +30,10 @@ class PlayerScoreEngine:
 
             appearances = (
                 session.query(Appearance)
-                .filter_by(player_id=player_id)
+                .filter_by(
+                    player_id=player_id,
+                    played=True,
+                )
                 .all()
             )
 

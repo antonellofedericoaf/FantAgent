@@ -11,6 +11,9 @@ class BrowserManager:
 
     def start(self):
 
+        if self.page is not None:
+            return self.page
+
         self.playwright = sync_playwright().start()
 
         self.browser = self.playwright.chromium.launch(
@@ -25,6 +28,21 @@ class BrowserManager:
                 "(KHTML, like Gecko) "
                 "Chrome/138.0 Safari/537.36"
             )
+        )
+
+        self.page.route(
+            "**/*",
+            lambda route: (
+                route.abort()
+                if route.request.resource_type
+                in {
+                    "font",
+                    "image",
+                    "media",
+                    "stylesheet",
+                }
+                else route.continue_()
+            ),
         )
 
         self.page.set_default_timeout(30000)
@@ -57,3 +75,7 @@ class BrowserManager:
 
         if self.playwright:
             self.playwright.stop()
+
+        self.page = None
+        self.browser = None
+        self.playwright = None

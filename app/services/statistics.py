@@ -19,7 +19,10 @@ def player_statistics(team_name):
 
         appearances = (
             session.query(Appearance)
-            .filter_by(player_id=player.id)
+            .filter_by(
+                player_id=player.id,
+                played=True,
+            )
             .all()
         )
 

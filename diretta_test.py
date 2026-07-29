@@ -10,3 +10,4 @@ result = collector.collect(
 
 
 print(result)
+print(result["players"][0])

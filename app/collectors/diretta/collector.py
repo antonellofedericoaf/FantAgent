@@ -1,7 +1,7 @@
-from app.collectors.base.base_collector import BaseCollector
 from app.core.browser import BrowserManager
-from app.core.source_resolver import SourceResolver
+from app.core.team_resolver import TeamResolver
 from app.collectors.diretta.parser import DirettaParser
+
 
 class DirettaCollector:
 
@@ -11,31 +11,36 @@ class DirettaCollector:
             headless=True
         )
 
-        self.resolver = SourceResolver()
+        self.team_resolver = TeamResolver()
 
         self.parser = DirettaParser()
 
 
     def collect(self, team):
 
-        url = self.resolver.get_source(
-            "diretta"
+        url = self.team_resolver.get_team_url(
+            "diretta",
+            team
         )
+
+        if not url:
+            return {
+                "status": "error",
+                "message": f"Team {team} not found"
+            }
+
 
         self.browser.start()
 
-        self.browser.goto(url)
+        try:
+            self.browser.goto(url)
+            html = self.browser.html()
+            title = self.browser.title()
 
-        html = self.browser.html()
-
-        title = self.browser.title()
-
-        result = self.parser.parse(
-            html,
-            title,
-            url
-        )
-
-        self.browser.close()
-
-        return result
+            return self.parser.parse(
+                html,
+                title,
+                url
+            )
+        finally:
+            self.browser.close()
