@@ -1,0 +1,331 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>FantAgent Control Room</title>
+  <link rel="stylesheet" href="/static/styles.css?v=20260808-13">
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="brand"><span class="mark">FA</span><div><strong>FantAgent</strong><small>Control Room</small></div></div>
+    <nav>
+      <button class="nav active" data-view="overview">Panoramica</button>
+      <button class="nav" data-view="imports">Importazioni</button>
+      <button class="nav" data-view="teams">Squadre</button>
+      <button class="nav" data-view="statistics">Statistiche</button>
+      <button class="nav" data-view="analysis">Analisi</button>
+      <button class="nav" data-view="transfers">Trasferimenti Serie A</button>
+      <button class="nav" data-view="tools">Strumenti</button>
+    </nav>
+    <div class="side-status"><span class="pulse"></span><div><strong>Database collegato</strong><small id="last-update">Caricamento…</small></div></div>
+  </aside>
+
+  <main>
+    <header>
+      <div><p class="eyebrow">CENTRO OPERATIVO</p><h1 id="page-title">Panoramica</h1></div>
+      <div class="header-actions">
+        <label>Stagione<select id="season"><option>2026-2027</option><option>2025-2026</option></select></label>
+        <button class="primary" id="refresh">Aggiorna vista</button>
+      </div>
+    </header>
+
+    <section id="overview" class="view active">
+      <div id="metrics" class="metrics skeleton"></div>
+      <div class="grid two">
+        <article class="panel">
+          <div class="panel-head"><div><p class="eyebrow">FLUSSO CONSIGLIATO</p><h2>Prossime operazioni</h2></div></div>
+          <div id="workflow" class="workflow"></div>
+        </article>
+        <article class="panel dark">
+          <p class="eyebrow">AZIONE RAPIDA</p>
+          <h2>Aggiorna l’intera Serie A</h2>
+          <p>Sincronizza rosa, partite e dati incrementali. Il processo continua in background e mostra il log in tempo reale.</p>
+          <div class="button-row">
+            <button class="light job-start" data-kind="update-all">Aggiorna tutto</button>
+            <button class="light job-start" data-kind="update-league">Aggiorna Diretta</button>
+            <button class="ghost job-start" data-kind="update-sofascore">Integra SofaScore</button>
+          </div>
+        </article>
+      </div>
+      <article class="panel"><div class="panel-head"><div><p class="eyebrow">ULTIME SINCRONIZZAZIONI</p><h2>Copertura importazioni</h2></div></div><div id="imports-table"></div></article>
+    </section>
+
+    <section id="imports" class="view">
+      <article class="panel import-intro">
+        <div>
+          <p class="eyebrow">CENTRO IMPORTAZIONI</p>
+          <h2>Scegli cosa aggiornare</h2>
+          <p>Ogni azione indica la fonte utilizzata, cosa viene aggiornato e quali filtri applica. La stagione attiva è <strong id="import-season-label">2026-2027</strong> e si cambia dal selettore in alto.</p>
+        </div>
+        <div class="import-legend">
+          <span><i class="source-dot diretta"></i>Diretta: rose, partite e disponibilità</span>
+          <span><i class="source-dot sofa"></i>SofaScore: tabellini, minuti, gol e statistiche</span>
+        </div>
+      </article>
+
+      <article class="panel">
+        <div class="panel-head">
+          <div><p class="eyebrow">FILTRI FACOLTATIVI</p><h2>Limita il lavoro del prossimo job</h2></div>
+          <button class="secondary" id="reset-import-filters">Ripristina filtri</button>
+        </div>
+        <p class="filter-intro">Lascia un campo vuoto per usare il comportamento predefinito. Sotto ogni filtro è indicato quali azioni lo utilizzano.</p>
+        <div class="import-filter-groups">
+          <fieldset class="filter-group">
+            <legend>Comuni ai campionati</legend>
+            <label>Numero massimo di squadre
+              <input id="import-team-limit" type="number" min="1" max="20" placeholder="Tutte (20)">
+              <small>Vale per Diretta e SofaScore. Utile per una prova breve.</small>
+            </label>
+          </fieldset>
+          <fieldset class="filter-group">
+            <legend>Solo Diretta</legend>
+            <div class="filter-grid">
+              <label>Giocatori per squadra
+                <input id="import-player-limit" type="number" min="1" max="100" placeholder="Tutta la rosa">
+                <small>Limita quanti profili vengono raccolti per squadra.</small>
+              </label>
+              <label>Tentativi per errore
+                <input id="import-retries" type="number" min="0" max="5" placeholder="2 (oppure 5 su Riprova)">
+                <small>Quante volte ripetere una raccolta fallita.</small>
+              </label>
+              <label>Pausa tra giocatori
+                <input id="import-delay" type="number" min="0" max="30" step="0.5" placeholder="1 secondo">
+                <small>Riduce il carico sulla fonte, ma allunga il job.</small>
+              </label>
+              <label>Pausa tra squadre
+                <input id="import-team-delay" type="number" min="0" max="60" step="0.5" placeholder="2 secondi">
+                <small>Attesa prima di passare alla squadra successiva.</small>
+              </label>
+            </div>
+          </fieldset>
+          <fieldset class="filter-group">
+            <legend>Solo SofaScore</legend>
+            <div class="filter-grid">
+              <label>Partite a partire dal
+                <input id="import-since" type="date">
+                <small>Ignora gli eventi precedenti alla data scelta.</small>
+              </label>
+              <label>Eventi per squadra
+                <input id="import-event-limit" type="number" min="1" max="100" placeholder="Tutti quelli trovati">
+                <small>Limita le partite selezionate per ogni squadra.</small>
+              </label>
+            </div>
+          </fieldset>
+        </div>
+      </article>
+
+      <div class="import-layout">
+        <div class="import-actions">
+          <article class="panel import-section">
+            <div class="import-section-head"><div><p class="eyebrow">UNA SQUADRA</p><h2>Aggiornamento mirato</h2></div><span class="source-pill both">Diretta + SofaScore</span></div>
+            <p>Aggiorna soltanto la squadra selezionata: rosa, partite recenti e integrazione SofaScore. Usa la stagione attiva; gli altri filtri non si applicano.</p>
+            <div class="team-import-control">
+              <label>Squadra<select id="import-team"></select></label>
+              <button class="primary job-start" data-kind="update-team">Aggiorna questa squadra</button>
+            </div>
+          </article>
+
+          <article class="panel import-section">
+            <div class="import-section-head"><div><p class="eyebrow">FLUSSO COMPLETO</p><h2>Aggiorna tutte le fonti</h2></div><span class="source-pill both">Diretta + SofaScore</span></div>
+            <p>Esegue prima la raccolta completa incrementale da Diretta e poi il delta SofaScore. È il pulsante quotidiano più completo. Usa soltanto la stagione attiva.</p>
+            <button class="primary job-start" data-kind="update-all">Aggiorna tutto</button>
+          </article>
+
+          <article class="panel import-section">
+            <div class="import-section-head"><div><p class="eyebrow">FONTE DIRETTA</p><h2>Rose, partite e disponibilità</h2></div><span class="source-pill diretta">Diretta</span></div>
+            <div class="action-list">
+              <div class="action-row"><div><strong>Aggiornamento Serie A</strong><p>Controlla tutte le squadre in modalità incrementale: aggiorna i dati dall’ultima partita già salvata.</p><small>Filtri: squadre, giocatori, tentativi e pause.</small></div><button class="secondary job-start" data-kind="update-league">Avvia</button></div>
+              <div class="action-row"><div><strong>Riprendi squadre parziali</strong><p>Legge il checkpoint e salta le squadre già completate. Usalo dopo un’interruzione.</p><small>Filtri: squadre, giocatori, tentativi e pause.</small></div><button class="secondary job-start" data-kind="resume-league">Riprendi</button></div>
+              <div class="action-row"><div><strong>Riprova gli errori</strong><p>Riprende il checkpoint con 5 tentativi predefiniti per gli errori; il filtro “tentativi” può sostituire quel valore.</p><small>Filtri: squadre, giocatori, tentativi e pause.</small></div><button class="secondary job-start" data-kind="retry-league">Riprova</button></div>
+            </div>
+          </article>
+
+          <article class="panel import-section">
+            <div class="import-section-head"><div><p class="eyebrow">FONTE SOFASCORE</p><h2>Tabellini e cronologia eventi</h2></div><span class="source-pill sofa">SofaScore</span></div>
+            <div class="action-list">
+              <div class="action-row"><div><strong>Importa solo le novità</strong><p>Scarica soltanto eventi non ancora presenti. È rapido e adatto all’aggiornamento quotidiano.</p><small>Filtri: data iniziale, squadre ed eventi per squadra.</small></div><button class="secondary job-start" data-kind="update-sofascore">Importa novità</button></div>
+              <div class="action-row emphasized"><div><strong>Ricalcola tutte le partite</strong><p>Riapre anche gli eventi già importati e applica nuovamente la logica corrente per minuti, gol e sostituzioni.</p><small>Filtri: data iniziale, squadre ed eventi per squadra. Non usa il checkpoint di ripresa.</small></div><button class="primary job-start" data-kind="refresh-sofascore">Ricalcola</button></div>
+            </div>
+          </article>
+
+          <button class="danger wide" id="stop-all-jobs">Ferma tutte le importazioni attive</button>
+        </div>
+
+        <aside>
+          <article class="panel sticky-jobs"><p class="eyebrow">STATO LIVE</p><h2>Processi</h2><div id="job-health" class="job-health">Nessun processo attivo</div><p class="hint">Seleziona un processo per aprire il relativo log.</p><div id="jobs"></div></article>
+        </aside>
+      </div>
+      <article class="panel terminal-panel"><div class="panel-head"><h2>Log del processo</h2><span id="job-label">Nessun job selezionato</span></div><pre id="job-log">Avvia o seleziona un processo per visualizzare il log.</pre></article>
+    </section>
+
+    <section id="teams" class="view">
+      <div class="toolbar"><input id="team-search" placeholder="Cerca una squadra…"><span id="team-count"></span></div>
+      <div id="team-grid" class="team-grid"></div>
+    </section>
+
+    <section id="analysis" class="view">
+      <article class="panel">
+        <div class="analysis-controls">
+          <div><p class="eyebrow">SQUADRA</p><select id="analysis-team"></select></div>
+          <div class="analysis-run"><small>Calcola la probabilità per tutta la rosa e dispone gli undici sul campo.</small><div class="analysis-buttons"><button class="secondary job-start" data-kind="update-tactical-missing">Aggiorna ruoli mancanti</button><button class="primary" id="run-analysis">Genera analisi</button></div></div>
+        </div>
+      </article>
+      <div id="analysis-result" class="analysis-empty">Seleziona una squadra per vedere rosa, freschezza e probabile formazione.</div>
+    </section>
+
+    <section id="statistics" class="view">
+      <article class="panel">
+        <div class="filters">
+          <label>Squadra<select id="stats-team"></select></label>
+          <label>Giocatore<input id="stats-player" placeholder="Tutti"></label>
+          <label>Da<input id="stats-from" type="date"></label>
+          <label>A<input id="stats-to" type="date"></label>
+          <label>Ambito<select id="stats-scope"><option value="club">Club</option><option value="national">Nazionale</option><option value="all">Tutto</option></select></label>
+          <label>Competizione<select id="stats-competition"><option value="all">Tutte</option><option value="official">Ufficiali</option><option value="friendly">Amichevoli</option><option value="Serie A">Serie A</option></select></label>
+          <label>Ruolo<select id="stats-position"><option value="">Tutti</option><option value="goalkeeper">Portieri</option><option value="defender">Difensori</option><option value="midfielder">Centrocampisti</option><option value="forward">Attaccanti</option></select></label>
+          <label>Ordina<select id="stats-sort"><option value="minutes">Minuti</option><option value="appearances">Presenze</option><option value="starts">Titolarità</option><option value="position">Ruolo</option><option value="goals">Gol</option><option value="rating">Voto</option><option value="saves">Parate</option></select></label>
+          <label>Direzione<select id="stats-order"><option value="desc">Decrescente</option><option value="asc">Crescente</option></select></label>
+          <button class="primary" id="load-stats">Applica</button>
+        </div>
+      </article>
+      <div class="tabs"><button class="tab active" data-tab="summary">Riepilogo stagione</button><button class="tab" data-tab="season-matches">Partite della stagione</button><button class="tab" data-tab="calendar">Prossime partite</button><button class="tab" data-tab="matches">Presenze per partita</button><button class="tab" data-tab="sofa">SofaScore avanzate</button><button class="tab" data-tab="sofa-aggregate">SofaScore aggregate</button><button class="tab" data-tab="other-sources">Altre Fonti</button><button class="tab" data-tab="other-sources-aggregate">Altre Fonti aggregate</button></div>
+      <article class="panel table-scroll"><div id="statistics-table"></div></article>
+    </section>
+
+    <section id="tactical-roles" class="view">
+      <article class="panel">
+        <p class="eyebrow">SERIE A</p>
+        <h2>Ruoli tattici dei calciatori</h2>
+        <p>FotMob resta separato dalle correzioni manuali. Il ruolo manuale ha precedenza nell'Analisi e non viene sovrascritto dagli aggiornamenti.</p>
+        <div class="filters">
+          <label>Calciatore<input id="tactical-player-filter" placeholder="Cerca per nome"></label>
+          <label>Squadra<select id="tactical-team-filter"><option value="">Tutte</option></select></label>
+          <label>Copertura ruolo<select id="tactical-role-filter"><option value="">Tutti i calciatori</option><option value="missing">Senza alcun ruolo tattico</option></select></label>
+        </div>
+      </article>
+      <article class="panel table-scroll"><div id="tactical-roles-table"></div></article>
+    </section>
+
+    <section id="fantacalcio" class="view">
+      <article class="panel fc-intro">
+        <div>
+          <p class="eyebrow">FONTE ESTERNA · STORICO SETTIMANALE</p>
+          <h2>Fantacalcio.it</h2>
+          <p>Quotazioni e statistiche vengono salvate come nuove istantanee: ogni import conserva lo storico precedente. Le analisi sono orientative e non replicano l'algoritmo proprietario ufficiale.</p>
+        </div>
+        <div id="fc-import-status" class="fc-import-status"></div>
+      </article>
+      <div class="tabs fc-tabs">
+        <button class="tab active" data-fc-tab="quotations">Quotazioni</button>
+        <button class="tab" data-fc-tab="statistics">Statistiche Fantacalcio</button>
+        <button class="tab" data-fc-tab="deals">Affari e plusvalenze</button>
+        <button class="tab" data-fc-tab="forecast">Previsione calciatore</button>
+      </div>
+      <section class="fc-tab-panel active" data-fc-panel="quotations">
+        <article class="panel">
+          <div class="fc-panel-head"><div><p class="eyebrow">QA · QI · FVM</p><h2>Quotazioni Classic e Mantra</h2></div><button class="primary" id="fc-import-quotations">Importa nuova settimana</button></div>
+          <div class="filters">
+            <label>Calciatore<input id="fc-quotation-search" placeholder="Cerca per nome"></label>
+            <label>Squadra<select id="fc-quotation-team"><option value="">Tutte</option></select></label>
+            <label>Ruolo<select id="fc-quotation-role"><option value="">Tutti</option></select></label>
+            <label>Ordina per<select id="fc-quotation-sort">
+              <option value="classic_current">QA Classic</option><option value="classic_initial">QI Classic</option><option value="classic_fvm">FVM Classic</option>
+              <option value="mantra_current">QA Mantra</option><option value="mantra_initial">QI Mantra</option><option value="mantra_fvm">FVM Mantra</option>
+              <option value="player_name">Calciatore</option><option value="team_code">Squadra</option><option value="classic_role">Ruolo</option>
+            </select></label>
+            <label>Direzione<select id="fc-quotation-order"><option value="asc">Crescente</option><option value="desc">Decrescente</option></select></label>
+          </div>
+        </article>
+        <article class="panel table-scroll"><div id="fc-quotations-table"></div></article>
+      </section>
+      <section class="fc-tab-panel" data-fc-panel="statistics">
+        <article class="panel">
+          <div class="fc-panel-head"><div><p class="eyebrow">RENDIMENTO UFFICIALE</p><h2>Statistiche Fantacalcio.it</h2></div><button class="primary" id="fc-import-statistics">Importa nuova settimana</button></div>
+          <div class="filters">
+            <label>Calciatore<input id="fc-stat-search" placeholder="Cerca per nome"></label>
+            <label>Squadra<select id="fc-stat-team"><option value="">Tutte</option></select></label>
+            <label>Ruolo<select id="fc-stat-role"><option value="">Tutti</option></select></label>
+            <label>Ordina per<select id="fc-stat-sort">
+              <option value="player_name">Calciatore</option><option value="team_code">Squadra</option><option value="classic_role">Ruolo</option>
+              <option value="appearances">Partite a voto</option><option value="average_rating">Media voto</option><option value="fantasy_average">Fantamedia</option>
+              <option value="goals">Gol</option><option value="goals_conceded">Gol subiti</option>
+              <option value="penalties_scored">Rigori segnati</option><option value="penalties_taken">Rigori tirati</option>
+              <option value="penalties_saved">Rigori parati</option><option value="assists">Assist</option>
+              <option value="yellow_cards">Ammonizioni</option><option value="red_cards">Espulsioni</option>
+            </select></label>
+            <label>Direzione<select id="fc-stat-order"><option value="asc">Crescente</option><option value="desc">Decrescente</option></select></label>
+          </div>
+        </article>
+        <article class="panel table-scroll"><div id="fc-statistics-table"></div></article>
+      </section>
+      <section class="fc-tab-panel" data-fc-panel="deals">
+        <article class="panel"><p class="eyebrow">RAPPORTO PREZZO / RENDIMENTO</p><h2>Possibili affari e plusvalenze</h2><p class="hint">La classifica combina titolarità recente, voti e statistiche globali presenti in FantAgent, media voto e fantamedia Fantacalcio.it, rapportandoli alla QA. La confidenza cresce con il campione disponibile.</p>
+          <div class="filters">
+            <label>Calciatore<input id="fc-deal-search" placeholder="Cerca per nome"></label>
+            <label>Titolarità maggiore di (%)<input id="fc-deal-starter-min" type="number" min="0" max="100" step="1" placeholder="Nessun limite"></label>
+            <label>Squadra<select id="fc-deal-team"><option value="">Tutte</option></select></label>
+            <label>Ruolo<select id="fc-deal-role"><option value="">Tutti</option></select></label>
+            <label>Ordina per<select id="fc-deal-sort">
+              <option value="deal_score">Score affare</option><option value="classic_current">QA</option><option value="recent_starter_rate">Titolarità recente</option>
+              <option value="average_rating">Voto medio</option><option value="fantasy_average">Fantamedia</option>
+              <option value="forecast">Previsione</option><option value="increase_probability">Probabilità rialzo</option>
+              <option value="confidence">Confidenza</option>
+            </select></label>
+            <label>Direzione<select id="fc-deal-order"><option value="desc">Decrescente</option><option value="asc">Crescente</option></select></label>
+          </div>
+        </article>
+        <article class="panel table-scroll"><div id="fc-deals-table"></div></article>
+      </section>
+      <section class="fc-tab-panel" data-fc-panel="forecast">
+        <article class="panel">
+          <p class="eyebrow">PREVISIONE INDIVIDUALE</p><h2>Aumento, stabilità o rischio diminuzione</h2>
+          <div class="fc-forecast-search"><label>Calciatore<input id="fc-player-search" list="fc-player-options" placeholder="Scrivi il nome del calciatore"></label><datalist id="fc-player-options"></datalist><button class="primary" id="fc-run-forecast">Analizza quotazione</button></div>
+        </article>
+        <div id="fc-forecast-result"></div>
+      </section>
+    </section>
+
+    <section id="transfers" class="view">
+      <article class="panel">
+        <p class="eyebrow">MOVIMENTI DI MERCATO</p>
+        <h2>Trasferimenti Serie A</h2>
+        <p>Sono mostrati soltanto i calciatori presenti in una squadra nel 2025/2026 e in una squadra diversa nel 2026/2027. Le associazioni isolate senza un campione sufficiente vengono escluse.</p>
+      </article>
+      <article class="panel">
+        <div class="filters">
+          <label>Calciatore<input id="transfer-player-filter" placeholder="Cerca per nome"></label>
+          <label>Squadra di provenienza<select id="transfer-from-filter"><option value="">Tutte</option></select></label>
+          <label>Squadra di destinazione<select id="transfer-to-filter"><option value="">Tutte</option></select></label>
+          <button class="secondary" id="reset-transfer-filters">Azzera filtri</button>
+        </div>
+      </article>
+      <article class="panel table-scroll"><div id="transfers-table"></div></article>
+    </section>
+
+    <section id="tools" class="view">
+      <article class="panel"><p class="eyebrow">TUTTO FANTAGENT</p><h2>Strumenti e flussi</h2><p>Le funzionalità della CLI sono organizzate per attività. Le viste dati aprono i pannelli dedicati; le operazioni lunghe vengono eseguite come job controllati.</p></article>
+      <article class="panel">
+        <p class="eyebrow">CONSOLE COMPLETA</p><h2>Esegui qualsiasi comando FantAgent</h2>
+        <div class="command-runner">
+          <label>Comando<select id="cli-command"></select></label>
+          <label>Argomenti e opzioni<input id="cli-arguments" placeholder='Napoli --season 2026-2027'></label>
+          <button class="primary" id="run-command">Esegui come job</button>
+        </div>
+        <p class="hint">Il comando viene eseguito senza shell e soltanto se presente nella lista autorizzata. Output e avanzamento compariranno in Importazioni.</p>
+      </article>
+      <div id="tool-grid" class="tool-grid"></div>
+    </section>
+  </main>
+  <div id="player-modal" class="modal"><div class="modal-card"><button id="close-player" class="modal-close">×</button><div id="player-content"></div></div></div>
+  <div id="toast"></div>
+  <script src="/static/app.js?v=20260808-4"></script>
+  <script src="/static/statistics_extensions.js?v=20260808-1"></script>
+  <script src="/static/other_sources.js"></script>
+  <script src='/static/player_form.js'></script>
+  <script src="/static/stop_jobs.js"></script>
+  <script src="/static/tactical_roles.js?v=20260808-3"></script>
+  <script src="/static/fantacalcio.js?v=20260808-5"></script>
+</body>
+</html>
+

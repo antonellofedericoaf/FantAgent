@@ -1,7 +1,16 @@
+from datetime import date, datetime, timedelta
+import re
+from time import sleep
+import unicodedata
+
+from app.services.diretta_lineup_service import (
+    DirettaLineupService,
+)
 from app.collectors.manager import CollectorManager
 from app.collectors.diretta.player_collector import PlayerCollector
 
 from app.database.connection import SessionLocal
+from app.database.models import Match
 
 from app.database.repositories import (
     TeamRepository,
@@ -10,9 +19,16 @@ from app.database.repositories import (
     PlayerInjuryRepository,
     FixtureRepository,
 )
+from app.normalization.season import (
+    football_season_date_range,
+)
 
 
 class CollectService:
+
+    MATCH_OVERLAP_DAYS = 3
+    INJURY_OVERLAP_DAYS = 3
+    INJURY_TTL_HOURS = 12
 
     def collect_team(
         self,
@@ -27,7 +43,20 @@ class CollectService:
         player_limit=None,
         player_name=None,
         collect_injuries=False,
+        injury_from_date=None,
+        injury_to_date=None,
+        incremental=False,
+        retries=2,
+        delay=1.0,
     ):
+        if collect_injuries and season:
+            season_start, season_end = (
+                football_season_date_range(season)
+            )
+            injury_from_date = (
+                injury_from_date or season_start
+            )
+            injury_to_date = injury_to_date or season_end
 
         db = SessionLocal()
         player_collector = None
@@ -49,6 +78,8 @@ class CollectService:
             inserted = 0
             updated = 0
             players_processed = 0
+            players_selected = 0
+            players_succeeded = 0
             matches_collected = 0
             player_errors = []
             match_rows_inserted = 0
@@ -61,6 +92,19 @@ class CollectService:
             fixture_rows_updated = 0
             roster_activated = 0
             roster_deactivated = 0
+            lineup_reconciliation = {
+                "matches_requested": 0,
+                "matches_reconciled": 0,
+                "starters_created": 0,
+                "starters_corrected": 0,
+                "bench_corrected": 0,
+                "players_created": 0,
+                "unmatched_players": [],
+                "errors": [],
+                "lineups_unavailable": [],
+            }
+            new_completed_matches = 0
+            profiles_skipped_no_new_match = 0
             matched_player_names = []
 
             player_collector = (
@@ -72,15 +116,40 @@ class CollectService:
                 else None
             )
 
-            if player_collector:
-                player_collector.start()
-
             for collector in results:
+                collected_match_ids = set()
 
                 result = collector["result"]
 
                 players = result.get("players")
                 fixtures = result.get("fixtures") or []
+                recent_result_ids = (
+                    result.get("recent_result_ids") or []
+                )
+                collect_all_profiles = True
+                if (
+                    incremental
+                    and collect_player_matches
+                    and recent_result_ids
+                ):
+                    known_completed = {
+                        external_id
+                        for (external_id,) in (
+                            db.query(Match.external_id)
+                            .filter(
+                                Match.external_source == "diretta",
+                                Match.external_id.in_(recent_result_ids),
+                                Match.status == "completed",
+                            )
+                            .all()
+                        )
+                    }
+                    unknown_results = self._new_result_ids(
+                        recent_result_ids,
+                        known_completed,
+                    )
+                    new_completed_matches += len(unknown_results)
+                    collect_all_profiles = bool(unknown_results)
 
                 if fixtures:
                     fixture_inserted, fixture_updated = (
@@ -89,6 +158,7 @@ class CollectService:
                     fixtures_collected += len(fixtures)
                     fixture_rows_inserted += fixture_inserted
                     fixture_rows_updated += fixture_updated
+                    db.commit()
 
                 if not players:
                     continue
@@ -96,34 +166,113 @@ class CollectService:
                 for player in players:
 
                     profile_collected = False
-
-                    if (
+                    effective_collect_injuries = False
+                    existing_player = (
+                        player_repo.get_by_external_id(
+                            player.external_source,
+                            player.external_id,
+                        )
+                    )
+                    collect_this_profile = (
+                        collect_all_profiles
+                        or existing_player is None
+                    )
+                    selected = (
                         player_collector
+                        and collect_this_profile
                         and player.external_source == "diretta"
                         and player.profile_url
                         and (
                             player_limit is None
-                            or players_processed < player_limit
+                            or players_selected < player_limit
                         )
                         and (
                             player_name is None
-                            or player_name.casefold()
-                            in player.name.casefold()
+                            or self._matches_player_name(
+                                player_name,
+                                player.name,
+                            )
                         )
-                    ):
+                    )
+
+                    if selected:
+                        if player_collector.browser.page is None:
+                            player_collector.start()
+                        players_selected += 1
+                        attempts = 0
                         try:
-                            player_collector.collect(
+                            effective_from_date = from_date
+                            if (
+                                incremental
+                                and effective_from_date is None
+                            ):
+                                if existing_player:
+                                    latest_date = (
+                                        match_repo.latest_date(
+                                            existing_player.id,
+                                            season=season,
+                                            competition_scope=(
+                                                competition_scope
+                                            ),
+                                        )
+                                    )
+                                    if latest_date:
+                                        effective_from_date = (
+                                            self._overlap_date(
+                                                latest_date,
+                                                self.MATCH_OVERLAP_DAYS,
+                                            ).isoformat()
+                                        )
+                            effective_collect_injuries = (
+                                collect_injuries
+                                and collect_all_profiles
+                            )
+                            effective_injury_from_date = (
+                                injury_from_date
+                            )
+                            if (
+                                incremental
+                                and collect_injuries
+                                and existing_player
+                                and existing_player.injuries_checked_at
+                            ):
+                                checked_at = (
+                                    existing_player.injuries_checked_at
+                                )
+                                if self._is_recent(
+                                    checked_at,
+                                    self.INJURY_TTL_HOURS,
+                                ):
+                                    effective_collect_injuries = False
+                                else:
+                                    delta_start = self._overlap_date(
+                                        checked_at.date(),
+                                        self.INJURY_OVERLAP_DAYS,
+                                    )
+                                    effective_injury_from_date = (
+                                        self._latest_start(
+                                            injury_from_date,
+                                            delta_start,
+                                        )
+                                    )
+                            attempts = self._collect_player_with_retry(
+                                player_collector,
                                 player,
+                                retries=retries,
                                 season=season,
                                 friendlies_only=friendlies_only,
                                 official_only=official_only,
                                 competition_scope=competition_scope,
-                                from_date=from_date,
+                                from_date=effective_from_date,
                                 to_date=to_date,
-                                collect_injuries=collect_injuries,
-                                collect_matches=(
-                                    collect_player_matches
+                                collect_injuries=(
+                                    effective_collect_injuries
                                 ),
+                                injury_from_date=(
+                                    effective_injury_from_date
+                                ),
+                                injury_to_date=injury_to_date,
+                                collect_matches=collect_player_matches,
                             )
                             players_processed += 1
                             profile_collected = True
@@ -133,69 +282,112 @@ class CollectService:
                             matches_collected += len(
                                 player.matches
                             )
+                            collected_match_ids.update(
+                                match.external_match_id
+                                for match in player.matches
+                            )
                             injuries_collected += len(
                                 player.injuries
                             )
                         except Exception as error:
                             player_errors.append({
                                 "player": player.name,
+                                "stage": "collection",
+                                "attempts": attempts or retries + 1,
                                 "error": str(error),
                             })
 
-                    created = player_repo.save(
-                        player,
-                        team.id
-                    )
+                    try:
+                        player_match_inserted = 0
+                        player_match_updated = 0
+                        player_injury_inserted = 0
+                        player_injury_updated = 0
 
-                    db.flush()
+                        created = player_repo.save(
+                            player,
+                            team.id
+                        )
 
-                    if player.matches:
-                        db_player = (
-                            player_repo.get_by_external_id(
-                                player.external_source,
-                                player.external_id,
-                            )
-                        )
-                        match_inserted, match_updated = (
-                            match_repo.save_all(
-                                db_player.id,
-                                player.matches,
-                            )
-                        )
-                        match_rows_inserted += match_inserted
-                        match_rows_updated += match_updated
+                        db.flush()
 
-                    if player.injuries:
-                        db_player = (
-                            player_repo.get_by_external_id(
-                                player.external_source,
-                                player.external_id,
+                        if player.matches:
+                            db_player = (
+                                player_repo.get_by_external_id(
+                                    player.external_source,
+                                    player.external_id,
+                                )
                             )
-                        )
-                        injury_inserted, injury_updated = (
-                            injury_repo.save_all(
-                                db_player.id,
-                                player.injuries,
+                            match_inserted, match_updated = (
+                                match_repo.save_all(
+                                    db_player.id,
+                                    player.matches,
+                                )
                             )
-                        )
-                        injury_rows_inserted += injury_inserted
-                        injury_rows_updated += injury_updated
+                            player_match_inserted = match_inserted
+                            player_match_updated = match_updated
 
-                    if collect_injuries and profile_collected:
-                        db_player = (
-                            player_repo.get_by_external_id(
-                                player.external_source,
-                                player.external_id,
+                        if player.injuries:
+                            db_player = (
+                                player_repo.get_by_external_id(
+                                    player.external_source,
+                                    player.external_id,
+                                )
                             )
-                        )
-                        injury_repo.mark_checked(db_player.id)
+                            injury_inserted, injury_updated = (
+                                injury_repo.save_all(
+                                    db_player.id,
+                                    player.injuries,
+                                )
+                            )
+                            player_injury_inserted = injury_inserted
+                            player_injury_updated = injury_updated
 
-                    if created:
-                        inserted += 1
-                    else:
-                        updated += 1
+                        if (
+                            effective_collect_injuries
+                            and profile_collected
+                        ):
+                            db_player = (
+                                player_repo.get_by_external_id(
+                                    player.external_source,
+                                    player.external_id,
+                                )
+                            )
+                            injury_repo.mark_checked(db_player.id)
+
+                        db.commit()
+
+                        match_rows_inserted += player_match_inserted
+                        match_rows_updated += player_match_updated
+                        injury_rows_inserted += player_injury_inserted
+                        injury_rows_updated += player_injury_updated
+
+                        if created:
+                            inserted += 1
+                        else:
+                            updated += 1
+
+                        if selected and profile_collected:
+                            players_succeeded += 1
+
+                    except Exception as error:
+                        db.rollback()
+                        player_errors.append({
+                            "player": player.name,
+                            "stage": "persistence",
+                            "attempts": 1,
+                            "error": str(error),
+                        })
+
+                    if selected and delay:
+                        sleep(delay)
+                    elif (
+                        player_collector
+                        and not collect_this_profile
+                    ):
+                        profiles_skipped_no_new_match += 1
 
                 roster_source = players[0].external_source
+
                 activated, deactivated = (
                     player_repo.sync_roster(
                         team.id,
@@ -206,6 +398,22 @@ class CollectService:
                         },
                     )
                 )
+                if (
+                    player_collector
+                    and collected_match_ids
+                    and roster_source == "diretta"
+                ):
+                    reconciliation = (
+                        DirettaLineupService().reconcile_matches(
+                            collected_match_ids,
+                            team_name=team.name,
+                        )
+                    )
+                    for key, value in reconciliation.items():
+                        if isinstance(value, list):
+                            lineup_reconciliation[key].extend(value)
+                        else:
+                            lineup_reconciliation[key] += value
                 roster_activated += activated
                 roster_deactivated += deactivated
 
@@ -216,6 +424,8 @@ class CollectService:
                 "inserted": inserted,
                 "updated": updated,
                 "players_processed": players_processed,
+                "players_selected": players_selected,
+                "players_succeeded": players_succeeded,
                 "matches_collected": matches_collected,
                 "match_rows_inserted": match_rows_inserted,
                 "match_rows_updated": match_rows_updated,
@@ -227,8 +437,13 @@ class CollectService:
                 "fixture_rows_updated": fixture_rows_updated,
                 "roster_activated": roster_activated,
                 "roster_deactivated": roster_deactivated,
+                "new_completed_matches": new_completed_matches,
+                "profiles_skipped_no_new_match": (
+                    profiles_skipped_no_new_match
+                ),
                 "matched_players": matched_player_names,
                 "player_errors": player_errors,
+                "lineup_reconciliation": lineup_reconciliation,
             }
 
         finally:
@@ -237,3 +452,61 @@ class CollectService:
                 player_collector.close()
 
             db.close()
+
+    @staticmethod
+    def _overlap_date(value, days):
+        return value - timedelta(days=days)
+
+    @staticmethod
+    def _new_result_ids(recent_result_ids, known_completed):
+        return set(recent_result_ids) - set(known_completed)
+
+    @staticmethod
+    def _matches_player_name(query, candidate):
+        def tokens(value):
+            normalized = unicodedata.normalize(
+                "NFKD", (value or "").casefold()
+            )
+            plain = "".join(
+                char for char in normalized
+                if not unicodedata.combining(char)
+            )
+            return set(re.findall(r"[a-z0-9]+", plain))
+
+        requested = tokens(query)
+        available = tokens(candidate)
+        return bool(requested and requested <= available)
+
+    @staticmethod
+    def _is_recent(value, hours, now=None):
+        now = now or datetime.utcnow()
+        return value >= now - timedelta(hours=hours)
+
+    @staticmethod
+    def _latest_start(configured, delta_start):
+        if configured is None:
+            return delta_start
+        if isinstance(configured, str):
+            configured = date.fromisoformat(configured)
+        return max(configured, delta_start)
+
+    @staticmethod
+    def _collect_player_with_retry(
+        collector,
+        player,
+        retries=2,
+        **options,
+    ):
+        last_error = None
+
+        for attempt in range(1, retries + 2):
+            try:
+                collector.collect(player, **options)
+                return attempt
+            except Exception as error:
+                last_error = error
+                if attempt <= retries:
+                    collector.close()
+                    collector.start()
+
+        raise last_error
