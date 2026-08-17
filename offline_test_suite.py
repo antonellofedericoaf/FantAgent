@@ -51,10 +51,25 @@ TESTS = (
     "web_dashboard_test.py",
     "formation_history_test.py",
 )
-
+REQUIRED_FILES = {
+    "season_normalization_test.py": (
+        Path("network_captures/20260729_111353/initial_page.html"),
+    ),
+    "team_roster_parser_test.py": (Path("debug_diretta.html"),),
+    "fixture_parser_test.py": (Path("debug_diretta.html"),),
+    "player_stats_parser_test.py": (Path("network_captures/20260729_111353/initial_page.html"),),
+    "player_movement_stats_parser_test.py": (Path("network_captures/20260729_111353/initial_page.html"),),
+}
 
 for test in TESTS:
     path = Path(test)
+    missing = [
+        item for item in REQUIRED_FILES.get(test, ())
+        if not item.exists()
+    ]
+    if missing:
+        print(f"[SKIP] {path.name}: fixture mancante: {missing[0]}")
+        continue
     print(f"[TEST] {path.name}")
     runpy.run_path(str(path), run_name="__main__")
 
