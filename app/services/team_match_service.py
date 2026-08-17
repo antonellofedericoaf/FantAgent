@@ -714,6 +714,19 @@ class TeamMatchService:
         )
 
     @staticmethod
+    def _score_for_fixture(score, source_home, source_away, target_home, target_away):
+        reversed_teams = (
+            TeamMatchService._same_match_team(source_home, target_away)
+            and TeamMatchService._same_match_team(source_away, target_home)
+        )
+        if not reversed_teams or not isinstance(score, str):
+            return score
+        parts = [part.strip() for part in score.split("-", 1)]
+        if len(parts) != 2 or not all(part.isdigit() for part in parts):
+            return score
+        return f"{parts[1]}-{parts[0]}"
+
+    @staticmethod
     def _deduplicate(rows):
         selected = []
         for row in rows:
@@ -754,10 +767,22 @@ class TeamMatchService:
             elif quality > current_quality:
                 replacement = dict(row)
                 if current.get("source") == "diretta" and current.get("score") not in {None, "-"}:
-                    replacement["score"] = current["score"]
+                    replacement["score"] = TeamMatchService._score_for_fixture(
+                        current["score"],
+                        current.get("home_team"),
+                        current.get("away_team"),
+                        replacement.get("home_team"),
+                        replacement.get("away_team"),
+                    )
                 selected[current_index] = replacement
             elif row.get("source") == "diretta" and row.get("score") not in {None, "-"}:
-                current["score"] = row["score"]
+                current["score"] = TeamMatchService._score_for_fixture(
+                    row["score"],
+                    row.get("home_team"),
+                    row.get("away_team"),
+                    current.get("home_team"),
+                    current.get("away_team"),
+                )
         return sorted(
             selected,
             key=lambda row: TeamMatchService._date_key(row),
