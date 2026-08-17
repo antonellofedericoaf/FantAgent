@@ -1,0 +1,800 @@
+from datetime import datetime
+import unicodedata
+from sqlalchemy import or_
+
+from app.database.connection import SessionLocal
+from app.database.models import (
+    Appearance,
+    AppearanceAdvancedStat,
+    Match,
+    MatchTeamLineup,
+    Player,
+    PlayerStat,
+    PlayerTacticalProfile,
+    PlayerTeamMembership,
+    Team,
+)
+from app.normalization.team_names import (
+    canonical_team_name,
+    same_team,
+)
+
+
+class TeamMatchService:
+
+    MATCH_TEAM_ALIASES = {
+        "aris": "aris thessaloniki",
+        "augusta": "augsburg",
+        "barcellona": "barcelona",
+        "basilea": "basel",
+        "fsv mainz 05": "mainz",
+        "magonza": "mainz",
+        "manchester utd": "manchester united",
+        "nizza": "nice",
+        "st liege": "standard liege",
+        "union berlino": "union berlin",
+        "alula": "al ula",
+        "alahli dubai uae": "shabab alahli dubai",
+        "aris gre": "aris thessaloniki",
+        "basilea sui": "basel",
+        "st liege bel": "standard liege",
+    }
+
+    def list(self, team_name, season=None, scope="club"):
+        db = SessionLocal()
+        try:
+            query = db.query(Match).filter(
+
+                Match.status == "completed"
+            )
+            if season:
+                query = query.filter(
+                    Match.football_season == season
+                )
+            if scope != "all":
+                query = query.filter(
+                    Match.competition_scope == scope
+                )
+            matches = [
+                match
+                for match in query.all()
+                if (
+                    same_team(match.home_team, team_name)
+                    or same_team(match.away_team, team_name)
+                )
+            ]
+            rows = []
+            for match in matches:
+                players = (
+                    db.query(Appearance)
+                    .filter(
+                        Appearance.match_id == match.id,
+                        Appearance.played.is_(True),
+                        or_(
+                            Appearance.minutes.is_(None),
+                            Appearance.minutes > 0,
+                            Appearance.starter.is_(True),
+                        ),
+                    )
+                    .count()
+                )
+                advanced = (
+                    db.query(AppearanceAdvancedStat)
+                    .join(
+                        Appearance,
+                        Appearance.id
+                        == AppearanceAdvancedStat.appearance_id,
+                    )
+                    .filter(Appearance.match_id == match.id)
+                    .count()
+                )
+                rows.append({
+                    **self._match(match),
+                    "players": players,
+                    "players_with_advanced_stats": advanced,
+                })
+            return self._deduplicate(rows)
+        finally:
+            db.close()
+
+    def detail(self, match_id):
+        db = SessionLocal()
+        try:
+            match = db.query(Match).filter(
+                Match.id == match_id
+            ).first()
+            if match is None:
+                raise ValueError(
+                    f"Partita non trovata: {match_id}"
+                )
+            equivalent_matches = self._equivalent_matches(
+                db,
+                match,
+            )
+            match_ids = [item.id for item in equivalent_matches]
+            lineup_models = (
+                db.query(MatchTeamLineup)
+                .filter(MatchTeamLineup.match_id.in_(match_ids))
+                .order_by(MatchTeamLineup.team_name)
+                .all()
+            )
+            lineup_players = []
+            for lineup in lineup_models:
+                for index, item in enumerate(
+                    (lineup.raw_data or {}).get("players", [])
+                ):
+                    source_player = item.get("player") or {}
+                    name = source_player.get("name")
+                    if not name:
+                        continue
+                    lineup_players.append({
+                        "name": name,
+                        "team": lineup.team_name,
+                        "lineup_order": index,
+                        "lineup_position": (
+                            item.get("position")
+                            or source_player.get("position")
+                        ),
+                        "substitute": bool(
+                            item.get("substitute", False)
+                        ),
+                    })
+            records = (
+                db.query(
+                    Player,
+                    Team,
+                    Appearance,
+                    PlayerStat,
+                    AppearanceAdvancedStat,
+                )
+                .join(
+                    Appearance,
+                    Appearance.player_id == Player.id,
+                )
+                .outerjoin(Team, Team.id == Player.team_id)
+                .outerjoin(
+                    PlayerStat,
+                    PlayerStat.appearance_id == Appearance.id,
+                )
+                .outerjoin(
+                    AppearanceAdvancedStat,
+                    AppearanceAdvancedStat.appearance_id
+                    == Appearance.id,
+                )
+                .filter(Appearance.match_id.in_(match_ids))
+                .order_by(
+                    Appearance.starter.desc(),
+                    Player.position,
+                    Player.name,
+                )
+                .all()
+            )
+            try:
+                selected_date = datetime.strptime(
+                    match.date or "", "%d.%m.%y"
+                ).date()
+            except (TypeError, ValueError):
+                selected_date = None
+            historical_team_by_player = {}
+            if selected_date:
+                membership_rows = (
+                    db.query(PlayerTeamMembership, Team)
+                    .join(Team, Team.id == PlayerTeamMembership.team_id)
+                    .filter(PlayerTeamMembership.player_id.in_({
+                        record[0].id for record in records
+                    }))
+                    .all()
+                )
+                for membership, membership_team in sorted(
+                    membership_rows,
+                    key=lambda row: row[0].first_seen_on,
+                    reverse=True,
+                ):
+                    if (
+                        membership.first_seen_on <= selected_date
+                        and (
+                            membership.last_seen_on is None
+                            or membership.last_seen_on >= selected_date
+                        )
+                    ):
+                        historical_team_by_player.setdefault(
+                            membership.player_id, membership_team.name
+                        )
+            tactical_profiles = (
+                db.query(PlayerTacticalProfile)
+                .filter(PlayerTacticalProfile.player_id.in_({
+                    record[0].id for record in records
+                }))
+                .all()
+            )
+            tactical_by_player = {}
+            for profile in sorted(
+                tactical_profiles,
+                key=lambda item: (
+                    item.source != "fotmob",
+                    item.source != "manual",
+                ),
+            ):
+                tactical_by_player.setdefault(
+                    profile.player_id, profile
+                )
+            merged_players = {}
+            for player, team, appearance, stats, advanced in records:
+                lineup_info = self._find_lineup_player(
+                    player.name,
+                    lineup_players,
+                )
+                raw = (
+                    advanced.raw_stats
+                    if advanced
+                    else {}
+                ) or {}
+                candidate = {
+                    "player_id": player.id,
+                    "player": player.name,
+                    "team": (
+                        lineup_info.get("team")
+                        or historical_team_by_player.get(player.id)
+                        or (team.name if team else None)
+                    ),
+                    "position": (
+                        lineup_info.get("lineup_position")
+                        or player.position
+                    ),
+                    "general_role": player.role,
+                    "tactical_primary": (
+                        tactical_by_player[player.id].primary_position
+                        if player.id in tactical_by_player else None
+                    ),
+                    "tactical_positions": (
+                        tactical_by_player[player.id].positions
+                        if player.id in tactical_by_player else []
+                    ),
+                    "lineup_order": lineup_info.get(
+                        "lineup_order"
+                    ),
+                    "lineup_name": lineup_info.get("name"),
+                    "source": appearance.source,
+                    "starter": (
+                        True
+                        if (
+                            lineup_info
+                            and not lineup_info.get("substitute")
+                        )
+                        else appearance.starter
+                    ),
+                    "played": appearance.played,
+                    "substituted_in_minute": (
+                        appearance.substituted_in_minute
+                    ),
+                    "substituted_out_minute": (
+                        appearance.substituted_out_minute
+                    ),
+                    "minutes": (
+                        None
+                        if (
+                            appearance.starter
+                            and appearance.minutes == 0
+                        )
+                        else appearance.minutes
+                    ),
+                    "goals": appearance.goals,
+                    "penalty_goals": raw.get("penaltyGoals", 0),
+                    "assists": appearance.assists,
+                    "rating": (
+                        advanced.rating
+                        if advanced and advanced.rating is not None
+                        else appearance.rating
+                    ),
+                    "yellow_cards": (
+                        stats.yellow_cards if stats else None
+                    ),
+                    "red_cards": (
+                        stats.red_cards if stats else None
+                    ),
+                    "saves": (
+                        raw.get("saves")
+                        if raw.get("saves") is not None
+                        else (
+                            stats.saves if stats else None
+                        )
+                    ),
+                    "passes_completed": (
+                        advanced.passes_completed
+                        if advanced else None
+                    ),
+                    "passes_attempted": (
+                        advanced.passes_attempted
+                        if advanced else None
+                    ),
+                    "key_passes": (
+                        advanced.key_passes if advanced else None
+                    ),
+                    "shots": (
+                        advanced.shots if advanced else None
+                    ),
+                    "shots_on_target": (
+                        advanced.shots_on_target
+                        if advanced else None
+                    ),
+                    "tackles": (
+                        advanced.tackles if advanced else None
+                    ),
+                    "interceptions": (
+                        advanced.interceptions
+                        if advanced else None
+                    ),
+                    "duels_won": (
+                        advanced.duels_won if advanced else None
+                    ),
+                }
+                existing_key = next((
+                    key for key, value in merged_players.items()
+                    if (
+                        same_team(value.get("team"), candidate.get("team"))
+                        and self._same_person_names(
+                            value.get("player"), candidate.get("player")
+                        )
+                    )
+                ), None)
+                if existing_key is None:
+                    merged_players[player.id] = candidate
+                else:
+                    self._merge_player(
+                        merged_players[existing_key], candidate
+                    )
+            known_players = db.query(Player, Team).join(
+                Team, Team.id == Player.team_id
+            ).all()
+            matched_lineup_names = {
+                player.get("lineup_name")
+                for player in merged_players.values()
+                if player.get("lineup_name")
+            }
+            for lineup_player in lineup_players:
+                if (
+                    lineup_player["substitute"]
+                    or lineup_player["name"]
+                    in matched_lineup_names
+                ):
+                    continue
+                resolved_player = next((
+                    player for player, team in known_players
+                    if (
+                        same_team(team.name, lineup_player["team"])
+                        and self._same_person_names(
+                            player.name, lineup_player["name"]
+                        )
+                    )
+                ), None)
+                synthetic_key = f"lineup:{lineup_player['team']}:" \
+                    f"{lineup_player['name']}"
+                merged_players[synthetic_key] = {
+                    "player_id": (
+                        resolved_player.id if resolved_player else None
+                    ),
+                    "player": lineup_player["name"],
+                    "team": lineup_player["team"],
+                    "position": lineup_player["lineup_position"],
+                    "general_role": (
+                        resolved_player.role if resolved_player else None
+                    ),
+                    "tactical_primary": None,
+                    "tactical_positions": [],
+                    "lineup_order": lineup_player["lineup_order"],
+                    "general_role": (
+                        resolved_player.role if resolved_player else None
+                    ),
+                    "tactical_primary": None,
+                    "tactical_positions": [],
+                    "lineup_name": lineup_player["name"],
+                    "source": "sofascore",
+                    "starter": True,
+                    "played": True,
+                    "minutes": None,
+                    "goals": None,
+                    "penalty_goals": None,
+                    "assists": None,
+                    "rating": None,
+                    "yellow_cards": None,
+                    "red_cards": None,
+                    "saves": None,
+                    "passes_completed": None,
+                    "passes_attempted": None,
+                    "key_passes": None,
+                    "shots": None,
+                    "shots_on_target": None,
+                    "tackles": None,
+                    "interceptions": None,
+                    "duels_won": None,
+                }
+            players = [
+                player
+                for player in merged_players.values()
+                if (
+                    player.get("played")
+                    and (
+                        player.get("minutes") is None
+                        or player.get("minutes") > 0
+                        or player.get("starter") is True
+                    )
+                )
+            ]
+            players.sort(key=lambda row: (
+                0
+                if same_team(row.get("team"), match.home_team)
+                else 1,
+                self._position_rank(row.get("position")),
+                row.get("lineup_order")
+                if row.get("lineup_order") is not None
+                else 999,
+                row.get("player") or "",
+            ))
+            lineups = [
+                {
+                    "team": lineup.team_name,
+                    "formation": lineup.formation,
+                    "confirmed": lineup.confirmed,
+                    "source": lineup.source,
+                    "inferred": False,
+                }
+                for lineup in lineup_models
+            ]
+            lineups = [
+                row for row in lineups if row.get("formation")
+            ]
+            for team_name in (match.home_team, match.away_team):
+                if any(same_team(row["team"], team_name) for row in lineups):
+                    continue
+                fallback = self._latest_formation(db, team_name, match)
+                if fallback:
+                    lineups.append({
+                        "team": team_name,
+                        "formation": fallback.formation,
+                        "confirmed": False,
+                        "source": fallback.source,
+                        "inferred": True,
+                    })
+            return {
+                **self._match(match),
+                "merged_match_ids": match_ids,
+                "sources": sorted({
+                    item.external_source
+                    for item in equivalent_matches
+                    if item.external_source
+                }),
+                "lineups": lineups,
+                "players": players,
+                "data_quality": {
+                    "player_count": len(players),
+                    "complete": len(players) >= 22,
+                    "warning": (
+                        None if len(players) >= 22 else
+                        "Tabellino incompleto nelle fonti disponibili."
+                    ),
+                },
+            }
+        finally:
+            db.close()
+
+    @staticmethod
+    def _equivalent_matches(db, selected):
+        candidates = (
+            db.query(Match)
+            .filter(
+                Match.date == selected.date,
+                Match.competition_scope
+                == selected.competition_scope,
+            )
+            .all()
+        )
+        equivalent = [
+            match
+            for match in candidates
+            if TeamMatchService._same_fixture_teams(
+                selected.home_team,
+                selected.away_team,
+                match.home_team,
+                match.away_team,
+            )
+        ]
+        return equivalent or [selected]
+
+    @staticmethod
+    def _merge_player(target, source):
+        target_sources = set(str(target.get("source") or "").split("+"))
+        source_sources = set(str(source.get("source") or "").split("+"))
+        if "diretta" in source_sources and "diretta" not in target_sources:
+            for field in ("player_id", "player"):
+                target[field] = source.get(field)
+        sources = {
+            *str(target.get("source") or "").split("+"),
+            *str(source.get("source") or "").split("+"),
+        }
+        target["source"] = "+".join(
+            sorted(value for value in sources if value)
+        )
+        target["played"] = bool(
+            target.get("played") or source.get("played")
+        )
+        starter_values = {
+            target.get("starter"),
+            source.get("starter"),
+        }
+        if True in starter_values:
+            target["starter"] = True
+        elif False in starter_values:
+            target["starter"] = False
+        else:
+            target["starter"] = None
+
+        positive_minutes = [
+            value
+            for value in (
+                target.get("minutes"),
+                source.get("minutes"),
+            )
+            if value is not None and value > 0
+        ]
+        target["minutes"] = (
+            max(positive_minutes)
+            if positive_minutes
+            else None
+        )
+        for field in (
+            "rating",
+            "yellow_cards",
+            "red_cards",
+            "saves",
+            "passes_completed",
+            "passes_attempted",
+            "key_passes",
+            "shots",
+            "shots_on_target",
+            "tackles",
+            "interceptions",
+            "duels_won",
+        ):
+            if (
+                target.get(field) is None
+                and source.get(field) is not None
+            ):
+                target[field] = source[field]
+        for field in ("goals", "penalty_goals", "assists"):
+            values = [
+                value
+                for value in (
+                    target.get(field),
+                    source.get(field),
+                )
+                if value is not None
+            ]
+            target[field] = max(values) if values else None
+        for field in ("team", "position", "lineup_order"):
+            if (
+                target.get(field) is None
+                and source.get(field) is not None
+            ):
+                target[field] = source[field]
+
+    @classmethod
+    def _same_person_names(cls, left, right):
+        left_tokens = cls._person_tokens(left)
+        right_tokens = cls._person_tokens(right)
+        if len(left_tokens) < 2 or len(right_tokens) < 2:
+            return left_tokens == right_tokens
+        return (
+            left_tokens == right_tokens
+            or left_tokens.issubset(right_tokens)
+            or right_tokens.issubset(left_tokens)
+        )
+
+    @staticmethod
+    def _person_key(value):
+        return "".join(sorted(
+            TeamMatchService._person_tokens(value)
+        ))
+
+    @staticmethod
+    def _person_tokens(value):
+        value = (value or "").translate(str.maketrans({
+            "ł": "l", "Ł": "l", "ø": "o", "Ø": "o",
+            "đ": "d", "Đ": "d", "ð": "d", "Ð": "d",
+            "ı": "i",
+        }))
+        normalized = unicodedata.normalize(
+            "NFKD", value.casefold()
+        )
+        plain = "".join(
+            character if character.isalnum() else " "
+            for character in normalized
+            if not unicodedata.combining(character)
+        )
+        return set(plain.split())
+
+    @classmethod
+    def _find_lineup_player(cls, name, lineup_players):
+        tokens = cls._person_tokens(name)
+        exact = [
+            row
+            for row in lineup_players
+            if cls._person_tokens(row["name"]) == tokens
+        ]
+        if len(exact) == 1:
+            return exact[0]
+        candidates = [
+            row
+            for row in lineup_players
+            if cls._same_person_tokens(
+                tokens,
+                cls._person_tokens(row["name"]),
+            )
+        ]
+        return candidates[0] if len(candidates) == 1 else {}
+
+    @staticmethod
+    def _same_person_tokens(left, right):
+        common = left & right
+        return bool(
+            common
+            and any(len(token) >= 5 for token in common)
+        )
+
+    @staticmethod
+    def _position_rank(value):
+        normalized = (value or "").casefold()
+        if normalized in {"g", "p"} or any(
+            word in normalized for word in ("port", "goalkeeper")
+        ):
+            return 0
+        if normalized == "d" or any(
+            word in normalized for word in ("dif", "defender", "back")
+        ):
+            return 1
+        if normalized in {"m", "c"} or any(
+            word in normalized for word in ("centr", "midfield")
+        ):
+            return 2
+        if normalized in {"f", "a"} or any(
+            word in normalized for word in ("att", "forward", "striker")
+        ):
+            return 3
+        return 4
+
+    @staticmethod
+    def _match(match):
+        score = (
+            f"{match.home_score}-{match.away_score}"
+            if (
+                match.home_score is not None
+                and match.away_score is not None
+            )
+            else "-"
+        )
+        return {
+            "match_id": match.id,
+            "external_match_id": match.external_id,
+            "date": match.date,
+            "kickoff_at": match.kickoff_at,
+            "competition": match.competition,
+            "season": match.football_season,
+            "friendly": bool(match.is_friendly),
+            "home_team": TeamMatchService._display_team(match.home_team),
+            "away_team": TeamMatchService._display_team(match.away_team),
+            "score": score,
+            "source": match.external_source,
+            "match_url": match.match_url,
+        }
+
+    @staticmethod
+    def _latest_formation(db, team_name, selected_match):
+        def parsed(value):
+            try:
+                return datetime.strptime(value or "", "%d.%m.%y")
+            except (TypeError, ValueError):
+                return datetime.min
+
+        selected_date = parsed(selected_match.date)
+        candidates = [
+            (lineup, match)
+            for lineup, match in (
+                db.query(MatchTeamLineup, Match)
+                .join(Match, Match.id == MatchTeamLineup.match_id)
+                .filter(MatchTeamLineup.formation.is_not(None))
+                .all()
+            )
+            if (
+                same_team(lineup.team_name, team_name)
+                and match.id != selected_match.id
+                and parsed(match.date) <= selected_date
+            )
+        ]
+        if not candidates:
+            return None
+        return max(candidates, key=lambda row: parsed(row[1].date))[0]
+
+    @staticmethod
+    def _display_team(value):
+        return "La Coruña" if value == "A Coruna" else value
+
+    @staticmethod
+    def _match_team_name(value):
+        canonical = canonical_team_name(value)
+        return TeamMatchService.MATCH_TEAM_ALIASES.get(canonical, canonical)
+
+    @staticmethod
+    def _same_match_team(first, second):
+        return (TeamMatchService._match_team_name(first) == TeamMatchService._match_team_name(second)) or same_team(first, second)
+
+    @staticmethod
+    def _same_fixture_teams(home_a, away_a, home_b, away_b):
+        return (
+            TeamMatchService._same_match_team(home_a, home_b)
+            and TeamMatchService._same_match_team(away_a, away_b)
+        ) or (
+            TeamMatchService._same_match_team(home_a, away_b)
+            and TeamMatchService._same_match_team(away_a, home_b)
+        )
+
+    @staticmethod
+    def _deduplicate(rows):
+        selected = []
+        for row in rows:
+            current_index = next((
+                index
+                for index, candidate in enumerate(selected)
+                if (
+                    candidate.get("date") == row.get("date")
+                    and TeamMatchService._same_fixture_teams(
+                        candidate.get("home_team"),
+                        candidate.get("away_team"),
+                        row.get("home_team"),
+                        row.get("away_team"),
+                    )
+                )
+            ), None)
+            current = (
+                selected[current_index]
+                if current_index is not None
+                else None
+            )
+            quality = (
+                row.get("players_with_advanced_stats", 0),
+                row.get("players", 0),
+            )
+            current_quality = (
+                (
+                    current.get(
+                        "players_with_advanced_stats", 0
+                    ),
+                    current.get("players", 0),
+                )
+                if current
+                else (-1, -1)
+            )
+            if current is None:
+                selected.append(row)
+            elif quality > current_quality:
+                replacement = dict(row)
+                if current.get("source") == "diretta" and current.get("score") not in {None, "-"}:
+                    replacement["score"] = current["score"]
+                selected[current_index] = replacement
+            elif row.get("source") == "diretta" and row.get("score") not in {None, "-"}:
+                current["score"] = row["score"]
+        return sorted(
+            selected,
+            key=lambda row: TeamMatchService._date_key(row),
+            reverse=True,
+        )
+
+    @staticmethod
+    def _date_key(row):
+        if row.get("kickoff_at"):
+            return row["kickoff_at"]
+        try:
+            return datetime.strptime(
+                row.get("date") or "",
+                "%d.%m.%y",
+            ).isoformat()
+        except ValueError:
+            return ""
