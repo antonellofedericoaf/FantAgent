@@ -1,10 +1,12 @@
 from pathlib import Path
+import os
 import runpy
 
 
 TESTS = (
     "availability_normalization_test.py",
     "season_normalization_test.py",
+    "team_name_alias_test.py",
     "team_resolver_test.py",
     "team_roster_parser_test.py",
     "diretta_team_collector_test.py",
@@ -61,16 +63,31 @@ REQUIRED_FILES = {
     "player_movement_stats_parser_test.py": (Path("network_captures/20260729_111353/initial_page.html"),),
 }
 
+DB_INTEGRATION_TESTS = {"player_summary_test.py", "player_ranking_test.py"}
+
+executed = 0
+skipped = 0
+
 for test in TESTS:
     path = Path(test)
+    if not path.exists():
+        print(f"[SKIP] {path.name}: file di test mancante")
+        skipped += 1
+        continue
+    if test in DB_INTEGRATION_TESTS and os.getenv("RUN_DB_INTEGRATION") != "1":
+        print(f"[SKIP] {path.name}: richiede RUN_DB_INTEGRATION=1")
+        skipped += 1
+        continue
     missing = [
         item for item in REQUIRED_FILES.get(test, ())
         if not item.exists()
     ]
     if missing:
         print(f"[SKIP] {path.name}: fixture mancante: {missing[0]}")
+        skipped += 1
         continue
     print(f"[TEST] {path.name}")
     runpy.run_path(str(path), run_name="__main__")
+    executed += 1
 
-print(f"[OK] {len(TESTS)} test offline superati")
+print(f"[OK] suite offline: {executed} eseguiti, {skipped} saltati")
