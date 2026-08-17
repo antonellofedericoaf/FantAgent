@@ -15,30 +15,12 @@ from app.database.models import (
     Team,
 )
 from app.normalization.team_names import (
-    canonical_team_name,
     same_team,
 )
 
 
 class TeamMatchService:
 
-    MATCH_TEAM_ALIASES = {
-        "aris": "aris thessaloniki",
-        "augusta": "augsburg",
-        "barcellona": "barcelona",
-        "basilea": "basel",
-        "fsv mainz 05": "mainz",
-        "magonza": "mainz",
-        "manchester utd": "manchester united",
-        "nizza": "nice",
-        "st liege": "standard liege",
-        "union berlino": "union berlin",
-        "alula": "al ula",
-        "alahli dubai uae": "shabab alahli dubai",
-        "aris gre": "aris thessaloniki",
-        "basilea sui": "basel",
-        "st liege bel": "standard liege",
-    }
 
     def list(self, team_name, season=None, scope="club"):
         db = SessionLocal()
@@ -718,13 +700,8 @@ class TeamMatchService:
         return "La Coruña" if value == "A Coruna" else value
 
     @staticmethod
-    def _match_team_name(value):
-        canonical = canonical_team_name(value)
-        return TeamMatchService.MATCH_TEAM_ALIASES.get(canonical, canonical)
-
-    @staticmethod
     def _same_match_team(first, second):
-        return (TeamMatchService._match_team_name(first) == TeamMatchService._match_team_name(second)) or same_team(first, second)
+        return same_team(first, second)
 
     @staticmethod
     def _same_fixture_teams(home_a, away_a, home_b, away_b):
