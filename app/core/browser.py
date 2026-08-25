@@ -57,8 +57,10 @@ class BrowserManager:
         )
 
     def html(self):
-
-        return self.page.content()
+        content = self.page.locator("html").inner_html(
+            timeout=30000
+        )
+        return f"<html>{content}</html>"
 
     def title(self):
 

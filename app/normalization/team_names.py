@@ -26,9 +26,12 @@ COUNTRY_TOKENS = {
 }
 YOUTH_TOKENS = {"u19", "u20", "u21", "u23", "primavera", "b"}
 ALIASES = {
+    "a coruna": "deportivo coruna",
+    "deportivo de a coruna": "deportivo coruna",
     "aris": "aris thessaloniki",
     "augusta": "augsburg",
     "barcellona": "barcelona",
+    "brest": "stade brestois",
     "fsv mainz 05": "mainz",
     "magonza": "mainz",
     "manchester utd": "manchester united",
@@ -38,6 +41,8 @@ ALIASES = {
     "internazionale": "inter",
     "internazionale milano": "inter",
     "queens park rangers": "qpr",
+    "st etienne": "saint etienne",
+    "saint a tienne": "saint etienne",
     "st liege": "standard liege",
 }
 

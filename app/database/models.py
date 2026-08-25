@@ -8,6 +8,7 @@ from sqlalchemy import (
     ForeignKey,
     JSON,
     UniqueConstraint,
+    Date,
 )
 
 from datetime import datetime
@@ -131,6 +132,119 @@ class PlayerExternalIdentity(Base):
     )
 
 
+class PlayerTeamMembership(Base):
+
+    __tablename__ = "player_team_memberships"
+
+    id = Column(Integer, primary_key=True)
+
+    player_id = Column(
+        Integer,
+        ForeignKey("players.id"),
+        nullable=False,
+    )
+
+    team_id = Column(
+        Integer,
+        ForeignKey("teams.id"),
+        nullable=False,
+    )
+
+    source = Column(String(30), nullable=False)
+
+    first_seen_on = Column(
+        Date,
+        nullable=False,
+    )
+
+    last_seen_on = Column(Date)
+
+    is_active = Column(
+        Boolean,
+        nullable=False,
+        default=True,
+    )
+
+    transfer_type = Column(String(30))
+
+    created_at = Column(
+        DateTime,
+        default=datetime.utcnow,
+        nullable=False,
+    )
+
+
+class PlayerMerge(Base):
+
+    __tablename__ = "player_merges"
+    __table_args__ = (
+        UniqueConstraint(
+            "source_player_id",
+            name="uq_player_merge_source",
+        ),
+    )
+
+    id = Column(Integer, primary_key=True)
+
+    source_player_id = Column(
+        Integer,
+        ForeignKey("players.id"),
+        nullable=False,
+    )
+
+    target_player_id = Column(
+        Integer,
+        ForeignKey("players.id"),
+        nullable=False,
+    )
+
+    reason = Column(String(100), nullable=False)
+
+    details = Column(JSON)
+
+    merged_at = Column(
+        DateTime,
+        default=datetime.utcnow,
+        nullable=False,
+    )
+
+
+class PlayerTacticalProfile(Base):
+
+    __tablename__ = "player_tactical_profiles"
+    __table_args__ = (
+        UniqueConstraint(
+            "player_id",
+            "source",
+            name="uq_player_tactical_profile",
+        ),
+    )
+
+    id = Column(Integer, primary_key=True)
+
+    player_id = Column(
+        Integer,
+        ForeignKey("players.id"),
+        nullable=False,
+    )
+
+    source = Column(String(30), nullable=False)
+
+    primary_position = Column(String(40))
+
+    positions = Column(JSON, nullable=False)
+
+    raw_positions = Column(JSON)
+
+    profile_url = Column(String(500))
+
+    collected_at = Column(
+        DateTime,
+        default=datetime.utcnow,
+        nullable=False,
+    )
+
+
 class Match(Base):
 
     __tablename__ = "matches"
@@ -159,7 +273,7 @@ class Match(Base):
     )
 
     competition = Column(
-        String(50)
+        String(150)
     )
 
     external_source = Column(String(30))
@@ -337,6 +451,76 @@ class PlayerInjury(Base):
     )
 
 
+class PlayerAvailabilityEvent(Base):
+
+    __tablename__ = "player_availability_events"
+    __table_args__ = (
+        UniqueConstraint(
+            "player_id",
+            "source",
+            "status",
+            "start_date",
+            "end_date",
+            name="uq_player_availability_event",
+        ),
+    )
+
+    id = Column(Integer, primary_key=True)
+    player_id = Column(
+        Integer,
+        ForeignKey("players.id"),
+        nullable=False,
+    )
+    source = Column(
+        String(30),
+        nullable=False,
+        default="manual",
+    )
+    status = Column(String(30), nullable=False)
+    reason = Column(String(250))
+    start_date = Column(String(10), nullable=False)
+    end_date = Column(String(10))
+    collected_at = Column(
+        DateTime,
+        default=datetime.utcnow,
+        nullable=False,
+    )
+
+
+class PlayerSuspension(Base):
+
+    __tablename__ = "player_suspensions"
+    __table_args__ = (
+        UniqueConstraint(
+            "player_id",
+            "source_url",
+            name="uq_player_suspension_source",
+        ),
+    )
+
+    id = Column(Integer, primary_key=True)
+    player_id = Column(
+        Integer,
+        ForeignKey("players.id"),
+        nullable=False,
+    )
+    source = Column(
+        String(30),
+        nullable=False,
+        default="lega_serie_a",
+    )
+    source_url = Column(String(500), nullable=False)
+    season = Column(String(20))
+    source_matchday = Column(Integer)
+    matches_total = Column(Integer, nullable=False)
+    decision_date = Column(String(10), nullable=False)
+    collected_at = Column(
+        DateTime,
+        default=datetime.utcnow,
+        nullable=False,
+    )
+
+
 class Event(Base):
 
     __tablename__ = "events"
@@ -470,6 +654,39 @@ class PredictionRun(Base):
     )
 
 
+class PredictionEvaluation(Base):
+
+    __tablename__ = "prediction_evaluations"
+    __table_args__ = (
+        UniqueConstraint(
+            "prediction_run_id",
+            name="uq_prediction_evaluation_run",
+        ),
+    )
+
+    id = Column(Integer, primary_key=True)
+    prediction_run_id = Column(
+        Integer,
+        ForeignKey("prediction_runs.id"),
+        nullable=False,
+    )
+    target_match_id = Column(
+        Integer,
+        ForeignKey("matches.id"),
+        nullable=False,
+    )
+    predictions = Column(Integer, nullable=False)
+    evaluated = Column(Integer, nullable=False)
+    coverage = Column(Float, nullable=False)
+    accuracy = Column(Float)
+    brier_score = Column(Float)
+    evaluated_at = Column(
+        DateTime,
+        default=datetime.utcnow,
+        nullable=False,
+    )
+
+
 class StarterPrediction(Base):
 
     __tablename__ = "starter_predictions"
@@ -509,6 +726,12 @@ class StarterPrediction(Base):
     sample_size = Column(Integer, nullable=False)
 
     availability_status = Column(String(30))
+
+    transfer_context = Column(String(30))
+
+    current_team_sample_size = Column(Integer)
+
+    previous_team_sample_size = Column(Integer)
 
     generated_at = Column(
         DateTime,
@@ -554,3 +777,152 @@ class Lineup(Base):
     formation = Column(
         String(20)
     )
+
+
+class MatchExternalIdentity(Base):
+
+    __tablename__ = "match_external_identities"
+    __table_args__ = (
+        UniqueConstraint(
+            "source",
+            "external_id",
+            name="uq_match_external_identity",
+        ),
+    )
+
+    id = Column(Integer, primary_key=True)
+    match_id = Column(
+        Integer,
+        ForeignKey("matches.id"),
+        nullable=False,
+    )
+    source = Column(String(30), nullable=False)
+    external_id = Column(String(100), nullable=False)
+    source_url = Column(String(500))
+    matched_by = Column(String(30), nullable=False)
+    last_seen_at = Column(
+        DateTime,
+        default=datetime.utcnow,
+        nullable=False,
+    )
+
+
+class MatchTeamLineup(Base):
+
+    __tablename__ = "match_team_lineups"
+    __table_args__ = (
+        UniqueConstraint(
+            "match_id",
+            "team_name",
+            "source",
+            name="uq_match_team_lineup",
+        ),
+    )
+
+    id = Column(Integer, primary_key=True)
+    match_id = Column(
+        Integer,
+        ForeignKey("matches.id"),
+        nullable=False,
+    )
+    team_name = Column(String(100), nullable=False)
+    source = Column(String(30), nullable=False)
+    formation = Column(String(20))
+    confirmed = Column(Boolean, default=False)
+    raw_data = Column(JSON)
+    collected_at = Column(
+        DateTime,
+        default=datetime.utcnow,
+        nullable=False,
+    )
+
+
+class AppearanceAdvancedStat(Base):
+
+    __tablename__ = "appearance_advanced_stats"
+    __table_args__ = (
+        UniqueConstraint(
+            "appearance_id",
+            "source",
+            name="uq_appearance_advanced_stat",
+        ),
+    )
+
+    id = Column(Integer, primary_key=True)
+    appearance_id = Column(
+        Integer,
+        ForeignKey("appearances.id"),
+        nullable=False,
+    )
+    source = Column(String(30), nullable=False)
+    passes_attempted = Column(Integer)
+    passes_completed = Column(Integer)
+    key_passes = Column(Integer)
+    shots = Column(Integer)
+    shots_on_target = Column(Integer)
+    tackles = Column(Integer)
+    interceptions = Column(Integer)
+    duels_won = Column(Integer)
+    rating = Column(Float)
+    raw_stats = Column(JSON, nullable=False)
+    collected_at = Column(
+        DateTime,
+        default=datetime.utcnow,
+        nullable=False,
+    )
+
+    @property
+    def passes_failed(self):
+        if (
+            self.passes_attempted is None
+            or self.passes_completed is None
+        ):
+            return None
+        return max(
+            0,
+            self.passes_attempted - self.passes_completed,
+        )
+
+
+class OtherMatchSource(Base):
+
+    __tablename__ = "other_match_sources"
+    __table_args__ = (
+        UniqueConstraint(
+            "match_id",
+            "source_url",
+            name="uq_other_match_source_url",
+        ),
+    )
+
+    id = Column(Integer, primary_key=True)
+    match_id = Column(
+        Integer,
+        ForeignKey("matches.id"),
+        nullable=False,
+    )
+    source_name = Column(String(100), nullable=False)
+    source_url = Column(String(1000), nullable=False)
+    source_title = Column(String(300))
+    evidence_text = Column(String)
+    extracted_data = Column(JSON, nullable=False, default=dict)
+    confidence = Column(Float)
+    verification_status = Column(
+        String(20),
+        nullable=False,
+        default="draft",
+    )
+    notes = Column(String)
+    created_at = Column(
+        DateTime,
+        default=datetime.utcnow,
+        nullable=False,
+    )
+    updated_at = Column(
+        DateTime,
+        default=datetime.utcnow,
+        nullable=False,
+    )
+    comparison_data = Column(JSON, nullable=False, default=dict)
+    promoted_at = Column(DateTime)
+    promotion_result = Column(JSON)

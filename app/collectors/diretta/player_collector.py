@@ -46,6 +46,8 @@ class PlayerCollector:
         from_date=None,
         to_date=None,
         collect_injuries=False,
+        injury_from_date=None,
+        injury_to_date=None,
         collect_matches=True,
     ):
 
@@ -58,7 +60,11 @@ class PlayerCollector:
 
             if not collect_matches:
                 if collect_injuries:
-                    self._collect_injuries(player)
+                    self._collect_injuries(
+                        player,
+                        from_date=injury_from_date,
+                        to_date=injury_to_date,
+                    )
                 return player
 
             result = self._collect_initial_page(
@@ -82,6 +88,7 @@ class PlayerCollector:
                 self._collect_more_matches(
                     result,
                     season=season,
+                    from_date=from_date,
                 )
 
             if season:
@@ -107,7 +114,11 @@ class PlayerCollector:
             self._enrich_match_events(result)
 
             if collect_injuries:
-                self._collect_injuries(result)
+                self._collect_injuries(
+                    result,
+                    from_date=injury_from_date,
+                    to_date=injury_to_date,
+                )
 
             return result
 
@@ -173,6 +184,7 @@ class PlayerCollector:
         self,
         player,
         season=None,
+        from_date=None,
     ):
 
         page = self.browser.page
@@ -240,6 +252,12 @@ class PlayerCollector:
             elif season and season_found:
                 break
 
+            if self._reached_date_boundary(
+                new_matches,
+                from_date,
+            ):
+                break
+
             if not payload.get(
                 "hasMoreLastMatches",
                 False,
@@ -251,6 +269,27 @@ class PlayerCollector:
         player.matches = list(
             matches_by_id.values()
         )
+
+    @staticmethod
+    def _reached_date_boundary(
+        matches,
+        from_date,
+    ):
+        if not from_date:
+            return False
+        start = PlayerCollector._parse_iso_date(
+            from_date
+        )
+        dates = [
+            parsed
+            for match in matches
+            if (
+                parsed := parse_diretta_date(
+                    match.date
+                )
+            )
+        ]
+        return bool(dates and min(dates) <= start)
 
     @staticmethod
     def _matches_filters(
@@ -352,7 +391,12 @@ class PlayerCollector:
             except Exception:
                 continue
 
-    def _collect_injuries(self, player):
+    def _collect_injuries(
+        self,
+        player,
+        from_date=None,
+        to_date=None,
+    ):
         url = (
             self.BASE_URL
             + player.profile_url.rstrip("/")
@@ -365,16 +409,18 @@ class PlayerCollector:
                 timeout=30000,
             )
             if response.ok:
-                player.injuries = (
-                    self.injury_parser.parse(
-                        response.text()
-                    )
+                player.injuries = self.injury_parser.filter_period(
+                    self.injury_parser.parse(response.text()),
+                    from_date=from_date,
+                    to_date=to_date,
                 )
                 return
         except Exception:
             pass
 
         self.browser.goto(url)
-        player.injuries = self.injury_parser.parse(
-            self.browser.html()
+        player.injuries = self.injury_parser.filter_period(
+            self.injury_parser.parse(self.browser.html()),
+            from_date=from_date,
+            to_date=to_date,
         )

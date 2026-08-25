@@ -1,0 +1,17 @@
+[Unit]
+Description=FantAgent prediction cycle
+Documentation=file://@PROJECT_DIR@/CLI_REFERENCE.md
+After=network-online.target postgresql.service
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+WorkingDirectory=@PROJECT_DIR@
+EnvironmentFile=-@PROJECT_DIR@/.env
+Environment=PYTHONDONTWRITEBYTECODE=1
+ExecStart=@PROJECT_DIR@/.venv/bin/python @PROJECT_DIR@/fantagent.py prediction-cycle --within-hours 72 --apply
+TimeoutStartSec=30min
+Nice=10
+
+[Install]
+WantedBy=default.target

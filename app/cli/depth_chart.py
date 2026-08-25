@@ -48,6 +48,8 @@ def depth_chart(
     for label in (
         "Reparto",
         "Ordine",
+        "Ruolo tattico",
+        "Ord. ruolo",
         "Giocatore",
         "Prob.",
         "Conf.",
@@ -59,6 +61,8 @@ def depth_chart(
         table.add_row(
             _position(row["position"]),
             str(row["depth_order"]),
+            row["tactical_position"] or "-",
+            str(row["tactical_depth_order"]),
             row["player"],
             f'{row["starter_probability"]}%',
             f'{row["confidence_label"]} '

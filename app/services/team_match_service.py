@@ -22,7 +22,10 @@ from app.normalization.team_names import (
 class TeamMatchService:
 
 
-    def list(self, team_name, season=None, scope="club"):
+    def list(
+        self, team_name, season=None, scope="club",
+        competition=None, friendlies_only=False, official_only=False,
+    ):
         db = SessionLocal()
         try:
             query = db.query(Match).filter(
@@ -37,6 +40,12 @@ class TeamMatchService:
                 query = query.filter(
                     Match.competition_scope == scope
                 )
+            if competition:
+                query = query.filter(Match.competition.ilike(f"%{competition}%"))
+            if friendlies_only:
+                query = query.filter(Match.is_friendly.is_(True))
+            if official_only:
+                query = query.filter(Match.is_friendly.is_(False))
             matches = [
                 match
                 for match in query.all()
@@ -499,16 +508,31 @@ class TeamMatchService:
         target["played"] = bool(
             target.get("played") or source.get("played")
         )
-        starter_values = {
-            target.get("starter"),
-            source.get("starter"),
-        }
-        if True in starter_values:
-            target["starter"] = True
-        elif False in starter_values:
-            target["starter"] = False
+        sofascore_row = (
+            source if "sofascore" in source_sources
+            else (
+                target if "sofascore" in target_sources
+                else None
+            )
+        )
+        if (
+            sofascore_row is not None
+            and sofascore_row.get("starter") is not None
+        ):
+            target["starter"] = bool(
+                sofascore_row["starter"]
+            )
         else:
-            target["starter"] = None
+            starter_values = {
+                target.get("starter"),
+                source.get("starter"),
+            }
+            if True in starter_values:
+                target["starter"] = True
+            elif False in starter_values:
+                target["starter"] = False
+            else:
+                target["starter"] = None
 
         positive_minutes = [
             value
@@ -518,10 +542,23 @@ class TeamMatchService:
             )
             if value is not None and value > 0
         ]
-        target["minutes"] = (
-            max(positive_minutes)
-            if positive_minutes
+        sofascore_minutes = (
+            sofascore_row.get("minutes")
+            if sofascore_row is not None
             else None
+        )
+        target["minutes"] = (
+            sofascore_minutes
+            if (
+                sofascore_minutes is not None
+                and sofascore_minutes > 0
+                and sofascore_row.get("played")
+            )
+            else (
+                max(positive_minutes)
+                if positive_minutes
+                else None
+            )
         )
         for field in (
             "rating",
@@ -617,9 +654,25 @@ class TeamMatchService:
     @staticmethod
     def _same_person_tokens(left, right):
         common = left & right
+        if not common:
+            return False
+        if left == right:
+            return True
+        if len(left) == 1 or len(right) == 1:
+            return bool(
+                (left <= right or right <= left)
+                and any(len(token) >= 5 for token in common)
+            )
         return bool(
-            common
-            and any(len(token) >= 5 for token in common)
+            (
+                len(common) >= 2
+                or any(len(token) >= 5 for token in common)
+            )
+            and (
+                left <= right
+                or right <= left
+                or any(len(token) >= 5 for token in common)
+            )
         )
 
     @staticmethod

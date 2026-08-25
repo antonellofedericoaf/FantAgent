@@ -14,6 +14,7 @@ for position, count in (
 ):
     for index in range(count):
         rows.append({
+            "player_id": len(rows) + 1,
             "player": f"{position}-{index}",
             "position": position,
             "starter_probability": 90 - index,

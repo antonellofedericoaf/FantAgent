@@ -1,0 +1,311 @@
+from bisect import bisect_right
+from collections import Counter
+from itertools import combinations, product
+
+from app.services.fantacalcio_squad_service_v12 import (
+    FantacalcioStrategicSquadService as StrategicV12,
+)
+
+
+class FantacalcioStrategicSquadService(StrategicV12):
+    MODEL_VERSION = "fantacalcio_squad_v4.0"
+
+    def optimize(self, season, budget, budget_shares=None):
+        if budget_shares is None:
+            return super().optimize(season, budget)
+        shares = self._validated_budget_shares(budget_shares)
+        configured = type(
+            "ConfiguredFantacalcioSquadService",
+            (type(self),),
+            {"ROLE_BUDGET_SHARES": shares},
+        )
+        service = configured(self.fantacalcio, self.form)
+        result = service.optimize(season, budget)
+        result["model_version"] = self.MODEL_VERSION
+        result["custom_budget_shares"] = True
+        return result
+
+    def evaluate(self, season, external_player_ids, budget=None):
+        pool = self.pool(season)
+        by_id = {row["external_player_id"]: row for row in pool}
+        selected = [by_id[value] for value in external_player_ids if value in by_id]
+        current_cost = sum(row["classic_current"] for row in selected)
+        initial_budget = int(budget) if budget is not None else current_cost
+        result = super().evaluate(season, external_player_ids, max(initial_budget, current_cost))
+        # Le proposte singole sono alternative tra loro: non mostrare lo
+        # stesso acquisto più volte contro calciatori diversi.
+        unique_suggestions = []
+        used_incoming = set()
+        for suggestion in result.get("suggestions", []):
+            incoming_id = suggestion["in"]["external_player_id"]
+            if incoming_id in used_incoming:
+                continue
+            used_incoming.add(incoming_id)
+            unique_suggestions.append(suggestion)
+        result["suggestions"] = []
+        result.update({
+            "budget": initial_budget, "current_cost": current_cost,
+            "remaining_budget": initial_budget - current_cost,
+            "over_budget": current_cost > initial_budget,
+            "multi_change_suggestions": self._multi_changes(pool, selected, initial_budget),
+        })
+        if result["over_budget"]:
+            result["opinion"] = (
+                f"Le QA attuali portano la rosa a {current_cost}, oltre il budget "
+                f"iniziale di {initial_budget}. I cambi proposti riportano la rosa entro budget."
+            )
+        return result
+
+    def target_suggestions(
+        self, season, external_player_ids, budget, target_player_ids,
+    ):
+        pool = self.pool(season)
+        by_id = {row["external_player_id"]: row for row in pool}
+        selected_ids = set(int(value) for value in external_player_ids)
+        target_ids = list(dict.fromkeys(
+            int(value) for value in target_player_ids
+        ))
+        if not 1 <= len(target_ids) <= 2:
+            raise ValueError("Seleziona uno o due calciatori da acquistare.")
+        missing = [value for value in target_ids if value not in by_id]
+        if missing:
+            raise ValueError("Uno degli obiettivi non è presente nell'ultimo listone.")
+        already_owned = [by_id[value]["player_name"] for value in target_ids if value in selected_ids]
+        if already_owned:
+            raise ValueError(
+                "Hai già in rosa: " + ", ".join(already_owned)
+            )
+        selected = [by_id[value] for value in selected_ids if value in by_id]
+        if len(selected) != sum(self.ROLE_LIMITS.values()):
+            raise ValueError("Carica prima una rosa completa da 25 calciatori.")
+        targets = [by_id[value] for value in target_ids]
+        proposals = self._targeted_changes(
+            pool, selected, int(budget), targets
+        )
+        return {
+            "budget": int(budget),
+            "current_cost": sum(row["classic_current"] for row in selected),
+            "targets": [self._suggestion_player(row) for row in targets],
+            "proposals": proposals,
+        }
+
+    def _targeted_changes(self, pool, selected, budget, targets):
+        selected_ids = {row["external_player_id"] for row in selected}
+        target_ids = {row["external_player_id"] for row in targets}
+        target_roles = Counter(row["classic_role"] for row in targets)
+        candidates = {}
+        for role in self.ROLE_LIMITS:
+            rows = [
+                row for row in pool
+                if row["classic_role"] == role
+                and row["external_player_id"] not in selected_ids
+                and row["external_player_id"] not in target_ids
+            ]
+            candidates[role] = sorted(
+                rows,
+                key=lambda row: (
+                    row.get("quality_score", 0),
+                    -row["classic_current"],
+                ),
+                reverse=True,
+            )[:20]
+        target_price = sum(row["classic_current"] for row in targets)
+        target_score = sum(row.get("quality_score", 0) for row in targets)
+        current_cost = sum(row["classic_current"] for row in selected)
+        frontier_cache = {}
+        proposals = []
+        for size in range(max(2, len(targets)), 5):
+            for outgoing in combinations(selected, size):
+                outgoing_roles = Counter(
+                    row["classic_role"] for row in outgoing
+                )
+                if any(
+                    outgoing_roles[role] < count
+                    for role, count in target_roles.items()
+                ):
+                    continue
+                fillers = outgoing_roles - target_roles
+                signature = tuple(sorted(fillers.items()))
+                frontier = frontier_cache.get(signature)
+                if frontier is None:
+                    groups = [
+                        list(combinations(candidates[role], count))
+                        for role, count in signature
+                    ]
+                    grouped_options = product(*groups) if groups else [()]
+                    options = []
+                    for grouped in grouped_options:
+                        extra = tuple(
+                            row for group in grouped for row in group
+                        )
+                        price = target_price + sum(
+                            row["classic_current"] for row in extra
+                        )
+                        score = target_score + sum(
+                            row.get("quality_score", 0) for row in extra
+                        )
+                        options.append((price, score, tuple(targets) + extra))
+                    best_score = None
+                    frontier = []
+                    for price, score, incoming in sorted(
+                        options, key=lambda item: (item[0], -item[1])
+                    ):
+                        if best_score is None or score > best_score:
+                            best_score = score
+                            frontier.append((price, score, incoming))
+                    frontier_cache[signature] = frontier
+                if not frontier:
+                    continue
+                outgoing_price = sum(
+                    row["classic_current"] for row in outgoing
+                )
+                capacity = budget - current_cost + outgoing_price
+                index = bisect_right(
+                    [item[0] for item in frontier], capacity
+                ) - 1
+                if index < 0:
+                    continue
+                incoming_price, incoming_score, incoming = frontier[index]
+                outgoing_score = sum(
+                    row.get("quality_score", 0) for row in outgoing
+                )
+                proposals.append({
+                    "changes": size,
+                    "out": [
+                        self._suggestion_player(row) for row in outgoing
+                    ],
+                    "in": [
+                        self._suggestion_player(row) for row in incoming
+                    ],
+                    "score_gain": round(incoming_score - outgoing_score, 2),
+                    "credits_freed": outgoing_price - incoming_price,
+                    "final_cost": (
+                        current_cost - outgoing_price + incoming_price
+                    ),
+                })
+        proposals.sort(
+            key=lambda row: (
+                row["score_gain"], -row["changes"],
+                row["credits_freed"],
+            ),
+            reverse=True,
+        )
+        unique = []
+        seen = set()
+        for proposal in proposals:
+            key = (
+                tuple(sorted(row["external_player_id"] for row in proposal["out"])),
+                tuple(sorted(row["external_player_id"] for row in proposal["in"])),
+            )
+            if key in seen:
+                continue
+            seen.add(key)
+            unique.append(proposal)
+            if len(unique) == 10:
+                break
+        return unique
+
+    def _multi_changes(self, pool, selected, budget):
+        selected_ids = {row["external_player_id"] for row in selected}
+        outside = [row for row in pool if row["external_player_id"] not in selected_ids]
+        candidates = {}
+        for role in self.ROLE_LIMITS:
+            role_rows = [row for row in outside if row["classic_role"] == role]
+            candidates[role] = sorted(
+                role_rows,
+                key=lambda row: (row.get("quality_score", 0), -row["classic_current"]),
+                reverse=True,
+            )[:18]
+        current_cost = sum(row["classic_current"] for row in selected)
+        frontier_cache = {}
+        proposals = []
+        for size in (2, 3, 4):
+            for outgoing in combinations(selected, size):
+                signature = tuple(sorted(Counter(row["classic_role"] for row in outgoing).items()))
+                frontier = frontier_cache.get(signature)
+                if frontier is None:
+                    groups = [list(combinations(candidates[role], count)) for role, count in signature]
+                    options = []
+                    for grouped in product(*groups):
+                        incoming = tuple(row for group in grouped for row in group)
+                        options.append((
+                            sum(row["classic_current"] for row in incoming),
+                            sum(row.get("quality_score", 0) for row in incoming),
+                            incoming,
+                        ))
+                    best_score = None
+                    frontier = []
+                    for price, score, incoming in sorted(options, key=lambda item: (item[0], -item[1])):
+                        if best_score is None or score > best_score:
+                            best_score = score
+                            frontier.append((price, score, incoming))
+                    frontier_cache[signature] = frontier
+                if not frontier:
+                    continue
+                outgoing_price = sum(row["classic_current"] for row in outgoing)
+                capacity = budget - current_cost + outgoing_price
+                index = bisect_right([item[0] for item in frontier], capacity) - 1
+                if index < 0:
+                    continue
+                incoming_price, incoming_score, incoming = frontier[index]
+                gain = incoming_score - sum(row.get("quality_score", 0) for row in outgoing)
+                if gain <= 0.5:
+                    continue
+                proposals.append({
+                    "changes": size,
+                    "out": [self._suggestion_player(row) for row in outgoing],
+                    "in": [self._suggestion_player(row) for row in incoming],
+                    "score_gain": round(gain, 2),
+                    "credits_freed": outgoing_price - incoming_price,
+                    "final_cost": current_cost - outgoing_price + incoming_price,
+                })
+        proposals.sort(
+            key=lambda row: (row["score_gain"], -row["changes"], row["credits_freed"]),
+            reverse=True,
+        )
+        unique_proposals = []
+        seen_incoming_sets = set()
+        for proposal in proposals:
+            incoming_set = tuple(sorted(
+                row["external_player_id"] for row in proposal["in"]
+            ))
+            if incoming_set in seen_incoming_sets:
+                continue
+            seen_incoming_sets.add(incoming_set)
+            unique_proposals.append(proposal)
+            # Sono strategie alternative, non cambi da sommare. Ogni
+            # proposta contiene esclusivamente da due a quattro operazioni.
+            if len(unique_proposals) == 10:
+                break
+        return unique_proposals
+
+    @staticmethod
+    def _suggestion_player(row):
+        return {
+            "external_player_id": row["external_player_id"],
+            "player_name": row["player_name"],
+            "classic_role": row["classic_role"],
+            "classic_current": row["classic_current"],
+            "quality_score": round(row.get("quality_score", 0), 2),
+        }
+
+    @classmethod
+    def _validated_budget_shares(cls, values):
+        if set(values) != set(cls.ROLE_LIMITS):
+            raise ValueError(
+                "Indica le percentuali per P, D, C e A."
+            )
+        try:
+            shares = {role: float(values[role]) for role in cls.ROLE_LIMITS}
+        except (TypeError, ValueError) as error:
+            raise ValueError("Le percentuali devono essere numeriche.") from error
+        if any(value <= 0 for value in shares.values()):
+            raise ValueError("Ogni reparto deve avere una percentuale positiva.")
+        total = sum(shares.values())
+        if abs(total - 100.0) <= 0.01:
+            shares = {role: value / 100.0 for role, value in shares.items()}
+        elif abs(total - 1.0) > 0.0001:
+            raise ValueError(
+                f"Le percentuali devono totalizzare 100% (ora {total:g}%)."
+            )
+        return shares

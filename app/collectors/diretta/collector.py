@@ -1,3 +1,5 @@
+import requests
+
 from app.core.browser import BrowserManager
 from app.core.team_resolver import TeamResolver
 from app.collectors.diretta.parser import DirettaParser
@@ -5,11 +7,17 @@ from app.collectors.diretta.parser import DirettaParser
 
 class DirettaCollector:
 
-    def __init__(self):
+    def __init__(self, session=None, browser=None):
 
-        self.browser = BrowserManager(
-            headless=True
-        )
+        self.browser = browser or BrowserManager(headless=True)
+        self.session = session or requests.Session()
+        self.session.headers.update({
+            "User-Agent": (
+                "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
+                "AppleWebKit/537.36 (KHTML, like Gecko) "
+                "Chrome/138.0 Safari/537.36"
+            ),
+        })
 
         self.team_resolver = TeamResolver()
 
@@ -30,17 +38,38 @@ class DirettaCollector:
             }
 
 
-        self.browser.start()
+        direct_result = self._collect_http(url, team)
+        if direct_result is not None:
+            return direct_result
 
+        self.browser.start()
         try:
             self.browser.goto(url)
             html = self.browser.html()
-            title = self.browser.title()
 
             return self.parser.parse(
                 html,
-                title,
+                team,
                 url
             )
         finally:
             self.browser.close()
+
+    def _collect_http(self, url, team):
+        try:
+            response = self.session.get(
+                url,
+                timeout=(10, 30),
+            )
+            response.raise_for_status()
+            result = self.parser.parse(
+                response.text,
+                team,
+                url,
+            )
+            if result["players"]:
+                result["transport"] = "http"
+                return result
+        except requests.RequestException:
+            return None
+        return None

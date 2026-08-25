@@ -7,10 +7,21 @@ from app.services.probable_lineup_service import (
 from app.services.starter_prediction_service import (
     StarterPredictionService,
 )
+from app.services.recent_probable_lineup_service import (
+    RecentProbableLineupService,
+)
 from app.services.data_quality_service import (
     DataQualityService,
 )
 from app.services.fixture_service import FixtureService
+from app.services.schedule_load_service import (
+    ScheduleLoadService,
+)
+from app.services.player_availability_service import (
+    PlayerAvailabilityService,
+)
+from app.services.tactical_role_service import TacticalRoleService
+from app.models.availability import UNAVAILABLE_STATUSES
 
 
 class TeamAnalysisService:
@@ -19,7 +30,7 @@ class TeamAnalysisService:
         self,
         team_name,
         season=None,
-        formation="4-3-3",
+        formation="auto",
         competition_scope="club",
         official_only=False,
         friendlies_only=False,
@@ -45,6 +56,46 @@ class TeamAnalysisService:
             friendlies_only=friendlies_only,
             target_external_match_id=target_match_id,
         )
+        formation_history = lineup.get("formation_analysis") or {}
+        if formation in {None, "auto"}:
+            candidates = [lineup]
+            for candidate_formation in ProbableLineupService.FORMATIONS:
+                if candidate_formation == lineup["formation"]:
+                    continue
+                candidates.append(ProbableLineupService().select(
+                    team_name=team_name,
+                    season=season,
+                    formation=candidate_formation,
+                    competition_scope=competition_scope,
+                    official_only=official_only,
+                    friendlies_only=friendlies_only,
+                    target_external_match_id=target_match_id,
+                ))
+            complete = [
+                candidate for candidate in candidates
+                if len(candidate["starters"]) == 11
+            ]
+            if complete:
+                selected_lineup = max(
+                    complete,
+                    key=self._lineup_selection_score,
+                )
+                if selected_lineup["formation"] != lineup["formation"]:
+                    selected_lineup["formation_selection_reason"] = (
+                        "best_compatible_eleven"
+                    )
+                selected_lineup["formation_analysis"] = formation_history
+                lineup = selected_lineup
+
+        recent_lineup = RecentProbableLineupService().select(
+            team_name=team_name,
+            season=season,
+            formation=lineup["formation"],
+            competition_scope=competition_scope,
+            official_only=official_only,
+            friendlies_only=friendlies_only,
+            target_external_match_id=target_match_id,
+        )
         predictions = StarterPredictionService().predict(
             team_name=team_name,
             season=season,
@@ -55,6 +106,49 @@ class TeamAnalysisService:
             target_external_match_id=target_match_id,
             save_snapshot=save_prediction,
         )
+        tactical_profiles = {
+            row["player_id"]: row
+            for row in TacticalRoleService().find(team_name)
+        }
+        for row in predictions:
+            tactical = tactical_profiles.get(row.get("player_id"), {})
+            row["tactical_position"] = tactical.get(
+                "primary_position"
+            )
+            row["tactical_positions"] = tactical.get(
+                "positions", []
+            )
+            row["tactical_source"] = tactical.get("source")
+
+        schedule_load = (
+            ScheduleLoadService().analyze(
+                team_name=team_name,
+                target_external_match_id=target_match_id,
+                season=season,
+            )
+            if target_match_id
+            else None
+        )
+        load_by_player = {
+            row["player"]: row
+            for row in (
+                schedule_load["players"]
+                if schedule_load
+                else []
+            )
+        }
+        for row in predictions:
+            row["schedule_load"] = load_by_player.get(
+                row["player"]
+            )
+        for row in lineup["starters"]:
+            row["schedule_load"] = load_by_player.get(
+                row["player"]
+            )
+        for row in recent_lineup["starters"]:
+            row["schedule_load"] = load_by_player.get(
+                row["player"]
+            )
         active_injuries = PlayerInjuryService().find(
             team_name=team_name,
             active_only=True,
@@ -76,6 +170,13 @@ class TeamAnalysisService:
                     < next_match_date
                 )
             )
+        active_availability = (
+            PlayerAvailabilityService().find(
+                team_name=team_name,
+                active_only=True,
+                on_date=next_match_date,
+            )
+        )
         data_quality = DataQualityService().audit(
             team_name,
             season,
@@ -89,7 +190,8 @@ class TeamAnalysisService:
             for row in predictions
             if (
                 row["player"] not in starter_names
-                and row["current_status"] == "active"
+                and row["current_status"]
+                not in UNAVAILABLE_STATUSES
             )
         ][:7]
         alerts = self._alerts(
@@ -97,26 +199,51 @@ class TeamAnalysisService:
             predictions,
             active_injuries,
             data_quality,
+            schedule_load,
+            active_availability,
         )
 
         return {
             "team": team_name,
             "season": season,
             "lineup": lineup,
+            "recent_lineup": recent_lineup,
+            "predictions": predictions,
             "alternatives": alternatives,
             "active_injuries": active_injuries,
+            "active_availability": active_availability,
             "alerts": alerts,
             "players_analyzed": len(predictions),
             "data_quality": data_quality,
             "next_match": fixtures[0] if fixtures else None,
+            "schedule_load": schedule_load,
         }
 
+    @staticmethod
+    def _lineup_selection_score(lineup):
+        starters = lineup.get("starters", [])
+        reliable_probability = sum(
+            ProbableLineupService._selection_probability(player)
+            for player in starters
+        )
+        low_evidence = sum(
+            1
+            for player in starters
+            if (
+                player.get("transfer_context")
+                == "blended_after_transfer"
+                and (player.get("current_team_sample_size") or 0) < 3
+            )
+        )
+        return (len(starters), reliable_probability, -low_evidence)
     @staticmethod
     def _alerts(
         lineup,
         predictions,
         injuries,
         data_quality,
+        schedule_load=None,
+        availability=None,
     ):
         alerts = []
         low_confidence = sum(
@@ -182,10 +309,34 @@ class TeamAnalysisService:
                         )
                     )
                 )
+        if availability:
+            alerts.append(
+                (
+                    "1 indisponibilità non medica "
+                    "per la prossima partita."
+                    if len(availability) == 1
+                    else (
+                        f"{len(availability)} indisponibilità "
+                        "non mediche per la prossima partita."
+                    )
+                )
+            )
         if lineup["shortages"]:
             alerts.append(
                 "Rosa insufficiente per il modulo: "
                 f'{lineup["shortages"]}.'
+            )
+        if (
+            schedule_load
+            and schedule_load["team_rotation_risk"]
+            in {"medium", "high"}
+        ):
+            alerts.append(
+                "Rischio rotazione squadra: "
+                f'{schedule_load["team_rotation_risk"]}; '
+                f'{schedule_load["rest_days"]} giorni di riposo, '
+                f'{schedule_load["matches_last_7_days"]} '
+                "gare negli ultimi 7 giorni."
             )
         if data_quality["legacy_records"]:
             alerts.append(

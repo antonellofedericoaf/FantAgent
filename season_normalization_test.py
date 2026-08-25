@@ -8,6 +8,7 @@ from app.normalization.season import (
 from app.models.player_data import PlayerData
 from app.normalization.season import (
     normalize_football_season,
+    football_season_date_range,
 )
 
 
@@ -18,6 +19,11 @@ player = PlayerData(
     name="Alex Meret",
     external_source="diretta",
     external_id="EBsz2tTd",
+)
+
+assert football_season_date_range("2026-2027") == (
+    "2026-07-01",
+    "2027-06-30",
 )
 result = PlayerParser().parse(
     CAPTURE.read_text(encoding="utf-8"),

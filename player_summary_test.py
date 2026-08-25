@@ -3,6 +3,33 @@ from app.services.player_summary_service import (
 )
 
 
+assert PlayerSummaryService._position_rank("Portiere") == 0
+assert PlayerSummaryService._position_rank("Difensore") == 1
+assert PlayerSummaryService._position_rank("Centrocampista") == 2
+assert PlayerSummaryService._position_rank("Attaccante") == 3
+
+
+class HistoricalMatch:
+    def __init__(self, date, home, away):
+        self.date = date
+        self.home_team = home
+        self.away_team = away
+
+
+history = [
+    HistoricalMatch("30.05.26", "PSG", "Arsenal"),
+    HistoricalMatch("17.05.26", "Paris FC", "PSG"),
+    HistoricalMatch("10.05.26", "PSG", "Brest"),
+]
+assert PlayerSummaryService._infer_previous_team(
+    history, "Milan"
+) == "PSG"
+assert PlayerSummaryService._infer_previous_team(
+    [HistoricalMatch("30.05.26", "Milan", "Arsenal")],
+    "Milan",
+) == "Milan"
+
+
 rows = PlayerSummaryService().summarize(
     team_name="Napoli",
     season="2026-2027",

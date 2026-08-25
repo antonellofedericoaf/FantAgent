@@ -1,11 +1,16 @@
+from sqlalchemy import or_
 from sqlalchemy.orm import Session
+from datetime import date, datetime
 
 from app.database.models import (
     Appearance,
     Match,
     Player,
+    PlayerAvailabilityEvent,
     PlayerExternalIdentity,
     PlayerInjury,
+    PlayerTeamMembership,
+    PlayerTacticalProfile,
     PlayerStat,
     PredictionRun,
     StarterPrediction,
@@ -99,6 +104,11 @@ class PlayerRepository:
         if db_player:
 
             db_player.name = player.name
+            self._sync_team_membership(
+                db_player,
+                team_id,
+                player.external_source,
+            )
             db_player.team_id = team_id
             db_player.position = player.position
             db_player.role = player.role
@@ -117,6 +127,11 @@ class PlayerRepository:
 
         self.db.add(db_player)
         self.db.flush()
+        self._sync_team_membership(
+            db_player,
+            team_id,
+            player.external_source,
+        )
         self._save_identity(db_player, player)
 
         return True
@@ -150,12 +165,89 @@ class PlayerRepository:
         identity.player_id = db_player.id
         identity.profile_url = player.profile_url
 
-        from datetime import datetime
-
         identity.last_seen_at = datetime.utcnow()
+
+    def _sync_team_membership(
+        self,
+        player,
+        team_id,
+        source,
+    ):
+        if not source:
+            return
+
+        today = date.today()
+        active_memberships = (
+            self.db.query(PlayerTeamMembership)
+            .filter(
+                PlayerTeamMembership.player_id == player.id,
+                PlayerTeamMembership.source == source,
+                PlayerTeamMembership.is_active.is_(True),
+            )
+            .all()
+        )
+        current = None
+        closed_membership = False
+
+        for membership in active_memberships:
+            if membership.team_id == team_id:
+                current = membership
+                continue
+
+            membership.is_active = False
+            membership.last_seen_on = today
+            closed_membership = True
+
+        if current:
+            current.last_seen_on = None
+            return
+
+        if closed_membership:
+            self.db.flush()
+
+        self.db.add(PlayerTeamMembership(
+            player_id=player.id,
+            team_id=team_id,
+            source=source,
+            first_seen_on=today,
+            is_active=True,
+        ))
 
     def commit(self):
         self.db.commit()
+
+    def save_external_identity(
+        self,
+        player_id,
+        source,
+        external_id,
+        profile_url=None,
+    ):
+        identity = (
+            self.db.query(PlayerExternalIdentity)
+            .filter(
+                PlayerExternalIdentity.source == source,
+                PlayerExternalIdentity.external_id
+                == external_id,
+            )
+            .first()
+        )
+        if identity and identity.player_id != player_id:
+            raise ValueError(
+                "Identità esterna già associata a un altro "
+                f"giocatore: {source}/{external_id}"
+            )
+        if identity is None:
+            identity = PlayerExternalIdentity(
+                player_id=player_id,
+                source=source,
+                external_id=external_id,
+            )
+            self.db.add(identity)
+
+        identity.profile_url = profile_url
+        identity.last_seen_at = datetime.utcnow()
+        return identity
 
     def sync_roster(
         self,
@@ -191,9 +283,32 @@ class PlayerRepository:
             if new_status == "ACTIVE":
                 activated += 1
             else:
+                self._close_team_memberships(
+                    player.id,
+                    source,
+                )
                 deactivated += 1
 
         return activated, deactivated
+
+    def _close_team_memberships(
+        self,
+        player_id,
+        source,
+    ):
+        memberships = (
+            self.db.query(PlayerTeamMembership)
+            .filter(
+                PlayerTeamMembership.player_id == player_id,
+                PlayerTeamMembership.source == source,
+                PlayerTeamMembership.is_active.is_(True),
+            )
+            .all()
+        )
+
+        for membership in memberships:
+            membership.is_active = False
+            membership.last_seen_on = date.today()
 
 
 class PlayerMatchRepository:
@@ -231,6 +346,50 @@ class PlayerMatchRepository:
                 updated += 1
 
         return inserted, updated
+
+    def latest_date(
+        self,
+        player_id,
+        season=None,
+        competition_scope="club",
+    ):
+        from app.normalization.season import (
+            parse_diretta_date,
+        )
+
+        query = (
+            self.db.query(Match.date)
+            .join(
+                Appearance,
+                Appearance.match_id == Match.id,
+            )
+            .filter(
+                Appearance.player_id == player_id,
+                Match.status == "completed",
+            )
+        )
+        if season:
+            query = query.filter(
+                Match.football_season == season
+            )
+
+        if competition_scope != "all":
+            query = query.filter(
+                Match.competition_scope
+                == competition_scope
+            )
+
+
+        parsed = [
+            value
+            for (raw_date,) in query.all()
+            if (
+                value := parse_diretta_date(
+                    raw_date
+                )
+            )
+        ]
+        return max(parsed) if parsed else None
 
     def _save_match(self, data: PlayerMatchData):
         match = (
@@ -370,7 +529,7 @@ class FixtureRepository:
 
             match.date = data.date
             match.kickoff_at = data.kickoff_at
-            match.status = "scheduled"
+            match.status = data.status
             match.competition = data.competition
             match.source_season = data.football_season
             match.football_season = data.football_season
@@ -378,8 +537,8 @@ class FixtureRepository:
             match.competition_scope = data.competition_scope
             match.home_team = data.home_team
             match.away_team = data.away_team
-            match.home_score = None
-            match.away_score = None
+            match.home_score = data.home_score
+            match.away_score = data.away_score
             match.is_friendly = data.is_friendly
             match.match_url = data.match_url
 
@@ -446,7 +605,6 @@ class PlayerInjuryRepository:
             )
             .filter(Team.name.ilike(team_name))
         )
-
         if player_name:
             query = query.filter(
                 Player.name.ilike(f"%{player_name}%")
@@ -514,6 +672,120 @@ class PlayerInjuryRepository:
         }
 
 
+class PlayerAvailabilityRepository:
+
+    def __init__(self, db: Session):
+        self.db = db
+
+    def save(
+        self,
+        player_id,
+        status,
+        start_date,
+        end_date=None,
+        reason=None,
+        source="manual",
+    ):
+        event = (
+            self.db.query(PlayerAvailabilityEvent)
+            .filter(
+                PlayerAvailabilityEvent.player_id
+                == player_id,
+                PlayerAvailabilityEvent.source == source,
+                PlayerAvailabilityEvent.status == status,
+                PlayerAvailabilityEvent.start_date
+                == start_date,
+                PlayerAvailabilityEvent.end_date
+                == end_date,
+            )
+            .first()
+        )
+        inserted = event is None
+        if event is None:
+            event = PlayerAvailabilityEvent(
+                player_id=player_id,
+                source=source,
+                status=status,
+                start_date=start_date,
+                end_date=end_date,
+            )
+            self.db.add(event)
+
+        event.reason = reason
+        self.db.commit()
+        self.db.refresh(event)
+        return event, inserted
+
+    def find(
+        self,
+        team_name,
+        player_name=None,
+        active_on=None,
+    ):
+        query = (
+            self.db.query(
+                Team,
+                Player,
+                PlayerAvailabilityEvent,
+            )
+            .join(Player, Player.team_id == Team.id)
+            .join(
+                PlayerAvailabilityEvent,
+                PlayerAvailabilityEvent.player_id
+                == Player.id,
+            )
+            .filter(Team.name.ilike(team_name))
+        )
+        if player_name:
+            query = query.filter(
+                Player.name.ilike(f"%{player_name}%")
+            )
+        if active_on:
+            query = query.filter(
+                PlayerAvailabilityEvent.start_date
+                <= active_on,
+                (
+                    PlayerAvailabilityEvent.end_date.is_(None)
+                    | (
+                        PlayerAvailabilityEvent.end_date
+                        >= active_on
+                    )
+                ),
+            )
+        return query.order_by(
+            PlayerAvailabilityEvent.start_date.desc(),
+            Player.name,
+        ).all()
+
+    def current_statuses(self, team_name, on_date=None):
+        from app.models.availability import select_status
+
+        reference_date = on_date or date.today()
+        if not isinstance(reference_date, str):
+            reference_date = reference_date.isoformat()
+
+        grouped = {}
+        for _, player, event in self.find(
+            team_name,
+            active_on=reference_date,
+        ):
+            grouped.setdefault(player.name, []).append({
+                "status": event.status,
+                "reason": event.reason,
+                "source": event.source,
+                "start_date": event.start_date,
+                "end_date": event.end_date,
+            })
+
+        return {
+            player: {
+                **select_status(events),
+                "reference_date": reference_date,
+            }
+            for player, events in grouped.items()
+        }
+
+
 class StarterPredictionRepository:
 
     def __init__(self, db: Session):
@@ -575,6 +847,15 @@ class StarterPredictionRepository:
                 confidence=row["confidence"],
                 sample_size=row["sample_size"],
                 availability_status=row["current_status"],
+                transfer_context=row.get(
+                    "transfer_context"
+                ),
+                current_team_sample_size=row.get(
+                    "current_team_sample_size"
+                ),
+                previous_team_sample_size=row.get(
+                    "previous_team_sample_size"
+                ),
             ))
 
         self.db.commit()
@@ -603,7 +884,6 @@ class StarterPredictionRepository:
             .join(Team, Team.id == Player.team_id)
             .filter(Team.name.ilike(team_name))
         )
-
         if player_name:
             query = query.filter(
                 Player.name.ilike(f"%{player_name}%")
@@ -623,6 +903,75 @@ class StarterPredictionRepository:
         )
 
 
+class TacticalProfileRepository:
+
+    def __init__(self, db: Session):
+        self.db = db
+
+    def save(
+        self,
+        player_id,
+        data,
+    ):
+        profile = (
+            self.db.query(PlayerTacticalProfile)
+            .filter(
+                PlayerTacticalProfile.player_id
+                == player_id,
+                PlayerTacticalProfile.source
+                == data.source,
+            )
+            .first()
+        )
+        created = profile is None
+
+        if created:
+            profile = PlayerTacticalProfile(
+                player_id=player_id,
+                source=data.source,
+            )
+            self.db.add(profile)
+
+        profile.primary_position = (
+            data.primary_position
+        )
+        profile.positions = data.positions
+        profile.raw_positions = data.raw_positions
+        profile.profile_url = data.profile_url
+        profile.collected_at = datetime.utcnow()
+        return created
+
+    def find_for_team(
+        self,
+        team_name,
+        source="fotmob",
+        active_only=True,
+    ):
+        query = (
+            self.db.query(Player, PlayerTacticalProfile)
+            .join(
+                PlayerTacticalProfile,
+                PlayerTacticalProfile.player_id
+                == Player.id,
+            )
+            .join(Team, Team.id == Player.team_id)
+            .filter(
+                Team.name.ilike(team_name),
+            )
+        )
+        if source:
+            query = query.filter(
+                PlayerTacticalProfile.source == source
+            )
+        if active_only:
+            query = query.filter(
+                Player.status == "ACTIVE"
+            )
+        return query.order_by(
+            PlayerTacticalProfile.source.asc()
+        ).all()
+
+
 class AppearanceRepository:
 
     def __init__(self, db: Session):
@@ -636,6 +985,11 @@ class AppearanceRepository:
         friendlies_only=False,
         official_only=False,
         competition_scope="club",
+        competition=None,
+        active_only=False,
+        historical_roster=False,
+        all_teams=False,
+        fixture_team_name=None,
     ):
         query = (
             self.db.query(
@@ -655,16 +1009,20 @@ class AppearanceRepository:
                 PlayerStat,
                 PlayerStat.appearance_id == Appearance.id,
             )
-            .filter(
-                Team.name.ilike(team_name)
-            )
         )
 
+        if not historical_roster and not all_teams:
+            query = query.filter(Team.name.ilike(team_name))
         if player_name:
             query = query.filter(
                 Player.name.ilike(
                     f"%{player_name}%"
                 )
+            )
+
+        if active_only and not historical_roster and not all_teams:
+            query = query.filter(
+                Player.status == "ACTIVE"
             )
 
         if season:
@@ -688,4 +1046,39 @@ class AppearanceRepository:
                 == competition_scope
             )
 
-        return query.all()
+        if fixture_team_name:
+            query = query.filter(or_(
+                Match.home_team.ilike(f"%{fixture_team_name}%"),
+                Match.away_team.ilike(f"%{fixture_team_name}%"),
+            ))
+        if competition:
+            query = query.filter(Match.competition.ilike(f"%{competition}%"))
+
+        records = query.all()
+        if not historical_roster:
+            return records
+
+        grouped = {}
+        for record in records:
+            grouped.setdefault(record[1].id, []).append(record)
+        selected = []
+        for player_records in grouped.values():
+            player_records.sort(
+                key=lambda record: datetime.strptime(record[2].date, "%d.%m.%y"),
+                reverse=True,
+            )
+            counts = {}
+            names = {}
+            for record in player_records[:5]:
+                match = record[2]
+                for value in (match.home_team, match.away_team):
+                    if value:
+                        key = value.casefold()
+                        counts[key] = counts.get(key, 0) + 1
+                        names[key] = value
+            if not counts:
+                continue
+            inferred = names[max(counts, key=counts.get)]
+            if inferred.casefold() == team_name.casefold():
+                selected.extend(player_records)
+        return selected

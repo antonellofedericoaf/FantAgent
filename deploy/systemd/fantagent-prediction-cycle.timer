@@ -1,0 +1,11 @@
+[Unit]
+Description=Run FantAgent prediction cycle daily
+
+[Timer]
+OnCalendar=*-*-* 06:00:00
+Persistent=true
+RandomizedDelaySec=10min
+Unit=fantagent-prediction-cycle.service
+
+[Install]
+WantedBy=timers.target

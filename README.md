@@ -3,6 +3,15 @@
 FantAgent raccoglie e normalizza dati calcistici per fantacalcio, Sorare,
 scouting e previsione delle formazioni.
 
+Il manuale completo di comandi, opzioni e combinazioni è disponibile in
+[CLI_REFERENCE.md](CLI_REFERENCE.md).
+
+Il ciclo previsionale giornaliero può essere installato con:
+
+```bash
+bash scripts/install_prediction_timer.sh
+```
+
 Lo sviluppo attuale usa Diretta.it come prima sorgente e PostgreSQL come
 archivio. L'architettura è predisposta per aggiungere fonti indipendenti.
 
@@ -33,6 +42,14 @@ python -m app.database.migrate
 # Raccolta delle partite
 python fantagent.py collect Napoli --season 2026-2027
 
+# Raccolta storica completa e riprendibile
+python fantagent.py collect Napoli \
+  --season 2025-2026 \
+  --official-only \
+  --scope club \
+  --retries 2 \
+  --delay 1
+
 # Raccolta dello storico infortuni
 python fantagent.py collect Napoli --injuries
 
@@ -51,6 +68,7 @@ matches             mostra le osservazioni partita
 summary             aggrega minuti e statistiche
 ranking             calcola il ranking FantAgent
 injuries            consulta lo storico infortuni
+prune-injuries      limita lo storico alle stagioni mantenute
 predict-starters    stima la probabilità di titolarità
 depth-chart         genera le gerarchie per reparto
 lineup              seleziona un probabile undici
@@ -59,10 +77,45 @@ audit               controlla copertura e qualità dati
 prediction-history  consulta gli snapshot del modello
 doctor              verifica ambiente, database e migrazioni
 evaluate-predictions valuta un run contro la formazione reale
+evaluate-ready       valuta e salva automaticamente i run pronti
+prediction-metrics   aggrega le metriche storiche delle previsioni
+compare-models       confronta modelli sulle stesse partite
+snapshot-ready       genera gli snapshot delle partite imminenti
+prediction-cycle     esegue snapshot, valutazioni e metriche
+prediction-cycle-history consulta le esecuzioni automatiche
+data-freshness       verifica aggiornamento di rosa e infortuni
+collect-sofascore    integra lineup/statistiche di una partita
+collect-sofascore-team integra le ultime partite SofaScore
+collect-sofascore-league aggiorna il delta SofaScore del campionato
+sofascore-stats     mostra le statistiche individuali SofaScore
+sofascore-matches   elenca partite, match ID e copertura SofaScore
+web                 avvia la dashboard locale
 fixtures             mostra le prossime partite salvate
+roster-history       consulta entrate e uscite osservate nella rosa
+reconcile-players     riconcilia record legacy e identità canoniche
+tactical-roles        raccoglie e mostra i ruoli tattici FotMob
+schedule-load         analizza recupero, calendario e rischio rotazione
+validate-rotation     misura storicamente l'effetto del carico
+availability          gestisce squalifiche e indisponibilità non mediche
+suspensions           raccoglie i provvedimenti ufficiali Lega Serie A
+collect-league        raccoglie tutte le squadre di un campionato
+league-status         mostra avanzamento e copertura del campionato
 ```
 
 Usare `python fantagent.py COMMAND --help` per tutte le opzioni.
+
+La raccolta salva un checkpoint dopo ogni giocatore. Se un profilo
+fallisce, gli altri continuano e il report finale indica quelli da
+riprovare. È sufficiente rilanciare lo stesso comando: gli aggiornamenti
+sono idempotenti e non duplicano partite o presenze.
+
+Dopo la prima raccolta completa, gli aggiornamenti periodici possono partire
+dall'ultima partita salvata per ogni giocatore:
+
+```bash
+python fantagent.py collect-league "Serie A" \
+  --season 2026-2027 --full --incremental
+```
 
 ## Separazione club e nazionale
 
@@ -90,7 +143,7 @@ python fantagent.py collect Napoli \
 
 ## Probabilità di titolarità
 
-Il modello corrente (`starter_probability_v1.1`) è euristico e
+Il modello corrente (`starter_probability_v1.3`) è euristico e
 trasparente. Combina:
 
 - titolarità nelle ultime 5;
@@ -98,6 +151,59 @@ trasparente. Combina:
 - presenza nelle ultime 10;
 - minuti nelle ultime 10;
 - disponibilità corrente.
+
+Per un nuovo acquisto, il campione della nuova stagione viene completato
+con le partite più recenti disputate nella squadra precedente. Probabilità
+e confidenza ricevono una penalizzazione temporanea, che diminuisce quando
+il giocatore accumula partite con la nuova squadra. I calciatori non più
+presenti nella rosa attiva restano nello storico ma sono esclusi dalle
+previsioni e dalle probabili formazioni.
+
+Le ultime quattro osservazioni hanno il peso maggiore. Le partite della
+stagione corrente, incluse le amichevoli estive, prevalgono sullo storico;
+le osservazioni raccolte nella squadra precedente hanno un peso ridotto.
+
+Lo storico delle appartenenze osservate è consultabile con:
+
+```bash
+python fantagent.py roster-history Napoli
+python fantagent.py roster-history Napoli --active-only
+```
+
+La riconciliazione è sempre mostrata prima in anteprima:
+
+```bash
+python fantagent.py reconcile-players Napoli
+python fantagent.py reconcile-players Napoli --apply
+```
+
+Le origini riconciliate vengono marcate `MERGED`, non cancellate.
+
+## Ruoli tattici multi-fonte
+
+FotMob integra Diretta con posizione principale e alternative:
+
+```bash
+python fantagent.py tactical-roles Napoli --collect
+python fantagent.py depth-chart Napoli --season 2026-2027
+python fantagent.py lineup Napoli --season 2026-2027 --formation 4-3-3
+```
+
+La fonte tattica non modifica autonomamente la rosa: vengono aggiornati
+soltanto i giocatori già attivi nell'identità canonica Diretta. Se il
+profilo FotMob manca, formazione e gerarchie usano il reparto generale
+come fallback.
+
+## Carico calendario
+
+Il carico prima della prossima partita, con giorni di recupero, gare recenti
+e rischio di rotazione, si consulta con:
+
+```bash
+python fantagent.py schedule-load Napoli --season 2026-2027
+```
+
+Questi dati sono inclusi anche nell'analisi integrata.
 
 Quando lo snapshot è associato a una partita, la disponibilità viene
 valutata alla data prevista dell'incontro.
@@ -135,10 +241,46 @@ python fantagent.py analyze Napoli \
   --json
 ```
 
+## Dashboard web
+
+Avviare l'MVP locale:
+
+```bash
+python fantagent.py web
+```
+
+Aprire quindi `http://127.0.0.1:8000`. La dashboard espone panoramica,
+checkpoint delle sorgenti, processi con log live, squadre, rose, freschezza
+dei dati, probabile formazione, riepiloghi stagionali, dettaglio partite,
+profili giocatore e statistiche SofaScore. La sezione Strumenti consente
+inoltre di eseguire tutti i comandi autorizzati di `CLI_REFERENCE.md` come
+job senza shell. La documentazione interattiva delle API è
+disponibile in `http://127.0.0.1:8000/docs`.
+
+I processi avviati dalla dashboard possono essere interrotti con il pulsante
+`Ferma`. I dati già confermati nel database restano disponibili e il
+checkpoint consente una successiva ripresa.
+
+`Aggiorna tutto` esegue Diretta e SofaScore nello stesso job ma in sequenza,
+evitando concorrenza tra browser e riconciliazione delle partite.
+
+Per renderla raggiungibile dalla rete locale:
+
+```bash
+python fantagent.py web --host 0.0.0.0 --port 8000
+```
+
 ## Stato e roadmap
 
 Lo stato completo, i limiti noti e i prossimi sviluppi sono documentati
 in [STATO_PROGETTO.md](STATO_PROGETTO.md).
+
+Lo stato dell'intero campionato combina checkpoint e database, includendo
+anche raccolte precedenti:
+
+```bash
+python fantagent.py league-status "Serie A" --season 2026-2027
+```
 
 ## Test offline
 

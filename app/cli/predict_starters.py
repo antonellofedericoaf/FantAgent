@@ -139,6 +139,7 @@ def predict_starters(
         "Tit. ultime 10",
         "Pres. ultime 10",
         "Conf.",
+        "Campione",
         "Stato",
     ):
         table.add_column(label)
@@ -157,13 +158,20 @@ def predict_starters(
                 f'{row["confidence_label"]} '
                 f'({row["confidence"]}%)'
             ),
+            (
+                f'CLUB {row["current_team_sample_size"]} '
+                f'+ PREC {row["previous_team_sample_size"]}'
+            ),
             _status(row["current_status"]),
         )
 
     console.print(table)
     console.print(
-        "[dim]Modello euristico v1.1; gli infortuni azzerano "
-        "la probabilità ma non modificano la base sportiva.[/dim]"
+        "[dim]Modello euristico v1.3; privilegia le ultime quattro "
+        "partite e la stagione corrente. Lo storico della squadra "
+        "precedente ha un peso ridotto. Gli infortuni azzerano la "
+        "probabilità senza "
+        "modificare la base sportiva.[/dim]"
     )
 
 

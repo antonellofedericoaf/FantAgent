@@ -86,6 +86,23 @@ def football_season_from_date(parsed_date: date) -> str:
     return f"{start_year}-{start_year + 1}"
 
 
+def football_season_date_range(season: str):
+    normalized = (season or "").replace("/", "-")
+    parts = normalized.split("-")
+    if (
+        len(parts) != 2
+        or not all(part.isdigit() for part in parts)
+    ):
+        raise ValueError(f"Stagione non valida: {season}")
+    start_year, end_year = map(int, parts)
+    if end_year != start_year + 1:
+        raise ValueError(f"Stagione non valida: {season}")
+    return (
+        f"{start_year:04d}-07-01",
+        f"{end_year:04d}-06-30",
+    )
+
+
 def classify_competition_scope(
     short_code: str | None,
     title: str | None,

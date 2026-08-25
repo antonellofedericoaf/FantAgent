@@ -128,6 +128,12 @@ class FixtureData:
 
     is_friendly: bool
 
+    status: str = "scheduled"
+
+    home_score: int | None = None
+
+    away_score: int | None = None
+
     source: str = "diretta"
 
     match_url: str | None = None

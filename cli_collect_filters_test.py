@@ -32,6 +32,10 @@ with patch("app.cli.collect.CollectService") as service_class:
             "2026-08-31",
             "--player",
             "Politano",
+            "--retries",
+            "3",
+            "--delay",
+            "0",
         ],
     )
 
@@ -48,6 +52,9 @@ with patch("app.cli.collect.CollectService") as service_class:
         player_limit=None,
         player_name="Politano",
         collect_injuries=False,
+        incremental=False,
+        retries=3,
+        delay=0.0,
     )
 
 

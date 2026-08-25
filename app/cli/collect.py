@@ -3,6 +3,7 @@ from typing import Optional
 
 import typer
 from rich.console import Console
+from rich.table import Table
 from app.services.collect_service import CollectService
 
 
@@ -61,6 +62,29 @@ def collect(
         False,
         "--injuries",
         help="Raccoglie anche lo storico infortuni.",
+    ),
+    incremental: bool = typer.Option(
+        False,
+        "--incremental",
+        help=(
+            "Modalità rapida: aggiorna rosa e parte da "
+            "3 giorni prima dell'ultima partita salvata; "
+            "salta gli infortuni controllati di recente."
+        ),
+    ),
+    retries: int = typer.Option(
+        2,
+        "--retries",
+        min=0,
+        max=5,
+        help="Numero di nuovi tentativi per ogni profilo fallito.",
+    ),
+    delay: float = typer.Option(
+        1.0,
+        "--delay",
+        min=0,
+        max=30,
+        help="Pausa in secondi tra due profili giocatore.",
     ),
 ):
     """
@@ -124,11 +148,12 @@ def collect(
         player_limit=player_limit,
         player_name=player_name,
         collect_injuries=injuries,
+        incremental=incremental,
+        retries=retries,
+        delay=delay,
     )
 
-    console.print(
-        f"[blue]Risultato:[/blue] {result}"
-    )
+    _print_collection_report(result)
 
 
 def _validate_scope(value):
@@ -145,3 +170,52 @@ def _validate_scope(value):
         )
 
     return normalized
+
+
+def _print_collection_report(result):
+    table = Table(title="Riepilogo raccolta")
+    table.add_column("Voce")
+    table.add_column("Valore", justify="right")
+
+    rows = (
+        ("Squadra", result.get("team", "-")),
+        ("Giocatori selezionati", result.get("players_selected", 0)),
+        ("Profili completati", result.get("players_succeeded", 0)),
+        ("Profili falliti", len(result.get("player_errors", []))),
+        ("Partite lette", result.get("matches_collected", 0)),
+        ("Partite inserite", result.get("match_rows_inserted", 0)),
+        ("Partite aggiornate", result.get("match_rows_updated", 0)),
+        ("Infortuni letti", result.get("injuries_collected", 0)),
+    )
+
+    for label, value in rows:
+        table.add_row(label, str(value))
+
+    console.print(table)
+
+    errors = result.get("player_errors", [])
+    if not errors:
+        console.print(
+            "[green]Raccolta completata senza errori.[/green]"
+        )
+        return
+
+    error_table = Table(title="Profili da riprovare")
+    error_table.add_column("Giocatore")
+    error_table.add_column("Fase")
+    error_table.add_column("Tentativi", justify="right")
+    error_table.add_column("Errore")
+
+    for error in errors:
+        error_table.add_row(
+            error.get("player", "-"),
+            error.get("stage", "-"),
+            str(error.get("attempts", "-")),
+            error.get("error", "-"),
+        )
+
+    console.print(error_table)
+    console.print(
+        "[yellow]Puoi rilanciare lo stesso comando: "
+        "i dati già salvati non saranno duplicati.[/yellow]"
+    )

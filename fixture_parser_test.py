@@ -29,3 +29,14 @@ assert official.away_team == "Napoli"
 assert official.competition == "Serie A"
 assert official.competition_type == "official"
 assert official.football_season == "2026-2027"
+
+results_html = '''
+<script>
+cjs.initialFeeds["summary-results"] = {
+  data: `SA÷1¬~ZA÷ITALIA¬~AA÷old123¬AD÷1780000000¬AE÷Napoli¬AF÷Inter¬~AA÷new456¬AD÷1780100000¬AE÷Roma¬AF÷Napoli¬`
+};
+</script>
+'''
+assert FixtureParser().parse_result_ids(results_html) == [
+    "old123", "new456",
+]

@@ -6,10 +6,13 @@ PAIRS = (
     ("Union Berlino (Ger)", "1. FC Union Berlin"),
     ("Al-Ula", "Al Ula"),
     ("St. Liege (Bel)", "Standard Liege"),
+    ("St. Etienne (Fra)", "Saint-Étienne"),
+    ("St. Etienne (Fra)", "Saint-\u00c3\u0089tienne"),
     ("Basilea (Sui)", "Basel"),
     ("Aris (Gre)", "Aris Thessaloniki"),
     ("Augusta (Ger)", "FC Augsburg"),
     ("Barcellona (Esp)", "FC Barcelona"),
+    ("Brest (Fra)", "Stade Brestois"),
     ("Magonza (Ger)", "1. FSV Mainz 05"),
     ("Al-Ahli Dubai (Uae)", "Shabab Al-Ahli Dubai"),
 )

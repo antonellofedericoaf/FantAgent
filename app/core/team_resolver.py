@@ -5,6 +5,7 @@ class TeamResolver:
         "diretta": {
 
             "napoli": "https://www.diretta.it/squadra/napoli/69Dxbc61/",
+            "inter": "https://www.diretta.it/squadra/inter/Iw7eKK25/",
 
         }
 
@@ -21,3 +22,13 @@ class TeamResolver:
         return source_data.get(
             team.lower()
         )
+
+    def register_team(
+        self,
+        source: str,
+        team: str,
+        url: str,
+    ):
+        self.TEAMS.setdefault(source, {})[
+            team.lower()
+        ] = url

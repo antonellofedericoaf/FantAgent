@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>FantAgent Control Room</title>
-  <link rel="stylesheet" href="/static/styles.css?v=20260808-13">
+  <link rel="stylesheet" href="/static/styles.css?v=20260817-1">
 </head>
 <body>
   <aside class="sidebar">
@@ -184,8 +184,9 @@
           <label>Ambito<select id="stats-scope"><option value="club">Club</option><option value="national">Nazionale</option><option value="all">Tutto</option></select></label>
           <label>Competizione<select id="stats-competition"><option value="all">Tutte</option><option value="official">Ufficiali</option><option value="friendly">Amichevoli</option><option value="Serie A">Serie A</option></select></label>
           <label>Ruolo<select id="stats-position"><option value="">Tutti</option><option value="goalkeeper">Portieri</option><option value="defender">Difensori</option><option value="midfielder">Centrocampisti</option><option value="forward">Attaccanti</option></select></label>
-          <label>Ordina<select id="stats-sort"><option value="minutes">Minuti</option><option value="appearances">Presenze</option><option value="starts">Titolarità</option><option value="position">Ruolo</option><option value="goals">Gol</option><option value="rating">Voto</option><option value="saves">Parate</option></select></label>
+          <label>Ordina<select id="stats-sort"><option value="minutes">Minuti</option><option value="appearances">Presenze</option><option value="starts">Titolarità</option><option value="position">Ruolo</option><option value="goals">Gol</option><option value="rating">Voto</option><option value="saves">Parate</option><option value="minutes_coverage">Copertura min.</option><option value="average_minutes">Media min.</option><option value="starter_percentage">% tit.</option><option value="missed_matches">Saltate</option></select></label>
           <label>Direzione<select id="stats-order"><option value="desc">Decrescente</option><option value="asc">Crescente</option></select></label>
+          <div id="summary-multisort"><button type="button" class="secondary" id="add-summary-sort">+ Criterio secondario</button><div id="summary-sort-rules"></div></div>
           <button class="primary" id="load-stats">Applica</button>
         </div>
       </article>
@@ -320,12 +321,15 @@
   <div id="player-modal" class="modal"><div class="modal-card"><button id="close-player" class="modal-close">×</button><div id="player-content"></div></div></div>
   <div id="toast"></div>
   <script src="/static/app.js?v=20260808-4"></script>
-  <script src="/static/statistics_extensions.js?v=20260808-1"></script>
+  <script src="/static/statistics_extensions.js?v=20260817-4"></script>
+  <script src="/static/summary_multisort.js?v=20260817-3"></script>
   <script src="/static/other_sources.js"></script>
   <script src='/static/player_form.js'></script>
   <script src="/static/stop_jobs.js"></script>
   <script src="/static/tactical_roles.js?v=20260808-3"></script>
   <script src="/static/fantacalcio.js?v=20260808-5"></script>
+  <script src="/static/fantacalcio_squad.js?v=20260825-4"></script>
+  <script src="/static/external_player_history_v2.js?v=20260820-2"></script>
 </body>
 </html>
 

@@ -20,7 +20,7 @@ console = Console()
 def analyze(
     team: str,
     season: Optional[str] = typer.Option(None, "--season"),
-    formation: str = typer.Option("4-3-3", "--formation"),
+    formation: str = typer.Option("auto", "--formation"),
     scope: str = typer.Option("club", "--scope"),
     official_only: bool = typer.Option(
         False,
@@ -43,9 +43,12 @@ def analyze(
 ):
     """Mostra il quadro operativo completo della squadra."""
 
-    if formation not in ProbableLineupService.FORMATIONS:
+    if (
+        formation != "auto"
+        and formation not in ProbableLineupService.FORMATIONS
+    ):
         raise typer.BadParameter(
-            "Moduli disponibili: "
+            "Moduli disponibili: auto, "
             + ", ".join(ProbableLineupService.FORMATIONS),
             param_hint="--formation",
         )
@@ -83,12 +86,14 @@ def analyze(
     console.print(Panel(
         f'[bold]{team}[/bold] · '
         f'{season or "tutte le stagioni"} · '
-        f'{formation} · {scope}',
+        f'{result["lineup"]["formation"]} · {scope}',
         title="FantAgent Analysis",
     ))
     _lineup(result["lineup"])
     _next_match(result["next_match"])
+    _schedule_load(result["schedule_load"])
     _injuries(result["active_injuries"])
+    _availability(result["active_availability"])
     _alternatives(result["alternatives"])
 
     if result["alerts"]:
@@ -167,6 +172,47 @@ def _injuries(rows):
         console.print(table)
     else:
         console.print("[green]Nessun infortunio aperto.[/green]")
+
+
+def _schedule_load(result):
+    if not result:
+        return
+
+    console.print(Panel(
+        (
+            f'Riposo: {result["rest_days"]} giorni · '
+            f'gare 7/14g: '
+            f'{result["matches_last_7_days"]}/'
+            f'{result["matches_last_14_days"]} · '
+            f'rischio: {result["team_rotation_risk"]}'
+        ),
+        title="Calendario e rotazioni",
+        border_style="magenta",
+    ))
+
+
+def _availability(rows):
+    if not rows:
+        return
+
+    table = Table(title="Altre indisponibilità")
+    for label in (
+        "Giocatore",
+        "Stato",
+        "Motivo",
+        "Fino al",
+        "Fonte",
+    ):
+        table.add_column(label)
+    for row in rows:
+        table.add_row(
+            row["player"],
+            row["status"],
+            row["reason"] or "-",
+            row["end_date"] or "Non indicato",
+            row["source"],
+        )
+    console.print(table)
 
 
 def _alternatives(rows):

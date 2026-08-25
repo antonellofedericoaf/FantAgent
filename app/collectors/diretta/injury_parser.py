@@ -1,4 +1,4 @@
-from datetime import datetime
+from datetime import date, datetime
 
 from bs4 import BeautifulSoup
 
@@ -40,6 +40,47 @@ class InjuryHistoryParser:
             ))
 
         return injuries
+
+    @staticmethod
+    def filter_period(
+        injuries,
+        from_date=None,
+        to_date=None,
+    ):
+        period_start = InjuryHistoryParser._as_date(from_date)
+        period_end = InjuryHistoryParser._as_date(to_date)
+
+        def overlaps(injury):
+            injury_start = InjuryHistoryParser._as_date(
+                injury.start_date
+            )
+            injury_end = InjuryHistoryParser._as_date(
+                injury.end_date
+            )
+            if injury_start is None:
+                return False
+            return (
+                (period_end is None or injury_start <= period_end)
+                and (
+                    period_start is None
+                    or injury_end is None
+                    or injury_end >= period_start
+                )
+            )
+
+        return [
+            injury for injury in injuries
+            if overlaps(injury)
+        ]
+
+    @staticmethod
+    def _as_date(value):
+        if value is None or isinstance(value, date):
+            return value
+        try:
+            return date.fromisoformat(value)
+        except (TypeError, ValueError):
+            return None
 
     @staticmethod
     def _date(value):

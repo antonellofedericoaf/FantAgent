@@ -71,6 +71,12 @@ class DirettaParser:
             "url": url,
             "players": players,
             "players_count": len(players),
-            "fixtures": self.fixture_parser.parse(html),
+            "fixtures": (
+                self.fixture_parser.parse(html)
+                + self.fixture_parser.parse_results(html)
+            ),
+            "recent_result_ids": (
+                self.fixture_parser.parse_result_ids(html)
+            ),
             "status": "parsed"
         }

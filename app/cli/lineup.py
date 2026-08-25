@@ -15,7 +15,7 @@ console = Console()
 def lineup(
     team: str,
     season: Optional[str] = typer.Option(None, "--season"),
-    formation: str = typer.Option("4-3-3", "--formation"),
+    formation: str = typer.Option("auto", "--formation"),
     scope: str = typer.Option("club", "--scope"),
     official_only: bool = typer.Option(
         False,
@@ -29,9 +29,10 @@ def lineup(
     """Genera una prima probabile formazione."""
 
     service = ProbableLineupService()
-    if formation not in service.FORMATIONS:
+    if formation != "auto" and formation not in service.FORMATIONS:
         raise typer.BadParameter(
             "Moduli disponibili: "
+            + "auto, "
             + ", ".join(service.FORMATIONS),
             param_hint="--formation",
         )
@@ -57,11 +58,13 @@ def lineup(
     table = Table(
         title=(
             f"Probabile formazione — {team} "
-            f"({formation})"
+            f'({result["formation"]})'
         )
     )
     for label in (
         "Reparto",
+        "Slot",
+        "Ruolo tattico",
         "Giocatore",
         "Prob.",
         "Conf.",
@@ -71,6 +74,8 @@ def lineup(
     for row in result["starters"]:
         table.add_row(
             _position(row["position"]),
+            row.get("lineup_slot", "-"),
+            row.get("tactical_position") or "-",
             row["player"],
             f'{row["starter_probability"]}%',
             f'{row["confidence_label"]} '
@@ -82,6 +87,14 @@ def lineup(
         f'[green]Probabilità media: '
         f'{result["average_probability"]}%[/green]'
     )
+    analysis = result.get("formation_analysis")
+    if analysis:
+        console.print(
+            "[cyan]Modulo stimato:[/cyan] "
+            f'{result["formation"]} · '
+            f'{analysis["confidence"]}% · '
+            f'{analysis["sample_size"]} partite'
+        )
 
     if result["shortages"]:
         console.print(

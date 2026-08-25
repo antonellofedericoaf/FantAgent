@@ -118,4 +118,22 @@ assert TeamMatchService._find_lineup_player(
     }],
 )["substitute"] is False
 
+verified_starter = {
+    "source": "other_verified",
+    "starter": True,
+    "played": True,
+    "minutes": 90,
+}
+sofascore_substitute = {
+    "source": "sofascore",
+    "starter": False,
+    "played": True,
+    "minutes": 44,
+}
+TeamMatchService._merge_player(
+    verified_starter, sofascore_substitute,
+)
+assert verified_starter["starter"] is False
+assert verified_starter["minutes"] == 44
+
 print("[OK] team match service")
