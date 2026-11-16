@@ -35,6 +35,11 @@ class WebJobService:
             "--full",
             "--incremental",
         ),
+        "full-league": (
+            "collect-league",
+            "Serie A",
+            "--full",
+        ),
         "resume-league": (
             "collect-league",
             "Serie A",
@@ -56,6 +61,11 @@ class WebJobService:
             "Serie-A",
         ),
         "refresh-sofascore": (
+            "collect-sofascore-league",
+            "Serie-A",
+            "--full",
+        ),
+        "full-sofascore": (
             "collect-sofascore-league",
             "Serie-A",
             "--full",
@@ -114,10 +124,12 @@ class WebJobService:
             "update-team": {"diretta", "sofascore"},
             "update-tactical-missing": {"tactical"},
             "update-league": {"diretta"},
+            "full-league": {"diretta"},
             "resume-league": {"diretta"},
             "retry-league": {"diretta"},
             "update-sofascore": {"sofascore"},
             "refresh-sofascore": {"sofascore"},
+            "full-sofascore": {"sofascore"},
         }[kind]
         busy = requested_sources.intersection(conflicts)
         if busy:
@@ -163,7 +175,7 @@ class WebJobService:
                 command.insert(1, "fantagent.py")
 
         if kind in {
-            "update-league", "resume-league", "retry-league"
+            "update-league", "full-league", "resume-league", "retry-league"
         }:
             if team_limit is not None:
                 command += ["--team-limit", str(team_limit)]
@@ -179,7 +191,9 @@ class WebJobService:
             if team_delay is not None:
                 command += ["--team-delay", str(team_delay)]
 
-        if kind in {"update-sofascore", "refresh-sofascore"}:
+        if kind in {
+            "update-sofascore", "refresh-sofascore", "full-sofascore"
+        }:
             if since:
                 command += ["--since", since]
             if team_limit is not None:
@@ -458,4 +472,3 @@ class WebJobService:
             for key, value in row.items()
             if not key.startswith("_")
         }
-

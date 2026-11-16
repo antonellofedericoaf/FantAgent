@@ -27,6 +27,7 @@ class DepthChartService:
         official_only=False,
         friendlies_only=False,
         competition_scope="club",
+        competition=None,
         target_external_match_id=None,
     ):
         predictions = StarterPredictionService().predict(
@@ -35,6 +36,7 @@ class DepthChartService:
             official_only=official_only,
             friendlies_only=friendlies_only,
             competition_scope=competition_scope,
+            competition=competition,
             include_no_data=True,
             target_external_match_id=target_external_match_id,
         )

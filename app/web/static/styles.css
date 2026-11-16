@@ -7,6 +7,9 @@
 .match-link{border:0;background:transparent;color:var(--green);font:inherit;font-weight:800;padding:0;cursor:pointer;text-align:left}.match-link:hover{text-decoration:underline}
 .running{background:#dcebf8;color:#17608e}.interrupted,.conflict{background:#fae2df;color:#a6372e}.progress-label{display:flex;justify-content:space-between;gap:12px;min-width:230px}.progress-label span{color:var(--muted);font-size:11px}.progress-track{height:7px;margin-top:5px;background:#e7ece8;border-radius:99px;overflow:hidden}.progress-track span{display:block;height:100%;background:var(--green);border-radius:99px;transition:width .25s}
 .table-scroll{max-height:70vh}.table-scroll thead th{position:sticky;top:0;z-index:3;background:var(--card);box-shadow:0 1px 0 var(--line)}
+.table-scroll.sofa-card-container{max-height:none;overflow:visible}.sofa-match-intro{margin-bottom:12px;color:var(--muted);font-size:12px}.sofa-match-list{display:grid;gap:12px}.sofa-match-card{overflow:hidden;border:1px solid var(--line);border-radius:12px;background:#f8faf7}.sofa-match-summary{display:flex;justify-content:space-between;align-items:center;gap:18px;padding:15px 17px;cursor:pointer;list-style:none}.sofa-match-summary::-webkit-details-marker{display:none}.sofa-match-summary:hover{background:#f0f5f0}.sofa-match-summary strong,.sofa-match-summary small{display:block}.sofa-match-summary small{color:var(--muted)}.sofa-match-count{white-space:nowrap;border-radius:99px;padding:5px 10px;background:#e3eee6;color:var(--green);font-size:11px;font-weight:800}.sofa-match-count:after{content:" · Apri"}.sofa-match-card[open] .sofa-match-count:after{content:" · Chiudi"}.sofa-match-body{padding:4px 16px 16px;border-top:1px solid var(--line);background:white}.sofa-detail-section{margin-top:15px}.sofa-detail-section h3{margin:0 0 8px;font-size:14px}.sofa-detail-section .table-scroll{min-height:0;max-height:none;border:1px solid var(--line);border-radius:9px}.sofa-detail-section table{min-width:1050px}
+.sofa-sort-button{display:inline-flex;align-items:center;gap:3px;border:0;background:transparent;padding:0;color:inherit;font:inherit;font-weight:inherit;text-transform:inherit;letter-spacing:inherit;white-space:nowrap;cursor:pointer}.sofa-sortable th:hover,.sofa-sortable th.sorted{color:var(--green)}.sofa-sort-button span{min-width:10px;color:var(--green);font-size:13px}
+.table-sort-button{display:inline-flex;align-items:center;gap:3px;border:0;background:transparent;padding:0;color:inherit;font:inherit;font-weight:inherit;text-transform:inherit;letter-spacing:inherit;white-space:nowrap;cursor:pointer}.sortable-table th:hover,.sortable-table th.sorted{color:var(--green)}.table-sort-button span{min-width:10px;color:var(--green);font-size:13px}
 .team-import-control{display:grid;grid-template-columns:minmax(180px,1fr) auto;gap:10px;align-items:end;padding:12px;border:1px solid var(--line);border-radius:10px;background:#f7f9f6}.team-import-control select{width:100%}@media(max-width:900px){.team-import-control{grid-template-columns:1fr}}
 
 /* Importazioni guidate */
@@ -81,4 +84,18 @@
 #summary-multisort[hidden]{display:none!important}
 #summary-sort-rules{display:flex;gap:10px;flex-wrap:wrap;flex:1}
 .summary-sort-rule{display:flex;align-items:flex-end;gap:8px;padding:8px;border:1px solid var(--line);border-radius:9px;background:#f7f9f6}
+.lineup-source-panel{margin-bottom:16px}
+.lineups-sources{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px;margin-top:14px}
+.source-status{display:flex;align-items:center;gap:10px;padding:12px;border:1px solid var(--line);border-radius:10px;background:#f7f9f6;color:inherit;text-decoration:none}
+.source-status:hover{border-color:#93a697;background:#fff}
+.source-status-dot{width:10px;height:10px;flex:0 0 10px;border-radius:50%;background:#c94b4b}
+.source-status.ok .source-status-dot{background:#42a56b}
+.source-status-copy{display:flex;flex:1;min-width:0;flex-direction:column;gap:2px}
+.source-status-copy small{color:var(--muted);font-size:11px}
+.source-open{color:var(--accent);font-size:12px;white-space:nowrap}
 .summary-sort-rule label{min-width:145px}
+.formation-badges{display:flex;gap:7px;align-items:center;flex-wrap:wrap;justify-content:flex-end}
+.formation-group td{padding:7px 10px!important;background:#edf2ec;color:var(--muted);font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
+.probable-team-card tbody .formation-group:not(:first-child) td{border-top:8px solid #fff}
+.source-percentage{text-align:center;min-width:92px}
+.source-percentage small{display:block;margin-top:2px;color:var(--muted);font-size:10px;font-weight:400}

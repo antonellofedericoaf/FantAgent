@@ -65,7 +65,11 @@ class SofascoreLeagueImportService:
 
         for index, team in enumerate(teams, start=1):
             old = checkpoint["teams"].get(team.name, {})
-            if resume and old.get("status") == "completed":
+            if (
+                resume
+                and old.get("status") == "completed"
+                and old.get("events_found", 0) > 0
+            ):
                 row = {
                     "team": team.name,
                     "status": "skipped",
@@ -118,15 +122,20 @@ class SofascoreLeagueImportService:
                 failed = sum(
                     "error" in item for item in event_results
                 )
+                no_events = not events
                 row = {
                     "team": team.name,
                     "status": (
                         "preview"
                         if dry_run
                         else (
-                            "partial"
-                            if failed
-                            else "completed"
+                            "failed"
+                            if no_events
+                            else (
+                                "partial"
+                                if failed
+                                else "completed"
+                            )
                         )
                     ),
                     "events_found": len(events),
@@ -142,6 +151,11 @@ class SofascoreLeagueImportService:
                     ],
                     "events": event_results,
                 }
+                if no_events and not dry_run:
+                    row["failed"] = 1
+                    row["error"] = (
+                        "SofaScore non ha restituito eventi per la squadra."
+                    )
             except Exception as error:
                 row = {
                     "team": team.name,

@@ -36,6 +36,10 @@ class SofascoreStatsService:
         "interceptions",
         "duels_won",
         "saves",
+        "touches", "unsuccessful_touches", "possession_lost",
+        "dispossessed", "ball_recoveries", "dribbles_attempted",
+        "dribbles_successful", "fouls_committed", "fouls_suffered",
+        "crosses_attempted", "crosses_accurate", "carry_distance",
     }
 
     def list(
@@ -110,6 +114,10 @@ class SofascoreStatsService:
                 )
                 .all()
             )
+            # Keep the lineup ownership explicit for every side of every
+            # match.  Looking only at the requested team's lineup and then
+            # falling back to Player.team_id can leak an opponent's stats
+            # when the player's current team differs from the match lineup.
             team_lineups = defaultdict(list)
             match_ids = {row[0].id for row in rows}
             if match_ids:
@@ -119,25 +127,51 @@ class SofascoreStatsService:
                     .all()
                 )
                 for lineup in lineup_rows:
-                    if not same_team(lineup.team_name, team_name):
-                        continue
                     for item in (lineup.raw_data or {}).get("players", []):
                         source_player = item.get("player") or {}
                         name = source_player.get("name")
                         if name:
-                            team_lineups[lineup.match_id].append(
-                                {"name": name}
-                            )
+                            team_lineups[lineup.match_id].append({
+                                "name": name,
+                                "source_id": str(source_player.get("id"))
+                                if source_player.get("id") is not None
+                                else None,
+                                "team": lineup.team_name,
+                            })
             team_names = {
                 team.id: team.name for team in db.query(Team).all()
             }
 
             def belongs_to_team(match, player):
-                lineup_players = team_lineups.get(match.id)
+                lineup_players = team_lineups.get(match.id, [])
                 if lineup_players:
-                    return bool(TeamMatchService._find_lineup_player(
-                        player.name, lineup_players
-                    ))
+                    player_source_id = (
+                        str(player.external_id)
+                        if player.external_source == "sofascore"
+                        and player.external_id is not None
+                        else None
+                    )
+                    matching_rows = (
+                        [
+                            row for row in lineup_players
+                            if player_source_id
+                            and row.get("source_id") == player_source_id
+                        ]
+                        or [
+                            row for row in lineup_players
+                            if TeamMatchService._find_lineup_player(
+                                player.name, [row]
+                            )
+                        ]
+                    )
+                    # A stored SofaScore lineup is authoritative for the
+                    # side of the match.  Never fall back to Player.team_id
+                    # when the lineup exists: that field is a current/global
+                    # value and can be stale after transfers or roster syncs.
+                    return any(
+                        same_team(row["team"], team_name)
+                        for row in matching_rows
+                    )
                 return same_team(
                     team_names.get(player.team_id), team_name
                 )
@@ -183,7 +217,14 @@ class SofascoreStatsService:
     ):
         allowed = self.SORT_FIELDS | {
             "appearances", "position", "rating_sample_size",
-            "pass_accuracy",
+            "pass_accuracy", "shot_accuracy",
+            "shot_conversion", "touches", "unsuccessful_touches",
+            "possession_lost", "dispossessed", "ball_recoveries",
+            "dribbles_attempted", "dribbles_successful",
+            "dribble_accuracy", "fouls_committed",
+            "fouls_suffered", "crosses_attempted",
+            "crosses_accurate", "cross_accuracy",
+            "carry_distance",
         }
         if sort_by not in allowed:
             raise ValueError(
@@ -214,7 +255,14 @@ class SofascoreStatsService:
             'minutes', 'goals', 'penalty_goals', 'assists', 'passes_attempted',
             "passes_completed", "passes_failed", "key_passes",
             "shots", "shots_on_target", "tackles", "interceptions",
-            "duels_won", "saves",
+            "duels_won", "saves", "touches", "unsuccessful_touches",
+            "possession_lost", "dispossessed", "ball_recoveries",
+            "dribbles_attempted", "dribbles_successful",
+            "fouls_committed", "fouls_suffered", "crosses_attempted",
+            "crosses_accurate", "carry_distance",
+        )
+        coverage_fields = (
+            "key_passes", *summed_fields[14:],
         )
         for (player_id, player, position), player_rows in grouped.items():
             result = {
@@ -225,11 +273,13 @@ class SofascoreStatsService:
             }
             for field in summed_fields:
                 values = [
-                    row[field]
+                    row.get(field)
                     for row in player_rows
                     if row.get(field) is not None
                 ]
                 result[field] = sum(values) if values else None
+                if field in coverage_fields:
+                    result[f"{field}_sample_size"] = len(values)
             ratings = [
                 row["rating"]
                 for row in player_rows
@@ -239,6 +289,19 @@ class SofascoreStatsService:
                 round(sum(ratings) / len(ratings), 2)
                 if ratings else None
             )
+            shots = result.get("shots")
+            shots_on_target = result.get("shots_on_target")
+            goals = result.get("goals")
+            result["shot_accuracy"] = (
+                round(shots_on_target / shots * 100, 1)
+                if shots and shots_on_target is not None
+                else None
+            )
+            result["shot_conversion"] = (
+                round(goals / shots_on_target * 100, 1)
+                if shots_on_target and goals is not None
+                else None
+            )
             result["rating_sample_size"] = len(ratings)
             attempted = result.get("passes_attempted")
             completed = result.get("passes_completed")
@@ -247,6 +310,36 @@ class SofascoreStatsService:
                 if attempted and completed is not None
                 else None
             )
+            dribbles = result.get("dribbles_attempted")
+            dribbles_won = result.get("dribbles_successful")
+            if dribbles and dribbles_won is None:
+                dribbles_won = 0
+                result["dribbles_successful"] = 0
+                result["dribbles_successful_sample_size"] = (
+                    result.get("dribbles_attempted_sample_size", 0)
+                )
+            result["dribble_accuracy"] = (
+                round(dribbles_won / dribbles * 100, 1)
+                if dribbles and dribbles_won is not None
+                else None
+            )
+            crosses = result.get("crosses_attempted")
+            crosses_accurate = result.get("crosses_accurate")
+            if crosses and crosses_accurate is None:
+                crosses_accurate = 0
+                result["crosses_accurate"] = 0
+                result["crosses_accurate_sample_size"] = (
+                    result.get("crosses_attempted_sample_size", 0)
+                )
+            result["cross_accuracy"] = (
+                round(crosses_accurate / crosses * 100, 1)
+                if crosses and crosses_accurate is not None
+                else None
+            )
+            if result.get("carry_distance") is not None:
+                result["carry_distance"] = round(
+                    result["carry_distance"], 1
+                )
             totals.append(result)
         return self._sort(totals, sort_by=sort_by, order=order)
 
@@ -280,6 +373,18 @@ class SofascoreStatsService:
             "interceptions": stats.interceptions,
             "duels_won": stats.duels_won,
             'penalty_goals': raw.get('penaltyGoals', 0),
+            "touches": raw.get("touches"),
+            "unsuccessful_touches": raw.get("unsuccessfulTouch"),
+            "possession_lost": raw.get("possessionLostCtrl"),
+            "dispossessed": raw.get("dispossessed"),
+            "ball_recoveries": raw.get("ballRecovery"),
+            "dribbles_attempted": raw.get("totalContest"),
+            "dribbles_successful": raw.get("wonContest"),
+            "fouls_committed": raw.get("fouls"),
+            "fouls_suffered": raw.get("wasFouled"),
+            "crosses_attempted": raw.get("totalCross"),
+            "crosses_accurate": raw.get("accurateCross"),
+            "carry_distance": raw.get("totalBallCarriesDistance"),
             "saves": raw.get("saves"),
         }
 

@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>FantAgent Control Room</title>
-  <link rel="stylesheet" href="/static/styles.css?v=20260817-1">
+  <link rel="stylesheet" href="/static/styles.css?v=20260827-3">
 </head>
 <body>
   <aside class="sidebar">
@@ -15,6 +15,7 @@
       <button class="nav" data-view="teams">Squadre</button>
       <button class="nav" data-view="statistics">Statistiche</button>
       <button class="nav" data-view="analysis">Analisi</button>
+      <button class="nav" data-view="probable-lineups">Probabili formazioni</button>
       <button class="nav" data-view="transfers">Trasferimenti Serie A</button>
       <button class="nav" data-view="tools">Strumenti</button>
     </nav>
@@ -136,6 +137,7 @@
             <div class="import-section-head"><div><p class="eyebrow">FONTE DIRETTA</p><h2>Rose, partite e disponibilità</h2></div><span class="source-pill diretta">Diretta</span></div>
             <div class="action-list">
               <div class="action-row"><div><strong>Aggiornamento Serie A</strong><p>Controlla tutte le squadre in modalità incrementale: aggiorna i dati dall’ultima partita già salvata.</p><small>Filtri: squadre, giocatori, tentativi e pause.</small></div><button class="secondary job-start" data-kind="update-league">Avvia</button></div>
+              <div class="action-row emphasized"><div><strong>Raccolta completa Diretta</strong><p>Rilegge tutti i profili, le partite e gli infortuni della stagione, senza usare il checkpoint di ripresa.</p><small>Usalo per recuperare statistiche mancanti nell’ultima partita.</small></div><button class="primary full-league-start" type="button">Avvia completa</button></div>
               <div class="action-row"><div><strong>Riprendi squadre parziali</strong><p>Legge il checkpoint e salta le squadre già completate. Usalo dopo un’interruzione.</p><small>Filtri: squadre, giocatori, tentativi e pause.</small></div><button class="secondary job-start" data-kind="resume-league">Riprendi</button></div>
               <div class="action-row"><div><strong>Riprova gli errori</strong><p>Riprende il checkpoint con 5 tentativi predefiniti per gli errori; il filtro “tentativi” può sostituire quel valore.</p><small>Filtri: squadre, giocatori, tentativi e pause.</small></div><button class="secondary job-start" data-kind="retry-league">Riprova</button></div>
             </div>
@@ -145,7 +147,7 @@
             <div class="import-section-head"><div><p class="eyebrow">FONTE SOFASCORE</p><h2>Tabellini e cronologia eventi</h2></div><span class="source-pill sofa">SofaScore</span></div>
             <div class="action-list">
               <div class="action-row"><div><strong>Importa solo le novità</strong><p>Scarica soltanto eventi non ancora presenti. È rapido e adatto all’aggiornamento quotidiano.</p><small>Filtri: data iniziale, squadre ed eventi per squadra.</small></div><button class="secondary job-start" data-kind="update-sofascore">Importa novità</button></div>
-              <div class="action-row emphasized"><div><strong>Ricalcola tutte le partite</strong><p>Riapre anche gli eventi già importati e applica nuovamente la logica corrente per minuti, gol e sostituzioni.</p><small>Filtri: data iniziale, squadre ed eventi per squadra. Non usa il checkpoint di ripresa.</small></div><button class="primary job-start" data-kind="refresh-sofascore">Ricalcola</button></div>
+              <div class="action-row emphasized"><div><strong>Reimport completo SofaScore</strong><p>Rilegge tutte le partite concluse, comprese quelle già presenti, e aggiorna tabellini, formazioni e statistiche.</p><small>Non usa il checkpoint di ripresa. Se SofaScore restituisce zero eventi, il job viene marcato come fallito.</small></div><button class="primary job-start" data-kind="full-sofascore">Reimporta tutto</button></div>
             </div>
           </article>
 
@@ -165,6 +167,7 @@
     </section>
 
     <section id="analysis" class="view">
+      <div class="analysis-competition-filter"><label>Competizione<select id="analysis-competition"><option value="">Tutte</option><option value="Serie A">Serie A</option><option value="Coppa Italia">Coppa Italia</option><option value="Champions League">Champions League</option><option value="Europa League">Europa League</option><option value="Conference League">Conference League</option><option value="Amichevoli">Amichevoli</option></select></label></div>
       <article class="panel">
         <div class="analysis-controls">
           <div><p class="eyebrow">SQUADRA</p><select id="analysis-team"></select></div>
@@ -190,7 +193,7 @@
           <button class="primary" id="load-stats">Applica</button>
         </div>
       </article>
-      <div class="tabs"><button class="tab active" data-tab="summary">Riepilogo stagione</button><button class="tab" data-tab="season-matches">Partite della stagione</button><button class="tab" data-tab="calendar">Prossime partite</button><button class="tab" data-tab="matches">Presenze per partita</button><button class="tab" data-tab="sofa">SofaScore avanzate</button><button class="tab" data-tab="sofa-aggregate">SofaScore aggregate</button><button class="tab" data-tab="other-sources">Altre Fonti</button><button class="tab" data-tab="other-sources-aggregate">Altre Fonti aggregate</button></div>
+      <div class="tabs"><button class="tab active" data-tab="summary">Riepilogo stagione</button><button class="tab" data-tab="season-matches">Partite della stagione</button><button class="tab" data-tab="calendar">Prossime partite</button><button class="tab" data-tab="matches">Presenze per partita</button><button class="tab" data-tab="sofa">SofaScore avanzate</button><button class="tab" data-tab="sofa-aggregate">SofaScore aggregate</button><button class="tab" data-tab="sofa-details">SofaScore dettagli</button><button class="tab" data-tab="other-sources">Altre Fonti</button><button class="tab" data-tab="other-sources-aggregate">Altre Fonti aggregate</button></div>
       <article class="panel table-scroll"><div id="statistics-table"></div></article>
     </section>
 
@@ -287,6 +290,35 @@
       </section>
     </section>
 
+    <section id="probable-lineups" class="view">
+      <article class="panel">
+        <div class="panel-head">
+          <div>
+            <p class="eyebrow">CONSENSO MULTI-FONTE</p>
+            <h2>Probabili formazioni Serie A</h2>
+            <p>La stima combina percentuali, conferme delle testate e freschezza delle fonti. Ogni aggiornamento viene conservato come snapshot locale.</p>
+          </div>
+          <button class="primary" id="lineups-refresh">Aggiorna le fonti</button>
+        </div>
+        <div class="filters">
+          <label>Partita<select id="lineups-fixture"><option value="">Tutte le partite</option></select></label>
+          <label>Squadra<select id="lineups-team"><option value="">Tutte le squadre</option></select></label>
+          <label>Calciatore<input id="lineups-player" placeholder="Cerca per nome"></label>
+        </div>
+        <div id="lineups-meta" class="lineups-meta"></div>
+      </article>
+      <article class="panel lineup-source-panel">
+        <div class="panel-head">
+          <div><p class="eyebrow">TRASPARENZA DEL CONSENSO</p><h2>Stato delle fonti</h2></div>
+        </div>
+        <p class="hint">Le testate disponibili contribuiscono alla percentuale finale. Una fonte non raggiungibile viene esclusa senza bloccare l'aggiornamento.</p>
+        <div id="lineups-sources" class="lineups-sources"></div>
+      </article>
+      <div id="lineups-content" class="lineups-content">
+        <div class="analysis-empty">Caricamento probabili formazioni&</div>
+      </div>
+    </section>
+
     <section id="transfers" class="view">
       <article class="panel">
         <p class="eyebrow">MOVIMENTI DI MERCATO</p>
@@ -320,16 +352,16 @@
   </main>
   <div id="player-modal" class="modal"><div class="modal-card"><button id="close-player" class="modal-close">×</button><div id="player-content"></div></div></div>
   <div id="toast"></div>
-  <script src="/static/app.js?v=20260808-4"></script>
-  <script src="/static/statistics_extensions.js?v=20260817-4"></script>
+  <script src="/static/app.js?v=20260827-7"></script>
+    <script src="/static/analysis_filters.js?v=20261013-3"></script>
+  <script src="/static/statistics_extensions.js?v=20260825-13"></script>
   <script src="/static/summary_multisort.js?v=20260817-3"></script>
   <script src="/static/other_sources.js"></script>
-  <script src='/static/player_form.js'></script>
+  <script src="/static/player_form.js?v=20260826-6"></script>
   <script src="/static/stop_jobs.js"></script>
   <script src="/static/tactical_roles.js?v=20260808-3"></script>
   <script src="/static/fantacalcio.js?v=20260808-5"></script>
-  <script src="/static/fantacalcio_squad.js?v=20260825-4"></script>
+  <script src="/static/fantacalcio_squad.js?v=20260825-5"></script>
   <script src="/static/external_player_history_v2.js?v=20260820-2"></script>
 </body>
 </html>
-

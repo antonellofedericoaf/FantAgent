@@ -13,6 +13,7 @@ from app.services.sofascore_match_catalog_service import (
 from app.services.sofascore_stats_service import (
     SofascoreStatsService,
 )
+from app.services.serie_a_incremental_form_service import SerieAIncrementalFormService
 from app.services.player_form_service import PlayerFormService
 from app.services.season_catalog_service import SeasonCatalogService
 from app.services.web_job_service import WebJobService
@@ -21,6 +22,9 @@ from app.services.tactical_role_service import TacticalRoleService
 from app.services.other_match_source_service import OtherMatchSourceService
 from app.services.fantacalcio_service import FantacalcioService
 from app.services.fantacalcio_squad_service import FantacalcioSquadService
+from app.services.probable_lineup_consensus_service import (
+    ProbableLineupConsensusService,
+)
 from app.web.fantacalcio_squad_routes import router as fantacalcio_squad_router
 from app.web.external_player_history_routes import router as external_player_history_router
 
@@ -147,6 +151,22 @@ def fantacalcio_forecast(
 
 
 
+@app.get("/api/probable-lineups")
+def probable_lineups(refresh: bool = Query(False)):
+    try:
+        return ProbableLineupConsensusService().get(refresh=refresh)
+    except (ValueError, requests.RequestException) as error:
+        raise HTTPException(502, str(error)) from error
+
+
+@app.post("/api/probable-lineups/refresh")
+def refresh_probable_lineups():
+    try:
+        return ProbableLineupConsensusService().refresh()
+    except (ValueError, requests.RequestException) as error:
+        raise HTTPException(502, str(error)) from error
+
+
 class CommandRequest(BaseModel):
     command: str
     arguments: str = ""
@@ -197,9 +217,15 @@ def team(team_name: str, season: str = "2026-2027"):
 @app.get("/api/teams/{team_name}/analysis")
 
 
-def analysis(team_name: str, season: str = "2026-2027"):
+def analysis(
+    team_name: str,
+    season: str = "2026-2027",
+    competition: str | None = None,
+):
     try:
-        return dashboard.analysis(team_name, season=season)
+        return dashboard.analysis(
+            team_name, season=season, competition=competition
+        )
     except ValueError as error:
         raise HTTPException(400, str(error)) from error
 
@@ -278,6 +304,7 @@ def league_summary(
     player: str | None = None,
     friendlies_only: bool = False,
     official_only: bool = False,
+    competition: str | None = None,
     scope: str = "club",
     from_date: str | None = None,
     to_date: str | None = None,
@@ -291,6 +318,7 @@ def league_summary(
             player_name=player,
             friendlies_only=friendlies_only,
             official_only=official_only,
+            competition=competition,
             scope=scope,
             from_date=from_date,
             to_date=to_date,
@@ -359,9 +387,15 @@ def player(
     player_id: int,
     season: str | None = None,
     team: str | None = None,
+    competition: str | None = None,
 ):
     try:
-        return dashboard.player(player_id, season=season, team_name=team)
+        return dashboard.player(
+            player_id,
+            season=season,
+            team_name=team,
+            competition=competition,
+        )
     except ValueError as error:
         raise HTTPException(404, str(error)) from error
 
@@ -397,7 +431,7 @@ def sofascore_stats(
     player_id: int | None = None,
     sort_by: str = "rating",
     order: str = "desc",
-    limit: int = Query(100, ge=1, le=500),
+    limit: int = Query(100, ge=1, le=5000),
 ):
     try:
         return SofascoreStatsService().list(
@@ -519,11 +553,41 @@ def command_start(request: CommandRequest):
 def league_sofascore_aggregate(
     season: str = "2026-2027",
     player_name: str | None = None,
+    competition: str | None = None,
+    friendlies_only: bool = False,
+    official_only: bool = False,
+    sort_by: str = "rating",
+    order: str = "desc",
 ):
     return PlayerFormService().league_aggregate(
         season=season,
         player_name=player_name,
+        competition=competition,
+        friendlies_only=friendlies_only,
+        official_only=official_only,
+        sort_by=sort_by,
+        order=order,
     )
+
+
+@app.get("/api/leagues/serie-a/sofascore/stats")
+def league_sofascore_stats(
+    season: str = "2026-2027", player_name: str | None = None,
+    competition: str | None = None,
+    friendlies_only: bool = False, official_only: bool = False,
+    sort_by: str = "date", order: str = "desc",
+    limit: int = Query(5000, ge=1, le=5000),
+):
+    try:
+        return PlayerFormService().league_stats(
+            season=season, player_name=player_name,
+            competition=competition,
+            friendlies_only=friendlies_only,
+            official_only=official_only,
+            sort_by=sort_by, order=order, limit=limit,
+        )
+    except ValueError as error:
+        raise HTTPException(400, str(error)) from error
 
 
 @app.get("/api/player-form")
@@ -539,6 +603,21 @@ def player_form(
             role=role,
             window=window,
             trend=trend,
+        )
+    except ValueError as error:
+        raise HTTPException(400, str(error)) from error
+
+@app.get("/api/player-form/serie-a")
+def serie_a_incremental_form(
+    season: str = "2026-2027",
+    role: str | None = None,
+    direction: str | None = None,
+):
+    try:
+        return SerieAIncrementalFormService().rank(
+            season=season,
+            role=role,
+            direction=direction,
         )
     except ValueError as error:
         raise HTTPException(400, str(error)) from error

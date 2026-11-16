@@ -11,6 +11,7 @@ from app.database.models import (
 )
 from app.database.models import Match
 from app.database.repositories import (
+    PlayerInjuryRepository,
     StarterPredictionRepository,
 )
 from app.services.season_roster_service import SeasonRosterService
@@ -19,6 +20,7 @@ from app.services.player_availability_service import (
     PlayerAvailabilityService,
 )
 from app.normalization.team_names import same_team
+from app.normalization.season import parse_diretta_date
 
 
 class StarterPredictionService:
@@ -31,6 +33,7 @@ class StarterPredictionService:
         official_only=False,
         friendlies_only=False,
         competition_scope="club",
+        competition=None,
         position=None,
         include_no_data=False,
         save_snapshot=False,
@@ -47,6 +50,7 @@ class StarterPredictionService:
             official_only=official_only,
             friendlies_only=friendlies_only,
             competition_scope=competition_scope,
+            competition=competition,
             active_only=True,
             historical_roster=historical_season,
         )
@@ -62,6 +66,7 @@ class StarterPredictionService:
                 official_only=official_only,
                 friendlies_only=friendlies_only,
                 competition_scope=competition_scope,
+                competition=competition,
                 active_only=True,
             )
             historical_grouped = defaultdict(list)
@@ -204,6 +209,28 @@ class StarterPredictionService:
                 else None
             ),
         )
+        injury_reference_date = (
+            target_match.kickoff_at[:10]
+            if target_match and target_match.kickoff_at
+            else date.today().isoformat()
+        )
+        injury_starts = {}
+        db = SessionLocal()
+        try:
+            for _, injured_player, injury in PlayerInjuryRepository(db).find(
+                team_name,
+            ):
+                if (
+                    injury.start_date <= injury_reference_date
+                    and (
+                        injury.end_date is None
+                        or injury.end_date >= injury_reference_date
+                    )
+                    and injured_player.name not in injury_starts
+                ):
+                    injury_starts[injured_player.name] = injury.start_date
+        finally:
+            db.close()
         engine = engine or StarterProbabilityEngine()
         predictions = []
 
@@ -218,6 +245,19 @@ class StarterPredictionService:
                 else "active"
             )
             season_rows = self._rows_for_player(grouped, player.name)
+            if (
+                current_status == "injured"
+                and verified
+                and self._played_after_injury(
+                    season_rows,
+                    injury_starts.get(player.name),
+                )
+            ):
+                current_status = "active"
+                verified = {
+                    **verified,
+                    "source": "played_after_injury",
+                }
             if historical_season and len(season_rows) < 2:
                 continue
             if historical_season:
@@ -314,6 +354,24 @@ class StarterPredictionService:
                 db.close()
 
         return selected
+
+    @staticmethod
+    def _played_after_injury(rows, injury_start):
+        if not injury_start:
+            return False
+        try:
+            start = date.fromisoformat(injury_start)
+        except (TypeError, ValueError):
+            return False
+        return any(
+            row.get("played")
+            and (
+                parse_diretta_date(row.get("date"))
+                or date.min
+            ) > start
+            for row in rows
+        )
+
     @staticmethod
     def _adjust_for_transfer_sample(result, transfer_context):
         """Shrink new-team estimates until five observations are available."""

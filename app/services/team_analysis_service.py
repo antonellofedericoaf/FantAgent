@@ -32,6 +32,7 @@ class TeamAnalysisService:
         season=None,
         formation="auto",
         competition_scope="club",
+        competition=None,
         official_only=False,
         friendlies_only=False,
         save_prediction=False,
@@ -40,6 +41,7 @@ class TeamAnalysisService:
             team_name=team_name,
             season=season,
             competition_scope=competition_scope,
+            competition=competition,
             limit=1,
         )
         target_match_id = (
@@ -52,6 +54,7 @@ class TeamAnalysisService:
             season=season,
             formation=formation,
             competition_scope=competition_scope,
+            competition=competition,
             official_only=official_only,
             friendlies_only=friendlies_only,
             target_external_match_id=target_match_id,
@@ -67,6 +70,7 @@ class TeamAnalysisService:
                     season=season,
                     formation=candidate_formation,
                     competition_scope=competition_scope,
+                    competition=competition,
                     official_only=official_only,
                     friendlies_only=friendlies_only,
                     target_external_match_id=target_match_id,
@@ -92,14 +96,43 @@ class TeamAnalysisService:
             season=season,
             formation=lineup["formation"],
             competition_scope=competition_scope,
+            competition=competition,
             official_only=official_only,
             friendlies_only=friendlies_only,
             target_external_match_id=target_match_id,
         )
+        if len(recent_lineup.get("starters", [])) < 11:
+            recent_candidates = [recent_lineup]
+            for candidate_formation in ProbableLineupService.FORMATIONS:
+                if candidate_formation == recent_lineup["formation"]:
+                    continue
+                recent_candidates.append(
+                    RecentProbableLineupService().select(
+                        team_name=team_name,
+                        season=season,
+                        formation=candidate_formation,
+                        competition_scope=competition_scope,
+                        competition=competition,
+                        official_only=official_only,
+                        friendlies_only=friendlies_only,
+                        target_external_match_id=target_match_id,
+                    )
+                )
+            complete_recent = [
+                candidate
+                for candidate in recent_candidates
+                if len(candidate.get("starters", [])) == 11
+            ]
+            if complete_recent:
+                recent_lineup = max(
+                    complete_recent,
+                    key=self._lineup_selection_score,
+                )
         predictions = StarterPredictionService().predict(
             team_name=team_name,
             season=season,
             competition_scope=competition_scope,
+            competition=competition,
             official_only=official_only,
             friendlies_only=friendlies_only,
             include_no_data=True,
@@ -153,6 +186,17 @@ class TeamAnalysisService:
             team_name=team_name,
             active_only=True,
         )
+        cleared_injury_players = {
+            row["player"]
+            for row in predictions
+            if row.get("status_source") == "played_after_injury"
+        }
+        if cleared_injury_players:
+            active_injuries = [
+                injury
+                for injury in active_injuries
+                if injury["player"] not in cleared_injury_players
+            ]
         next_match_date = (
             fixtures[0]["kickoff_at"][:10]
             if (

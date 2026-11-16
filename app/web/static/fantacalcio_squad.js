@@ -267,7 +267,8 @@
       );
       const packages = changePackagesMarkup(result.proposals);
       const names = result.targets.map(row => esc(row.player_name)).join(" + ");
-      target.innerHTML = `<article class="panel"><p class="fc-opinion">Obiettivo: ${names}. Budget di mercato ${result.budget}, valore rosa attuale ${result.current_cost}.</p><h2>Proposte alternative da 2–4 cambi</h2>${packages || '<div class="analysis-empty">Non ho trovato una combinazione sostenibile entro il budget attuale.</div>'}</article>`;
+      const changeRange = targets.length === 1 ? "1–4" : "2–4";
+      target.innerHTML = `<article class="panel"><p class="fc-opinion">Obiettivo: ${names}. Budget di mercato ${result.budget}, valore rosa attuale ${result.current_cost}.</p><h2>Proposte alternative da ${changeRange} cambi</h2>${packages || '<div class="analysis-empty">Non ho trovato una combinazione sostenibile entro il budget attuale.</div>'}</article>`;
     } catch (error) {
       target.innerHTML = `<article class="panel analysis-empty">${esc(error.message)}</article>`;
     }

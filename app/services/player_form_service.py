@@ -165,7 +165,16 @@ class PlayerFormService:
             reverse=(trend == "rising"),
         )
 
-    def league_aggregate(self, season, player_name=None):
+    def league_aggregate(
+        self,
+        season,
+        player_name=None,
+        competition=None,
+        friendlies_only=False,
+        official_only=False,
+        sort_by="rating",
+        order="desc",
+    ):
         rows = []
         try:
             teams = self.resolver.league("Serie-A", season=season)
@@ -177,13 +186,64 @@ class PlayerFormService:
                 team_name=team.name,
                 season=season,
                 player_name=player_name,
-                sort_by="rating",
-                order="desc",
+                competition=competition,
+                friendlies_only=friendlies_only,
+                official_only=official_only,
+                sort_by=sort_by,
+                order=order,
             )
             for row in team_rows:
                 row["team"] = team.name
             rows.extend(team_rows)
-        return rows
+        deduplicated = {}
+        for row in rows:
+            key = row.get("player_id") or (
+                row.get("player", "").casefold(),
+                row.get("position"),
+            )
+            current = deduplicated.get(key)
+            score = (
+                row.get("appearances") or 0,
+                row.get("minutes") or 0,
+                row.get("rating_sample_size") or 0,
+            )
+            current_score = (
+                current.get("appearances") or 0,
+                current.get("minutes") or 0,
+                current.get("rating_sample_size") or 0,
+            ) if current else (-1, -1, -1)
+            if score > current_score:
+                deduplicated[key] = row
+        return SofascoreStatsService._sort(
+            list(deduplicated.values()), sort_by=sort_by, order=order,
+        )
+    def league_stats(self, season, player_name=None, competition=None,
+                     friendlies_only=False, official_only=False,
+                     sort_by="date", order="desc", limit=5000):
+        try:
+            teams = self.resolver.league("Serie-A", season=season)
+        except TypeError:
+            teams = self.resolver.league("Serie-A")
+        unique = {}
+        for team in teams:
+            team_rows = self.stats.list(
+                team_name=team.name, season=season,
+                player_name=player_name, competition=competition,
+                friendlies_only=friendlies_only,
+                official_only=official_only,
+                sort_by=sort_by, order=order, limit=1_000_000,
+            )
+            for row in team_rows:
+                row["team"] = team.name
+                key = (
+                    row.get("match_id"),
+                    row.get("player_id") or row.get("player"),
+                )
+                unique.setdefault(key, row)
+        return SofascoreStatsService._sort(
+            list(unique.values()), sort_by=sort_by, order=order,
+        )[:limit]
+
 
     def _played_rows(self, season):
         grouped = defaultdict(list)

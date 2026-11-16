@@ -208,11 +208,12 @@ class DashboardService:
         }
 
     @staticmethod
-    def analysis(team_name, season=None):
+    def analysis(team_name, season=None, competition=None):
         return TeamAnalysisService().analyze(
             team_name=team_name,
             season=season,
             formation="auto",
+            competition=competition,
         )
 
     @staticmethod
@@ -254,6 +255,7 @@ class DashboardService:
         player_name=None,
         friendlies_only=False,
         official_only=False,
+        competition=None,
         scope="club",
         from_date=None,
         to_date=None,
@@ -269,6 +271,7 @@ class DashboardService:
                 player_name=player_name,
                 friendlies_only=friendlies_only,
                 official_only=official_only,
+                competition=competition,
                 competition_scope=scope,
                 from_date=from_date,
                 to_date=to_date,
@@ -277,6 +280,26 @@ class DashboardService:
             )
             rows.extend({**row, "team": team.name} for row in team_rows)
 
+        deduplicated = {}
+        for row in rows:
+            key = row.get("player_id") or (
+                row.get("player", "").casefold(),
+                row.get("position"),
+            )
+            current = deduplicated.get(key)
+            score = (
+                row.get("appearances") or 0,
+                row.get("minutes") or 0,
+                row.get("observed_matches") or 0,
+            )
+            current_score = (
+                current.get("appearances") or 0,
+                current.get("minutes") or 0,
+                current.get("observed_matches") or 0,
+            ) if current else (-1, -1, -1)
+            if score > current_score:
+                deduplicated[key] = row
+        rows = list(deduplicated.values())
         if sort_by == "position":
             return sorted(
                 rows,
@@ -395,7 +418,13 @@ class DashboardService:
             official_only=official_only,
             limit=100,
         )
-    def player(self, player_id, season=None, team_name=None):
+    def player(
+        self,
+        player_id,
+        season=None,
+        team_name=None,
+        competition=None,
+    ):
         db = SessionLocal()
         try:
             row = (
@@ -443,7 +472,10 @@ class DashboardService:
         )
         selected_team = team_name or team.name
         team_summaries = self.summary(
-            selected_team, season=selected_season, scope="all",
+            selected_team,
+            season=selected_season,
+            scope="all",
+            competition=competition,
         )
         summaries = [
             item for item in team_summaries
@@ -455,6 +487,7 @@ class DashboardService:
             team_name=selected_team,
             season=selected_season,
             competition_scope="all",
+            competition=competition,
             all_teams=True,
         )
         appearances = [
@@ -475,6 +508,7 @@ class DashboardService:
             season=selected_season,
             player_name=player.name,
             competition_scope="all",
+            competition=competition,
         )
         appearances = PlayerSummaryService._dedupe_match_rows(appearances)
         appearances.sort(
@@ -489,6 +523,7 @@ class DashboardService:
             team_name=selected_team,
             season=selected_season,
             player_id=player.id,
+            competition=competition,
             sort_by="date",
             order="desc",
             limit=200,

@@ -32,6 +32,10 @@ class RecentStarterProbabilityEngine(StarterProbabilityEngine):
         probability = 0 if unavailable else base_probability
         eligible_8 = self._eligible(rows[:8])
         confidence = self._evidence_confidence(eligible_8)
+        appearances_5 = sum(
+            bool(row["played"])
+            for row in self._eligible(rows[:5])
+        )
 
         return {
             "starter_probability": round(probability * 100, 1),
@@ -56,6 +60,7 @@ class RecentStarterProbabilityEngine(StarterProbabilityEngine):
                 windows[5]["minutes"] * 100,
                 1,
             ),
+            "appearances_5": appearances_5,
             "recent_3_score": round(
                 windows[3]["score"] * 100,
                 1,

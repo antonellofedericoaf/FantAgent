@@ -29,6 +29,7 @@ class RecentProbableLineupService:
         official_only=False,
         friendlies_only=False,
         competition_scope="club",
+        competition=None,
         target_external_match_id=None,
     ):
         if formation in {None, "auto"}:
@@ -45,6 +46,7 @@ class RecentProbableLineupService:
             official_only=official_only,
             friendlies_only=friendlies_only,
             competition_scope=competition_scope,
+            competition=competition,
             include_no_data=True,
             target_external_match_id=target_external_match_id,
             engine=RecentStarterProbabilityEngine(),
@@ -95,6 +97,8 @@ class RecentProbableLineupService:
                     for player in candidates
                     if (
                         player["player_id"] not in selected_ids
+                        and player.get("sample_size", 1) > 0
+                        and player.get("minutes_5", 20) >= 20
                         and player["current_status"] not in UNAVAILABLE_STATUSES
                         and ProbableLineupService._role_score(
                             player, compatible, broad_position,
@@ -126,6 +130,8 @@ class RecentProbableLineupService:
                 for player in candidates
                 if (
                     player["player_id"] not in selected_ids
+                    and player.get("sample_size", 1) > 0
+                    and player.get("minutes_5", 20) >= 20
                     and player["current_status"]
                     not in UNAVAILABLE_STATUSES
                     and ProbableLineupService._role_score(
@@ -153,6 +159,9 @@ class RecentProbableLineupService:
                     for player in candidates
                     if (
                         player["player_id"] not in selected_ids
+                        and player.get("sample_size", 1) > 0
+                        and player.get("minutes_5", 20) >= 20
+                        and player.get("starter_probability", 0) >= 35
                         and player["current_status"]
                         not in UNAVAILABLE_STATUSES
                         and ProbableLineupService._alternative_role_score(
@@ -172,8 +181,54 @@ class RecentProbableLineupService:
                 )
                 role_fallback = bool(available)
                 if not available:
-                    shortages[slot] = shortages.get(slot, 0) + 1
-                    continue
+                    available = [
+                        player
+                        for player in candidates
+                        if (
+                            player["player_id"] not in selected_ids
+                            and player.get("sample_size", 1) > 0
+                            and player.get("minutes_5", 20) >= 20
+                            and player["current_status"]
+                            not in UNAVAILABLE_STATUSES
+                            and player.get("position") == broad_position
+                        )
+                    ]
+                    available.sort(
+                        key=lambda player: (
+                            ProbableLineupService._selection_probability(player),
+                            player["starter_probability"],
+                            player["confidence"],
+                        ),
+                        reverse=True,
+                    )
+                    role_fallback = bool(available)
+                    if not available:
+                        available = [
+                            player
+                            for player in candidates
+                            if (
+                                player["player_id"] not in selected_ids
+                                and player.get("sample_size", 1) > 0
+                                and player.get("appearances_5", 0) > 0
+                                and player["current_status"]
+                                not in UNAVAILABLE_STATUSES
+                                and ProbableLineupService._role_score(
+                                    player, compatible, broad_position,
+                                ) > 0
+                            )
+                        ]
+                        available.sort(
+                            key=lambda player: (
+                                ProbableLineupService._selection_probability(player),
+                                player["starter_probability"],
+                                player["confidence"],
+                            ),
+                            reverse=True,
+                        )
+                        role_fallback = bool(available)
+                    if not available:
+                        shortages[slot] = shortages.get(slot, 0) + 1
+                        continue
             selected = {
                 **available[0],
                 "lineup_slot": slot,
@@ -192,6 +247,8 @@ class RecentProbableLineupService:
             for player in candidates
             if (
                 player["player_id"] not in selected_ids
+                and player.get("sample_size", 1) > 0
+                and player.get("minutes_5", 20) >= 20
                 and player["current_status"]
                 not in UNAVAILABLE_STATUSES
             )

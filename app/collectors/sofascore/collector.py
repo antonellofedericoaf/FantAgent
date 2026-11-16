@@ -76,7 +76,9 @@ class SofascoreCollector:
                 str(event.get('id')): event
                 for event in payload.get('events', [])
             }
-            for page_number in range(1, 11):
+            # SofaScore paginates from page 0. Starting at page 1 skips
+            # the first/latest page and can make a fresh season look empty.
+            for page_number in range(0, 11):
                 response = page.goto(
                     'https://www.sofascore.com/api/v1/team/'
                     f'{team_id}/events/last/{page_number}',

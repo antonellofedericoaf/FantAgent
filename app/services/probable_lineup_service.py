@@ -211,6 +211,7 @@ class ProbableLineupService:
         official_only=False,
         friendlies_only=False,
         competition_scope="club",
+        competition=None,
         target_external_match_id=None,
     ):
         formation_analysis = None
@@ -231,6 +232,7 @@ class ProbableLineupService:
             official_only=official_only,
             friendlies_only=friendlies_only,
             competition_scope=competition_scope,
+            competition=competition,
             target_external_match_id=target_external_match_id,
         )
         starters = []
@@ -247,6 +249,8 @@ class ProbableLineupService:
                     for player in depth_chart
                     if (
                         player["player_id"] not in selected_ids
+                        and player.get("sample_size", 1) > 0
+                        and player.get("minutes_10", 20) >= 20
                         and player["current_status"] not in UNAVAILABLE_STATUSES
                         and self._role_score(
                             player, compatible, broad_position,
@@ -275,6 +279,8 @@ class ProbableLineupService:
                 for player in depth_chart
                 if (
                     player["player_id"] not in selected_ids
+                    and player.get("sample_size", 1) > 0
+                    and player.get("minutes_10", 20) >= 20
                     and player["current_status"]
                     not in UNAVAILABLE_STATUSES
                     and self._role_score(
@@ -302,6 +308,9 @@ class ProbableLineupService:
                     for player in depth_chart
                     if (
                         player["player_id"] not in selected_ids
+                        and player.get("sample_size", 1) > 0
+                        and player.get("minutes_10", 20) >= 20
+                        and player.get("starter_probability", 0) >= 35
                         and player["current_status"]
                         not in UNAVAILABLE_STATUSES
                         and self._alternative_role_score(
@@ -319,8 +328,30 @@ class ProbableLineupService:
                 )
                 role_fallback = bool(candidates)
                 if not candidates:
-                    shortages[slot] = shortages.get(slot, 0) + 1
-                    continue
+                    candidates = [
+                        player
+                        for player in depth_chart
+                        if (
+                            player["player_id"] not in selected_ids
+                            and player.get("sample_size", 1) > 0
+                            and player.get("minutes_10", 20) >= 20
+                            and player["current_status"]
+                            not in UNAVAILABLE_STATUSES
+                            and player.get("position") == broad_position
+                        )
+                    ]
+                    candidates.sort(
+                        key=lambda player: (
+                            self._selection_probability(player),
+                            player["starter_probability"],
+                            player["confidence"],
+                        ),
+                        reverse=True,
+                    )
+                    role_fallback = bool(candidates)
+                    if not candidates:
+                        shortages[slot] = shortages.get(slot, 0) + 1
+                        continue
 
             selected = {
                 **candidates[0],
@@ -340,6 +371,8 @@ class ProbableLineupService:
             for player in depth_chart
             if (
                 player["player_id"] not in selected_ids
+                and player.get("sample_size", 1) > 0
+                and player.get("minutes_10", 20) >= 20
                 and player["current_status"]
                 not in UNAVAILABLE_STATUSES
             )

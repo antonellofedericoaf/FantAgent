@@ -8,7 +8,12 @@ from app.services.fantacalcio_squad_service_v12 import (
 
 
 class FantacalcioStrategicSquadService(StrategicV12):
-    MODEL_VERSION = "fantacalcio_squad_v4.0"
+    MODEL_VERSION = "fantacalcio_squad_v4.1"
+
+    TARGET_PROPOSAL_LIMITS = {
+        1: {1: 3, 2: 3, 3: 3, 4: 3},
+        2: {2: 4, 3: 3, 4: 3},
+    }
 
     def optimize(self, season, budget, budget_shares=None):
         if budget_shares is None:
@@ -114,7 +119,7 @@ class FantacalcioStrategicSquadService(StrategicV12):
         current_cost = sum(row["classic_current"] for row in selected)
         frontier_cache = {}
         proposals = []
-        for size in range(max(2, len(targets)), 5):
+        for size in range(len(targets), 5):
             for outgoing in combinations(selected, size):
                 outgoing_roles = Counter(
                     row["classic_role"] for row in outgoing
@@ -183,27 +188,67 @@ class FantacalcioStrategicSquadService(StrategicV12):
                         current_cost - outgoing_price + incoming_price
                     ),
                 })
-        proposals.sort(
-            key=lambda row: (
-                row["score_gain"], -row["changes"],
-                row["credits_freed"],
-            ),
-            reverse=True,
-        )
-        unique = []
+        proposals.sort(key=self._target_proposal_sort_key)
+        unique_by_size = {
+            size: [] for size in range(len(targets), 5)
+        }
         seen = set()
         for proposal in proposals:
-            key = (
-                tuple(sorted(row["external_player_id"] for row in proposal["out"])),
-                tuple(sorted(row["external_player_id"] for row in proposal["in"])),
-            )
+            key = self._target_proposal_key(proposal)
             if key in seen:
                 continue
             seen.add(key)
-            unique.append(proposal)
-            if len(unique) == 10:
+            unique_by_size[proposal["changes"]].append(proposal)
+
+        limits = self.TARGET_PROPOSAL_LIMITS[len(targets)]
+        proposal_limit = sum(limits.values())
+        selected_proposals = []
+        selected_keys = set()
+        for size, limit in limits.items():
+            for proposal in unique_by_size.get(size, [])[:limit]:
+                selected_proposals.append(proposal)
+                selected_keys.add(
+                    self._target_proposal_key(proposal)
+                )
+
+        # Se una fascia non contiene abbastanza combinazioni sostenibili,
+        # completa comunque l'elenco privilegiando il minor numero di cambi.
+        for proposal in sorted(
+            proposals,
+            key=lambda row: (
+                row["changes"],
+                *self._target_proposal_sort_key(row),
+            ),
+        ):
+            key = self._target_proposal_key(proposal)
+            if len(selected_proposals) >= proposal_limit:
                 break
-        return unique
+            if key in selected_keys:
+                continue
+            selected_proposals.append(proposal)
+            selected_keys.add(key)
+            if len(selected_proposals) == proposal_limit:
+                break
+        return selected_proposals[:proposal_limit]
+
+    @staticmethod
+    def _target_proposal_sort_key(proposal):
+        return (
+            -proposal["score_gain"],
+            -proposal["credits_freed"],
+            proposal["final_cost"],
+        )
+
+    @staticmethod
+    def _target_proposal_key(proposal):
+        return (
+            tuple(sorted(
+                row["external_player_id"] for row in proposal["out"]
+            )),
+            tuple(sorted(
+                row["external_player_id"] for row in proposal["in"]
+            )),
+        )
 
     def _multi_changes(self, pool, selected, budget):
         selected_ids = {row["external_player_id"] for row in selected}

@@ -10,7 +10,8 @@ from bs4 import BeautifulSoup
 from sqlalchemy import text
 
 from app.database.connection import SessionLocal
-from app.database.models import Player, Team
+from app.database.models import Match, Player, Team
+from app.normalization.team_names import same_team
 
 
 class FantacalcioService:
@@ -181,14 +182,39 @@ class FantacalcioService:
         stats_by_external = {
             row["external_player_id"]: row for row in stats
         }
+        player_ids = {
+            row["player_id"] for row in quotes
+            if row.get("player_id")
+        }
+        db = SessionLocal()
+        try:
+            current_teams = dict(
+                db.query(Player.id, Team.name)
+                .join(Team, Team.id == Player.team_id)
+                .filter(Player.id.in_(player_ids))
+                .all()
+            )
+        finally:
+            db.close()
         internal = self._internal_metrics(
-            [row["player_id"] for row in quotes if row.get("player_id")],
+            list(player_ids),
             season,
         )
         ranked = []
         for quote in quotes:
             qa = quote.get("classic_current")
-            if not qa or qa <= 0:
+            # A quotation can remain published by Fantacalcio.it after a
+            # player leaves Serie A or changes team.  If it no longer maps
+            # to an active local player, it must not enter the deal ranking.
+            player_id = quote.get("player_id")
+            current_team = current_teams.get(player_id)
+            if (
+                not qa
+                or qa <= 0
+                or not player_id
+                or not current_team
+                or not self._team_matches(quote, current_team)
+            ):
                 continue
             fc_stat = stats_by_external.get(
                 quote["external_player_id"], {}
@@ -350,6 +376,12 @@ class FantacalcioService:
             return {}
         db = SessionLocal()
         try:
+            player_teams = dict(
+                db.query(Player.id, Team.name)
+                .join(Team, Team.id == Player.team_id)
+                .filter(Player.id.in_(set(player_ids)))
+                .all()
+            )
             rows = db.execute(text("""
                 SELECT a.player_id, a.match_id, a.played, a.starter,
                        a.minutes, a.goals, a.assists, a.rating,
@@ -364,6 +396,14 @@ class FantacalcioService:
                 "player_ids": list(set(player_ids)),
                 "season": season,
             }).mappings().all()
+            matches = (
+                db.query(Match)
+                .filter(
+                    Match.football_season == season,
+                    Match.status.in_(("completed", "finished")),
+                )
+                .all()
+            )
         finally:
             db.close()
 
@@ -376,7 +416,34 @@ class FantacalcioService:
         for player_id, by_match in grouped.items():
             appearances = list(by_match.values())
             played = [row for row in appearances if row["played"]]
-            recent = appearances[:5]
+            team_name = player_teams.get(player_id)
+            team_matches = [
+                match for match in matches
+                if team_name and (
+                    same_team(match.home_team, team_name)
+                    or same_team(match.away_team, team_name)
+                )
+            ]
+            team_matches.sort(
+                key=lambda match: match.kickoff_at or "",
+                reverse=True,
+            )
+            recent_matches = team_matches[:5]
+            if recent_matches:
+                recent = [
+                    by_match.get(
+                        match.id,
+                        {
+                            "played": False,
+                            "starter": False,
+                        },
+                    )
+                    for match in recent_matches
+                ]
+            else:
+                # Keep compatibility for players without a resolvable
+                # current team in the local roster.
+                recent = appearances[:5]
             ratings = [
                 row["rating"] for row in played
                 if row["rating"] is not None
@@ -522,15 +589,21 @@ class FantacalcioService:
     def _match_players(cls, db, rows):
         external_ids = [str(row["external_player_id"]) for row in rows]
         known_identities = db.execute(text("""
-            SELECT external_id, player_id
-            FROM player_external_identities
-            WHERE source = 'fantacalcio'
-              AND external_id = ANY(:external_ids)
+            SELECT pei.external_id, pei.player_id, t.name
+            FROM player_external_identities pei
+            JOIN players p ON p.id = pei.player_id
+            JOIN teams t ON t.id = p.team_id
+            WHERE pei.source = 'fantacalcio'
+              AND pei.external_id = ANY(:external_ids)
         """), {"external_ids": external_ids}).all()
-        matches = {
-            int(external_id): player_id
-            for external_id, player_id in known_identities
+        rows_by_external_id = {
+            int(row["external_player_id"]): row for row in rows
         }
+        matches = {}
+        for external_id, player_id, team_name in known_identities:
+            source_row = rows_by_external_id.get(int(external_id))
+            if source_row and cls._team_matches(source_row, team_name):
+                matches[int(external_id)] = player_id
         players = (
             db.query(Player, Team)
             .join(Team, Team.id == Player.team_id)
@@ -541,20 +614,14 @@ class FantacalcioService:
             if row["external_player_id"] in matches:
                 continue
             external_tokens = cls._tokens(row["player_name"])
+            external_compact = cls._normal(row["player_name"]).replace(" ", "")
             candidates = []
             for player, team in players:
                 player_tokens = cls._tokens(player.name)
+                player_compact = cls._normal(player.name).replace(" ", "")
                 if not external_tokens:
                     continue
-                team_slug = cls._normal(row.get("team_slug") or "")
-                team_name = cls._normal(team.name)
-                team_match = (
-                    not team_slug
-                    or team_slug in team_name
-                    or team_name in team_slug
-                    or (team_slug == "inter" and team_name == "internazionale")
-                    or (team_slug == "verona" and "verona" in team_name)
-                )
+                team_match = cls._team_matches(row, team.name)
                 shared_tokens = external_tokens & player_tokens
                 name_match = (
                     external_tokens == player_tokens
@@ -564,6 +631,11 @@ class FantacalcioService:
                         team_match
                         and any(len(token) >= 4 for token in shared_tokens)
                     )
+                    or (
+                        team_match
+                        and len(external_compact) >= 5
+                        and external_compact in player_compact
+                    )
                 )
                 if not name_match:
                     continue
@@ -571,8 +643,16 @@ class FantacalcioService:
             preferred = [player for player, team_match in candidates if team_match]
             if len(preferred) == 1:
                 matches[row["external_player_id"]] = preferred[0].id
-            elif len(candidates) == 1:
-                matches[row["external_player_id"]] = candidates[0][0].id
+        for external_id, player_id in matches.items():
+            db.execute(text("""
+                INSERT INTO player_external_identities
+                    (player_id, source, external_id)
+                VALUES (:player_id, 'fantacalcio', :external_id)
+                ON CONFLICT DO NOTHING
+            """), {
+                "player_id": player_id,
+                "external_id": str(external_id),
+            })
         return matches
 
     @classmethod
@@ -581,6 +661,23 @@ class FantacalcioService:
             token for token in cls._normal(value).split()
             if len(token) > 1
         }
+
+    @classmethod
+    def _team_matches(cls, row, team_name):
+        team_slug = cls._normal(row.get("team_slug") or "")
+        normalized_team = cls._normal(team_name)
+        return bool(
+            team_slug
+            and (
+                team_slug in normalized_team
+                or normalized_team in team_slug
+                or (
+                    team_slug == "inter"
+                    and normalized_team == "internazionale"
+                )
+                or (team_slug == "verona" and "verona" in normalized_team)
+            )
+        )
 
     @staticmethod
     def _normal(value):

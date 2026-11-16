@@ -1,0 +1,94 @@
+{
+  "schema_version": "fantacalcio_qa_calibration_snapshot_v1",
+  "status": "locked",
+  "season": "2026-2027",
+  "competition": "Serie A",
+  "matchday": 1,
+  "created_at": "2026-08-26",
+  "purpose": "Baseline immutabile per ricalibrare le previsioni delle variazioni QA dopo ogni giornata.",
+  "source_runs": {
+    "quotations_after_matchday": {
+      "run_id": 5,
+      "captured_at": "2026-08-25T10:42:48.215797",
+      "row_count": 540,
+      "matched_count": 502
+    },
+    "statistics_after_matchday": {
+      "run_id": 6,
+      "captured_at": "2026-08-25T11:37:47.025190",
+      "row_count": 540,
+      "matched_count": 502
+    }
+  },
+  "observed_sample": {
+    "players_with_vote": 286,
+    "quotation_increases": 75,
+    "starting_quotation": "classic_initial",
+    "ending_quotation": "classic_current",
+    "observed_change": "classic_current - classic_initial",
+    "performance_fields": [
+      "average_rating",
+      "fantasy_average",
+      "appearances",
+      "classic_role"
+    ]
+  },
+  "calibration": {
+    "model_version": "qa_scenarios_v1.3_calibrated",
+    "formula": {
+      "expected_fantasy_vote": "base + starting_qa * expected_slope",
+      "price_resistance": "resistance_base + starting_qa * resistance_slope",
+      "step_1": "(fantasy_vote - expected_fantasy_vote) / price_resistance",
+      "negative_multiplier": "1 + starting_qa / negative_divisor",
+      "rounding": "decimali 0.01-0.50 per difetto; 0.51-0.99 per eccesso",
+      "limits": [1, 60],
+      "parachute": true
+    },
+    "role_parameters": {
+      "p": [3.9704, 0.0631, 1.3410, 0.1277, 70.8763],
+      "d": [4.3628, 0.0884, 2.4599, 0.0691, 16.7357],
+      "c": [4.3086, 0.0945, 2.5101, 0.0772, 20.4998],
+      "a": [5.2720, 0.0835, 1.4844, 0.1359, 49.3316]
+    },
+    "parameter_order": [
+      "base",
+      "expected_slope",
+      "resistance_base",
+      "resistance_slope",
+      "negative_divisor"
+    ],
+    "fit_results": {
+      "all_exact": 279,
+      "all_total": 286,
+      "all_accuracy_percent": 97.6,
+      "increase_exact": 71,
+      "increase_total": 75,
+      "increase_accuracy_percent": 94.7
+    },
+    "residual_cases": [
+      {"player": "Abankwah", "role": "d", "starting_qa": 1, "fantasy_vote": 5.5, "actual_change": 1, "predicted_change": 0},
+      {"player": "Atta", "role": "c", "starting_qa": 17, "fantasy_vote": 5.0, "actual_change": -1, "predicted_change": 0},
+      {"player": "Cinquegrano", "role": "d", "starting_qa": 1, "fantasy_vote": 5.5, "actual_change": 1, "predicted_change": 0},
+      {"player": "Conceicao", "role": "c", "starting_qa": 12, "fantasy_vote": 7.5, "actual_change": 0, "predicted_change": 1},
+      {"player": "De Bruyne", "role": "c", "starting_qa": 15, "fantasy_vote": 11.5, "actual_change": 1, "predicted_change": 2},
+      {"player": "Lang", "role": "a", "starting_qa": 3, "fantasy_vote": 6.0, "actual_change": 1, "predicted_change": 0},
+      {"player": "Vlasic", "role": "c", "starting_qa": 14, "fantasy_vote": 5.0, "actual_change": -1, "predicted_change": 0}
+    ]
+  },
+  "future_recalibration": {
+    "append_one_snapshot_per_matchday": true,
+    "never_modify_locked_snapshots": true,
+    "compare_against_previous_quotation_run": true,
+    "retain_cumulative_fantasy_average": true,
+    "step_2_activation": {
+      "from_appearance": 5,
+      "signals": [
+        "fantasy_average",
+        "season_vote_appearance_percentage",
+        "last_10_vote_appearance_percentage"
+      ],
+      "upgrade_frozen_if_absent_in_latest_match": true
+    },
+    "known_limitation": "Fantacalcio non pubblica la QA decimale interna; il modello parte dalla QAA pubblica."
+  }
+}

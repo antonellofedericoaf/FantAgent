@@ -7,10 +7,119 @@ function applyStatisticsCompetition(params) {
   else if (value && value !== "all") params.set("competition", value);
   return params;
 }
+function advancedMetric(value, row, key, suffix = "") {
+  if (value === null || value === undefined) return "-";
+  const coverage = row[`${key}_sample_size`] ?? 0;
+  const rendered = typeof value === "number"
+    ? Math.round(value * 10) / 10 : value;
+  return `<strong>${rendered}${suffix}</strong><small> · ${coverage}/${row.appearances} gare</small>`;
+}
+
+function sofaMatchValue(value, suffix = "") {
+  if (value == null) return "-";
+  return `${typeof value === "number" ? Math.round(value * 10) / 10 : value}${suffix}`;
+}
+function sofaMatchPercent(successful, attempted) {
+  return attempted == null || !Number(attempted) ? "-"
+    : `${Math.round(Number(successful || 0) / Number(attempted) * 1000) / 10}%`;
+}
+function sofaSortableTable(rows, columns) {
+  return `<table class="sofa-sortable"><thead><tr>${columns.map((column, index) =>
+    `<th data-column-index="${index}"><button type="button" class="sofa-sort-button">${esc(column[0])}<span></span></button></th>`
+  ).join("")}</tr></thead><tbody>${rows.map(row => `<tr>${columns.map(column => {
+    const value = row[column[1]];
+    const sortValue = column[3] ? column[3](value, row) : value;
+    const rendered = column[2] ? column[2](value, row) : esc(value);
+    return `<td data-sort-value="${esc(sortValue == null ? "" : String(sortValue))}">${rendered}</td>`;
+  }).join("")}</tr>`).join("")}</tbody></table>`;
+}
+
+function bindSofaHeaderSorts() {
+  document.querySelectorAll(".sofa-sortable th").forEach(header => {
+    header.querySelector("button").onclick = () => {
+      const tableElement = header.closest("table");
+      const index = Number(header.dataset.columnIndex);
+      const previousIndex = Number(tableElement.dataset.sortIndex);
+      const direction = previousIndex === index && tableElement.dataset.sortDirection === "desc"
+        ? "asc" : "desc";
+      tableElement.dataset.sortIndex = String(index);
+      tableElement.dataset.sortDirection = direction;
+      tableElement.querySelectorAll("th").forEach(item => {
+        item.querySelector("span").textContent = "";
+        item.classList.remove("sorted");
+      });
+      header.querySelector("span").textContent = direction === "desc" ? " ↓" : " ↑";
+      header.classList.add("sorted");
+      const body = tableElement.tBodies[0];
+      [...body.rows].sort((left, right) => {
+        const a = left.cells[index].dataset.sortValue;
+        const b = right.cells[index].dataset.sortValue;
+        if (a === "" || b === "") return a === b ? 0 : (a === "" ? 1 : -1);
+        const numericA = Number(a), numericB = Number(b);
+        const comparison = !Number.isNaN(numericA) && !Number.isNaN(numericB)
+          ? numericA - numericB
+          : a.localeCompare(b, "it", {numeric: true, sensitivity: "base"});
+        return direction === "desc" ? -comparison : comparison;
+      }).forEach(row => body.appendChild(row));
+    };
+  });
+}
+
+function sofaMatchCards(rows, leagueWide = false) {
+  if (!rows.length) return '<div class="analysis-empty">Nessuna statistica SofaScore trovata con i filtri selezionati.</div>';
+  const grouped = new Map();
+  rows.forEach(row => {
+    const key = row.match_id ?? `${row.kickoff_at || row.date}|${row.match}`;
+    if (!grouped.has(key)) grouped.set(key, []);
+    grouped.get(key).push(row);
+  });
+  const time = row => {
+    const iso = Date.parse(row.kickoff_at || "");
+    if (!Number.isNaN(iso)) return iso;
+    const [d, m, y] = String(row.date || "").split(/[./-]/).map(Number);
+    return d && m && y ? new Date(y < 100 ? y + 2000 : y, m - 1, d).getTime() : 0;
+  };
+  const matches = [...grouped.values()].sort((a, b) => time(b[0]) - time(a[0]));
+  const player = ["Giocatore", "player", (v, r) => r.player_id ? `<a class="player-link" data-player-id="${r.player_id}" data-team="${esc(r.team || "")}">${esc(v)}</a>` : esc(v)];
+  const identity = [player, ...(leagueWide ? [["Squadra","team"]] : []), ["Ruolo","position"]];
+  const main = [...identity, ["Min.","minutes"], ["Gol","goals"], ["Rigori","penalty_goals"],
+    ["Assist","assists"], ["Voto","rating"], ["Passaggi","passes_completed",(v,r)=>`${val(v)}/${val(r.passes_attempted)}`],
+    ["Errati","passes_failed"], ["Chiave","key_passes"], ["Tiri","shots"], ["In porta","shots_on_target"],
+    ["Contrasti","tackles"], ["Intercetti","interceptions"], ["Duelli","duels_won"], ["Parate","saves"]];
+  const advanced = [...identity, ["Tocchi","touches",v=>sofaMatchValue(v)],
+    ["Tocchi falliti","unsuccessful_touches",v=>sofaMatchValue(v)], ["Palle perse","possession_lost",v=>sofaMatchValue(v)],
+    ["Persa sotto pressione","dispossessed",v=>sofaMatchValue(v)], ["Recuperi","ball_recoveries",v=>sofaMatchValue(v)],
+    ["Dribbling","dribbles_attempted",(v,r)=>`${sofaMatchValue(r.dribbles_successful)} / ${sofaMatchValue(v)}`,(v,r)=>r.dribbles_successful],
+    ["% dribbling","dribbles_attempted",(v,r)=>sofaMatchPercent(r.dribbles_successful,v),(v,r)=>v ? Number(r.dribbles_successful||0)/Number(v)*100 : null],
+    ["Falli fatti","fouls_committed",v=>sofaMatchValue(v)], ["Falli subiti","fouls_suffered",v=>sofaMatchValue(v)],
+    ["Passaggi chiave","key_passes",v=>sofaMatchValue(v)],
+    ["Cross","crosses_attempted",(v,r)=>`${sofaMatchValue(r.crosses_accurate)} / ${sofaMatchValue(v)}`,(v,r)=>r.crosses_accurate],
+    ["% cross","crosses_attempted",(v,r)=>sofaMatchPercent(r.crosses_accurate,v),(v,r)=>v ? Number(r.crosses_accurate||0)/Number(v)*100 : null],
+    ["Metri in conduzione","carry_distance",v=>sofaMatchValue(v," m")]];
+  return `<div class="sofa-match-intro">Clicca su una partita per vedere le statistiche dei calciatori.</div><div class="sofa-match-list">${matches.map((rows,i)=>{
+    const m=rows[0]; return `<details class="sofa-match-card"${!leagueWide&&!i?" open":""}><summary class="sofa-match-summary">
+      <span><strong>${esc(m.match||"Partita")}</strong><small>${esc(m.date||"")}${m.competition?` · ${esc(m.competition)}`:""}</small></span>
+      <span class="sofa-match-count">${rows.length} calciatori</span></summary><div class="sofa-match-body">
+      <section class="sofa-detail-section"><h3>Statistiche principali</h3><div class="table-scroll">${sofaSortableTable(rows,main)}</div></section>
+      <section class="sofa-detail-section"><h3>Dettagli avanzati</h3><div class="table-scroll">${sofaSortableTable(rows,advanced)}</div></section>
+      </div></details>`;}).join("")}</div>`;
+}
+
 
 function configureStatisticsSort(tab) {
   let choices;
-  if (["sofa", "sofa-aggregate"].includes(tab)) {
+  if (tab === "sofa-details") {
+    choices = [
+      ["touches", "Tocchi"], ["unsuccessful_touches", "Tocchi falliti"],
+      ["possession_lost", "Palle perse"], ["dispossessed", "Palle perse sotto pressione"],
+      ["ball_recoveries", "Palle recuperate"], ["dribbles_attempted", "Dribbling tentati"],
+      ["dribbles_successful", "Dribbling riusciti"], ["dribble_accuracy", "% dribbling"],
+      ["fouls_committed", "Falli fatti"], ["fouls_suffered", "Falli subiti"],
+      ["key_passes", "Passaggi chiave"], ["crosses_attempted", "Cross tentati"],
+      ["crosses_accurate", "Cross riusciti"], ["cross_accuracy", "% cross"],
+      ["carry_distance", "Metri in conduzione"],
+    ];
+  } else if (["sofa", "sofa-aggregate"].includes(tab)) {
     choices = [
       ...(tab === "sofa-aggregate" ? [["appearances", "Presenze"]] : [["date", "Data"]]),
       ["player", "Giocatore"], ["position", "Ruolo"],
@@ -22,9 +131,21 @@ function configureStatisticsSort(tab) {
       ["passes_failed", "Passaggi errati"],
       ...(tab === "sofa-aggregate" ? [["pass_accuracy", "Precisione passaggi"]] : []),
       ["key_passes", "Passaggi chiave"], ["shots", "Tiri"],
+      ...(tab === "sofa" ? [
+        ["touches", "Tocchi"], ["unsuccessful_touches", "Tocchi falliti"],
+        ["possession_lost", "Palle perse"], ["dispossessed", "Palle perse sotto pressione"],
+        ["ball_recoveries", "Palle recuperate"], ["dribbles_attempted", "Dribbling tentati"],
+        ["dribbles_successful", "Dribbling riusciti"], ["fouls_committed", "Falli fatti"],
+        ["fouls_suffered", "Falli subiti"], ["crosses_attempted", "Cross tentati"],
+        ["crosses_accurate", "Cross riusciti"], ["carry_distance", "Metri in conduzione"],
+      ] : []),
       ["shots_on_target", "Tiri in porta"], ["tackles", "Contrasti"],
       ["interceptions", "Intercetti"], ["duels_won", "Duelli vinti"],
       ["saves", "Parate"],
+      ...(tab === "sofa-aggregate" ? [
+        ["shot_accuracy", "Precisione tiri"],
+        ["shot_conversion", "Realizzazione"],
+      ] : []),
     ];
   } else {
     choices = [
@@ -39,88 +160,87 @@ function configureStatisticsSort(tab) {
     `<option value="${value}">${label}</option>`
   ).join("");
   select.value = choices.some(([value]) => value === previous)
-    ? previous : (["sofa", "sofa-aggregate"].includes(tab) ? "rating" : "minutes");
+    ? previous : (
+      tab === "sofa-details" ? "touches"
+        : (["sofa", "sofa-aggregate"].includes(tab) ? "rating" : "minutes")
+    );
 }
 
 loadStatistics = async function () {
   configureStatisticsSort(state.statsTab);
-  if (!["summary", "season-matches", "calendar", "sofa", "sofa-aggregate"].includes(
+  if (!["summary", "season-matches", "calendar", "sofa", "sofa-aggregate", "sofa-details"].includes(
     state.statsTab
   )) {
     return baseLoadStatistics();
   }
   const team = $("#stats-team").value;
   const scope = $("#stats-scope").value;
+  $("#statistics-table").parentElement.classList.toggle("sofa-card-container", state.statsTab === "sofa");
   $("#statistics-table").innerHTML =
     '<div class="analysis-empty">Caricamento statistiche…</div>';
   try {
     if (state.statsTab === "sofa") {
-      if (team === "__all__") {
-        $("#statistics-table").innerHTML =
-          '<div class="analysis-empty">Seleziona una squadra per consultare le statistiche SofaScore.</div>';
-        return;
+      const leagueWide = team === "__all__";
+      $("#statistics-table").parentElement.classList.add("sofa-card-container");
+      if (!leagueWide) {
+        const detail = await api(
+          `/api/teams/${encodeURIComponent(team)}?season=${state.season}`
+        );
+        detail.roster.forEach(player => state.playerMap[player.name] = player.id);
       }
-      const detail = await api(
-        `/api/teams/${encodeURIComponent(team)}?season=${state.season}`
-      );
-      detail.roster.forEach(player => state.playerMap[player.name] = player.id);
       const params = new URLSearchParams({
-        team, season: state.season, sort_by: $("#stats-sort").value,
-        order: $("#stats-order").value, limit: "500",
+        season: state.season, sort_by: $("#stats-sort").value,
+        order: $("#stats-order").value, limit: "5000",
       });
+      if (!leagueWide) params.set("team", team);
       applyStatisticsCompetition(params);
 
       if ($("#stats-player").value) params.set("player_name", $("#stats-player").value);
-      let rows = await api(`/api/sofascore/stats?${params}`);
+      const statsUrl = leagueWide
+        ? "/api/leagues/serie-a/sofascore/stats"
+        : "/api/sofascore/stats";
+      let rows = (await api(`${statsUrl}?${params}`))
+        .filter(row => Number(row.minutes || 0) > 0);
       const position = $("#stats-position").value;
       if (position) rows = rows.filter(row => matchPositionGroup(row.position) === position);
-      $("#statistics-table").innerHTML = table(rows, [
-        ["Data", "date"], ["Partita", "match"],
-        ["Giocatore", "player", (value, row) => row.player_id
-      ? `<a class="player-link" data-player-id="${row.player_id}" data-team="${esc(row.team || "")}">${esc(value)}</a>` : esc(value)], ["Ruolo", "position"],
-        ["Min.", "minutes"], ["Gol", "goals"], ["Rigori", "penalty_goals"], ["Assist", "assists"],
-        ["Voto", "rating"],
-        ["Passaggi", "passes_completed", (value, row) => `${val(value)}/${val(row.passes_attempted)}`],
-        ["Errati", "passes_failed"], ["Chiave", "key_passes"],
-        ["Tiri", "shots"], ["In porta", "shots_on_target"],
-        ["Contrasti", "tackles"], ["Intercetti", "interceptions"],
-        ["Duelli", "duels_won"], ["Parate", "saves"],
-      ]);
+      $("#statistics-table").innerHTML = sofaMatchCards(rows, leagueWide);
       bindPlayerLinks();
+      bindSofaHeaderSorts();
       return;
     }
 
-    if (state.statsTab === "sofa-aggregate") {
-      if (team === "__all__") {
-        $("#statistics-table").innerHTML =
-          '<div class="analysis-empty">Seleziona una squadra per aggregare le statistiche SofaScore.</div>';
-        return;
-      }
+    if (["sofa-aggregate", "sofa-details"].includes(state.statsTab)) {
+      const leagueWide = team === "__all__";
       const sortBy = $("#stats-sort").value;
       const params = new URLSearchParams({
-        team,
-        season: state.season,
-        sort_by: sortBy,
+        season: state.season, sort_by: sortBy,
         order: $("#stats-order").value,
       });
+      if (!leagueWide) params.set("team", team);
       applyStatisticsCompetition(params);
 
       if ($("#stats-player").value) {
         params.set("player_name", $("#stats-player").value);
       }
-      let rows = await api(`/api/sofascore/stats/aggregate?${params}`);
+      const aggregateUrl = leagueWide
+        ? "/api/leagues/serie-a/sofascore/aggregate"
+        : "/api/sofascore/stats/aggregate";
+      let rows = await api(`${aggregateUrl}?${params}`);
       const position = $("#stats-position").value;
       if (position) {
         rows = rows.filter(row => matchPositionGroup(row.position) === position);
       }
-      $("#statistics-table").innerHTML = table(rows, [
+      const identityColumns = [
         ["Giocatore", "player", (value, row) => row.player_id
-          ? `<a class="player-link" data-player-id="${row.player_id}" data-team="${esc(team)}">${esc(value)}</a>`
+          ? `<a class="player-link" data-player-id="${row.player_id}" data-team="${esc(row.team || team)}">${esc(value)}</a>`
           : playerCell(value)],
         ["Ruolo", "position"],
         ["PG", "appearances"],
         ["Minuti", "minutes"],
-        ["Gol", "goals"],
+        ...(leagueWide ? [["Squadra", "team"]] : []),
+      ];
+      const standardColumns = [
+        ...identityColumns, ["Gol", "goals"],
         ["Rigori", "penalty_goals"],
         ["Assist", "assists"],
         ["Voto medio", "rating"],
@@ -131,11 +251,33 @@ loadStatistics = async function () {
         ["Chiave", "key_passes"],
         ["Tiri", "shots"],
         ["In porta", "shots_on_target"],
+        ["Precisione tiri", "shot_accuracy", value => value == null ? "-" : `${value}%`],
+        ["Realizzazione", "shot_conversion", value => value == null ? "-" : `${value}%`],
         ["Contrasti", "tackles"],
         ["Intercetti", "interceptions"],
         ["Duelli", "duels_won"],
         ["Parate", "saves"],
-      ]);
+      ];
+      const detailColumns = [
+        ...identityColumns,
+        ["Tocchi", "touches", (value, row) => advancedMetric(value, row, "touches")],
+        ["Tocchi falliti", "unsuccessful_touches", (value, row) => advancedMetric(value, row, "unsuccessful_touches")],
+        ["Palle perse", "possession_lost", (value, row) => advancedMetric(value, row, "possession_lost")],
+        ["Persa sotto pressione", "dispossessed", (value, row) => advancedMetric(value, row, "dispossessed")],
+        ["Recuperi", "ball_recoveries", (value, row) => advancedMetric(value, row, "ball_recoveries")],
+        ["Dribbling", "dribbles_attempted", (value, row) => `${advancedMetric(row.dribbles_successful, row, "dribbles_attempted")} / ${val(value)}`],
+        ["% dribbling", "dribble_accuracy", value => value == null ? "-" : `${value}%`],
+        ["Falli fatti", "fouls_committed", (value, row) => advancedMetric(value, row, "fouls_committed")],
+        ["Falli subiti", "fouls_suffered", (value, row) => advancedMetric(value, row, "fouls_suffered")],
+        ["Passaggi chiave", "key_passes", (value, row) => advancedMetric(value, row, "key_passes")],
+        ["Cross", "crosses_attempted", (value, row) => `${advancedMetric(row.crosses_accurate, row, "crosses_attempted")} / ${val(value)}`],
+        ["% cross", "cross_accuracy", value => value == null ? "-" : `${value}%`],
+        ["Metri in conduzione", "carry_distance", (value, row) => advancedMetric(value, row, "carry_distance", " m")],
+      ];
+      $("#statistics-table").innerHTML = table(
+        rows,
+        state.statsTab === "sofa-details" ? detailColumns : standardColumns,
+      );
       bindPlayerLinks();
       return;
     }
@@ -654,3 +796,12 @@ openPlayer = async function (id, season = state.season) {
       `<div class="analysis-empty">${esc(error.message)}</div>`;
   }
 };
+
+document.addEventListener("click", event => {
+  const nav = event.target.closest('[data-view="probable-lineups"]');
+  if (!nav) return;
+  setTimeout(() => {
+    $("#page-title").textContent = "Probabili formazioni";
+    if (typeof loadProbableLineups === "function") loadProbableLineups();
+  }, 0);
+});

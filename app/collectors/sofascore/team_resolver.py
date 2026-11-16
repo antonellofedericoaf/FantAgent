@@ -28,6 +28,10 @@ class SofascoreTeamResolver:
         "ssc napoli": "Napoli",
         "hellas verona": "Verona",
     }
+    # The current project season is also configured locally.  SofaScore's
+    # season catalog is occasionally unavailable (or published with a delay),
+    # but the form and statistics views can still use these known team IDs.
+    LOCAL_FALLBACK_SEASONS = {"2026-2027"}
     _season_cache = {}
     LEAGUES = {
         "serie a": (
@@ -65,9 +69,13 @@ class SofascoreTeamResolver:
             return list(self.LEAGUES[key])
         cache_key = (key, season)
         if cache_key not in self._season_cache:
-            self._season_cache[cache_key] = tuple(
-                self._discover_season(season)
-            )
+            try:
+                discovered = self._discover_season(season)
+            except ValueError:
+                if season not in self.LOCAL_FALLBACK_SEASONS:
+                    raise
+                discovered = self.LEAGUES[key]
+            self._season_cache[cache_key] = tuple(discovered)
         return list(self._season_cache[cache_key])
 
     def _discover_season(self, season):

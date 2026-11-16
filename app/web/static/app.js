@@ -5,7 +5,34 @@ const esc=v=>String(v??"-").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"
 const badge=s=>`<span class="badge ${esc(s)}">${esc(s)}</span>`;
 const val=v=>v===null||v===undefined?"-":v;
 function toast(m){const e=$("#toast");e.textContent=m;e.classList.add("show");setTimeout(()=>e.classList.remove("show"),2600)}
-function table(rows,cols){if(!rows.length)return '<div class="analysis-empty">Nessun dato per i filtri selezionati.</div>';return `<table><thead><tr>${cols.map(c=>`<th>${c[0]}</th>`).join("")}</tr></thead><tbody>${rows.map(r=>`<tr>${cols.map(c=>`<td>${c[2]?c[2](r[c[1]],r):esc(r[c[1]])}</td>`).join("")}</tr>`).join("")}</tbody></table>`}
+function table(rows,cols){if(!rows.length)return '<div class="analysis-empty">Nessun dato per i filtri selezionati.</div>';return `<table class="sortable-table"><thead><tr>${cols.map((c,i)=>`<th data-column-index="${i}"><button type="button" class="table-sort-button">${esc(c[0])}<span></span></button></th>`).join("")}</tr></thead><tbody>${rows.map(r=>`<tr>${cols.map(c=>{const v=r[c[1]],sv=c[3]?c[3](v,r):v;return `<td data-sort-value="${esc(sv==null?"":String(sv))}">${c[2]?c[2](v,r):esc(v)}</td>`}).join("")}</tr>`).join("")}</tbody></table>`}
+document.addEventListener("click",event=>{
+  const button=event.target.closest(".table-sort-button");
+  if(!button)return;
+  const header=button.closest("th"),tableElement=button.closest("table");
+  const index=Number(header.dataset.columnIndex);
+  const previous=Number(tableElement.dataset.sortIndex);
+  const direction=previous===index&&tableElement.dataset.sortDirection==="desc"?"asc":"desc";
+  tableElement.dataset.sortIndex=String(index);
+  tableElement.dataset.sortDirection=direction;
+  tableElement.querySelectorAll("th").forEach(item=>{
+    item.classList.remove("sorted");
+    const arrow=item.querySelector(".table-sort-button span");
+    if(arrow)arrow.textContent="";
+  });
+  header.classList.add("sorted");
+  button.querySelector("span").textContent=direction==="desc"?" â†“":" â†‘";
+  const body=tableElement.tBodies[0];
+  [...body.rows].sort((left,right)=>{
+    const a=left.cells[index].dataset.sortValue||"";
+    const b=right.cells[index].dataset.sortValue||"";
+    if(a===""||b==="")return a===b?0:(a===""?1:-1);
+    const na=Number(a),nb=Number(b);
+    const result=!Number.isNaN(na)&&!Number.isNaN(nb)
+      ?na-nb:a.localeCompare(b,"it",{numeric:true,sensitivity:"base"});
+    return direction==="desc"?-result:result;
+  }).forEach(row=>body.appendChild(row));
+});
 function importProgress(v,r){const current=r.current_team?` Â· ${esc(r.current_team)}`:"";const processes=r.active_processes>1?` Â· ${r.active_processes} processi`:"";return `<div class="progress-label"><strong>${v}%</strong><span>${r.processed}/${r.expected_teams}${current}${processes}</span></div><div class="progress-track"><span style="width:${Math.max(0,Math.min(100,v))}%"></span></div>`}
 async function loadOverview(){const d=await api(`/api/overview?season=${state.season}`);$("#last-update").textContent=`Aggiornato ${new Date(d.generated_at).toLocaleTimeString("it-IT")}`;const labels={teams:"Squadre",active_players:"Giocatori attivi",matches:"Partite",advanced_stats:"Stats avanzate",active_injuries:"Infortuni attivi"};$("#metrics").innerHTML=Object.entries(d.counts).map(([k,v])=>`<div class="metric"><strong>${v}</strong><span>${labels[k]}</span></div>`).join("");$("#workflow").innerHTML=d.workflow.map((w,i)=>`<div class="workflow-item"><span class="workflow-index">${i+1}</span><div><strong>${esc(w.label)}</strong><small>${esc(w.description)}</small></div>${badge(w.status)}</div>`).join("");$("#imports-table").innerHTML=table(d.imports,[["Fonte","source"],["Campionato","league"],["Stagione","season"],["Stato","status",v=>badge(v)],["Avanzamento","progress",importProgress],["Complete","completed"],["Parziali","partial"],["Aggiornato","updated_at"]])}
 async function loadTeams(){state.teams=await api(`/api/teams?season=${state.season}`);const opts=state.teams.map(t=>`<option>${esc(t.name)}</option>`).join("");$("#analysis-team").innerHTML=opts;$("#stats-team").innerHTML=`<option value="__all__">Tutta Serie A</option>${opts}`;$("#import-team").innerHTML=opts;renderTeams()}
@@ -81,7 +108,7 @@ function analysisStatus(value){
   return labels[value]||value||"-";
 }
 function pitchLines(formation,players){
-  const sizes={"4-3-3":[1,4,3,3],"3-4-3":[1,3,4,3],"3-5-2":[1,3,5,2],"4-2-3-1":[1,4,2,3,1],"4-4-2":[1,4,4,2],"3-4-2-1":[1,3,4,2,1]}[formation]||[1,4,3,3];
+  const sizes={"4-3-3":[1,4,3,3],"3-4-3":[1,3,4,3],"3-5-2":[1,3,5,2],"4-2-3-1":[1,4,2,3,1],"4-3-2-1":[1,4,3,2,1],"4-4-2":[1,4,4,2],"3-4-2-1":[1,3,4,2,1]}[formation]||[1,4,3,3];
   const labels=sizes.length===5?["Portiere","Difesa","Mediana","Trequarti","Attacco"]:["Portiere","Difesa","Centrocampo","Attacco"];
   let offset=0;
   return sizes.map((size,index)=>{const line=players.slice(offset,offset+size);offset+=size;return {label:labels[index],players:line}});
@@ -206,6 +233,98 @@ async function loadTransfers(){
 function renderTools(){$("#tool-grid").innerHTML=tools.map(t=>`<article class="tool-card"><span class="status-dot"></span><small>DISPONIBILE</small><h3>${t[0]}</h3><p>${t[2]}</p><div class="command">${t[1]}</div><div class="tool-actions"><button data-open="${t[3]}">Apri strumenti</button></div></article>`).join("");document.querySelectorAll("[data-open]").forEach(b=>b.onclick=()=>showView(b.dataset.open))}
 async function loadCommandCatalog(){const rows=await api("/api/commands");$("#cli-command").innerHTML=rows.map(x=>`<option>${esc(x)}</option>`).join("")}
 async function runCommand(){try{const j=await api("/api/commands",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({command:$("#cli-command").value,arguments:$("#cli-arguments").value})});state.activeJob=j.id;toast("Comando avviato");showView("imports");await loadJobs();pollJob()}catch(e){toast(e.message)}}
+let probableLineupsData=null;
+function probableSourceLabel(key){
+  const source=(probableLineupsData?.sources||[]).find(item=>item.key===key);
+  return source?source.label:key;
+}
+function sourceSignalCell(detail){
+  const labels={
+    published:[detail?.value==null?"Dato assente":val(detail.value)+"%",detail?.value==null?"escluso dalla media":"percentuale pubblicata"],
+    starter:["Titolare","peso interno: 90"],
+    ballot:["Ballottaggio","peso interno: 50"],
+    bench:["Panchina","peso interno: 15"],
+    unavailable:["Indisponibile","peso interno: 0"],
+    mentioned:["Citato","peso interno: 85"],
+    absent:["Dato assente","escluso dalla media"]
+  };
+  const copy=labels[detail?.status]||labels.absent;
+  const suffix=detail?.opponent?' contro '+esc(detail.opponent):'';
+  return '<td class="source-percentage source-signal '+esc(detail?.status||"absent")+'"><strong>'+esc(copy[0])+'</strong><small>'+esc(copy[1])+suffix+'</small></td>';
+}
+function renderProbableLineups(){
+  if(!probableLineupsData)return;
+  const fixtureFilter=$("#lineups-fixture").value;
+  const teamFilter=$("#lineups-team").value;
+  const query=$("#lineups-player").value.trim().toLowerCase();
+  const fixtures=(probableLineupsData.fixtures||[]).filter(
+    item=>!fixtureFilter||item.fixture===fixtureFilter
+  );
+  const sourceColumns=(probableLineupsData.sources||[]).filter(
+    source=>source.status==="ok"
+  );
+  const cards=[];
+  fixtures.forEach(fixture=>{
+    fixture.teams.filter(team=>!teamFilter||team.team===teamFilter).forEach(team=>{
+      const tacticalLines=pitchLines(team.formation||"4-3-3",team.starters||[]);
+      const players=(team.starters||[]).filter(player=>!query||player.player.toLowerCase().includes(query));
+      if(query&&!players.length)return;
+      const playerRows=tacticalLines.map(line=>{
+        const linePlayers=line.players.filter(player=>!query||player.player.toLowerCase().includes(query));
+        if(!linePlayers.length)return "";
+        return '<tr class="formation-group"><td colspan="'+(sourceColumns.length+2)+'">'+esc(line.label)+'</td></tr>'+linePlayers.map(player=>{
+          const sourceCells=sourceColumns.map(source=>{
+            return sourceSignalCell(player.source_details?.[source.key]);
+          }).join("");
+          return '<tr><td><strong>'+esc(player.player)+'</strong></td><td>'+probabilityBar(player.probability)+'</td>'+sourceCells+'</tr>';
+        }).join("");
+      }).join("");
+      const ballots=(team.ballots||[]).map(item=>
+        '<li><strong>'+esc(item.first)+' '+item.first_probability+'%</strong><span> contro </span>'+esc(item.second)+' '+item.second_probability+'%</li>'
+      ).join("");
+      cards.push(
+        '<article class="panel probable-team-card"><div class="panel-head"><div><p class="eyebrow">'+esc(fixture.fixture)+'</p><h2>'+esc(team.team)+'</h2></div><div class="formation-badges"><span class="badge active">Modulo '+esc(team.formation||"-")+'</span><span class="badge">11 titolari</span></div></div>'+
+        '<div class="table-scroll"><table><thead><tr><th>Giocatore</th><th>Consenso</th>'+sourceColumns.map(source=>'<th>'+esc(source.label)+'</th>').join("")+'</tr></thead><tbody>'+playerRows+'</tbody></table></div>'+
+        '<div class="probable-notes"><strong>Nota formazione</strong><p>'+esc(team.notes)+'</p>'+(ballots?'<ul class="ballot-list">'+ballots+'</ul>':'')+'</div></article>'
+      );
+    });
+  });
+  $("#lineups-content").innerHTML=cards.length?cards.join(""):'<div class="analysis-empty">Nessuna formazione corrisponde ai filtri.</div>';
+}
+function populateProbableFilters(){
+  const fixtures=probableLineupsData.fixtures||[];
+  const oldFixture=$("#lineups-fixture").value;
+  const oldTeam=$("#lineups-team").value;
+  $("#lineups-fixture").innerHTML='<option value="">Tutte le partite</option>'+fixtures.map(item=>'<option>'+esc(item.fixture)+'</option>').join("");
+  const teams=[...new Set(fixtures.flatMap(item=>item.teams.map(team=>team.team)))].sort((a,b)=>a.localeCompare(b,"it"));
+  $("#lineups-team").innerHTML='<option value="">Tutte le squadre</option>'+teams.map(team=>'<option>'+esc(team)+'</option>').join("");
+  if([...$("#lineups-fixture").options].some(option=>option.value===oldFixture))$("#lineups-fixture").value=oldFixture;
+  if([...$("#lineups-team").options].some(option=>option.value===oldTeam))$("#lineups-team").value=oldTeam;
+}
+async function loadProbableLineups(refresh=false){
+  const target=$("#lineups-content");
+  target.innerHTML='<div class="analysis-empty">'+(refresh?'Aggiornamento di 8 testate in corso&':'Caricamento probabili formazioni&')+'</div>';
+  try{
+    probableLineupsData=await api(refresh?"/api/probable-lineups/refresh":"/api/probable-lineups",refresh?{method:"POST"}:{});
+    populateProbableFilters();
+    const date=new Date(probableLineupsData.generated_at);
+    $("#lineups-meta").textContent=(probableLineupsData.fixtures||[]).length+' partite · aggiornato '+date.toLocaleString("it-IT");
+    $("#lineups-sources").innerHTML=(probableLineupsData.sources||[]).map(source=>
+      '<a class="source-status '+esc(source.status)+'" href="'+esc(source.url)+'" target="_blank" rel="noopener">'+
+      '<span class="source-status-dot"></span><span class="source-status-copy"><strong>'+esc(source.label)+'</strong>'+
+      '<small>'+(source.status==="ok"?"Disponibile e inclusa nel consenso":"Non disponibile · esclusa dal consenso")+'</small></span>'+
+      '<span class="source-open">Apri fonte!—</span></a>'
+    ).join("");
+    renderProbableLineups();
+    if(refresh)toast("Probabili formazioni aggiornate");
+  }catch(error){
+    target.innerHTML='<div class="analysis-empty">'+esc(error.message)+'</div>';
+  }
+}
+$("#lineups-fixture").onchange=renderProbableLineups;
+$("#lineups-team").onchange=renderProbableLineups;
+$("#lineups-player").oninput=renderProbableLineups;
+$("#lineups-refresh").onclick=()=>loadProbableLineups(true);
 function showView(id){if(id==="imports")$("#import-season-label").textContent=state.season;document.querySelectorAll(".view").forEach(v=>v.classList.toggle("active",v.id===id));document.querySelectorAll(".nav").forEach(n=>n.classList.toggle("active",n.dataset.view===id));$("#page-title").textContent={overview:"Panoramica",imports:"Importazioni",teams:"Squadre",statistics:"Statistiche",analysis:"Analisi e previsioni",transfers:"Trasferimenti Serie A",tools:"Strumenti"}[id];if(id==="imports")loadJobs();if(id==="statistics")loadStatistics();if(id==="transfers")loadTransfers()}
 async function loadSeasons(){
   const rows=await api("/api/seasons");
