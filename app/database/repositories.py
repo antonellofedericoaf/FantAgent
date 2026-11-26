@@ -352,6 +352,7 @@ class PlayerMatchRepository:
         player_id,
         season=None,
         competition_scope="club",
+        source=None,
     ):
         from app.normalization.season import (
             parse_diretta_date,
@@ -368,6 +369,8 @@ class PlayerMatchRepository:
                 Match.status == "completed",
             )
         )
+        if source:
+            query = query.filter(Appearance.source == source)
         if season:
             query = query.filter(
                 Match.football_season == season
@@ -1009,6 +1012,8 @@ class AppearanceRepository:
                 PlayerStat,
                 PlayerStat.appearance_id == Appearance.id,
             )
+            # Retired provider: keep stored data, exclude it from live reads.
+            .filter(Appearance.source != "sofascore")
         )
 
         if not historical_roster and not all_teams:

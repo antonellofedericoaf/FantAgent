@@ -1,0 +1,340 @@
+{
+  "season": "2026-2027",
+  "teams": {
+    "Atalanta": {
+      "played_api_appearances": 16,
+      "matched_diretta_votes": 13,
+      "without_direct_vote": [
+        {
+          "player": "Éderson",
+          "minutes": 68,
+          "date": "22.11.26"
+        },
+        {
+          "player": "Scamacca Gianluca",
+          "minutes": 2,
+          "date": "22.11.26"
+        },
+        {
+          "player": "Bernasconi Lorenzo",
+          "minutes": 2,
+          "date": "22.11.26"
+        }
+      ]
+    },
+    "Bologna": {
+      "played_api_appearances": 16,
+      "matched_diretta_votes": 13,
+      "without_direct_vote": [
+        {
+          "player": "Łukasz Skorupski",
+          "minutes": 90,
+          "date": "22.11.26"
+        },
+        {
+          "player": "Piccoli Roberto",
+          "minutes": 5,
+          "date": "22.11.26"
+        },
+        {
+          "player": "Amondarain Mikel",
+          "minutes": 5,
+          "date": "22.11.26"
+        }
+      ]
+    },
+    "Cagliari": {
+      "played_api_appearances": 16,
+      "matched_diretta_votes": 15,
+      "without_direct_vote": [
+        {
+          "player": "Y. Trepy",
+          "minutes": 25,
+          "date": "21.11.26"
+        }
+      ]
+    },
+    "Como": {
+      "played_api_appearances": 16,
+      "matched_diretta_votes": 15,
+      "without_direct_vote": [
+        {
+          "player": "Valle Alex",
+          "minutes": 2,
+          "date": "21.11.26"
+        }
+      ]
+    },
+    "Fiorentina": {
+      "played_api_appearances": 15,
+      "matched_diretta_votes": 15,
+      "without_direct_vote": []
+    },
+    "Frosinone": {
+      "played_api_appearances": 16,
+      "matched_diretta_votes": 16,
+      "without_direct_vote": []
+    },
+    "Genoa": {
+      "played_api_appearances": 16,
+      "matched_diretta_votes": 11,
+      "without_direct_vote": [
+        {
+          "player": "Vitinha",
+          "minutes": 27,
+          "date": "22.11.26"
+        },
+        {
+          "player": "Leo Østigård",
+          "minutes": 90,
+          "date": "22.11.26"
+        },
+        {
+          "player": "Colombo Lorenzo",
+          "minutes": 5,
+          "date": "22.11.26"
+        },
+        {
+          "player": "J. Vasquez",
+          "minutes": 90,
+          "date": "22.11.26"
+        },
+        {
+          "player": "S. Wiafe",
+          "minutes": 7,
+          "date": "22.11.26"
+        }
+      ]
+    },
+    "Inter": {
+      "played_api_appearances": 16,
+      "matched_diretta_votes": 16,
+      "without_direct_vote": []
+    },
+    "Juventus": {
+      "played_api_appearances": 16,
+      "matched_diretta_votes": 14,
+      "without_direct_vote": [
+        {
+          "player": "Bremer",
+          "minutes": 90,
+          "date": "22.11.26"
+        },
+        {
+          "player": "Boga Jeremie",
+          "minutes": 6,
+          "date": "22.11.26"
+        }
+      ]
+    },
+    "Lazio": {
+      "played_api_appearances": 16,
+      "matched_diretta_votes": 13,
+      "without_direct_vote": [
+        {
+          "player": "Rovella Nicolo",
+          "minutes": 7,
+          "date": "21.11.26"
+        },
+        {
+          "player": "Albert Guðmundsson",
+          "minutes": 2,
+          "date": "21.11.26"
+        },
+        {
+          "player": "Dele-Bashiru Fisayo",
+          "minutes": 7,
+          "date": "21.11.26"
+        }
+      ]
+    },
+    "Lecce": {
+      "played_api_appearances": 16,
+      "matched_diretta_votes": 13,
+      "without_direct_vote": [
+        {
+          "player": "Stulic Nikola",
+          "minutes": 4,
+          "date": "21.11.26"
+        },
+        {
+          "player": "K. Ndri",
+          "minutes": 86,
+          "date": "21.11.26"
+        },
+        {
+          "player": "Fofana Sadik",
+          "minutes": 4,
+          "date": "21.11.26"
+        }
+      ]
+    },
+    "Milan": {
+      "played_api_appearances": 16,
+      "matched_diretta_votes": 15,
+      "without_direct_vote": [
+        {
+          "player": "Hutchinson Omari",
+          "minutes": 9,
+          "date": "22.11.26"
+        }
+      ]
+    },
+    "Monza": {
+      "played_api_appearances": 16,
+      "matched_diretta_votes": 12,
+      "without_direct_vote": [
+        {
+          "player": "Toure Idrissa",
+          "minutes": 5,
+          "date": "23.11.26"
+        },
+        {
+          "player": "Jan Ziółkowski",
+          "minutes": 16,
+          "date": "23.11.26"
+        },
+        {
+          "player": "F. Ondoa",
+          "minutes": 16,
+          "date": "23.11.26"
+        },
+        {
+          "player": "Lucchesi Lorenzo",
+          "minutes": 5,
+          "date": "23.11.26"
+        }
+      ]
+    },
+    "Napoli": {
+      "played_api_appearances": 16,
+      "matched_diretta_votes": 13,
+      "without_direct_vote": [
+        {
+          "player": "R. Højlund",
+          "minutes": 82,
+          "date": "21.11.26"
+        },
+        {
+          "player": "Giovane",
+          "minutes": 8,
+          "date": "21.11.26"
+        },
+        {
+          "player": "Favasuli Costantino",
+          "minutes": 8,
+          "date": "21.11.26"
+        }
+      ]
+    },
+    "Parma": {
+      "played_api_appearances": 16,
+      "matched_diretta_votes": 15,
+      "without_direct_vote": [
+        {
+          "player": "De Martis Thomas",
+          "minutes": 1,
+          "date": "21.11.26"
+        }
+      ]
+    },
+    "Roma": {
+      "played_api_appearances": 16,
+      "matched_diretta_votes": 12,
+      "without_direct_vote": [
+        {
+          "player": "E. Lulli",
+          "minutes": 56,
+          "date": "21.11.26"
+        },
+        {
+          "player": "M. Koné",
+          "minutes": 90,
+          "date": "21.11.26"
+        },
+        {
+          "player": "Koulierakis Konstantinos",
+          "minutes": 7,
+          "date": "21.11.26"
+        },
+        {
+          "player": "Pisilli Niccolo",
+          "minutes": 6,
+          "date": "21.11.26"
+        }
+      ]
+    },
+    "Sassuolo": {
+      "played_api_appearances": 16,
+      "matched_diretta_votes": 14,
+      "without_direct_vote": [
+        {
+          "player": "Doig Josh",
+          "minutes": 5,
+          "date": "22.11.26"
+        },
+        {
+          "player": "K. Bowie",
+          "minutes": 45,
+          "date": "22.11.26"
+        }
+      ]
+    },
+    "Torino": {
+      "played_api_appearances": 16,
+      "matched_diretta_votes": 16,
+      "without_direct_vote": []
+    },
+    "Udinese": {
+      "played_api_appearances": 16,
+      "matched_diretta_votes": 14,
+      "without_direct_vote": [
+        {
+          "player": "Alaba David",
+          "minutes": 3,
+          "date": "22.11.26"
+        },
+        {
+          "player": "Zarraga Oier",
+          "minutes": 3,
+          "date": "22.11.26"
+        }
+      ]
+    },
+    "Venezia": {
+      "played_api_appearances": 16,
+      "matched_diretta_votes": 13,
+      "without_direct_vote": [
+        {
+          "player": "Rrahmani Albion",
+          "minutes": 3,
+          "date": "22.11.26"
+        },
+        {
+          "player": "Fanne Lamine",
+          "minutes": 6,
+          "date": "22.11.26"
+        },
+        {
+          "player": "Sagrado Richie",
+          "minutes": 6,
+          "date": "22.11.26"
+        }
+      ]
+    }
+  },
+  "sample": {
+    "player_id": 63,
+    "player": "De Ketelaere Charles",
+    "date": "22.11.26",
+    "rating": 8.45,
+    "diretta_rating": 9.1,
+    "profile_diretta_rating": 9.1
+  },
+  "counts": {
+    "appearances": 15013,
+    "ratings": 5059
+  },
+  "teams_with_votes": 20,
+  "matched_votes": 278
+}

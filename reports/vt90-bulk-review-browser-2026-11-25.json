@@ -1,0 +1,12 @@
+{
+  "success": true,
+  "selectable": 48,
+  "unresolved_excluded": 2,
+  "select_all_and_indeterminate": true,
+  "submitted": 48,
+  "partial_result_shown": true,
+  "filters_clear_selection": true,
+  "mobile_no_overflow": true,
+  "approval_transport_mocked": true,
+  "javascript_errors": []
+}

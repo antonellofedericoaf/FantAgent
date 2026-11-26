@@ -1,6 +1,7 @@
 from datetime import datetime
+from functools import lru_cache
 import unicodedata
-from sqlalchemy import or_
+from sqlalchemy import or_,func
 
 from app.database.connection import SessionLocal
 from app.database.models import (
@@ -54,31 +55,22 @@ class TeamMatchService:
                     or same_team(match.away_team, team_name)
                 )
             ]
+            match_ids = [match.id for match in matches]
+            # Count once for the selected fixtures, instead of two queries per match.
+            played_counts = dict(db.query(Appearance.match_id,func.count(Appearance.id))
+                .filter(Appearance.match_id.in_(match_ids),Appearance.source != "sofascore",
+                    Appearance.played.is_(True),or_(Appearance.minutes.is_(None),
+                    Appearance.minutes > 0,Appearance.starter.is_(True)))
+                .group_by(Appearance.match_id).all())
+            advanced_counts = dict(db.query(Appearance.match_id,func.count(AppearanceAdvancedStat.id))
+                .join(Appearance,Appearance.id == AppearanceAdvancedStat.appearance_id)
+                .filter(Appearance.match_id.in_(match_ids),Appearance.source != "sofascore",
+                    AppearanceAdvancedStat.source != "sofascore")
+                .group_by(Appearance.match_id).all())
             rows = []
             for match in matches:
-                players = (
-                    db.query(Appearance)
-                    .filter(
-                        Appearance.match_id == match.id,
-                        Appearance.played.is_(True),
-                        or_(
-                            Appearance.minutes.is_(None),
-                            Appearance.minutes > 0,
-                            Appearance.starter.is_(True),
-                        ),
-                    )
-                    .count()
-                )
-                advanced = (
-                    db.query(AppearanceAdvancedStat)
-                    .join(
-                        Appearance,
-                        Appearance.id
-                        == AppearanceAdvancedStat.appearance_id,
-                    )
-                    .filter(Appearance.match_id == match.id)
-                    .count()
-                )
+                players = played_counts.get(match.id,0)
+                advanced = advanced_counts.get(match.id,0)
                 rows.append({
                     **self._match(match),
                     "players": players,
@@ -105,7 +97,10 @@ class TeamMatchService:
             match_ids = [item.id for item in equivalent_matches]
             lineup_models = (
                 db.query(MatchTeamLineup)
-                .filter(MatchTeamLineup.match_id.in_(match_ids))
+                .filter(
+                    MatchTeamLineup.match_id.in_(match_ids),
+                    MatchTeamLineup.source != "sofascore",
+                )
                 .order_by(MatchTeamLineup.team_name)
                 .all()
             )
@@ -149,10 +144,13 @@ class TeamMatchService:
                 )
                 .outerjoin(
                     AppearanceAdvancedStat,
-                    AppearanceAdvancedStat.appearance_id
-                    == Appearance.id,
+                    (AppearanceAdvancedStat.appearance_id == Appearance.id)
+                    & (AppearanceAdvancedStat.source != "sofascore"),
                 )
-                .filter(Appearance.match_id.in_(match_ids))
+                .filter(
+                    Appearance.match_id.in_(match_ids),
+                    Appearance.source != "sofascore",
+                )
                 .order_by(
                     Appearance.starter.desc(),
                     Player.position,
@@ -379,7 +377,7 @@ class TeamMatchService:
                     "tactical_primary": None,
                     "tactical_positions": [],
                     "lineup_name": lineup_player["name"],
-                    "source": "sofascore",
+                    "source": lineup_player.get("source") or "lineup",
                     "starter": True,
                     "played": True,
                     "minutes": None,
@@ -446,6 +444,11 @@ class TeamMatchService:
                         "source": fallback.source,
                         "inferred": True,
                     })
+            from app.services.vt90_service import Vt90Service
+            vt90=Vt90Service(db.get_bind());lookup=vt90.load(match.football_season)
+            for row in players:
+                row.update(match_id=match.id,date=match.date,home_team=match.home_team,away_team=match.away_team)
+            vt90.enrich(players,match.football_season,lookup=lookup)
             return {
                 **self._match(match),
                 "merged_match_ids": match_ids,
@@ -508,19 +511,17 @@ class TeamMatchService:
         target["played"] = bool(
             target.get("played") or source.get("played")
         )
-        sofascore_row = (
-            source if "sofascore" in source_sources
-            else (
-                target if "sofascore" in target_sources
-                else None
-            )
+        advanced_row = (
+            source if "api_football" in source_sources
+            else target if "api_football" in target_sources
+            else None
         )
         if (
-            sofascore_row is not None
-            and sofascore_row.get("starter") is not None
+            advanced_row is not None
+            and advanced_row.get("starter") is not None
         ):
             target["starter"] = bool(
-                sofascore_row["starter"]
+                advanced_row["starter"]
             )
         else:
             starter_values = {
@@ -542,17 +543,17 @@ class TeamMatchService:
             )
             if value is not None and value > 0
         ]
-        sofascore_minutes = (
-            sofascore_row.get("minutes")
-            if sofascore_row is not None
+        advanced_minutes = (
+            advanced_row.get("minutes")
+            if advanced_row is not None
             else None
         )
         target["minutes"] = (
-            sofascore_minutes
+            advanced_minutes
             if (
-                sofascore_minutes is not None
-                and sofascore_minutes > 0
-                and sofascore_row.get("played")
+                advanced_minutes is not None
+                and advanced_minutes > 0
+                and advanced_row.get("played")
             )
             else (
                 max(positive_minutes)
@@ -615,6 +616,7 @@ class TeamMatchService:
         ))
 
     @staticmethod
+    @lru_cache(maxsize=16384)
     def _person_tokens(value):
         value = (value or "").translate(str.maketrans({
             "ł": "l", "Ł": "l", "ø": "o", "Ø": "o",
@@ -629,7 +631,7 @@ class TeamMatchService:
             for character in normalized
             if not unicodedata.combining(character)
         )
-        return set(plain.split())
+        return frozenset(plain.split())
 
     @classmethod
     def _find_lineup_player(cls, name, lineup_players):
@@ -735,7 +737,10 @@ class TeamMatchService:
             for lineup, match in (
                 db.query(MatchTeamLineup, Match)
                 .join(Match, Match.id == MatchTeamLineup.match_id)
-                .filter(MatchTeamLineup.formation.is_not(None))
+                .filter(
+                    MatchTeamLineup.formation.is_not(None),
+                    MatchTeamLineup.source != "sofascore",
+                )
                 .all()
             )
             if (

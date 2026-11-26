@@ -1,0 +1,892 @@
+{
+  "files": 3,
+  "played_players": 96,
+  "fields": {
+    "totalPass": {
+      "present": 96,
+      "non_null": 96,
+      "positive": 96,
+      "examples": [
+        43,
+        75,
+        134,
+        90
+      ]
+    },
+    "accuratePass": {
+      "present": 96,
+      "non_null": 96,
+      "positive": 94,
+      "examples": [
+        40,
+        68,
+        131,
+        86
+      ]
+    },
+    "totalLongBalls": {
+      "present": 96,
+      "non_null": 96,
+      "positive": 64,
+      "examples": [
+        7,
+        2,
+        3,
+        1
+      ]
+    },
+    "accurateLongBalls": {
+      "present": 96,
+      "non_null": 96,
+      "positive": 49,
+      "examples": [
+        4,
+        2,
+        0,
+        1
+      ]
+    },
+    "goalAssist": {
+      "present": 96,
+      "non_null": 96,
+      "positive": 8,
+      "examples": [
+        0,
+        2,
+        1
+      ]
+    },
+    "accurateOwnHalfPasses": {
+      "present": 96,
+      "non_null": 96,
+      "positive": 89,
+      "examples": [
+        40,
+        35,
+        91,
+        65
+      ]
+    },
+    "totalOwnHalfPasses": {
+      "present": 96,
+      "non_null": 96,
+      "positive": 91,
+      "examples": [
+        40,
+        37,
+        92,
+        67
+      ]
+    },
+    "accurateOppositionHalfPasses": {
+      "present": 96,
+      "non_null": 96,
+      "positive": 90,
+      "examples": [
+        0,
+        33,
+        40,
+        21
+      ]
+    },
+    "totalOppositionHalfPasses": {
+      "present": 96,
+      "non_null": 96,
+      "positive": 95,
+      "examples": [
+        3,
+        38,
+        42,
+        23
+      ]
+    },
+    "totalCross": {
+      "present": 96,
+      "non_null": 96,
+      "positive": 37,
+      "examples": [
+        0,
+        4,
+        2,
+        1
+      ]
+    },
+    "accurateCross": {
+      "present": 96,
+      "non_null": 96,
+      "positive": 16,
+      "examples": [
+        0,
+        2,
+        1,
+        5
+      ]
+    },
+    "aerialLost": {
+      "present": 96,
+      "non_null": 96,
+      "positive": 42,
+      "examples": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    "aerialWon": {
+      "present": 96,
+      "non_null": 96,
+      "positive": 36,
+      "examples": [
+        0,
+        2,
+        1,
+        3
+      ]
+    },
+    "duelLost": {
+      "present": 96,
+      "non_null": 96,
+      "positive": 81,
+      "examples": [
+        0,
+        3,
+        1,
+        8
+      ]
+    },
+    "duelWon": {
+      "present": 96,
+      "non_null": 96,
+      "positive": 79,
+      "examples": [
+        1,
+        4,
+        2,
+        5
+      ]
+    },
+    "challengeLost": {
+      "present": 96,
+      "non_null": 96,
+      "positive": 38,
+      "examples": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    "dispossessed": {
+      "present": 96,
+      "non_null": 96,
+      "positive": 27,
+      "examples": [
+        0,
+        2,
+        3,
+        4
+      ]
+    },
+    "totalContest": {
+      "present": 96,
+      "non_null": 96,
+      "positive": 47,
+      "examples": [
+        0,
+        2,
+        3,
+        7
+      ]
+    },
+    "wonContest": {
+      "present": 96,
+      "non_null": 96,
+      "positive": 35,
+      "examples": [
+        0,
+        2,
+        1,
+        3
+      ]
+    },
+    "bigChanceCreated": {
+      "present": 96,
+      "non_null": 96,
+      "positive": 12,
+      "examples": [
+        0,
+        2,
+        1
+      ]
+    },
+    "bigChanceMissed": {
+      "present": 96,
+      "non_null": 96,
+      "positive": 7,
+      "examples": [
+        0,
+        1,
+        2
+      ]
+    },
+    "shotOffTarget": {
+      "present": 96,
+      "non_null": 96,
+      "positive": 18,
+      "examples": [
+        0,
+        1,
+        2
+      ]
+    },
+    "onTargetScoringAttempt": {
+      "present": 96,
+      "non_null": 96,
+      "positive": 27,
+      "examples": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    "blockedScoringAttempt": {
+      "present": 96,
+      "non_null": 96,
+      "positive": 20,
+      "examples": [
+        0,
+        1,
+        2
+      ]
+    },
+    "hitWoodwork": {
+      "present": 96,
+      "non_null": 96,
+      "positive": 1,
+      "examples": [
+        0,
+        1
+      ]
+    },
+    "goals": {
+      "present": 96,
+      "non_null": 96,
+      "positive": 10,
+      "examples": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    "totalClearance": {
+      "present": 96,
+      "non_null": 96,
+      "positive": 52,
+      "examples": [
+        0,
+        2,
+        6,
+        3
+      ]
+    },
+    "clearanceOffLine": {
+      "present": 96,
+      "non_null": 96,
+      "positive": 0,
+      "examples": [
+        0
+      ]
+    },
+    "outfielderBlock": {
+      "present": 96,
+      "non_null": 96,
+      "positive": 17,
+      "examples": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    "interceptionWon": {
+      "present": 96,
+      "non_null": 96,
+      "positive": 39,
+      "examples": [
+        0,
+        1,
+        3,
+        2
+      ]
+    },
+    "ballRecovery": {
+      "present": 96,
+      "non_null": 96,
+      "positive": 81,
+      "examples": [
+        6,
+        5,
+        1,
+        2
+      ]
+    },
+    "lastManTackle": {
+      "present": 96,
+      "non_null": 96,
+      "positive": 1,
+      "examples": [
+        0,
+        1
+      ]
+    },
+    "totalTackle": {
+      "present": 96,
+      "non_null": 96,
+      "positive": 44,
+      "examples": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    "wonTackle": {
+      "present": 96,
+      "non_null": 96,
+      "positive": 30,
+      "examples": [
+        0,
+        2,
+        1,
+        3
+      ]
+    },
+    "errorLeadToAGoal": {
+      "present": 96,
+      "non_null": 96,
+      "positive": 1,
+      "examples": [
+        0,
+        1
+      ]
+    },
+    "errorLeadToAShot": {
+      "present": 96,
+      "non_null": 96,
+      "positive": 4,
+      "examples": [
+        0,
+        1
+      ]
+    },
+    "ownGoals": {
+      "present": 96,
+      "non_null": 96,
+      "positive": 0,
+      "examples": [
+        0
+      ]
+    },
+    "unsuccessfulTouch": {
+      "present": 96,
+      "non_null": 96,
+      "positive": 54,
+      "examples": [
+        0,
+        4,
+        3,
+        2
+      ]
+    },
+    "penaltyConceded": {
+      "present": 96,
+      "non_null": 96,
+      "positive": 2,
+      "examples": [
+        0,
+        1
+      ]
+    },
+    "wasFouled": {
+      "present": 96,
+      "non_null": 96,
+      "positive": 37,
+      "examples": [
+        1,
+        0,
+        2,
+        3
+      ]
+    },
+    "fouls": {
+      "present": 96,
+      "non_null": 96,
+      "positive": 37,
+      "examples": [
+        0,
+        2,
+        1,
+        3
+      ]
+    },
+    "penaltyWon": {
+      "present": 96,
+      "non_null": 96,
+      "positive": 0,
+      "examples": [
+        0
+      ]
+    },
+    "totalOffside": {
+      "present": 96,
+      "non_null": 96,
+      "positive": 12,
+      "examples": [
+        0,
+        1,
+        3,
+        2
+      ]
+    },
+    "crossNotClaimed": {
+      "present": 96,
+      "non_null": 96,
+      "positive": 0,
+      "examples": [
+        0
+      ]
+    },
+    "goalsConceded": {
+      "present": 96,
+      "non_null": 96,
+      "positive": 69,
+      "examples": [
+        0,
+        2,
+        1,
+        4
+      ]
+    },
+    "goodHighClaim": {
+      "present": 96,
+      "non_null": 96,
+      "positive": 0,
+      "examples": [
+        0
+      ]
+    },
+    "savedShotsFromInsideTheBox": {
+      "present": 96,
+      "non_null": 96,
+      "positive": 5,
+      "examples": [
+        0,
+        3,
+        2,
+        1
+      ]
+    },
+    "penaltySave": {
+      "present": 96,
+      "non_null": 96,
+      "positive": 0,
+      "examples": [
+        0
+      ]
+    },
+    "penaltyFaced": {
+      "present": 96,
+      "non_null": 96,
+      "positive": 2,
+      "examples": [
+        0,
+        1
+      ]
+    },
+    "saves": {
+      "present": 96,
+      "non_null": 96,
+      "positive": 6,
+      "examples": [
+        1,
+        0,
+        4,
+        2
+      ]
+    },
+    "punches": {
+      "present": 96,
+      "non_null": 96,
+      "positive": 2,
+      "examples": [
+        0,
+        1
+      ]
+    },
+    "totalKeeperSweeper": {
+      "present": 96,
+      "non_null": 96,
+      "positive": 3,
+      "examples": [
+        0,
+        1,
+        2
+      ]
+    },
+    "accurateKeeperSweeper": {
+      "present": 96,
+      "non_null": 96,
+      "positive": 3,
+      "examples": [
+        0,
+        1,
+        2
+      ]
+    },
+    "minutesPlayed": {
+      "present": 96,
+      "non_null": 96,
+      "positive": 96,
+      "examples": [
+        90,
+        73,
+        57,
+        88
+      ]
+    },
+    "touches": {
+      "present": 96,
+      "non_null": 96,
+      "positive": 96,
+      "examples": [
+        48,
+        94,
+        149,
+        95
+      ]
+    },
+    "rating": {
+      "present": 94,
+      "non_null": 94,
+      "positive": 94,
+      "examples": [
+        7.1,
+        8.4,
+        8.9,
+        7.2
+      ]
+    },
+    "possessionLostCtrl": {
+      "present": 96,
+      "non_null": 96,
+      "positive": 94,
+      "examples": [
+        3,
+        11,
+        4,
+        10
+      ]
+    },
+    "expectedAssists": {
+      "present": 95,
+      "non_null": 95,
+      "positive": 95,
+      "examples": [
+        0.00015805,
+        0.374608,
+        0.0152318,
+        0.0158757
+      ]
+    },
+    "totalBallCarriesDistance": {
+      "present": 93,
+      "non_null": 93,
+      "positive": 93,
+      "examples": [
+        142.83033248259,
+        303.60920790801,
+        356.96823407091,
+        215.31098965116
+      ]
+    },
+    "ballCarriesCount": {
+      "present": 93,
+      "non_null": 93,
+      "positive": 93,
+      "examples": [
+        21,
+        29,
+        43,
+        31
+      ]
+    },
+    "totalProgression": {
+      "present": 93,
+      "non_null": 93,
+      "positive": 87,
+      "examples": [
+        96.512765281487,
+        242.37949616283,
+        287.59760530617,
+        115.13556860476
+      ]
+    },
+    "progressiveBallCarriesCount": {
+      "present": 93,
+      "non_null": 93,
+      "positive": 51,
+      "examples": [
+        0,
+        3,
+        1,
+        2
+      ]
+    },
+    "keeperSaveValue": {
+      "present": 6,
+      "non_null": 6,
+      "positive": 6,
+      "examples": [
+        0.0269,
+        1.2737,
+        0.4192,
+        0.7672
+      ]
+    },
+    "ratingVersions": {
+      "present": 94,
+      "non_null": 94,
+      "positive": 0,
+      "examples": [
+        {
+          "original": 7.1,
+          "alternative": 7
+        },
+        {
+          "original": 8.4,
+          "alternative": 8.3
+        },
+        {
+          "original": 8.9,
+          "alternative": 8.4
+        },
+        {
+          "original": 7.2,
+          "alternative": 6.9
+        }
+      ]
+    },
+    "totalShots": {
+      "present": 96,
+      "non_null": 96,
+      "positive": 46,
+      "examples": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    "goalsPrevented": {
+      "present": 6,
+      "non_null": 6,
+      "positive": 3,
+      "examples": [
+        0.042,
+        0.5772,
+        -0.2795,
+        -0.2613
+      ]
+    },
+    "passValueNormalized": {
+      "present": 94,
+      "non_null": 94,
+      "positive": 64,
+      "examples": [
+        0.05,
+        0.82,
+        0.43,
+        0.11
+      ]
+    },
+    "dribbleValueNormalized": {
+      "present": 92,
+      "non_null": 92,
+      "positive": 79,
+      "examples": [
+        0.06,
+        0.25,
+        0.31,
+        0.18
+      ]
+    },
+    "defensiveValueNormalized": {
+      "present": 94,
+      "non_null": 94,
+      "positive": 31,
+      "examples": [
+        0.23,
+        0.14,
+        0.37,
+        0.39
+      ]
+    },
+    "goalkeeperValueNormalized": {
+      "present": 6,
+      "non_null": 6,
+      "positive": 5,
+      "examples": [
+        0.03,
+        0.65,
+        0.24,
+        0.35
+      ]
+    },
+    "statisticsType": {
+      "present": 96,
+      "non_null": 96,
+      "positive": 0,
+      "examples": [
+        {
+          "sportSlug": "football",
+          "statisticsType": "player"
+        }
+      ]
+    },
+    "topSpeed": {
+      "present": 87,
+      "non_null": 87,
+      "positive": 87,
+      "examples": [
+        34.86,
+        33.21,
+        29.65,
+        34.34
+      ]
+    },
+    "kilometersCovered": {
+      "present": 87,
+      "non_null": 87,
+      "positive": 87,
+      "examples": [
+        9.58,
+        8.99,
+        8.96,
+        9.02
+      ]
+    },
+    "numberOfSprints": {
+      "present": 87,
+      "non_null": 87,
+      "positive": 85,
+      "examples": [
+        14,
+        8,
+        3,
+        9
+      ]
+    },
+    "bestBallCarryProgression": {
+      "present": 51,
+      "non_null": 51,
+      "positive": 51,
+      "examples": [
+        27.353716581367,
+        31.226905970521,
+        16.535665816067,
+        37.781128062655
+      ]
+    },
+    "totalProgressiveBallCarriesDistance": {
+      "present": 51,
+      "non_null": 51,
+      "positive": 51,
+      "examples": [
+        75.84965177411,
+        32.428546452162,
+        37.423517291764,
+        75.634564853757
+      ]
+    },
+    "keyPass": {
+      "present": 40,
+      "non_null": 40,
+      "positive": 40,
+      "examples": [
+        2,
+        1,
+        4,
+        3
+      ]
+    },
+    "metersCoveredRunningKm": {
+      "present": 87,
+      "non_null": 87,
+      "positive": 87,
+      "examples": [
+        1.39,
+        1.01,
+        0.95,
+        1.35
+      ]
+    },
+    "metersCoveredHighSpeedRunningKm": {
+      "present": 87,
+      "non_null": 87,
+      "positive": 87,
+      "examples": [
+        0.37,
+        0.35,
+        0.25,
+        0.27
+      ]
+    },
+    "metersCoveredSprintingKm": {
+      "present": 87,
+      "non_null": 87,
+      "positive": 84,
+      "examples": [
+        0.21,
+        0.13,
+        0.05,
+        0.16
+      ]
+    },
+    "expectedGoals": {
+      "present": 46,
+      "non_null": 46,
+      "positive": 46,
+      "examples": [
+        0.2326,
+        0.1319,
+        0.0559,
+        0.0335
+      ]
+    },
+    "expectedGoalsOnTarget": {
+      "present": 27,
+      "non_null": 27,
+      "positive": 27,
+      "examples": [
+        0.8981,
+        0.1277,
+        0.8767,
+        0.6748
+      ]
+    },
+    "shotValueNormalized": {
+      "present": 46,
+      "non_null": 46,
+      "positive": 20,
+      "examples": [
+        0.46,
+        -0.51,
+        0.51,
+        -0.07
+      ]
+    }
+  }
+}

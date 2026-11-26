@@ -1,0 +1,25 @@
+{
+  "repeat": {
+    "id": "1fb752f4-a5bd-45b7-92b5-c5f59a9a217d",
+    "season": "2026-2027",
+    "round": 12,
+    "new": 0,
+    "signals": 51,
+    "matches": 10,
+    "cached": 0,
+    "errors": [],
+    "status": "completed"
+  },
+  "approval_atomic": true,
+  "duplicate_approval_rejected": true,
+  "closed_status_preserved": true,
+  "source_change_does_not_remove_manual": true,
+  "reopen": true,
+  "votes": {
+    "vt90": 5.7,
+    "vt90_calibrated": 5.8,
+    "fvt90": 6.7,
+    "fvt90_calibrated": 6.8
+  },
+  "success": true
+}

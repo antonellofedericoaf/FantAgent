@@ -39,6 +39,7 @@ class PlayerSummaryService:
         "goals": "goals",
         'penalty_goals': 'penalty_goals',
         "rating": "average_rating",
+        "vt90": "vt90", "vt90_calibrated": "vt90_calibrated",
         "saves": "saves",
         "appearances": "appearances",
         "minutes_coverage": "minutes_coverage",
@@ -82,13 +83,6 @@ class PlayerSummaryService:
                 or same_team(row.get("away_team"), team_name)
             )
         ]
-        if season:
-            roster_names = self._season_roster_names(team_name, season)
-            if roster_names:
-                rows = [
-                    row for row in rows
-                    if any(self._same_person(row.get("player"), name) for name in roster_names)
-                ]
         rows = self._include_lineup_only_starters(
             rows,
             team_name=team_name,
@@ -101,6 +95,9 @@ class PlayerSummaryService:
             from_date=from_date,
             to_date=to_date,
         )
+        from app.services.roster_identity_service import RosterIdentityService
+        roster = RosterIdentityService.team(RosterIdentityService().load(season), team_name) if season else None
+        rows = RosterIdentityService.normalize(rows, roster)
         team_match_count = self._team_match_count(
             team_name=team_name,
             season=season,
@@ -250,7 +247,7 @@ class PlayerSummaryService:
                 row.get("minutes") is not None,
                 row.get("player_id") is not None,
                 row.get("rating") is not None,
-                row.get("source") != "sofascore_lineup",
+                not str(row.get("source") or "").endswith("_lineup"),
             )
             equivalent_index = next((
                 index
@@ -277,7 +274,7 @@ class PlayerSummaryService:
                     merged.get("minutes") is not None,
                     merged.get("player_id") is not None,
                     merged.get("rating") is not None,
-                    merged.get("source") != "sofascore_lineup",
+                    not str(merged.get("source") or "").endswith("_lineup"),
                 )
                 selected[equivalent_index] = (
                     max(current_quality, quality, merged_quality),
@@ -340,6 +337,7 @@ class PlayerSummaryService:
                     MatchTeamLineup,
                     MatchTeamLineup.match_id == Match.id,
                 )
+                .filter(MatchTeamLineup.source != "sofascore")
             )
             if season:
                 query = query.filter(Match.football_season == season)
@@ -434,7 +432,7 @@ class PlayerSummaryService:
                         "yellow_cards": None,
                         "red_cards": None,
                         "saves": None,
-                        "source": "sofascore_lineup",
+                        "source": f"{lineup.source}_lineup",
                         "match_id": match.id,
                     })
             return rows
@@ -768,7 +766,9 @@ class PlayerSummaryService:
             + missed_unused_bench
         )
 
+        from app.services.vt90_service import Vt90Service
         return {
+            **Vt90Service.averages(played),
             "player_id": next((
                 row.get("player_id") for row in rows
                 if row.get("player_id") is not None

@@ -2,358 +2,266 @@ import unicodedata
 from collections import defaultdict
 from datetime import date
 
-from app.analysis.starter_probability import (
-    StarterProbabilityEngine,
-)
+from app.analysis.starter_probability import StarterProbabilityEngine
 from app.database.connection import SessionLocal
 from app.database.models import (
-    Player, PlayerTeamMembership, Team,
+    Appearance, Match, MatchTeamLineup, Player, PlayerTeamMembership, Team,
 )
-from app.database.models import Match
-from app.database.repositories import (
-    PlayerInjuryRepository,
-    StarterPredictionRepository,
-)
-from app.services.season_roster_service import SeasonRosterService
-from app.services.match_query_service import MatchQueryService
-from app.services.player_availability_service import (
-    PlayerAvailabilityService,
-)
-from app.normalization.team_names import same_team
+from app.database.repositories import PlayerInjuryRepository, StarterPredictionRepository
+from app.services.formation_history_service import FormationHistoryService, same_squad as same_team
+from app.services.player_availability_service import PlayerAvailabilityService
+from app.normalization.team_names import canonical_team_name
 from app.normalization.season import parse_diretta_date
 
 
 class StarterPredictionService:
-
     MIN_PREVIOUS_TEAM_SAMPLE = 3
+
     def predict(
-        self,
-        team_name,
-        season=None,
-        official_only=False,
-        friendlies_only=False,
-        competition_scope="club",
-        competition=None,
-        position=None,
-        include_no_data=False,
-        save_snapshot=False,
-        target_external_match_id=None,
-        limit=None,
-        engine=None,
+        self, team_name, season=None, official_only=False, friendlies_only=False,
+        competition_scope="club", competition=None, position=None,
+        include_no_data=False, save_snapshot=False, target_external_match_id=None,
+        limit=None, engine=None,
     ):
-        historical_season = self._is_historical_season(season)
-        if historical_season:
-            SeasonRosterService().sync(team_name, season)
-        match_rows = MatchQueryService().find(
-            team_name=team_name,
-            season=season,
-            official_only=official_only,
-            friendlies_only=friendlies_only,
-            competition_scope=competition_scope,
-            competition=competition,
-            active_only=True,
-            historical_roster=historical_season,
-        )
-        grouped = defaultdict(list)
-        for row in match_rows:
-            grouped[row["player"]].append(row)
-
-        historical_grouped = grouped
-        if season:
-            historical_rows = MatchQueryService().find(
-                team_name=team_name,
-                season=None,
-                official_only=official_only,
-                friendlies_only=friendlies_only,
-                competition_scope=competition_scope,
-                competition=competition,
-                active_only=True,
-            )
-            historical_grouped = defaultdict(list)
-            for row in historical_rows:
-                historical_grouped[row["player"]].append(
-                    row
-                )
-
         db = SessionLocal()
         try:
-            historical_season = False
-            eligible_player_ids = set()
-            if season:
-                try:
-                    start_year, end_year = map(int, season.split("-"))
-                    season_start = date(start_year, 7, 1)
-                    season_end = date(end_year, 6, 30)
-                    historical_season = season_end < date.today()
-                except (TypeError, ValueError):
-                    season_start = season_end = None
-                if historical_season:
-                    eligible_player_ids = {
-                        player_id
-                        for (player_id,) in (
-                            db.query(PlayerTeamMembership.player_id)
-                            .join(Team, Team.id == PlayerTeamMembership.team_id)
-                            .filter(
-                                Team.name.ilike(team_name),
-                                PlayerTeamMembership.first_seen_on <= season_end,
-                                (PlayerTeamMembership.last_seen_on.is_(None))
-                                | (PlayerTeamMembership.last_seen_on >= season_start),
-                            )
-                            .all()
-                        )
-                    }
-            target_match = None
-            if target_external_match_id:
-                target_match = (
-                    db.query(Match)
-                    .filter(
-                        Match.external_id
-                        == target_external_match_id
-                    )
-                    .first()
-                )
-                if target_match is None:
-                    raise ValueError(
-                        "Partita bersaglio non trovata: "
-                        f"{target_external_match_id}"
-                    )
-
-            if historical_season:
-                player_ids = {
-                    row["player_id"]
-                    for row in match_rows
-                }
-                players = (
-                    db.query(Player)
-                    .filter(Player.id.in_(player_ids))
-                    .all()
-                )
-            else:
-                players = (
-                    db.query(Player)
-                    .join(Team, Player.team_id == Team.id)
-                    .filter(
-                        Team.name.ilike(team_name),
-                        Player.status == "ACTIVE",
-                        Player.external_source == "diretta",
-                    )
-                    .all()
-                )
-            target_team_id = (
-                db.query(Team.id)
-                .filter(Team.name.ilike(team_name))
-                .scalar()
+            target, season, cutoff = FormationHistoryService.context(
+                db, team_name, season, target_external_match_id,
             )
-            all_players = db.query(Player).all()
-            deduplicated_players = []
-            for candidate in players:
-                duplicate_index = next((
-                    index
-                    for index, current in enumerate(deduplicated_players)
-                    if self._same_person(candidate.name, current.name)
-                ), None)
-                if duplicate_index is None:
-                    deduplicated_players.append(candidate)
+            rows, memberships, all_players, teams, eligible_matches = self._load_evidence(
+                db, team_name, season, cutoff, competition_scope, competition,
+                official_only, friendlies_only,
+            )
+            grouped = defaultdict(list)
+            for row in rows:
+                grouped[row["player"]].append(row)
+            historical = self._is_historical_season(season) or (
+                target is not None and cutoff <= date.today()
+            )
+            observed_ids = {row["player_id"] for row in rows}
+            membership_by_player = defaultdict(list)
+            for member in memberships:
+                membership_by_player[member.player_id].append(member)
+            players = []
+            for player in all_players:
+                if player.external_source not in FormationHistoryService.EVIDENCE_SOURCES:
                     continue
-                current = deduplicated_players[duplicate_index]
-                candidate_priority = (
-                    candidate.external_source == "diretta",
-                    candidate.team_id == target_team_id,
-                    len(candidate.name or ""),
-                )
-                current_priority = (
-                    current.external_source == "diretta",
-                    current.team_id == target_team_id,
-                    len(current.name or ""),
-                )
-                if candidate_priority > current_priority:
-                    deduplicated_players[duplicate_index] = candidate
-            players = deduplicated_players
-            display_names = {}
-            for selected_player in players:
-                aliases = [
-                    candidate
-                    for candidate in all_players
-                    if self._same_person(
-                        selected_player.name, candidate.name
+                member_in_period = any(
+                    member.player_id == player.id
+                    and same_team(teams.get(member.team_id), team_name)
+                    and member.first_seen_on <= cutoff
+                    and (not season or (
+                        member.first_seen_on <= date(int(season.split("-")[1]), 6, 30)
+                        and (member.last_seen_on is None
+                             or member.last_seen_on >= date(int(season.split("-")[0]), 7, 1))
+                    ))
+                    for member in membership_by_player[player.id]
+                ) if historical else False
+                if historical:
+                    eligible = member_in_period or player.id in observed_ids
+                else:
+                    eligible = (
+                        player.status == "ACTIVE"
+                        and same_team(teams.get(player.team_id), team_name)
                     )
+                if eligible and (not position or player.position == position):
+                    players.append(player)
+
+            # Prefer the roster identity, then API-Football; never choose a retired
+            # SofaScore identity or merge observations before team/date validation.
+            players.sort(key=lambda player: (
+                player.external_source == "diretta",
+                player.external_source == "api_football", len(player.name or ""),
+            ), reverse=True)
+            selected_players = []
+            for player in players:
+                if not any(self._same_person(player.name, other.name)
+                           for other in selected_players):
+                    selected_players.append(player)
+            display_names = {}
+            for player in selected_players:
+                aliases = [
+                    alias for alias in all_players
+                    if alias.external_source in FormationHistoryService.EVIDENCE_SOURCES
+                    and self._same_person(alias.name, player.name)
+                    and same_team(teams.get(alias.team_id), team_name)
                 ]
-                if not aliases:
-                    aliases = [selected_player]
-                sofa_aliases = [
-                    candidate for candidate in aliases
-                    if candidate.external_source == "sofascore"
-                ]
-                display_player = max(
-                    sofa_aliases or aliases,
-                    key=lambda candidate: len(candidate.name or ""),
-                )
-                display_parts = (display_player.name or "").split()
-                display_names[selected_player.id] = (
-                    " ".join(display_parts[-1:] + display_parts[:-1])
-                    if sofa_aliases and len(display_parts) > 1
-                    else display_player.name
-                )
+                display_names[player.id] = max(
+                    aliases or [player], key=lambda alias: len(alias.name or ""),
+                ).name
         finally:
             db.close()
 
-        statuses = PlayerAvailabilityService(
-        ).current_statuses(
-            team_name,
-            on_date=(
-                target_match.kickoff_at[:10]
-                if (
-                    target_match
-                    and target_match.kickoff_at
-                )
-                else None
-            ),
+        reference = (
+            FormationHistoryService._date(target).isoformat()
+            if target else date.today().isoformat()
         )
-        injury_reference_date = (
-            target_match.kickoff_at[:10]
-            if target_match and target_match.kickoff_at
-            else date.today().isoformat()
+        statuses = PlayerAvailabilityService().current_statuses(
+            team_name, on_date=reference,
         )
-        injury_starts = {}
         db = SessionLocal()
         try:
-            for _, injured_player, injury in PlayerInjuryRepository(db).find(
-                team_name,
-            ):
-                if (
-                    injury.start_date <= injury_reference_date
-                    and (
-                        injury.end_date is None
-                        or injury.end_date >= injury_reference_date
-                    )
-                    and injured_player.name not in injury_starts
-                ):
-                    injury_starts[injured_player.name] = injury.start_date
+            injury_starts = {
+                player.name: injury.start_date
+                for _, player, injury in PlayerInjuryRepository(db).find(team_name)
+                if injury.start_date <= reference
+                and (injury.end_date is None or injury.end_date >= reference)
+            }
         finally:
             db.close()
         engine = engine or StarterProbabilityEngine()
         predictions = []
-
-        for player in players:
-            if position and player.position != position:
-                continue
-
+        for player in selected_players:
+            player_rows = sorted(
+                self._rows_for_player(grouped, player.name),
+                key=lambda row: parse_diretta_date(row["date"]) or date.min,
+                reverse=True,
+            )[:10]
             verified = statuses.get(player.name)
-            current_status = (
-                verified["status"]
-                if verified
-                else "active"
-            )
-            season_rows = self._rows_for_player(grouped, player.name)
-            if (
-                current_status == "injured"
-                and verified
-                and self._played_after_injury(
-                    season_rows,
-                    injury_starts.get(player.name),
-                )
+            status = verified["status"] if verified else "active"
+            if status == "injured" and self._played_after_injury(
+                player_rows, injury_starts.get(player.name),
             ):
-                current_status = "active"
-                verified = {
-                    **verified,
-                    "source": "played_after_injury",
-                }
-            if historical_season and len(season_rows) < 2:
+                status = "active"
+                verified = {**verified, "source": "played_after_injury"}
+            if not player_rows and status == "active" and not include_no_data:
                 continue
-            if historical_season:
-                recent_team = self._recent_team(season_rows)
-                if not recent_team or recent_team.casefold() != team_name.casefold():
-                    continue
-            player_rows = self._blended_sample(
-                season_rows,
-                self._rows_for_player(historical_grouped, player.name),
-            )
-
-            if (
-                not player_rows
-                and current_status == "active"
-                and not include_no_data
-            ):
-                continue
-
-            transfer_context = self._transfer_context(
-                player_rows,
-                team_name,
-            )
-            insufficient_previous_data = (
-                transfer_context["transfer_context"]
-                == "previous_team_only"
-                and transfer_context["previous_team_sample_size"]
-                < self.MIN_PREVIOUS_TEAM_SAMPLE
-            )
-            if insufficient_previous_data:
-                transfer_context["transfer_context"] = (
-                    "insufficient_previous_team_data"
-                )
-            result = engine.calculate(
-                [] if insufficient_previous_data else player_rows,
-                current_status=current_status,
-            )
-            result = self._adjust_for_transfer_sample(
-                result,
-                transfer_context,
-            )
+            for row in player_rows:
+                row["_sample_origin"] = "current_season"
+                row["_current_team_observation"] = True
+            result = engine.calculate(player_rows, current_status=status)
+            latest = parse_diretta_date(player_rows[0]["date"]) if player_rows else None
+            recent = player_rows[:5]
             predictions.append({
-                "player_id": player.id,
-                "player": player.name,
-                "display_name": display_names.get(player.id, player.name),
-                "position": player.position,
-                "current_status": current_status,
-                "status_source": (
-                    verified.get(
-                        "source",
-                        "injury_history",
-                    )
-                    if verified
-                    else "unverified"
-                ),
-                "availability_date": (
-                    verified["reference_date"]
-                    if verified
-                    else None
-                ),
-                **transfer_context,
+                "player_id": player.id, "player": player.name,
+                "display_name": display_names[player.id], "position": player.position,
+                "current_status": status,
+                "status_source": verified.get("source", "injury_history") if verified else "unverified",
+                "availability_date": verified.get("reference_date") if verified else None,
+                "transfer_context": "current_team" if player_rows else "no_data",
+                "current_team_sample_size": len(player_rows),
+                "previous_team_sample_size": 0,
                 **result,
+                "current_team_appearances_5": sum(bool(row["played"]) for row in recent),
+                "current_team_starts_5": sum(row["starter"] is True for row in recent),
+                "current_team_minutes_5": sum(row["minutes"] or 0 for row in recent),
+                "evidence": {
+                    "scope": "fixture_and_team_membership",
+                    "season": season, "competition_scope": competition_scope,
+                    "competition": competition,
+                    "cutoff_date_exclusive": cutoff.isoformat(),
+                    "latest_observation_date": latest.isoformat() if latest else None,
+                    "age_days": (min(date.today(), cutoff) - latest).days if latest else None,
+                    "observed_matches": len(player_rows),
+                    "eligible_team_matches": len(eligible_matches),
+                    "explanation": (
+                        "Solo gare della squadra nei filtri richiesti; nessun riempimento da altre squadre o stagioni."
+                        if player_rows else
+                        "Nessuna osservazione attribuibile alla squadra nel periodo; probabilità senza evidenza."
+                    ),
+                },
             })
-
-        predictions.sort(
-            key=lambda row: (
-                row["starter_probability"],
-                row["confidence"],
-                row["player"],
-            ),
-            reverse=True,
-        )
-        selected = (
-            predictions[:limit]
-            if limit
-            else predictions
-        )
-
+        predictions.sort(key=lambda row: (
+            row["starter_probability"], row["confidence"], row["player"],
+        ), reverse=True)
         if save_snapshot:
             db = SessionLocal()
             try:
                 StarterPredictionRepository(db).save_all(
-                    predictions,
-                    team_name=team_name,
-                    season=season,
+                    predictions, team_name=team_name, season=season,
                     competition_scope=competition_scope,
-                    model_version=(
-                        StarterProbabilityEngine.MODEL_VERSION
-                    ),
-                    target_external_match_id=(
-                        target_external_match_id
-                    ),
+                    model_version=engine.MODEL_VERSION,
+                    target_external_match_id=target_external_match_id,
                 )
             finally:
                 db.close()
+        return predictions[:limit] if limit else predictions
 
-        return selected
+    @classmethod
+    def _load_evidence(
+        cls, db, team_name, season, cutoff, competition_scope,
+        competition, official_only, friendlies_only,
+    ):
+        teams = {team.id: team.name for team in db.query(Team).all()}
+        players = db.query(Player).filter(
+            Player.external_source.in_(FormationHistoryService.EVIDENCE_SOURCES),
+        ).all()
+        memberships = db.query(PlayerTeamMembership).filter(
+            PlayerTeamMembership.source.in_(FormationHistoryService.EVIDENCE_SOURCES),
+        ).all()
+        matches_query = db.query(Match).filter(
+            Match.status == "completed",
+            Match.external_source.in_(FormationHistoryService.EVIDENCE_SOURCES),
+        )
+        if season:
+            matches_query = matches_query.filter(Match.football_season == season)
+        matches = [
+            match for match in matches_query.all()
+            if FormationHistoryService.matches_scope(
+                match, team_name, season, cutoff, competition_scope,
+                competition, official_only, friendlies_only,
+            )
+        ]
+        match_ids = {match.id for match in matches}
+        records = db.query(Appearance, Match, Player).join(
+            Match, Match.id == Appearance.match_id,
+        ).join(Player, Player.id == Appearance.player_id).filter(
+            Appearance.match_id.in_(match_ids),
+            Appearance.source.in_(FormationHistoryService.EVIDENCE_SOURCES),
+            Player.external_source.in_(FormationHistoryService.EVIDENCE_SOURCES),
+        ).all() if match_ids else []
+        lineups = defaultdict(list)
+        if match_ids:
+            for lineup in db.query(MatchTeamLineup).filter(
+                MatchTeamLineup.match_id.in_(match_ids),
+                MatchTeamLineup.confirmed.is_(True),
+                MatchTeamLineup.source.in_(FormationHistoryService.EVIDENCE_SOURCES),
+            ).all():
+                lineups[lineup.match_id].append(lineup)
+        by_player = defaultdict(list)
+        for membership in memberships:
+            by_player[membership.player_id].append(membership)
+        rows = []
+        for appearance, match, player in records:
+            played_on = FormationHistoryService._date(match)
+            membership = any(
+                same_team(teams.get(item.team_id), team_name)
+                and item.first_seen_on <= played_on
+                and (item.last_seen_on is None or item.last_seen_on >= played_on)
+                for item in by_player[player.id]
+            )
+            listed_teams = [
+                lineup.team_name
+                for lineup in lineups[match.id]
+                if any(
+                    cls._same_person(
+                        player.name, (item.get("player") or {}).get("name"),
+                    )
+                    for item in (lineup.raw_data or {}).get("players", [])
+                )
+            ]
+            if listed_teams:
+                belongs = any(same_team(value, team_name) for value in listed_teams)
+                # Conflicting team attribution is not useful evidence.
+                belongs = belongs and all(same_team(value, team_name) for value in listed_teams)
+            else:
+                belongs = membership
+            if not belongs:
+                continue
+            rows.append({
+                "player_id": player.id, "player": player.name,
+                "date": played_on.strftime("%d.%m.%y"), "home_team": match.home_team,
+                "away_team": match.away_team, "starter": appearance.starter,
+                "played": appearance.played, "minutes": appearance.minutes,
+                "on_bench": appearance.on_bench,
+                "absence_status": appearance.absence_status,
+                "source": appearance.source,
+            })
+        # Coverage includes team fixtures even when no appearance was recorded.
+        eligible_matches = {
+            FormationHistoryService.fixture_key(match) for match in matches
+        }
+        return rows, memberships, players, teams, eligible_matches
 
     @staticmethod
     def _played_after_injury(rows, injury_start):
@@ -415,6 +323,8 @@ class StarterPredictionService:
     def _same_person(cls, left, right):
         left_tokens = cls._name_tokens(left)
         right_tokens = cls._name_tokens(right)
+        if left_tokens and left_tokens == right_tokens:
+            return True
         if len(left_tokens) < 2 or len(right_tokens) < 2:
             return False
         smaller, larger = sorted(
@@ -431,20 +341,24 @@ class StarterPredictionService:
             for row in rows:
                 key = (
                     row.get("date"),
-                    row.get("home_team"),
-                    row.get("away_team"),
+                    tuple(sorted((
+                        canonical_team_name(row.get("home_team")),
+                        canonical_team_name(row.get("away_team")),
+                    ))),
                 )
                 current = selected.get(key)
                 priority = (
+                    row.get("source") == "api_football",
                     bool(row.get("starter")),
                     bool(row.get("played")),
                     row.get("minutes") or 0,
                 )
                 current_priority = (
+                    current.get("source") == "api_football",
                     bool(current.get("starter")),
                     bool(current.get("played")),
                     current.get("minutes") or 0,
-                ) if current else (-1, -1, -1)
+                ) if current else (-1, -1, -1, -1)
                 if current is None or priority > current_priority:
                     selected[key] = row
         return list(selected.values())

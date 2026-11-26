@@ -1,0 +1,60 @@
+{
+  "merged": 2,
+  "clusters": 1,
+  "moved": {
+    "moved:player_suspensions": 0,
+    "moved:appearances": 32,
+    "moved:events": 0,
+    "moved:lineups": 4,
+    "moved:api_football_datasets": 27,
+    "moved:player_external_season_stats": 2,
+    "moved:player_availability_events": 0,
+    "moved:player_injuries": 0,
+    "moved:player_tactical_profiles": 0,
+    "moved:player_merges": 0,
+    "moved:starter_predictions": 0,
+    "deduplicated:player_serie_a_status": 2,
+    "moved:player_team_seasons": 1,
+    "moved:fantacalcio_quotation_snapshots": 0,
+    "moved:fantacalcio_stat_snapshots": 0,
+    "moved:player_scores": 0,
+    "moved:player_external_identities": 1,
+    "moved:player_team_memberships": 1
+  },
+  "backup": {
+    "backup": "/home/antonellofederico/projects/FantAgent/data/player_identity_backups/players-20261117T225029Z-d527689e.jsonl.gz",
+    "manifest": "/home/antonellofederico/projects/FantAgent/data/player_identity_backups/players-20261117T225029Z-d527689e.jsonl.gz.manifest.json",
+    "file": "players-20261117T225029Z-d527689e.jsonl.gz",
+    "sha256": "17ff0acbed63d8158d0063e5e05e0df865f27c835ca7e6a504a9f9c222b6966e",
+    "counts": {
+      "api_football_datasets": 27,
+      "api_football_roster_changes": 1,
+      "appearance_advanced_stats": 32,
+      "appearances": 110,
+      "fantacalcio_quotation_snapshots": 14,
+      "fantacalcio_stat_snapshots": 10,
+      "lineups": 8,
+      "player_external_identities": 4,
+      "player_external_season_stats": 2,
+      "player_injuries": 1,
+      "player_serie_a_status": 3,
+      "player_stats": 78,
+      "player_tactical_profiles": 1,
+      "player_team_memberships": 2,
+      "player_team_seasons": 1,
+      "players": 3
+    },
+    "created_at": "2026-11-17T22:50:29.650566+00:00"
+  },
+  "unresolved": [
+    {
+      "api_id": "441134",
+      "reason": "multiple_diretta_identities",
+      "candidate_ids": [
+        240,
+        241
+      ]
+    }
+  ],
+  "preserved_audit": "Gli audit di rosa conservano gli ID originari; gli alias rimandano al canonico."
+}

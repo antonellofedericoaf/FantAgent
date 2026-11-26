@@ -1,0 +1,355 @@
+[
+  {
+    "namespace": "player-form-v2-sources",
+    "parameters": {
+      "season": "2026-2027",
+      "role": null,
+      "window": 3,
+      "trend": null,
+      "competitions": "all"
+    },
+    "status": "ready",
+    "seconds": 3.988,
+    "result_type": "rows",
+    "rows": 609
+  },
+  {
+    "namespace": "serie-a-form",
+    "parameters": {
+      "season": "2026-2027",
+      "role": null,
+      "direction": null
+    },
+    "status": "ready",
+    "seconds": 0.034,
+    "result_type": "rows",
+    "rows": 602
+  },
+  {
+    "namespace": "deals-v2",
+    "parameters": {
+      "season": "2026-2027"
+    },
+    "status": "ready",
+    "seconds": 0.036,
+    "result_type": "dataset"
+  },
+  {
+    "namespace": "player-form-v2-sources",
+    "parameters": {
+      "season": "2026-2027",
+      "role": null,
+      "window": 5,
+      "trend": null,
+      "competitions": "all"
+    },
+    "status": "ready",
+    "seconds": 4.054,
+    "result_type": "rows",
+    "rows": 609
+  },
+  {
+    "namespace": "player-form-v2-sources",
+    "parameters": {
+      "season": "2026-2027",
+      "role": null,
+      "window": 8,
+      "trend": null,
+      "competitions": "all"
+    },
+    "status": "ready",
+    "seconds": 3.469,
+    "result_type": "rows",
+    "rows": 609
+  },
+  {
+    "namespace": "player-form-v2-sources",
+    "parameters": {
+      "season": "2026-2027",
+      "role": null,
+      "window": 10,
+      "trend": null,
+      "competitions": "all"
+    },
+    "status": "ready",
+    "seconds": 3.648,
+    "result_type": "rows",
+    "rows": 609
+  },
+  {
+    "namespace": "player-form-v2-sources",
+    "parameters": {
+      "season": "2026-2027",
+      "role": null,
+      "window": 15,
+      "trend": null,
+      "competitions": "all"
+    },
+    "status": "ready",
+    "seconds": 3.392,
+    "result_type": "rows",
+    "rows": 609
+  },
+  {
+    "namespace": "player-form-v2-sources",
+    "parameters": {
+      "season": "2026-2027",
+      "role": null,
+      "window": 30,
+      "trend": null,
+      "competitions": "all"
+    },
+    "status": "ready",
+    "seconds": 3.34,
+    "result_type": "rows",
+    "rows": 609
+  },
+  {
+    "namespace": "player-form-v2-sources",
+    "parameters": {
+      "season": "2026-2027",
+      "role": null,
+      "window": 3,
+      "trend": null,
+      "competitions": "official"
+    },
+    "status": "ready",
+    "seconds": 3.313,
+    "result_type": "rows",
+    "rows": 609
+  },
+  {
+    "namespace": "player-form-v2-sources",
+    "parameters": {
+      "season": "2026-2027",
+      "role": null,
+      "window": 3,
+      "trend": null,
+      "competitions": "serie-a"
+    },
+    "status": "ready",
+    "seconds": 3.346,
+    "result_type": "rows",
+    "rows": 602
+  },
+  {
+    "namespace": "analysis",
+    "parameters": {
+      "team": "Atalanta",
+      "season": "2026-2027",
+      "competition": null
+    },
+    "status": "ready",
+    "seconds": 0.006,
+    "result_type": "team_analysis"
+  },
+  {
+    "namespace": "analysis",
+    "parameters": {
+      "team": "Bologna",
+      "season": "2026-2027",
+      "competition": null
+    },
+    "status": "ready",
+    "seconds": 0.004,
+    "result_type": "team_analysis"
+  },
+  {
+    "namespace": "analysis",
+    "parameters": {
+      "team": "Cagliari",
+      "season": "2026-2027",
+      "competition": null
+    },
+    "status": "ready",
+    "seconds": 0.004,
+    "result_type": "team_analysis"
+  },
+  {
+    "namespace": "analysis",
+    "parameters": {
+      "team": "Como",
+      "season": "2026-2027",
+      "competition": null
+    },
+    "status": "ready",
+    "seconds": 0.003,
+    "result_type": "team_analysis"
+  },
+  {
+    "namespace": "analysis",
+    "parameters": {
+      "team": "Fiorentina",
+      "season": "2026-2027",
+      "competition": null
+    },
+    "status": "ready",
+    "seconds": 0.003,
+    "result_type": "team_analysis"
+  },
+  {
+    "namespace": "analysis",
+    "parameters": {
+      "team": "Frosinone",
+      "season": "2026-2027",
+      "competition": null
+    },
+    "status": "ready",
+    "seconds": 0.003,
+    "result_type": "team_analysis"
+  },
+  {
+    "namespace": "analysis",
+    "parameters": {
+      "team": "Genoa",
+      "season": "2026-2027",
+      "competition": null
+    },
+    "status": "ready",
+    "seconds": 0.004,
+    "result_type": "team_analysis"
+  },
+  {
+    "namespace": "analysis",
+    "parameters": {
+      "team": "Inter",
+      "season": "2026-2027",
+      "competition": null
+    },
+    "status": "ready",
+    "seconds": 0.003,
+    "result_type": "team_analysis"
+  },
+  {
+    "namespace": "analysis",
+    "parameters": {
+      "team": "Juventus",
+      "season": "2026-2027",
+      "competition": null
+    },
+    "status": "ready",
+    "seconds": 0.003,
+    "result_type": "team_analysis"
+  },
+  {
+    "namespace": "analysis",
+    "parameters": {
+      "team": "Lazio",
+      "season": "2026-2027",
+      "competition": null
+    },
+    "status": "ready",
+    "seconds": 0.003,
+    "result_type": "team_analysis"
+  },
+  {
+    "namespace": "analysis",
+    "parameters": {
+      "team": "Lecce",
+      "season": "2026-2027",
+      "competition": null
+    },
+    "status": "ready",
+    "seconds": 0.004,
+    "result_type": "team_analysis"
+  },
+  {
+    "namespace": "analysis",
+    "parameters": {
+      "team": "Milan",
+      "season": "2026-2027",
+      "competition": null
+    },
+    "status": "ready",
+    "seconds": 0.004,
+    "result_type": "team_analysis"
+  },
+  {
+    "namespace": "analysis",
+    "parameters": {
+      "team": "Monza",
+      "season": "2026-2027",
+      "competition": null
+    },
+    "status": "ready",
+    "seconds": 0.003,
+    "result_type": "team_analysis"
+  },
+  {
+    "namespace": "analysis",
+    "parameters": {
+      "team": "Napoli",
+      "season": "2026-2027",
+      "competition": null
+    },
+    "status": "ready",
+    "seconds": 0.003,
+    "result_type": "team_analysis"
+  },
+  {
+    "namespace": "analysis",
+    "parameters": {
+      "team": "Parma",
+      "season": "2026-2027",
+      "competition": null
+    },
+    "status": "ready",
+    "seconds": 0.004,
+    "result_type": "team_analysis"
+  },
+  {
+    "namespace": "analysis",
+    "parameters": {
+      "team": "Roma",
+      "season": "2026-2027",
+      "competition": null
+    },
+    "status": "ready",
+    "seconds": 0.004,
+    "result_type": "team_analysis"
+  },
+  {
+    "namespace": "analysis",
+    "parameters": {
+      "team": "Sassuolo",
+      "season": "2026-2027",
+      "competition": null
+    },
+    "status": "ready",
+    "seconds": 0.004,
+    "result_type": "team_analysis"
+  },
+  {
+    "namespace": "analysis",
+    "parameters": {
+      "team": "Torino",
+      "season": "2026-2027",
+      "competition": null
+    },
+    "status": "ready",
+    "seconds": 0.003,
+    "result_type": "team_analysis"
+  },
+  {
+    "namespace": "analysis",
+    "parameters": {
+      "team": "Udinese",
+      "season": "2026-2027",
+      "competition": null
+    },
+    "status": "ready",
+    "seconds": 0.003,
+    "result_type": "team_analysis"
+  },
+  {
+    "namespace": "analysis",
+    "parameters": {
+      "team": "Venezia",
+      "season": "2026-2027",
+      "competition": null
+    },
+    "status": "ready",
+    "seconds": 0.004,
+    "result_type": "team_analysis"
+  }
+]

@@ -10,7 +10,8 @@ from app.collectors.manager import CollectorManager
 from app.collectors.diretta.player_collector import PlayerCollector
 
 from app.database.connection import SessionLocal
-from app.database.models import Match
+from sqlalchemy import or_
+from app.database.models import Match, Appearance, Player, PlayerExternalIdentity
 
 from app.database.repositories import (
     TeamRepository,
@@ -20,7 +21,7 @@ from app.database.repositories import (
     FixtureRepository,
 )
 from app.normalization.season import (
-    football_season_date_range,
+    football_season_date_range, parse_diretta_date,
 )
 
 
@@ -104,6 +105,7 @@ class CollectService:
                 "lineups_unavailable": [],
             }
             new_completed_matches = 0
+            matches_missing_ratings = 0
             profiles_skipped_no_new_match = 0
             matched_player_names = []
 
@@ -127,29 +129,34 @@ class CollectService:
                     result.get("recent_result_ids") or []
                 )
                 collect_all_profiles = True
+                rating_repair_from = None
                 if (
                     incremental
                     and collect_player_matches
                     and recent_result_ids
                 ):
-                    known_completed = {
-                        external_id
-                        for (external_id,) in (
-                            db.query(Match.external_id)
-                            .filter(
-                                Match.external_source == "diretta",
-                                Match.external_id.in_(recent_result_ids),
-                                Match.status == "completed",
-                            )
-                            .all()
-                        )
-                    }
-                    unknown_results = self._new_result_ids(
-                        recent_result_ids,
-                        known_completed,
+                    completed_dates = dict(
+                        db.query(Match.external_id, Match.date).filter(
+                            Match.external_source == "diretta",
+                            Match.external_id.in_(recent_result_ids),
+                            Match.status == "completed",
+                        ).all()
                     )
+                    known_completed = set(completed_dates)
+                    unknown_results = self._new_result_ids(recent_result_ids, known_completed)
+                    rated_results = self._rated_result_ids(db, recent_result_ids, players or [])
+                    missing_ratings = known_completed - rated_results
+                    matches_missing_ratings += len(missing_ratings)
                     new_completed_matches += len(unknown_results)
-                    collect_all_profiles = bool(unknown_results)
+                    collect_all_profiles = bool(unknown_results or missing_ratings)
+                    # A calendar row proves a result, not that this team's votes
+                    # were collected. Reopen older gaps beyond the usual overlap.
+                    missing_dates = [parsed for fid in missing_ratings
+                                     if (parsed := parse_diretta_date(completed_dates[fid]))]
+                    if missing_dates:
+                        rating_repair_from = self._overlap_date(
+                            min(missing_dates), self.MATCH_OVERLAP_DAYS,
+                        ).isoformat()
 
                 if fixtures:
                     fixture_inserted, fixture_updated = (
@@ -211,6 +218,7 @@ class CollectService:
                                         match_repo.latest_date(
                                             existing_player.id,
                                             season=season,
+                                            source="diretta",
                                             competition_scope=(
                                                 competition_scope
                                             ),
@@ -223,6 +231,8 @@ class CollectService:
                                                 self.MATCH_OVERLAP_DAYS,
                                             ).isoformat()
                                         )
+                            if incremental and from_date is None and rating_repair_from:
+                                effective_from_date = min(effective_from_date, rating_repair_from) if effective_from_date else rating_repair_from
                             effective_collect_injuries = (
                                 collect_injuries
                                 and collect_all_profiles
@@ -438,6 +448,7 @@ class CollectService:
                 "roster_activated": roster_activated,
                 "roster_deactivated": roster_deactivated,
                 "new_completed_matches": new_completed_matches,
+                "matches_missing_ratings": matches_missing_ratings,
                 "profiles_skipped_no_new_match": (
                     profiles_skipped_no_new_match
                 ),
@@ -452,6 +463,34 @@ class CollectService:
                 player_collector.close()
 
             db.close()
+
+    @staticmethod
+    def _rated_result_ids(db, result_ids, players):
+        """Results with actual Diretta votes for this roster, across merged IDs.
+
+        API votes, the opponent's votes, bench zeros and calendar rows cannot
+        make an uncollected team look complete.
+        """
+        external_ids = [str(p.external_id) for p in players
+                        if p.external_source == "diretta" and p.external_id]
+        if not external_ids or not result_ids:
+            return set()
+        identities = db.query(PlayerExternalIdentity.player_id).filter(
+            PlayerExternalIdentity.source == "diretta",
+            PlayerExternalIdentity.external_id.in_(external_ids),
+        )
+        legacy = db.query(Player.id).filter(
+            Player.external_source == "diretta", Player.external_id.in_(external_ids),
+        )
+        return {external_id for (external_id,) in db.query(Match.external_id).join(
+            Appearance, Appearance.match_id == Match.id,
+        ).filter(
+            Match.external_source == "diretta", Match.external_id.in_(result_ids),
+            Match.status == "completed", Appearance.source == "diretta",
+            Appearance.rating.is_not(None),
+            or_(Appearance.played.is_(True), Appearance.minutes > 0),
+            or_(Appearance.player_id.in_(identities), Appearance.player_id.in_(legacy)),
+        ).distinct().all()}
 
     @staticmethod
     def _overlap_date(value, days):

@@ -1,0 +1,402 @@
+[
+  {
+    "advanced": {
+      "season": "2026-2027",
+      "source_event_id": 16285088,
+      "source_player_id": 960441,
+      "source_player_name": "Charles De Ketelaere",
+      "source_team": "Atalanta",
+      "source_date": "2026-11-22",
+      "source_position": "M",
+      "minutes": 90,
+      "match_id": 4521,
+      "player_id": 63,
+      "mapping_status": "confirmed_identity",
+      "metrics": {
+        "touches": 57,
+        "topSpeed": 35.9,
+        "aerialWon": 2,
+        "aerialLost": 2,
+        "totalCross": 3,
+        "hitWoodwork": 0,
+        "ballRecovery": 1,
+        "dispossessed": 0,
+        "accurateCross": 0,
+        "expectedGoals": 1.1453,
+        "lastManTackle": 0,
+        "totalClearance": 1,
+        "totalLongBalls": 1,
+        "expectedAssists": 0.190361,
+        "numberOfSprints": 16,
+        "ballCarriesCount": 29,
+        "bigChanceCreated": 0,
+        "totalProgression": 170.76924585032,
+        "accurateLongBalls": 1,
+        "kilometersCovered": 11.01,
+        "unsuccessfulTouch": 1,
+        "possessionLostCtrl": 13,
+        "totalOwnHalfPasses": 4,
+        "accurateOwnHalfPasses": 4,
+        "blockedScoringAttempt": 0,
+        "expectedGoalsOnTarget": 1.7988,
+        "metersCoveredRunningKm": 1.69,
+        "bestBallCarryProgression": 30.078012037812,
+        "metersCoveredSprintingKm": 0.21,
+        "totalBallCarriesDistance": 331.81966949378,
+        "totalOppositionHalfPasses": 35,
+        "progressiveBallCarriesCount": 6,
+        "accurateOppositionHalfPasses": 28,
+        "metersCoveredHighSpeedRunningKm": 0.55,
+        "totalProgressiveBallCarriesDistance": 143.65154846865
+      },
+      "fetched_at": "2026-11-26 10:47:52.028796+01:00"
+    },
+    "current": {
+      "appearance_id": 100530,
+      "model_version": "vt90_v3.1",
+      "data_version": "2a0b4810d408f64dbd77748ce2ffdef1",
+      "input_hash": "f61c4ce0eb14c1136b23dd54077b19bbd6060f9623004389cea5d665f636be68",
+      "vt90": 7.2,
+      "vt90_calibrated": 7.3,
+      "fvt90": 13.2,
+      "fvt90_calibrated": 13.3,
+      "coverage": 0.8487972508591065,
+      "input_data": {
+        "ruolo": "CENTROCAMPISTA",
+        "parate": 0,
+        "autogol": 0,
+        "lista_gol": [
+          {
+            "su_rigore": false,
+            "gol_fatti_prima": 1,
+            "gol_subiti_prima": 3
+          },
+          {
+            "su_rigore": false,
+            "gol_fatti_prima": 2,
+            "gol_subiti_prima": 4
+          }
+        ],
+        "fuorigioco": 0,
+        "gol_subiti": null,
+        "gol_totali": 2,
+        "intercetti": 1,
+        "ammonizioni": 0,
+        "tiri_totali": 3,
+        "duelli_persi": 3,
+        "duelli_vinti": 6,
+        "falli_subiti": 0,
+        "lista_assist": [],
+        "voto_diretta": 9.1,
+        "assist_totali": 0,
+        "duelli_totali": 9,
+        "gol_su_rigore": 0,
+        "rigori_parati": null,
+        "ruolo_tattico": null,
+        "tiri_in_porta": 3,
+        "tiri_respinti": 0,
+        "eventi_manuali": [
+          {
+            "gravita": "GRAVE",
+            "id_partita": 4521,
+            "id_giocatore": 63,
+            "codice_evento": "GOL_SBAGLIATO_CLAM",
+            "note_opzionali": "SofaScore: bigChanceMissed=1 · episodio 1/1. Grande occasione mancata: verificare che sia clamorosa prima di confermare. https://www.sofascore.com/api/v1/event/16285088/lineups"
+          }
+        ],
+        "falli_commessi": 0,
+        "minuti_giocati": 90,
+        "rigori_causati": null,
+        "passaggi_chiave": 1,
+        "passaggi_errati": 7,
+        "passaggi_totali": 39,
+        "dribbling_subiti": null,
+        "passaggi_precisi": 32,
+        "rigori_procurati": null,
+        "rigori_sbagliati": 0,
+        "dribbling_tentati": 3,
+        "espulsioni_totali": 0,
+        "perc_duelli_vinti": 66.7,
+        "respinte_spazzate": null,
+        "voto_api_football": 8.45,
+        "dribbling_riusciti": 3,
+        "espulsioni_dirette": 0,
+        "gol_subiti_in_campo": 4,
+        "interventi_difensivi": 1,
+        "perc_precisione_passaggi": 82.1,
+        "gol_subiti_ravvicinati_o_rigore": null
+      },
+      "breakdown": {
+        "base": 6.0,
+        "k_min": 1.0,
+        "ruolo": "CENTROCAMPISTA",
+        "avvisi": [],
+        "eventi": {
+          "gol": {
+            "dettagli": [
+              {
+                "clutch": 0.3,
+                "peso_base": 1.1,
+                "su_rigore": false,
+                "contributo": 0.33,
+                "gol_fatti_prima": 1,
+                "gol_subiti_prima": 3,
+                "contesto_disponibile": true
+              },
+              {
+                "clutch": 0.3,
+                "peso_base": 1.1,
+                "su_rigore": false,
+                "contributo": 0.33,
+                "gol_fatti_prima": 2,
+                "gol_subiti_prima": 4,
+                "contesto_disponibile": true
+              }
+            ],
+            "conteggio": 2
+          },
+          "assist": {
+            "dettagli": [],
+            "conteggio": 0
+          },
+          "autogol": {
+            "peso": -1.0,
+            "conteggio": 0,
+            "contributo": 0.0
+          },
+          "ammonizioni": {
+            "peso": -0.2,
+            "conteggio": 0,
+            "contributo": 0.0
+          },
+          "rigori_parati": {
+            "peso": 1.5,
+            "conteggio": null,
+            "contributo": null
+          },
+          "rigori_causati": {
+            "peso": -0.5,
+            "conteggio": null,
+            "contributo": null
+          },
+          "rigori_procurati": {
+            "peso": 0.5,
+            "conteggio": null,
+            "contributo": null
+          },
+          "rigori_sbagliati": {
+            "peso": -1.2,
+            "conteggio": 0,
+            "contributo": 0.0
+          },
+          "espulsioni_dirette": {
+            "peso": -0.75,
+            "conteggio": 0,
+            "contributo": 0.0
+          }
+        },
+        "limiti": {
+          "dopo": 7.860769230769231,
+          "tipo": null,
+          "prima": 7.860769230769231,
+          "motivo": null,
+          "soglia": null,
+          "riduzione": 0.0,
+          "limite_finale": null
+        },
+        "minuti": 90,
+        "portiere": {},
+        "versione": "vt90_v3.1",
+        "livello_2": 0.66,
+        "sterilita": {
+          "negativi": -0.05923076923076912,
+          "applicabile": false,
+          "positivi_dopo": 1.26,
+          "positivi_prima": 1.26,
+          "riduzione_positivi": 1.0,
+          "rigori_procurati_noti": false
+        },
+        "statistiche": {
+          "fuorigioco": {
+            "peso": -0.08,
+            "valore": 0.0,
+            "contributo": 0.0,
+            "contributo_ridistribuito": 0.0
+          },
+          "intercetti": {
+            "peso": 0.1,
+            "valore": 1.0,
+            "contributo": 0.1,
+            "contributo_ridistribuito": 0.1
+          },
+          "falli_subiti": {
+            "peso": 0.08,
+            "valore": 0.0,
+            "contributo": 0.0,
+            "contributo_ridistribuito": 0.0
+          },
+          "saldo_duelli": {
+            "peso": 0.06,
+            "valore": 3.0,
+            "contributo": 0.18,
+            "contributo_ridistribuito": 0.18
+          },
+          "tiri_respinti": {
+            "peso": 0.1,
+            "valore": 0.0,
+            "contributo": 0.0,
+            "contributo_ridistribuito": 0.0
+          },
+          "falli_commessi": {
+            "peso": -0.06,
+            "valore": 0.0,
+            "contributo": 0.0,
+            "contributo_ridistribuito": 0.0
+          },
+          "passaggi_chiave": {
+            "peso": 0.25,
+            "valore": 1.0,
+            "contributo": 0.25,
+            "contributo_ridistribuito": 0.25
+          },
+          "dribbling_subiti": {
+            "peso": -0.12,
+            "valore": null,
+            "contributo": null,
+            "contributo_ridistribuito": null
+          },
+          "dribbling_falliti": {
+            "peso": -0.04,
+            "valore": 0.0,
+            "contributo": 0.0,
+            "contributo_ridistribuito": 0.0
+          },
+          "respinte_spazzate": {
+            "peso": 0.1,
+            "valore": null,
+            "contributo": null,
+            "contributo_ridistribuito": null
+          },
+          "dribbling_riusciti": {
+            "peso": 0.15,
+            "valore": 3.0,
+            "contributo": 0.44999999999999996,
+            "contributo_ridistribuito": 0.44999999999999996
+          },
+          "interventi_difensivi": {
+            "peso": 0.1,
+            "valore": 1.0,
+            "contributo": 0.1,
+            "contributo_ridistribuito": 0.1
+          },
+          "tiri_in_porta_non_gol": {
+            "peso": 0.18,
+            "valore": 1.0,
+            "contributo": 0.18,
+            "contributo_ridistribuito": 0.18
+          },
+          "tiri_non_nello_specchio": {
+            "peso": 0.02,
+            "valore": 0.0,
+            "contributo": 0.0,
+            "contributo_ridistribuito": 0.0
+          },
+          "scarto_precisione_passaggi": {
+            "peso": 0.015,
+            "valore": -3.948717948717942,
+            "contributo": -0.05923076923076912,
+            "contributo_ridistribuito": -0.05923076923076912
+          }
+        },
+        "calibrazione": {
+          "pesi": {
+            "diretta": 0.04,
+            "algoritmo": 0.9,
+            "api_football": 0.06
+          },
+          "scarto": -1.5492307692307685,
+          "dinamica": false,
+          "riferimento": 8.709999999999999,
+          "voto_diretta": 9.1,
+          "prima_del_limite": 7.3156923076923075,
+          "voto_api_football": 8.45,
+          "peso_massimo_esterno": 0.1,
+          "voto_non_arrotondato": 7.3156923076923075
+        },
+        "delta_manuale": -0.7,
+        "ruolo_tattico": null,
+        "dettaglio_voto": [
+          "GOL_SBAGLIATO_CLAM [GRAVE] (-0.70)"
+        ],
+        "eventi_manuali": [
+          {
+            "gravita": "GRAVE",
+            "impatto": -0.7,
+            "id_partita": 4521,
+            "id_giocatore": 63,
+            "codice_evento": "GOL_SBAGLIATO_CLAM",
+            "note_opzionali": "SofaScore: bigChanceMissed=1 · episodio 1/1. Grande occasione mancata: verificare che sia clamorosa prima di confermare. https://www.sofascore.com/api/v1/event/16285088/lineups"
+          }
+        ],
+        "voto_algoritmo": 7.1607692307692306,
+        "livello_3_grezzo": 1.200769230769231,
+        "presenza_in_campo": {
+          "exit": [
+            90,
+            10000
+          ],
+          "entry": [
+            0,
+            0
+          ],
+          "reason": "formazione_e_cronologia",
+          "goals_conceded": 4
+        },
+        "copertura_metriche": 0.8487972508591065,
+        "livello_3_limitato": 1.2007692307692308,
+        "voto_prima_manuale": 7.860769230769231,
+        "gol_subiti_in_campo": 4.0,
+        "livello_3_applicato": 1.2007692307692308,
+        "politica_dati_mancanti": "solo_metriche_osservate_senza_amplificazione",
+        "fattore_ridistribuzione": 1.0,
+        "livello_3_ridistribuito": 1.2007692307692308
+      },
+      "fantasy_breakdown": {
+        "voci": {
+          "assist": 0.0,
+          "autogol": 0.0,
+          "espulsioni": 0.0,
+          "gol_azione": 6.0,
+          "gol_rigore": 0.0,
+          "ammonizioni": 0.0,
+          "rigori_sbagliati": 0.0
+        },
+        "delta": 6.0,
+        "regole": {
+          "goal": 3.0,
+          "assist": 1.0,
+          "own_goal": -2.0,
+          "red_card": -1.0,
+          "yellow_card": -0.5,
+          "penalty_goal": 2.5,
+          "penalty_saved": 3.0,
+          "penalty_missed": -3.0,
+          "goalkeeper_conceded": -1.0
+        },
+        "mancanti": [],
+        "delta_noto": 6.0
+      },
+      "context": {
+        "team": "Atalanta",
+        "round": "Regular Season - 12",
+        "team_id": 499,
+        "league_id": 135,
+        "player_id": 63,
+        "api_player_id": 147859,
+        "api_fixture_id": "1550198",
+        "clutch_complete": true
+      },
+      "updated_at": "2026-11-25 22:59:29.840681+01:00"
+    }
+  }
+]

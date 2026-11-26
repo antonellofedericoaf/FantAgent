@@ -1,0 +1,54 @@
+{
+  "season": "2026-2027",
+  "states": [
+    {
+      "status": "approved",
+      "applied_automatically": true,
+      "count": 533
+    },
+    {
+      "status": "approved",
+      "applied_automatically": false,
+      "count": 107
+    },
+    {
+      "status": "pending",
+      "applied_automatically": false,
+      "count": 26
+    }
+  ],
+  "ratings_recomputed_and_verified": 555,
+  "inconsistent_applied": 0,
+  "last_import": {
+    "status": "completed",
+    "summary": {
+      "id": "a230e6a9-db01-46a3-9bfe-eb259c38e819",
+      "new": 558,
+      "round": null,
+      "cached": 0,
+      "errors": [],
+      "rounds": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "season": "2026-2027",
+      "status": "completed",
+      "applied": 533,
+      "matches": 120,
+      "signals": 666,
+      "unresolved": 26
+    },
+    "error_code": null
+  },
+  "success": true
+}

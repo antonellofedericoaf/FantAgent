@@ -1,0 +1,378 @@
+[
+  {
+    "season": "2026-2027",
+    "kind": "coach",
+    "status": 200,
+    "rows": 30,
+    "total": 51,
+    "seconds": 0.04
+  },
+  {
+    "season": "2026-2027",
+    "kind": "fixture",
+    "status": 200,
+    "rows": 30,
+    "total": 380,
+    "seconds": 0.03
+  },
+  {
+    "season": "2026-2027",
+    "kind": "fixture_detail",
+    "status": 200,
+    "rows": 30,
+    "total": 110,
+    "seconds": 0.319
+  },
+  {
+    "season": "2026-2027",
+    "kind": "fixture_event",
+    "status": 200,
+    "rows": 30,
+    "total": 1824,
+    "seconds": 0.027
+  },
+  {
+    "season": "2026-2027",
+    "kind": "fixture_period_statistics",
+    "status": 200,
+    "rows": 30,
+    "total": 220,
+    "seconds": 0.033
+  },
+  {
+    "season": "2026-2027",
+    "kind": "fixture_team_statistics",
+    "status": 200,
+    "rows": 30,
+    "total": 220,
+    "seconds": 0.026
+  },
+  {
+    "season": "2026-2027",
+    "kind": "injury",
+    "status": 200,
+    "rows": 30,
+    "total": 1243,
+    "seconds": 0.04
+  },
+  {
+    "season": "2026-2027",
+    "kind": "league",
+    "status": 200,
+    "rows": 1,
+    "total": 1,
+    "seconds": 0.014
+  },
+  {
+    "season": "2026-2027",
+    "kind": "player_profile",
+    "status": 200,
+    "rows": 30,
+    "total": 688,
+    "seconds": 0.03
+  },
+  {
+    "season": "2026-2027",
+    "kind": "player_season",
+    "status": 200,
+    "rows": 30,
+    "total": 655,
+    "seconds": 0.034
+  },
+  {
+    "season": "2026-2027",
+    "kind": "player_seasons",
+    "status": 200,
+    "rows": 30,
+    "total": 1012,
+    "seconds": 0.032
+  },
+  {
+    "season": "2026-2027",
+    "kind": "player_teams",
+    "status": 200,
+    "rows": 30,
+    "total": 7588,
+    "seconds": 0.044
+  },
+  {
+    "season": "2026-2027",
+    "kind": "prediction",
+    "status": 200,
+    "rows": 30,
+    "total": 270,
+    "seconds": 0.102
+  },
+  {
+    "season": "2026-2027",
+    "kind": "sidelined",
+    "status": 200,
+    "rows": 30,
+    "total": 4831,
+    "seconds": 0.05
+  },
+  {
+    "season": "2026-2027",
+    "kind": "squad",
+    "status": 200,
+    "rows": 20,
+    "total": 20,
+    "seconds": 0.028
+  },
+  {
+    "season": "2026-2027",
+    "kind": "standing",
+    "status": 200,
+    "rows": 20,
+    "total": 20,
+    "seconds": 0.028
+  },
+  {
+    "season": "2026-2027",
+    "kind": "team",
+    "status": 200,
+    "rows": 20,
+    "total": 20,
+    "seconds": 0.018
+  },
+  {
+    "season": "2026-2027",
+    "kind": "team_season",
+    "status": 200,
+    "rows": 20,
+    "total": 20,
+    "seconds": 0.023
+  },
+  {
+    "season": "2026-2027",
+    "kind": "topassists",
+    "status": 200,
+    "rows": 20,
+    "total": 20,
+    "seconds": 0.019
+  },
+  {
+    "season": "2026-2027",
+    "kind": "topredcards",
+    "status": 200,
+    "rows": 20,
+    "total": 20,
+    "seconds": 0.018
+  },
+  {
+    "season": "2026-2027",
+    "kind": "topscorers",
+    "status": 200,
+    "rows": 20,
+    "total": 20,
+    "seconds": 0.034
+  },
+  {
+    "season": "2026-2027",
+    "kind": "topyellowcards",
+    "status": 200,
+    "rows": 20,
+    "total": 20,
+    "seconds": 0.018
+  },
+  {
+    "season": "2026-2027",
+    "kind": "transfers",
+    "status": 200,
+    "rows": 30,
+    "total": 6930,
+    "seconds": 0.037
+  },
+  {
+    "season": "2026-2027",
+    "kind": "trophies",
+    "status": 200,
+    "rows": 30,
+    "total": 11540,
+    "seconds": 0.048
+  },
+  {
+    "season": "2025-2026",
+    "kind": "coach",
+    "status": 200,
+    "rows": 30,
+    "total": 50,
+    "seconds": 0.023
+  },
+  {
+    "season": "2025-2026",
+    "kind": "fixture",
+    "status": 200,
+    "rows": 30,
+    "total": 380,
+    "seconds": 0.033
+  },
+  {
+    "season": "2025-2026",
+    "kind": "fixture_detail",
+    "status": 200,
+    "rows": 30,
+    "total": 380,
+    "seconds": 0.289
+  },
+  {
+    "season": "2025-2026",
+    "kind": "fixture_event",
+    "status": 200,
+    "rows": 30,
+    "total": 6115,
+    "seconds": 0.151
+  },
+  {
+    "season": "2025-2026",
+    "kind": "fixture_period_statistics",
+    "status": 200,
+    "rows": 30,
+    "total": 760,
+    "seconds": 0.037
+  },
+  {
+    "season": "2025-2026",
+    "kind": "fixture_team_statistics",
+    "status": 200,
+    "rows": 30,
+    "total": 760,
+    "seconds": 0.046
+  },
+  {
+    "season": "2025-2026",
+    "kind": "injury",
+    "status": 200,
+    "rows": 30,
+    "total": 3030,
+    "seconds": 0.036
+  },
+  {
+    "season": "2025-2026",
+    "kind": "league",
+    "status": 200,
+    "rows": 1,
+    "total": 1,
+    "seconds": 0.013
+  },
+  {
+    "season": "2025-2026",
+    "kind": "player_profile",
+    "status": 200,
+    "rows": 30,
+    "total": 1015,
+    "seconds": 0.03
+  },
+  {
+    "season": "2025-2026",
+    "kind": "player_season",
+    "status": 200,
+    "rows": 30,
+    "total": 876,
+    "seconds": 0.034
+  },
+  {
+    "season": "2025-2026",
+    "kind": "player_seasons",
+    "status": 200,
+    "rows": 30,
+    "total": 1016,
+    "seconds": 0.025
+  },
+  {
+    "season": "2025-2026",
+    "kind": "player_teams",
+    "status": 200,
+    "rows": 30,
+    "total": 6866,
+    "seconds": 0.042
+  },
+  {
+    "season": "2025-2026",
+    "kind": "sidelined",
+    "status": 200,
+    "rows": 30,
+    "total": 3215,
+    "seconds": 0.036
+  },
+  {
+    "season": "2025-2026",
+    "kind": "squad",
+    "status": 200,
+    "rows": 20,
+    "total": 20,
+    "seconds": 0.02
+  },
+  {
+    "season": "2025-2026",
+    "kind": "standing",
+    "status": 200,
+    "rows": 20,
+    "total": 20,
+    "seconds": 0.015
+  },
+  {
+    "season": "2025-2026",
+    "kind": "team",
+    "status": 200,
+    "rows": 20,
+    "total": 20,
+    "seconds": 0.017
+  },
+  {
+    "season": "2025-2026",
+    "kind": "team_season",
+    "status": 200,
+    "rows": 20,
+    "total": 20,
+    "seconds": 0.025
+  },
+  {
+    "season": "2025-2026",
+    "kind": "topassists",
+    "status": 200,
+    "rows": 20,
+    "total": 20,
+    "seconds": 0.017
+  },
+  {
+    "season": "2025-2026",
+    "kind": "topredcards",
+    "status": 200,
+    "rows": 20,
+    "total": 20,
+    "seconds": 0.015
+  },
+  {
+    "season": "2025-2026",
+    "kind": "topscorers",
+    "status": 200,
+    "rows": 20,
+    "total": 20,
+    "seconds": 0.016
+  },
+  {
+    "season": "2025-2026",
+    "kind": "topyellowcards",
+    "status": 200,
+    "rows": 20,
+    "total": 20,
+    "seconds": 0.024
+  },
+  {
+    "season": "2025-2026",
+    "kind": "transfers",
+    "status": 200,
+    "rows": 30,
+    "total": 7066,
+    "seconds": 0.041
+  },
+  {
+    "season": "2025-2026",
+    "kind": "trophies",
+    "status": 200,
+    "rows": 30,
+    "total": 7381,
+    "seconds": 0.039
+  }
+]

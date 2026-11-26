@@ -1,8 +1,4 @@
-const tacticalRolesNav=document.createElement("button");
-tacticalRolesNav.className="nav";
-tacticalRolesNav.dataset.view="tactical-roles";
-tacticalRolesNav.textContent="Ruoli tattici";
-document.querySelector(".sidebar nav").insertBefore(tacticalRolesNav,document.querySelector('[data-view="transfers"]'));
+const tacticalRolesNav=document.querySelector('[data-view="tactical-roles"]');
 tacticalRolesNav.onclick=()=>showView("tactical-roles");
 
 const tacticalRoleValues=["goalkeeper","right_back","centre_back","left_back","right_wing_back","left_wing_back","defensive_midfield","central_midfield","right_midfield","left_midfield","attacking_midfield","right_winger","left_winger","second_striker","centre_forward"];
@@ -22,11 +18,11 @@ async function loadTacticalRoles(){
   const target=$("#tactical-roles-table");
   target.innerHTML='<div class="analysis-empty">Caricamento ruoli tattici…</div>';
   try{
-    const rows=await api("/api/tactical-roles");
-    const teams=[...new Set(rows.map(row=>row.team))].sort((a,b)=>a.localeCompare(b,"it"));
+    const rows=(await api("/api/tactical-roles")).filter(row=>isSerieASelectionTeam(row.team));
+    const teams=[...new Set(rows.map(row=>row.team))].filter(isSerieASelectionTeam).sort((a,b)=>a.localeCompare(b,"it"));
     const teamFilter=$("#tactical-team-filter");
     const roleFilter=$("#tactical-role-filter");
-    if(teamFilter.options.length===1)teamFilter.innerHTML='<option value="">Tutte</option>'+teams.map(team=>'<option>'+esc(team)+'</option>').join("");
+    teamFilter.innerHTML='<option value="">Tutte</option>'+teams.map(team=>'<option>'+esc(team)+'</option>').join("");
     const render=()=>{
       const search=$("#tactical-player-filter").value.trim().toLowerCase();
       const filtered=rows.filter(row=>
@@ -85,7 +81,7 @@ async function loadTacticalRoles(){
 const baseShowViewForTacticalRoles=showView;
 showView=function(id){
   baseShowViewForTacticalRoles(id);
-  if(id==="tactical-roles"){
+  if(id==="tactical-roles"&&state.user?.role==="admin"){
     $("#page-title").textContent="Ruoli tattici";
     loadTacticalRoles();
   }

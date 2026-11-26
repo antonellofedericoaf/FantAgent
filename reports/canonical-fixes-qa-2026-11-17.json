@@ -1,0 +1,158 @@
+{
+  "summaries": {
+    "Ramon": [
+      {
+        "player_id": 154,
+        "player": "Ramon Jacobo",
+        "position": "defender",
+        "observed_matches": 19,
+        "team_matches": 22,
+        "appearances": 18,
+        "starts": 16,
+        "substitute_appearances": 2,
+        "minutes": 1359,
+        "minutes_sample_size": 16,
+        "minutes_coverage": 72.7,
+        "average_minutes": 84.9,
+        "starter_percentage": 88.9,
+        "missed_matches": 1,
+        "missed_technical_choice": 1,
+        "missed_injured": 0,
+        "missed_suspended": 0,
+        "missed_not_called": 1,
+        "missed_unused_bench": 0,
+        "missed_reasons": {
+          "technical_choice": 1,
+          "injury": 0,
+          "suspension": 0,
+          "not_called": 1,
+          "unused_bench": 0
+        },
+        "goals": 3,
+        "penalty_goals": 0,
+        "assists": 2,
+        "yellow_cards": 2,
+        "red_cards": 0,
+        "saves": null,
+        "average_rating": 7.56,
+        "not_called": 1,
+        "injured": 0,
+        "suspended": 0,
+        "currently_injured": false,
+        "current_status": "active",
+        "availability_source": "injury_history",
+        "availability_checked_at": "2026-11-16T15:29:46.709390",
+        "unused_bench": 0,
+        "is_new_signing": false,
+        "from_team": null,
+        "joined_on": "2026-07-29"
+      }
+    ],
+    "Kalulu": [
+      {
+        "player_id": 316,
+        "player": "Kalulu Pierre",
+        "position": "defender",
+        "observed_matches": 20,
+        "team_matches": 23,
+        "appearances": 20,
+        "starts": 19,
+        "substitute_appearances": 1,
+        "minutes": 1640,
+        "minutes_sample_size": 20,
+        "minutes_coverage": 87.0,
+        "average_minutes": 82.0,
+        "starter_percentage": 95.0,
+        "missed_matches": 0,
+        "missed_technical_choice": 0,
+        "missed_injured": 0,
+        "missed_suspended": 0,
+        "missed_not_called": 0,
+        "missed_unused_bench": 0,
+        "missed_reasons": {
+          "technical_choice": 0,
+          "injury": 0,
+          "suspension": 0,
+          "not_called": 0,
+          "unused_bench": 0
+        },
+        "goals": 0,
+        "penalty_goals": 0,
+        "assists": 0,
+        "yellow_cards": 0,
+        "red_cards": 0,
+        "saves": null,
+        "average_rating": 6.97,
+        "not_called": 0,
+        "injured": 0,
+        "suspended": 0,
+        "currently_injured": true,
+        "current_status": "injured",
+        "availability_source": "injury_history",
+        "availability_checked_at": "2026-11-16T15:45:10.455570",
+        "unused_bench": 0,
+        "is_new_signing": false,
+        "from_team": null,
+        "joined_on": "2026-07-29"
+      }
+    ]
+  },
+  "milan_ferencvaros": [
+    {
+      "match_id": 5288,
+      "external_match_id": "1636208",
+      "date": "05.11.26",
+      "kickoff_at": "2026-11-05T17:45:00+00:00",
+      "competition": "UEFA Europa League",
+      "season": "2026-2027",
+      "friendly": false,
+      "home_team": "AC Milan",
+      "away_team": "Ferencvarosi TC",
+      "score": "0-2",
+      "source": "api_football",
+      "match_url": "https://v3.football.api-sports.io/fixtures?id=1636208",
+      "players": 31,
+      "players_with_advanced_stats": 44
+    }
+  ],
+  "tornqvist": [
+    {
+      "date": "08.11.26",
+      "conceded": 1
+    },
+    {
+      "date": "31.10.26",
+      "conceded": 2
+    },
+    {
+      "date": "28.10.26",
+      "conceded": 4
+    }
+  ],
+  "browser": [
+    {
+      "role": "premium",
+      "mobile": false,
+      "js_errors": [],
+      "pitch_boards": 2,
+      "pitch_players": 22,
+      "protected_request": false
+    },
+    {
+      "role": "basic",
+      "mobile": true,
+      "js_errors": [],
+      "pitch_boards": 2,
+      "pitch_players": 22,
+      "protected_request": false
+    },
+    {
+      "role": "admin",
+      "mobile": true,
+      "js_errors": [],
+      "pitch_boards": 2,
+      "pitch_players": 22,
+      "protected_request": true
+    }
+  ]
+}

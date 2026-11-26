@@ -167,6 +167,7 @@ class FantacalcioStrategicSquadService(StrategicV2):
                 WHERE season = :season
                   AND player_id = ANY(:player_ids)
                   AND verification_status = 'verified'
+                  AND source = 'api_football'
                 GROUP BY player_id
             """), {"season": season, "player_ids": player_ids}).mappings().all()
             result = {}

@@ -66,7 +66,7 @@ function renderFantacalcioQuotations(){
   );
   const rows=fcSortRows(filtered,sort,order);
   $("#fc-quotations-table").innerHTML=table(rows,[
-    ["Calciatore","player_name"],
+    ["Calciatore","player_name",(v,r)=>r.player_id?`<a class="player-link" data-player-id="${Number(r.player_id)}">${esc(v)}</a>`:esc(v)],
     ["Squadra","team_code"],
     ["Ruolo C.","classic_role",fcRole],
     ["Ruoli Mantra","mantra_roles",value=>(value||[]).map(role=>esc(String(role).toUpperCase())).join(", ")||"-"],
@@ -78,6 +78,7 @@ function renderFantacalcioQuotations(){
     ["FVM Mantra","mantra_fvm",fcNum],
     ["Collegato","player_id",value=>value?'<span class="badge ready">Sì</span>':'<span class="badge waiting">No</span>'],
   ]);
+  bindPlayerLinks();
 }
 
 function renderFantacalcioStatistics(){
@@ -93,9 +94,9 @@ function renderFantacalcioStatistics(){
   );
   const rows=fcSortRows(filtered,sort,order);
   $("#fc-statistics-table").innerHTML=table(rows,[
-    ["Calciatore","player_name"],["Squadra","team_code"],
+    ["Calciatore","player_name",(v,r)=>r.player_id?`<a class="player-link" data-player-id="${Number(r.player_id)}">${esc(v)}</a>`:esc(v)],["Squadra","team_code"],
     ["Ruolo","classic_role",fcRole],["PV","appearances",fcNum],
-    ["MV","average_rating",fcNum],["Fantamedia","fantasy_average",fcNum],
+    ["MV","average_rating",fcNum],["VT90 puro","vt90",fcNum],["VT90 calibrato","vt90_calibrated",fcNum],["Fantamedia","fantasy_average",fcNum],
     ["Gol","goals",fcNum],["Gol subiti","goals_conceded",fcNum],
     ["Rigori segnati","penalties_scored",fcNum],
     ["Rigori tirati","penalties_taken",fcNum],
@@ -103,6 +104,7 @@ function renderFantacalcioStatistics(){
     ["Assist","assists",fcNum],["Amm.","yellow_cards",fcNum],
     ["Esp.","red_cards",fcNum],
   ]);
+  bindPlayerLinks();
 }
 
 function renderFantacalcioDeals(){
@@ -126,12 +128,12 @@ function renderFantacalcioDeals(){
     ["Squadra","team_code"],["Ruolo","classic_role",fcRole],
     ["QA","classic_current",value=>'<strong>'+fcNum(value)+'</strong>'],
     ["Titolarità recente","system_metrics",value=>Math.round((value?.recent_starter_rate||0)*100)+"%"],
-    ["Voto medio","system_metrics",value=>fcNum(value?.average_rating)],
+    ["Voto medio","system_metrics",value=>fcNum(value?.average_rating)],["VT90 puro","system_metrics",value=>fcNum(value?.vt90)],["VT90 calibrato","system_metrics",value=>fcNum(value?.vt90_calibrated)],
     ["Fantamedia","fantacalcio_stats",value=>fcNum(value?.fantasy_average)],
     ["Score affare","deal_score",value=>'<strong>'+fcNum(value)+'</strong>'],
     ["Previsione","forecast",value=>'<span class="fc-trend '+value+'">'+fcForecastLabel(value)+"</span>"],
-    ["Prob. rialzo","increase_probability",value=>fcNum(value)+"%"],
-    ["Confidenza","confidence",value=>fcNum(value)+"%"],
+    ["Indicatore rialzo","increase_probability",value=>fcNum(value)+"%"],
+    ["Copertura dati","confidence",value=>fcNum(value)+"%"],
     ["Indicazione","recommendation"],
   ]);
   document.querySelectorAll(".fc-open-forecast").forEach(button=>button.onclick=()=>{
@@ -180,9 +182,10 @@ async function runFantacalcioForecast(){
     const stats=row.fantacalcio_stats||{};
     target.innerHTML=
       '<article class="panel fc-forecast-card"><div class="fc-forecast-title"><div><p class="eyebrow">'+esc(row.team_code||"SERIE A")+'</p><h2>'+esc(row.player_name)+'</h2><p>QA '+fcNum(row.classic_current)+' · score affare '+fcNum(row.deal_score)+'</p></div><span class="fc-forecast-badge '+row.forecast+'">'+fcForecastLabel(row.forecast)+'</span></div>'+
-      '<div class="fc-forecast-kpis"><span><strong>'+fcNum(row.increase_probability)+'%</strong>Probabilità rialzo</span><span><strong>'+fcNum(row.decrease_probability)+'%</strong>Rischio calo</span><span><strong>'+fcNum(row.confidence)+'%</strong>Confidenza</span><span><strong>'+Math.round((metrics.recent_starter_rate||0)*100)+'%</strong>Titolarità recente</span><span><strong>'+fcNum(metrics.average_rating||stats.average_rating)+'</strong>Voto medio</span><span><strong>'+fcNum(stats.fantasy_average)+'</strong>Fantamedia</span></div>'+
+      '<div class="fc-forecast-kpis"><span><strong>'+fcNum(row.increase_probability)+'%</strong>Indicatore rialzo</span><span><strong>'+fcNum(row.decrease_probability)+'%</strong>Indicatore calo</span><span><strong>'+fcNum(row.confidence)+'%</strong>Copertura dati</span><span><strong>'+Math.round((metrics.recent_starter_rate||0)*100)+'%</strong>Titolarità recente</span><span><strong>'+fcNum(metrics.average_rating||stats.average_rating)+'</strong>Voto medio</span><span><strong>'+fcNum(stats.fantasy_average)+'</strong>Fantamedia</span></div>'+
+      '<div class="profile-kpis"><div><strong>'+fcNum(metrics.vt90)+'</strong><span>VT90 puro</span></div><div><strong>'+fcNum(metrics.vt90_calibrated)+'</strong><span>VT90 calibrato</span></div></div>'+
       '<p class="fc-recommendation">'+esc(row.recommendation)+'</p><ul>'+row.reasons.map(reason=>'<li>'+esc(reason)+'</li>').join("")+'</ul>'+
-      '<p class="hint">Modello '+esc(row.model_version||"fantacalcio_value_v1.0")+'. Previsione probabilistica: l’algoritmo ufficiale completo non è pubblico.</p></article>';
+      '<p class="hint">Modello '+esc(row.model_version||"fantacalcio_value_v1.0")+'. Stima euristica non calibrata: gli indicatori percentuali sono pesi del modello, non probabilità validate. L’orizzonte è il prossimo aggiornamento distinto delle quotazioni.</p></article>';
   }catch(error){target.innerHTML='<article class="panel analysis-empty">'+esc(error.message)+"</article>"}
 }
 

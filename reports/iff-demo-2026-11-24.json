@@ -1,0 +1,29 @@
+[
+  {
+    "player": "Sorpresa in esplosione",
+    "iff": 9.93,
+    "p_recent": 8.5,
+    "delta": 2.7,
+    "g_recent": 3,
+    "bonus_streak": 0.35,
+    "state": "TOP IN FIRE"
+  },
+  {
+    "player": "Bomber continuo",
+    "iff": 9.63,
+    "p_recent": 9.2,
+    "delta": 0.2,
+    "g_recent": 3,
+    "bonus_streak": 0.35,
+    "state": "TOP IN FIRE"
+  },
+  {
+    "player": "Mediano in leggera ripresa",
+    "iff": 6.62,
+    "p_recent": 6.3,
+    "delta": 0.8,
+    "g_recent": 3,
+    "bonus_streak": 0.0,
+    "state": "IN ASCESA"
+  }
+]

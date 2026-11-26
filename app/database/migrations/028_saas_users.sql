@@ -1,0 +1,9 @@
+CREATE TABLE IF NOT EXISTS saas_users (
+    id SERIAL PRIMARY KEY,
+    email VARCHAR(320) NOT NULL UNIQUE,
+    display_name VARCHAR(120) NOT NULL,
+    password_hash TEXT NOT NULL,
+    plan VARCHAR(30) NOT NULL DEFAULT 'scout',
+    created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    last_login_at TIMESTAMP
+);

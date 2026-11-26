@@ -1,6 +1,22 @@
 const state={season:"2026-2027",teams:[],activeJob:null,statsTab:"summary",playerMap:{}};
 const $=s=>document.querySelector(s);
-const api=async(url,options={})=>{const r=await fetch(url,options);if(!r.ok)throw new Error((await r.json()).detail||r.statusText);return r.json()};
+const api=async(url,options={})=>{
+ let r,data;
+ for(let attempt=0;;attempt++){
+  r=await fetch(url,options);
+  try{data=await r.json()}catch(error){throw new Error("Risposta del server non disponibile.")}
+  if(r.status!==202||data.detail?.code!=="snapshot_pending")break;
+  window.dispatchEvent(new CustomEvent("snapshot:pending",{detail:{url:String(url)}}));
+  if(attempt>=59)throw new Error("Preparazione ancora in corso. Riapri la vista tra poco.");
+  await new Promise((resolve,reject)=>{const signal=options.signal;const abort=()=>{clearTimeout(timer);reject(new DOMException("Aborted","AbortError"))};const timer=setTimeout(()=>{signal?.removeEventListener("abort",abort);resolve()},3000);if(signal?.aborted)abort();else signal?.addEventListener("abort",abort,{once:true})});
+ }
+ if(!r.ok){const detail=data.detail||r.statusText;const message=typeof detail==="string"?detail:detail.message||"Operazione non disponibile.";
+  if(detail&&typeof detail==="object"&&detail.code==="premium_required")window.dispatchEvent(new CustomEvent("premium-required",{detail}));
+  const error=new Error(message);error.status=r.status;error.detail=detail;throw error;
+ }
+ window.dispatchEvent(new CustomEvent("api:response",{detail:{url:String(url),data}}));return data;
+};
+const accountReady=api("/api/account").then(account=>{state.user=account.user;return account;});
 const esc=v=>String(v??"-").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const badge=s=>`<span class="badge ${esc(s)}">${esc(s)}</span>`;
 const val=v=>v===null||v===undefined?"-":v;
@@ -34,7 +50,9 @@ document.addEventListener("click",event=>{
   }).forEach(row=>body.appendChild(row));
 });
 function importProgress(v,r){const current=r.current_team?` · ${esc(r.current_team)}`:"";const processes=r.active_processes>1?` · ${r.active_processes} processi`:"";return `<div class="progress-label"><strong>${v}%</strong><span>${r.processed}/${r.expected_teams}${current}${processes}</span></div><div class="progress-track"><span style="width:${Math.max(0,Math.min(100,v))}%"></span></div>`}
-async function loadOverview(){const d=await api(`/api/overview?season=${state.season}`);$("#last-update").textContent=`Aggiornato ${new Date(d.generated_at).toLocaleTimeString("it-IT")}`;const labels={teams:"Squadre",active_players:"Giocatori attivi",matches:"Partite",advanced_stats:"Stats avanzate",active_injuries:"Infortuni attivi"};$("#metrics").innerHTML=Object.entries(d.counts).map(([k,v])=>`<div class="metric"><strong>${v}</strong><span>${labels[k]}</span></div>`).join("");$("#workflow").innerHTML=d.workflow.map((w,i)=>`<div class="workflow-item"><span class="workflow-index">${i+1}</span><div><strong>${esc(w.label)}</strong><small>${esc(w.description)}</small></div>${badge(w.status)}</div>`).join("");$("#imports-table").innerHTML=table(d.imports,[["Fonte","source"],["Campionato","league"],["Stagione","season"],["Stato","status",v=>badge(v)],["Avanzamento","progress",importProgress],["Complete","completed"],["Parziali","partial"],["Aggiornato","updated_at"]])}
+async function loadOverview(){if(state.user?.role!=="admin")return;const d=await api(`/api/overview?season=${state.season}`);$("#last-update").textContent=`Aggiornato ${new Date(d.generated_at).toLocaleTimeString("it-IT")}`;const labels={teams:"Squadre",active_players:"Giocatori attivi",matches:"Partite",advanced_stats:"Stats avanzate",active_injuries:"Infortuni attivi"};$("#metrics").innerHTML=Object.entries(d.counts).map(([k,v])=>`<div class="metric"><strong>${v}</strong><span>${labels[k]}</span></div>`).join("");$("#workflow").innerHTML=d.workflow.map((w,i)=>`<div class="workflow-item"><span class="workflow-index">${i+1}</span><div><strong>${esc(w.label)}</strong><small>${esc(w.description)}</small></div>${badge(w.status)}</div>`).join("");$("#imports-table").innerHTML=table(d.imports,[["Fonte","source"],["Campionato","league"],["Stagione","season"],["Stato","status",v=>badge(v)],["Avanzamento","progress",importProgress],["Complete","completed"],["Parziali","partial"],["Aggiornato","updated_at"]])}
+function leagueTeamKey(name){const words=String(name||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim().split(/\s+/).filter(w=>!['ac','as','ss','ssc','fc','sc','ita','1908'].includes(w));const key=words.join(' ');return {'internazionale':'inter','internazionale milano':'inter'}[key]||key}
+function isSerieASelectionTeam(name){const key=leagueTeamKey(name);return state.teams.some(team=>leagueTeamKey(team.name)===key)}
 async function loadTeams(){state.teams=await api(`/api/teams?season=${state.season}`);const opts=state.teams.map(t=>`<option>${esc(t.name)}</option>`).join("");$("#analysis-team").innerHTML=opts;$("#stats-team").innerHTML=`<option value="__all__">Tutta Serie A</option>${opts}`;$("#import-team").innerHTML=opts;renderTeams()}
 function renderTeams(){const q=$("#team-search").value.toLowerCase();const rows=state.teams.filter(t=>t.name.toLowerCase().includes(q));$("#team-count").textContent=`${rows.length} squadre`;$("#team-grid").innerHTML=rows.map(t=>`<article class="team-card" data-team="${esc(t.name)}"><h3>${esc(t.name)}</h3><div class="team-meta"><div><strong>${t.players}</strong><span>ROSA</span></div><div><strong>${t.matches}</strong><span>PARTITE</span></div><div><strong>${t.active_injuries}</strong><span>INFORTUNI</span></div></div></article>`).join("");document.querySelectorAll(".team-card").forEach(c=>c.onclick=()=>{showView("statistics");$("#stats-team").value=c.dataset.team;loadStatistics()})}
 async function loadJobs(){const rows=await api("/api/jobs");$("#jobs").innerHTML=rows.length?rows.map(j=>`<div class="job" data-job="${j.id}"><div><strong>${esc(j.kind)}</strong><small>${esc(j.started_at)} · ${Math.floor((j.runtime_seconds||0)/60)} min · ${esc(j.health||null)}</small></div><div class="job-actions">${badge(j.status)}${j.status==="running"?`<button class="stop-job" data-stop-job="${j.id}">Ferma</button>`:""}</div></div>`).join(""):"<p>Nessun processo avviato da questa sessione.</p>";document.querySelectorAll(".job").forEach(j=>j.onclick=()=>selectJob(j.dataset.job));document.querySelectorAll(".stop-job").forEach(b=>b.onclick=e=>{e.stopPropagation();cancelJob(b.dataset.stopJob)})}
@@ -44,7 +62,7 @@ function importFilters(kind){
   if(kind==="update-team")body.team=$("#import-team").value;
   if(kind==="update-tactical-missing")body.team=$("#analysis-team").value;
   const leagueKinds=["update-league","resume-league","retry-league"];
-  const sofaKinds=["update-sofascore","refresh-sofascore"];
+  const sofaKinds=["update-api-football","refresh-api-football"];
   if(leagueKinds.includes(kind)||sofaKinds.includes(kind))body.team_limit=optionalNumber("#import-team-limit");
   if(leagueKinds.includes(kind)){
     body.player_limit=optionalNumber("#import-player-limit");
@@ -63,7 +81,7 @@ async function startJob(kind){
     const body=importFilters(kind);
     const j=await api("/api/jobs",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)});
     state.activeJob=j.id;
-    const labels={"update-team":"Aggiornamento "+body.team+" avviato","update-tactical-missing":"Aggiornamento ruoli mancanti di "+body.team+" avviato","refresh-sofascore":"Ricalcolo completo SofaScore avviato","update-sofascore":"Importazione novità SofaScore avviata"};
+    const labels={"update-team":"Aggiornamento "+body.team+" avviato","update-tactical-missing":"Aggiornamento ruoli mancanti di "+body.team+" avviato","refresh-api-football":"Ricalcolo completo API-Football avviato","update-api-football":"Importazione novità API-Football avviata"};
     toast(labels[kind]||"Processo avviato");
     showView("imports");
     await loadJobs();
@@ -108,20 +126,36 @@ function analysisStatus(value){
   return labels[value]||value||"-";
 }
 function pitchLines(formation,players){
-  const sizes={"4-3-3":[1,4,3,3],"3-4-3":[1,3,4,3],"3-5-2":[1,3,5,2],"4-2-3-1":[1,4,2,3,1],"4-3-2-1":[1,4,3,2,1],"4-4-2":[1,4,4,2],"3-4-2-1":[1,3,4,2,1]}[formation]||[1,4,3,3];
-  const labels=sizes.length===5?["Portiere","Difesa","Mediana","Trequarti","Attacco"]:["Portiere","Difesa","Centrocampo","Attacco"];
+  const parsed=String(formation||"").split("-").map(Number);
+  const sizes=parsed.length>=3&&parsed.every(n=>Number.isInteger(n)&&n>=1&&n<=5)&&parsed.reduce((a,b)=>a+b,0)===10?[1,...parsed]:[1,4,3,3];
+  const knownLayers=["4-2-3-1","4-3-2-1","3-4-2-1"].includes(formation);
+  const labels=knownLayers?["Portiere","Difesa","Mediana","Trequarti","Attacco"]:sizes.map((_,i)=>i===0?"Portiere":i===1?"Difesa":i===sizes.length-1?"Attacco":"Centrocampo");
   let offset=0;
   return sizes.map((size,index)=>{const line=players.slice(offset,offset+size);offset+=size;return {label:labels[index],players:line}});
 }
+function completeAnalysisPitch(lineup){
+  const counts=[1,...String(lineup?.formation||"4-3-3").split("-").map(Number)];
+  const total=counts.reduce((a,b)=>a+b,0),players=lineup?.starters||[];
+  if(total!==11)return players;
+  const slots=Array(11).fill(null);
+  players.forEach((player,index)=>{const target=Number.isInteger(player.lineup_slot_index)?player.lineup_slot_index:index;if(target>=0&&target<11)slots[target]=player;});
+  return slots.map((player,index)=>{
+    if(player)return player;
+    const last=11-counts.at(-1);
+    const label=index===0?"Portiere":index<=counts[1]?"Difensore":index>=last?"Attaccante":"Centrocampista";
+    return {player:label+" da confermare",is_placeholder:true};
+  });
+}
 function pitchPlayer(player,summary,team,season){
+  if(player.is_placeholder)return `<div class="pitch-player pitch-unconfirmed" data-placeholder="1"><strong>${esc(player.player)}</strong><small>Disponibilità o impiego insufficienti</small></div>`;
   const stats=summary["id:"+player.player_id]||summary[playerIdentityKey(player.player)]||{};
-  const probability=player.starter_probability===null||player.starter_probability===undefined?"-":player.starter_probability+"%";
+  const probability=player.starter_probability===null||player.starter_probability===undefined?"-":player.starter_probability+" /100";
   return '<div class="pitch-player" data-player-id="'+esc(player.player_id)+'" data-team="'+esc(team)+'" data-season="'+esc(season)+'"><strong>'+esc(player.player)+'</strong><span>'+esc(player.lineup_slot)+' · '+esc(probability)+'</span><small>P '+val(stats.appearances)+' · G '+val(stats.goals)+' · A '+val(stats.assists)+' · Min '+val(stats.average_minutes)+' · Ass. '+val(stats.missed_matches)+'</small></div>';
 }
 function playerIdentityKey(name){return String(name||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/\u0131/g,"i").replace(/\u00f8/g,"o").replace(/\u0142/g,"l").replace(/[\u00f0\u0111]/g,"d").replace(/\u00fe/g,"th").replace(/\u00e6/g,"ae").replace(/\u0153/g,"oe").trim().split(/\s+/).sort().join(" ")}
 async function runAnalysis(){
   const team=$("#analysis-team").value;
-  $("#analysis-result").innerHTML='<div class="analysis-empty">Elaborazione analisi…</div>';
+  $("#analysis-result").innerHTML='<div class="analysis-empty">Caricamento analisi…</div>';
   try{
     const summaryParams=new URLSearchParams({season:state.season,sort_by:"position"});
     const [detail,a,summaries]=await Promise.all([
@@ -134,14 +168,15 @@ async function runAnalysis(){
     const predictionById=Object.fromEntries(predictionRows.map(p=>[String(p.player_id),p]));
     const seasonEnd=Number(String(state.season||"").split("-")[1]||0);
     const historicalSeason=seasonEnd>0&&new Date(seasonEnd,5,30)<new Date();
-    const rawSourceRoster=historicalSeason?predictionRows.map(p=>({id:p.player_id,name:p.display_name||p.player,_prediction:p,position:p.position,role:null,depth_order:null,injured:p.current_status==="injured",unavailable:!["active","available"].includes(p.current_status)})):detail.roster.map(player=>{const prediction=predictionById[String(player.id)]||predictionMap[playerIdentityKey(player.name)];return {...player,id:prediction?.player_id||player.id,name:prediction?.display_name||player.name,_prediction:prediction}});
+    const rawSourceRoster=(historicalSeason||a.algorithm_version?.startsWith("api_lineup_"))?predictionRows.map(p=>({id:p.player_id,name:p.display_name||p.player,_prediction:p,position:p.position,role:null,depth_order:null,injured:p.current_status==="injured",unavailable:!["active","available"].includes(p.current_status)})):detail.roster.map(player=>{const prediction=predictionById[String(player.id)]||predictionMap[playerIdentityKey(player.name)];return {...player,id:prediction?.player_id||player.id,name:prediction?.display_name||player.name,_prediction:prediction}});
     const sourceRoster=[...new Map(
       rawSourceRoster.map(player=>[playerIdentityKey(player.name),player])
     ).values()];
     sourceRoster.forEach(p=>state.playerMap[p.name]=p.id);
     const summaryMap=Object.fromEntries(summaries.flatMap(s=>[["id:"+s.player_id,s],[playerIdentityKey(s.player),s]]));
     const lineupPlayerIds=[...new Set([...(a.lineup?.starters||[]),...(a.recent_lineup?.starters||[])].map(player=>player.player_id).filter(Boolean))];
-    const lineupDetails=await Promise.all(lineupPlayerIds.map(id=>api("/api/players/"+id+"?season="+state.season).catch(()=>null)));
+    const missingLineupPlayerIds=lineupPlayerIds.filter(id=>!summaryMap["id:"+id]);
+    const lineupDetails=await Promise.all(missingLineupPlayerIds.map(id=>api("/api/players/"+id+"?season="+state.season).catch(()=>null)));
     lineupDetails.filter(Boolean).forEach(detail=>{
       const prediction=predictionRows.find(row=>row.player_id===detail.id);
       if(detail.summary&&prediction){summaryMap["id:"+prediction.player_id]=detail.summary;summaryMap[playerIdentityKey(prediction.player)]=detail.summary;summaryMap[playerIdentityKey(prediction.display_name||prediction.player)]=detail.summary}
@@ -151,21 +186,44 @@ async function runAnalysis(){
     const rosterTacticalOptions=[...new Set(rosterData.flatMap(row=>[row.prediction.tactical_position,...(row.prediction.tactical_positions||[])]).filter(Boolean))].sort((a,b)=>tacticalRoleLabel(a).localeCompare(tacticalRoleLabel(b),"it")).map(value=>'<option value="'+esc(value)+'">'+esc(tacticalRoleLabel(value))+'</option>').join("");
     const formation=a.lineup?.formation||"4-3-3";
     const starters=a.lineup?.starters||[];
-    const lines=pitchLines(formation,starters);
+    const lines=pitchLines(formation,completeAnalysisPitch(a.lineup));
     const pitch=lines.map(line=>'<div class="pitch-line"><span class="pitch-line-label">'+esc(line.label)+'</span><div class="pitch-players">'+line.players.map(p=>pitchPlayer(p,summaryMap,team,state.season)).join("")+'</div></div>').join("");
     const recentFormation=a.recent_lineup?.formation||formation;
     const recentStarters=a.recent_lineup?.starters||[];
-    const recentLines=pitchLines(recentFormation,recentStarters);
+    const recentLines=pitchLines(recentFormation,completeAnalysisPitch(a.recent_lineup));
     const recentPitch=recentLines.map(line=>'<div class="pitch-line"><span class="pitch-line-label">'+esc(line.label)+'</span><div class="pitch-players">'+line.players.map(p=>pitchPlayer(p,summaryMap,team,state.season)).join("")+'</div></div>').join("");
     const standardNames=new Set(starters.map(player=>player.player));
     const recentChanges=recentStarters.filter(player=>!standardNames.has(player.player)).map(player=>player.player);
-    const recentChangeLabel=recentChanges.length?"Nuovi rispetto al modello standard: "+recentChanges.map(esc).join(", "):"Gli undici coincidono con il modello standard.";
+    const recentChangeLabel=recentChanges.length?"Nuovi rispetto al modello combinato: "+recentChanges.map(esc).join(", "):"Gli undici coincidono con il modello combinato.";
     const next=a.next_match?esc(a.next_match.home_team)+" – "+esc(a.next_match.away_team):"Nessuna partita programmata";
     $("#analysis-result").innerHTML=
-      '<article class="panel model-explainer"><div><p class="eyebrow">COME NASCE LA PERCENTUALE</p><h2>Modello di titolarità</h2><p>Il risultato combina dati pesati per recenza e qualità del campione. Un’indisponibilità verificata porta la probabilità finale a zero.</p></div><div class="weight-grid"><span><strong>50%</strong>Titolarità ultime 5</span><span><strong>20%</strong>Titolarità ultime 10</span><span><strong>15%</strong>Presenze ultime 10</span><span><strong>15%</strong>Minuti ultime 10</span></div></article>'+
-      '<article class="panel roster-analysis"><div class="panel-head roster-head"><div><p class="eyebrow">ROSA COMPLETA</p><h2>'+esc(team)+' · '+rosterData.length+' giocatori</h2><span class="hint">Campione massimo: 10 partite</span></div><div class="roster-sort"><label>Ruolo<select id="analysis-roster-role-filter"><option value="">Tutti i ruoli</option>'+rosterRoleOptions+'</select></label><label>Ruolo tattico<select id="analysis-roster-tactical-filter"><option value="">Tutti i ruoli tattici</option>'+rosterTacticalOptions+'</select></label><label>Ordina per<select id="analysis-roster-sort"><option value="position">Ruolo</option><option value="player">Nome</option><option value="tactical_position">Ruolo tattico</option><option value="starter_probability">Probabilità titolare</option><option value="status">Stato</option><option value="sample_size">Campione</option><option value="confidence">Confidenza</option><option value="starts_3">Titolarità ultime 3</option><option value="minutes_3">Minuti ultime 3</option><option value="minutes_5">Minuti ultime 5</option><option value="recent_starts">Titolarità ultime 5</option><option value="starts_10">Titolarità ultime 10</option><option value="appearances_10">Presenze ultime 10</option><option value="minutes_10">Minuti ultime 10</option><option value="base_probability">Probabilità base</option></select></label><label>Direzione<select id="analysis-roster-order"><option value="asc">Crescente</option><option value="desc">Decrescente</option></select></label></div></div><div class="table-scroll"><table class="analysis-table"><thead><tr><th>Giocatore</th><th>Ruolo</th><th>Ruolo tattico</th><th>Prob. titolare</th><th>Stato</th><th>Campione</th><th>Confidenza</th><th>Tit. ultime 3</th><th>Min. ultime 3</th><th>Min. ultime 5</th><th>Tit. ultime 5 (50%)</th><th>Tit. 10 (20%)</th><th>Pres. 10 (15%)</th><th>Min. 10 (15%)</th><th>Prob. base</th></tr></thead><tbody id="analysis-roster-body"></tbody></table></div></article>'+
-      '<article class="panel lineup-board"><div class="lineup-board-head"><div><p class="eyebrow">PROBABILE FORMAZIONE · MODELLO STANDARD</p><h2>'+esc(team)+' · '+esc(formation)+'</h2><p>'+next+' · probabilità media '+val(a.lineup?.average_probability)+'%</p></div><div class="pitch-legend">P presenze · G gol · A assist · Min media minuti · Ass. partite saltate</div></div><div class="football-pitch">'+pitch+'</div></article>'+
-      '<article class="panel lineup-board recent-lineup-board"><div class="lineup-board-head"><div><p class="eyebrow">SECONDA FORMAZIONE · FORMA RECENTE</p><h2>'+esc(team)+' · '+esc(recentFormation)+'</h2><p>'+next+' · probabilità media '+val(a.recent_lineup?.average_probability)+'%</p><p class="recent-comparison">'+recentChangeLabel+'</p></div><div><div class="recent-weights"><span><strong>60%</strong>ultime 3</span><span><strong>40%</strong>ultime 5</span></div><div class="pitch-legend">In ogni finestra: titolarità 55% · presenze 15% · minuti 30%</div></div></div><div class="football-pitch recent-pitch">'+recentPitch+'</div></article>';
+      '<article class="panel model-explainer"><div><p class="eyebrow">COME NASCE IL PUNTEGGIO</p><h2>Modello di titolarità</h2><p>Gerarchie sulle ultime 10 gare convocabili e breve periodo sulle ultime 4. Infortuni e squalifiche sono esclusi dalle medie. Prior iniziale 50/100, rientro lungo ×0,85 e sostituto di emergenza ×0,75 quando verificati. Il punteggio non è una probabilità calibrata.</p></div><div class="weight-grid"><span><strong>55%</strong>Gerarchie · titolarità 45%, minuti 35%, subentri 20%</span><span><strong>45%</strong>Breve · titolarità 65%, minuti 35%</span><span><strong>SciPy</strong>Assegnazione globale di 11 ruoli</span><span><strong>+2%</strong>Continuità con l’ultimo modulo</span></div></article>'+
+      '<article class="panel roster-analysis"><div class="panel-head roster-head"><div><p class="eyebrow">ROSA COMPLETA</p><h2>'+esc(team)+' · '+rosterData.length+' giocatori</h2><span class="hint">Campione: gare convocabili · ruoli da API-Football</span></div><div class="roster-sort"><label>Ruolo<select id="analysis-roster-role-filter"><option value="">Tutti i ruoli</option>'+rosterRoleOptions+'</select></label><label>Ruolo tattico<select id="analysis-roster-tactical-filter"><option value="">Tutti i ruoli tattici</option>'+rosterTacticalOptions+'</select></label><label>Ordina per<select id="analysis-roster-sort"><option value="position">Ruolo</option><option value="player">Nome</option><option value="tactical_position">Ruolo tattico</option><option value="starter_probability">Punteggio titolarità</option><option value="status">Stato</option><option value="sample_size">Campione</option><option value="confidence">Confidenza</option><option value="starts_3">Titolarità ultime 3</option><option value="minutes_3">Minuti ultime 3</option><option value="minutes_5">Minuti ultime 5</option><option value="recent_starts">Titolarità ultime 5</option><option value="starts_10">Titolarità ultime 10</option><option value="appearances_10">Presenze ultime 10</option><option value="minutes_10">Minuti ultime 10</option><option value="base_probability">Probabilità base</option></select></label><label>Direzione<select id="analysis-roster-order"><option value="asc">Crescente</option><option value="desc">Decrescente</option></select></label></div></div><div class="table-scroll"><table class="analysis-table"><thead><tr><th>Giocatore</th><th>Ruolo</th><th>Ruolo tattico</th><th>Punteggio /100</th><th>Stato</th><th>Campione</th><th>Confidenza</th><th>Tit. ultime 3</th><th>Min. ultime 3</th><th>Min. ultime 4</th><th>Tit. ultime 4</th><th>Tit. ultime 10</th><th>Pres. ultime 10</th><th>Min. ultime 10</th><th>Base /100</th></tr></thead><tbody id="analysis-roster-body"></tbody></table></div></article>'+
+      '<article class="panel lineup-board"><div class="lineup-board-head"><div><p class="eyebrow">MODELLO COMBINATO · GERARCHIE E BREVE PERIODO</p><h2>'+esc(team)+' · '+esc(formation)+'</h2><p>'+next+' · punteggio medio '+val(a.lineup?.average_probability)+' /100</p></div><div class="pitch-legend">P presenze · G gol · A assist · Min media minuti · Ass. partite saltate</div></div><div class="football-pitch">'+pitch+'</div></article>'+
+      '<article class="panel lineup-board recent-lineup-board"><div class="lineup-board-head"><div><p class="eyebrow">FORMA RECENTE · ULTIME 4 GARE CONVOCABILI</p><h2>'+esc(team)+' · '+esc(recentFormation)+'</h2><p>'+next+' · punteggio medio '+val(a.recent_lineup?.average_probability)+' /100</p><p class="recent-comparison">'+recentChangeLabel+'</p><p class="hint">Questo campetto usa il solo breve periodo; la tabella della rosa mostra il punteggio combinato.</p></div><div><div class="recent-weights"><span><strong>65%</strong>Titolarità</span><span><strong>35%</strong>Minuti</span></div><div class="pitch-legend">Stesse regole per disponibilità, rientri, prior e sostituti d’emergenza. Modulo e ruoli ottimizzati con SciPy.</div></div></div><div class="football-pitch recent-pitch">'+recentPitch+'</div></article>';
+
+    if(a.editorial_crosscheck){
+      const check=a.editorial_crosscheck,card=document.createElement("article");card.className="panel lineup-crosscheck";
+      card.innerHTML='<h2>Confronto con le probabili formazioni</h2><p>'+esc(check.message)+'</p>'+(check.differences?.length?'<ul>'+check.differences.map(row=>'<li><strong>'+esc(row.player)+'</strong> · '+(row.in_standard?'presente':'assente')+' nel modello standard · '+(row.in_recent?'presente':'assente')+' nel recente · stato nei dati: '+esc(row.current_status||'da verificare')+'</li>').join('')+'</ul>':check.status==='compared'?'<p>I due modelli includono i titolari editoriali riconciliati.</p>':'');
+      $("#analysis-result").append(card);
+    }
+    if(a.calculation){
+      const note=document.createElement("p");note.className="hint";note.setAttribute("role","status");
+      note.textContent=(a.calculation.generated_at?"Analisi preparata il "+new Date(a.calculation.generated_at).toLocaleString("it-IT")+". ":"")+(a.calculation.message||"Aggiornata quando cambiano i dati o la disponibilità.");
+      $("#analysis-result").prepend(note);
+    }
+    [[a.lineup,".lineup-board:not(.recent-lineup-board)"],[a.recent_lineup,".recent-lineup-board"]].forEach(([lineup,selector])=>{
+      const panel=document.querySelector("#analysis-result "+selector);if(!panel||!lineup)return;
+      if((lineup.starters||[]).length<11){const missing=document.createElement("p");missing.className="hint";missing.textContent="Formazione parziale: "+(lineup.starters||[]).length+" calciatori selezionati su 11. I posti non coperti restano da confermare; consulta le assenze segnalate.";panel.querySelector(".lineup-board-head").after(missing);}
+      const history=lineup.formation_analysis||{};
+      if(lineup.formation_is_fallback||lineup.formation_status==="insufficient_data"){
+        panel.querySelector("h2").textContent=team+" · Modulo non stimabile";
+        const warning=document.createElement("p");warning.className="job-health warning";
+        warning.textContent="Dati tattici insufficienti: lo schema è indicativo e non costituisce una formazione confermata.";
+        panel.querySelector(".lineup-board-head").after(warning);
+      }
+      if(history.latest_observation_date){const age=document.createElement("p");age.className="hint";age.textContent="Ultima formazione schierata disponibile: "+new Date(history.latest_observation_date+"T12:00:00").toLocaleDateString("it-IT")+".";panel.querySelector(".lineup-board-head").append(age)}
+    });
     const roleRank={goalkeeper:0,portiere:0,g:0,p:0,defender:1,difensore:1,d:1,midfielder:2,centrocampista:2,m:2,c:2,forward:3,attaccante:3,f:3,a:3};
     function rosterSortValue(row,key){
       const p=row.prediction;
@@ -186,7 +244,7 @@ async function runAnalysis(){
       });
       $("#analysis-roster-body").innerHTML=rows.map(row=>{
         const player=row.player,p=row.prediction;
-        return '<tr><td><a class="player-link" data-player-id="'+player.id+'" data-team="'+esc(team)+'">'+esc(player.name)+'</a></td><td>'+esc(player.position)+'</td><td>'+tacticalRoleCell(p)+'</td><td>'+probabilityBar(p.starter_probability)+'</td><td>'+esc(analysisStatus(p.current_status))+'</td><td>'+val(p.sample_size)+'</td><td>'+val(p.confidence)+'% · '+esc(p.confidence_label)+'</td><td>'+val(p.starts_3)+'%</td><td>'+val(p.minutes_3)+'%</td><td>'+val(p.minutes_5)+'%</td><td>'+val(p.recent_starts)+'%</td><td>'+val(p.starts_10)+'%</td><td>'+val(p.appearances_10)+'%</td><td>'+val(p.minutes_10)+'%</td><td>'+val(p.base_probability)+'%</td></tr>';
+        return '<tr><td><a class="player-link" data-player-id="'+player.id+'" data-team="'+esc(team)+'">'+esc(player.name)+'</a></td><td>'+esc(player.position)+'</td><td>'+tacticalRoleCell(p)+'</td><td>'+probabilityBar(p.starter_probability).replace('%',' /100')+'</td><td>'+esc(analysisStatus(p.current_status))+'</td><td>'+val(p.sample_size)+'</td><td>'+val(p.confidence)+'% · '+esc(p.confidence_label)+'</td><td>'+val(p.starts_3)+'%</td><td>'+val(p.minutes_3)+'%</td><td>'+val(p.minutes_5)+'%</td><td>'+val(p.recent_starts)+'%</td><td>'+val(p.starts_10)+'%</td><td>'+val(p.appearances_10)+'%</td><td>'+val(p.minutes_10)+'%</td><td>'+val(p.base_probability)+' /100</td></tr>';
       }).join("");
       bindPlayerLinks();
     }
@@ -202,11 +260,11 @@ async function runAnalysis(){
   }
 }
 function statsParams(){const team=$("#stats-team").value,comp=$("#stats-competition").value,p=new URLSearchParams();p.set("season",state.season);if($("#stats-player").value)p.set("player",$("#stats-player").value);if($("#stats-from").value)p.set("from_date",$("#stats-from").value);if($("#stats-to").value)p.set("to_date",$("#stats-to").value);p.set("scope",$("#stats-scope").value);if(comp==="official")p.set("official_only","true");if(comp==="friendly")p.set("friendlies_only","true");if(!["all","official","friendly"].includes(comp))p.set("competition",comp);return {team,p}}
-async function loadStatistics(){const {team,p}=statsParams();$("#statistics-table").innerHTML='<div class="analysis-empty">Caricamento statistiche…</div>';try{const detail=await api(`/api/teams/${encodeURIComponent(team)}?season=${state.season}`);detail.roster.forEach(x=>state.playerMap[x.name]=x.id);let rows,cols;if(state.statsTab==="summary"){p.set("sort_by",$("#stats-sort").value);rows=await api(`/api/teams/${encodeURIComponent(team)}/summary?${p}`);cols=[["Giocatore","player",playerCell],["Ruolo","position"],["PG","appearances"],["Tit.","starts"],["Sub.","substitute_appearances"],["Minuti","minutes"],["Partite con min.","minutes_sample_size"],["Copertura min.","minutes_coverage",v=>v==null?"-":`${v}%`],["Media min.","average_minutes"],["% tit.","starter_percentage"],["Gol","goals"],["Rigori","penalty_goals"],["Assist","assists"],["Voto","average_rating"],["Parate","saves"],["NC","not_called"],["Inf.","injured"],["Squal.","suspended"],["Stato","current_status"]]}else if(state.statsTab==="matches"){const raw=$("#stats-sort").value,matchSort=["minutes","goals","penalty_goals","rating","saves"].includes(raw)?raw:"date";p.set("sort_by",matchSort);p.set("order","desc");rows=await api(`/api/teams/${encodeURIComponent(team)}/matches?${p}`);cols=[["Data","date"],["Giocatore","player",playerCell],["Partita","home_team",(v,r)=>`${esc(r.home_team)} – ${esc(r.away_team)}`],["Ris.","score"],["Competizione","competition"],["Titolare","starter",v=>v?"Sì":"No"],["Min.","minutes"],["Voto","rating"],["Gol","goals"],["Rigori","penalty_goals"],["Assist","assists"],["Parate","saves"],["Stato","absence_status"]]}else{const raw=$("#stats-sort").value,sofaSort=["minutes","goals","penalty_goals","assists","rating","saves"].includes(raw)?raw:"rating",sp=new URLSearchParams({team,season:state.season,sort_by:sofaSort,order:"desc",limit:"500"});if($("#stats-player").value)sp.set("player_name",$("#stats-player").value);rows=await api(`/api/sofascore/stats?${sp}`);cols=[["Data","date"],["Partita","match"],["Giocatore","player",playerCell],["Min.","minutes"],["Gol","goals"],["Rigori","penalty_goals"],["Assist","assists"],["Voto","rating"],["Passaggi","passes_completed",(v,r)=>`${val(v)}/${val(r.passes_attempted)}`],["Errati","passes_failed"],["Chiave","key_passes"],["Tiri","shots"],["In porta","shots_on_target"],["Contrasti","tackles"],["Intercetti","interceptions"],["Duelli","duels_won"],["Parate","saves"]]}$("#statistics-table").innerHTML=table(rows,cols);bindPlayerLinks()}catch(e){$("#statistics-table").innerHTML=`<div class="analysis-empty">${esc(e.message)}</div>`}}
+async function loadStatistics(){const {team,p}=statsParams();$("#statistics-table").innerHTML='<div class="analysis-empty">Caricamento statistiche…</div>';try{const detail=await api(`/api/teams/${encodeURIComponent(team)}?season=${state.season}`);detail.roster.forEach(x=>state.playerMap[x.name]=x.id);let rows,cols;if(state.statsTab==="summary"){p.set("sort_by",$("#stats-sort").value);rows=await api(`/api/teams/${encodeURIComponent(team)}/summary?${p}`);cols=[["Giocatore","player",playerCell],["Ruolo","position"],["PG","appearances"],["Tit.","starts"],["Sub.","substitute_appearances"],["Minuti","minutes"],["Partite con min.","minutes_sample_size"],["Copertura min.","minutes_coverage",v=>v==null?"-":`${v}%`],["Media min.","average_minutes"],["% tit.","starter_percentage"],["Gol","goals"],["Rigori","penalty_goals"],["Assist","assists"],["Voto","average_rating"],["VT90 puro","vt90"],["VT90 calibrato","vt90_calibrated"],["Parate","saves"],["NC","not_called"],["Inf.","injured"],["Squal.","suspended"],["Stato","current_status"]]}else if(state.statsTab==="matches"){const raw=$("#stats-sort").value,matchSort=["minutes","goals","penalty_goals","rating","saves","vt90","vt90_calibrated"].includes(raw)?raw:"date";p.set("sort_by",matchSort);p.set("order","desc");rows=await api(`/api/teams/${encodeURIComponent(team)}/matches?${p}`);cols=[["Data","date"],["Giocatore","player",playerCell],["Partita","home_team",(v,r)=>`${esc(r.home_team)} – ${esc(r.away_team)}`],["Ris.","score"],["Competizione","competition"],["Titolare","starter",v=>v?"Sì":"No"],["Min.","minutes"],["Voto","rating"],["VT90 puro","vt90"],["VT90 calibrato","vt90_calibrated"],["Gol","goals"],["Rigori","penalty_goals"],["Assist","assists"],["Parate","saves"],["Stato","absence_status"]]}else{const raw=$("#stats-sort").value,sofaSort=["minutes","goals","penalty_goals","assists","rating","saves"].includes(raw)?raw:"rating",sp=new URLSearchParams({team,season:state.season,sort_by:sofaSort,order:"desc",limit:"500"});if($("#stats-player").value)sp.set("player_name",$("#stats-player").value);rows=await api(`/api/api-football/stats?${sp}`);cols=[["Data","date"],["Partita","match"],["Giocatore","player",playerCell],["Min.","minutes"],["Gol","goals"],["Rigori","penalty_goals"],["Assist","assists"],["Voto","rating"],["VT90 puro","vt90"],["VT90 calibrato","vt90_calibrated"],["Passaggi","passes_completed",(v,r)=>`${val(v)}/${val(r.passes_attempted)}`],["Errati","passes_failed"],["Chiave","key_passes"],["Tiri","shots"],["In porta","shots_on_target"],["Contrasti","tackles"],["Intercetti","interceptions"],["Duelli","duels_won"],["Parate","saves"]]}$("#statistics-table").innerHTML=table(rows,cols);bindPlayerLinks()}catch(e){$("#statistics-table").innerHTML=`<div class="analysis-empty">${esc(e.message)}</div>`}}
 function playerCell(v){const id=state.playerMap[v],element=document.querySelector("#stats-team"),team=element?element.value:"";return id?`<a class="player-link" data-player-id="${id}" data-team="${esc(team)}">${esc(v)}</a>`:esc(v)}
 function bindPlayerLinks(){document.querySelectorAll(".player-link").forEach(a=>a.onclick=()=>openPlayer(a.dataset.playerId,state.season,a.dataset.team||null))}
-async function openPlayer(id,season=state.season,team=null){const modal=$("#player-modal");modal.classList.add("open");$("#player-content").innerHTML='<div class="analysis-empty">Caricamento profilo giocatore…</div>';try{const params=new URLSearchParams({season});if(team)params.set("team",team);const p=await api(`/api/players/${id}?${params}`),s=p.summary||{};$("#player-content").innerHTML=`<div class="player-header"><div><p class="eyebrow">${esc(p.team)} · ${esc(p.position)}</p><h1>${esc(p.name)}</h1></div><label>Stagione<select id="player-season">${p.seasons.map(x=>`<option ${x===p.season?"selected":""}>${esc(x)}</option>`).join("")}</select></label></div><div class="player-kpis">${[["Presenze",s.appearances],["Titolare",s.starts],["Minuti",s.minutes],["Gol",s.goals],["Rigori",s.penalty_goals],["Assist",s.assists],["Voto",s.average_rating],["Assenze",s.missed_matches]].map(x=>`<div class="player-kpi"><strong>${val(x[1])}</strong><span>${x[0]}</span></div>`).join("")}</div><div class="grid two"><article class="panel table-scroll"><p class="eyebrow">DETTAGLIO PARTITE</p>${table(p.appearances,[["Data","date"],["Partita","home_team",(v,r)=>`${esc(r.home_team)} – ${esc(r.away_team)}`],["Ris.","score"],["Tit.","starter",v=>v?"Sì":"No"],["Min.","minutes"],["Voto","rating"],["G","goals"],["Rig.","penalty_goals"],["A","assists"]])}</article><article class="panel table-scroll"><p class="eyebrow">SOFASCORE</p>${table(p.sofascore,[["Data","date"],["Partita","match"],["Voto","rating"],["Pass.","passes_completed",(v,r)=>`${val(v)}/${val(r.passes_attempted)}`],["Tiri","shots"],["Contr.","tackles"],["Parate","saves"]])}</article></div><article class="panel table-scroll"><p class="eyebrow">PARTITE SALTATE</p>${table(p.missed_matches||[],[["Data","date"],["Partita","home_team",(v,r)=>`${esc(r.home_team)}  ${esc(r.away_team)}`],["Ris.","score"],["Competizione","competition"],["Motivo","reason"]])}</article><article class="panel"><p class="eyebrow">STORICO INFORTUNI</p>${table(p.injuries,[["Dal","start_date"],["Al","end_date"],["Tipo","injury_type"],["Giorni","days"],["Attivo","active",v=>v?badge("stale"):"No"],["Fonte","source"]])}</article>`;$("#player-season").onchange=e=>openPlayer(id,e.target.value,team)}catch(e){$("#player-content").innerHTML=`<div class="analysis-empty">${esc(e.message)}</div>`}}
-const tools=[["Raccolta dati","collect · collect-league · collect-sofascore · collect-sofascore-league","Aggiorna rose, partite, infortuni e fonti avanzate.","imports"],["Stato e qualità","league-status · audit · doctor · data-freshness","Controlla copertura, errori, migrazioni e freschezza.","overview"],["Partite e riepiloghi","matches · summary · sofascore-matches · sofascore-stats","Consulta ogni partita, aggregati stagionali e statistiche avanzate.","statistics"],["Disponibilità","injuries · availability · suspensions · roster-history","Infortuni, squalifiche, non convocati e movimenti di rosa.","statistics"],["Scouting","ranking · depth-chart · tactical-roles","Ranking trasparente, gerarchie e ruoli tattici.","analysis"],["Previsioni","predict-starters · lineup · analyze · schedule-load","Probabilità di titolarità, formazione e rischio rotazione.","analysis"],["Valutazione modello","prediction-history · evaluate-ready · prediction-metrics · compare-models","Misura accuratezza, Brier score e confronta versioni.","analysis"],["Automazione","snapshot-ready · prediction-cycle · prediction-cycle-history","Snapshot, ciclo giornaliero e storico operativo.","imports"],["Manutenzione","reconcile-players · prune-injuries · validate-rotation","Riconcilia duplicati, pulisce storico e valida rotazioni.","tools"]];
+async function openPlayer(id,season=state.season,team=null){const modal=$("#player-modal");modal.classList.add("open");$("#player-content").innerHTML='<div class="analysis-empty">Caricamento profilo giocatore…</div>';try{const params=new URLSearchParams({season});if(team)params.set("team",team);const p=await api(`/api/players/${id}?${params}`),s=p.summary||{};$("#player-content").innerHTML=`<div class="player-header"><div><p class="eyebrow">${esc(p.team)} · ${esc(p.position)}</p><h1>${esc(p.name)}</h1></div><label>Stagione<select id="player-season">${p.seasons.map(x=>`<option ${x===p.season?"selected":""}>${esc(x)}</option>`).join("")}</select></label></div><div class="player-kpis">${[["Presenze",s.appearances],["Titolare",s.starts],["Minuti",s.minutes],["Gol",s.goals],["Rigori",s.penalty_goals],["Assist",s.assists],["Voto",s.average_rating],["Assenze",s.missed_matches]].map(x=>`<div class="player-kpi"><strong>${val(x[1])}</strong><span>${x[0]}</span></div>`).join("")}</div><div class="grid two"><article class="panel table-scroll"><p class="eyebrow">DETTAGLIO PARTITE</p>${table(p.appearances,[["Data","date"],["Partita","home_team",(v,r)=>`${esc(r.home_team)} – ${esc(r.away_team)}`],["Ris.","score"],["Tit.","starter",v=>v?"Sì":"No"],["Min.","minutes"],["Voto","rating"],["VT90 puro","vt90"],["VT90 calibrato","vt90_calibrated"],["G","goals"],["Rig.","penalty_goals"],["A","assists"]])}</article><article class="panel table-scroll"><p class="eyebrow">API-FOOTBALL</p>${table(p.api_football,[["Data","date"],["Partita","match"],["Voto","rating"],["VT90 puro","vt90"],["VT90 calibrato","vt90_calibrated"],["Pass.","passes_completed",(v,r)=>`${val(v)}/${val(r.passes_attempted)}`],["Tiri","shots"],["Contr.","tackles"],["Parate","saves"]])}</article></div><article class="panel table-scroll"><p class="eyebrow">PARTITE SALTATE</p>${table(p.missed_matches||[],[["Data","date"],["Partita","home_team",(v,r)=>`${esc(r.home_team)}  ${esc(r.away_team)}`],["Ris.","score"],["Competizione","competition"],["Motivo","reason"]])}</article><article class="panel"><p class="eyebrow">STORICO INFORTUNI</p>${table(p.injuries,[["Dal","start_date"],["Al","end_date"],["Tipo","injury_type"],["Giorni","days"],["Attivo","active",v=>v?badge("stale"):"No"],["Fonte","source"]])}</article>`;$("#player-season").onchange=e=>openPlayer(id,e.target.value,team)}catch(e){$("#player-content").innerHTML=`<div class="analysis-empty">${esc(e.message)}</div>`}}
+const tools=[["Raccolta dati","collect · collect-league · collect-api-football · collect-api-football-league","Aggiorna rose, partite, infortuni e fonti avanzate.","imports"],["Stato e qualità","league-status · audit · doctor · data-freshness","Controlla copertura, errori, migrazioni e freschezza.","overview"],["Partite e riepiloghi","matches · summary · api-football-matches · api-football-stats","Consulta ogni partita, aggregati stagionali e statistiche avanzate.","statistics"],["Disponibilità","injuries · availability · suspensions · roster-history","Infortuni, squalifiche, non convocati e movimenti di rosa.","statistics"],["Scouting","ranking · depth-chart · tactical-roles","Ranking trasparente, gerarchie e ruoli tattici.","analysis"],["Previsioni","predict-starters · lineup · analyze · schedule-load","Probabilità di titolarità, formazione e rischio rotazione.","analysis"],["Valutazione modello","prediction-history · evaluate-ready · prediction-metrics · compare-models","Misura accuratezza, Brier score e confronta versioni.","analysis"],["Automazione","snapshot-ready · prediction-cycle · prediction-cycle-history","Snapshot, ciclo giornaliero e storico operativo.","imports"],["Manutenzione","reconcile-players · prune-injuries · validate-rotation","Riconcilia duplicati, pulisce storico e valida rotazioni.","tools"]];
 async function loadTransfers(){
   const target=$("#transfers-table");
   const playerFilter=$("#transfer-player-filter");
@@ -215,7 +273,7 @@ async function loadTransfers(){
   target.innerHTML='<div class="analysis-empty">Caricamento trasferimenti...</div>';
   try{
     const rows=await api("/api/transfers?limit=1000");
-    const options=values=>'<option value="">Tutte</option>'+[...new Set(values.filter(Boolean))].sort((a,b)=>a.localeCompare(b,"it")).map(value=>'<option value="'+esc(value)+'">'+esc(value)+'</option>').join("");
+    const options=values=>'<option value="">Tutte</option>'+[...new Set(values.filter(value=>value&&isSerieASelectionTeam(value)))].sort((a,b)=>a.localeCompare(b,"it")).map(value=>'<option value="'+esc(value)+'">'+esc(value)+'</option>').join("");
     fromFilter.innerHTML=options(rows.map(row=>row.from_team));
     toFilter.innerHTML=options(rows.map(row=>row.to_team));
     const render=()=>{
@@ -239,6 +297,7 @@ function probableSourceLabel(key){
   return source?source.label:key;
 }
 function sourceSignalCell(detail){
+  if(!detail||detail.status==="absent")return '<td class="source-percentage source-signal absent" title="In attesa di una formazione per questa partita">–</td>';
   const labels={
     published:[detail?.value==null?"Dato assente":val(detail.value)+"%",detail?.value==null?"escluso dalla media":"percentuale pubblicata"],
     starter:["Titolare","peso interno: 90"],
@@ -260,9 +319,7 @@ function renderProbableLineups(){
   const fixtures=(probableLineupsData.fixtures||[]).filter(
     item=>!fixtureFilter||item.fixture===fixtureFilter
   );
-  const sourceColumns=(probableLineupsData.sources||[]).filter(
-    source=>source.status==="ok"
-  );
+  const sourceColumns=probableLineupsData.sources||[];
   const cards=[];
   fixtures.forEach(fixture=>{
     fixture.teams.filter(team=>!teamFilter||team.team===teamFilter).forEach(team=>{
@@ -274,18 +331,22 @@ function renderProbableLineups(){
         if(!linePlayers.length)return "";
         return '<tr class="formation-group"><td colspan="'+(sourceColumns.length+2)+'">'+esc(line.label)+'</td></tr>'+linePlayers.map(player=>{
           const sourceCells=sourceColumns.map(source=>{
-            return sourceSignalCell(player.source_details?.[source.key]);
+            return sourceSignalCell(fixture.source_availability?.[source.key]?.status==="available"
+              ?player.source_details?.[source.key]:null);
           }).join("");
           return '<tr><td><strong>'+esc(player.player)+'</strong></td><td>'+probabilityBar(player.probability)+'</td>'+sourceCells+'</tr>';
         }).join("");
       }).join("");
+      const evidence={official:"Formazione ufficiale",corroborated:"Fonti concordi",single_source:"Una sola fonte",disputed:"Fonti in disaccordo",insufficient_data:"Dati insufficienti"};
+      const evidenceLabel=evidence[team.confidence]||evidence[team.status]||"Evidenza editoriale";
       const ballots=(team.ballots||[]).map(item=>
         '<li><strong>'+esc(item.first)+' '+item.first_probability+'%</strong><span> contro </span>'+esc(item.second)+' '+item.second_probability+'%</li>'
       ).join("");
       cards.push(
-        '<article class="panel probable-team-card"><div class="panel-head"><div><p class="eyebrow">'+esc(fixture.fixture)+'</p><h2>'+esc(team.team)+'</h2></div><div class="formation-badges"><span class="badge active">Modulo '+esc(team.formation||"-")+'</span><span class="badge">11 titolari</span></div></div>'+
-        '<div class="table-scroll"><table><thead><tr><th>Giocatore</th><th>Consenso</th>'+sourceColumns.map(source=>'<th>'+esc(source.label)+'</th>').join("")+'</tr></thead><tbody>'+playerRows+'</tbody></table></div>'+
-        '<div class="probable-notes"><strong>Nota formazione</strong><p>'+esc(team.notes)+'</p>'+(ballots?'<ul class="ballot-list">'+ballots+'</ul>':'')+'</div></article>'
+        '<article class="panel probable-team-card"><div class="panel-head"><div><p class="eyebrow">'+esc(fixture.fixture)+'</p><h2>'+esc(team.team)+'</h2></div><div class="formation-badges"><span class="badge active">Modulo '+esc(team.formation||"-")+'</span><span class="badge">'+(team.starters||[]).length+' titolari</span></div></div>'+
+        '<div class="table-scroll"><table><thead><tr><th>Giocatore</th><th>Consenso</th>'+sourceColumns.map(source=>'<th>'+esc(source.label)+'</th>').join("")+'</tr></thead><tbody>'+(playerRows||'<tr><td colspan="'+(sourceColumns.length+2)+'">Probabile formazione non ancora disponibile per questa partita.</td></tr>')+'</tbody></table></div>'+
+        '<section class="probable-notes"><h3>Indisponibili e infortunati</h3>'+((team.injuries||[]).length?'<ul>'+team.injuries.map(row=>'<li><strong>'+esc(row.player)+'</strong> · '+esc(row.reason)+' · '+esc(row.return_label)+'</li>').join('')+'</ul>':'<p>Nessuna assenza segnalata nei dati disponibili.</p>')+'</section>'+
+        '<div class="probable-notes"><strong>'+esc(evidenceLabel)+'</strong><p>'+esc(team.notes)+'</p>'+(ballots?'<ul class="ballot-list">'+ballots+'</ul>':'')+'</div></article>'
       );
     });
   });
@@ -296,43 +357,159 @@ function populateProbableFilters(){
   const oldFixture=$("#lineups-fixture").value;
   const oldTeam=$("#lineups-team").value;
   $("#lineups-fixture").innerHTML='<option value="">Tutte le partite</option>'+fixtures.map(item=>'<option>'+esc(item.fixture)+'</option>').join("");
-  const teams=[...new Set(fixtures.flatMap(item=>item.teams.map(team=>team.team)))].sort((a,b)=>a.localeCompare(b,"it"));
+  const teams=[...new Set(fixtures.flatMap(item=>item.teams.map(team=>team.team)))].filter(isSerieASelectionTeam).sort((a,b)=>a.localeCompare(b,"it"));
   $("#lineups-team").innerHTML='<option value="">Tutte le squadre</option>'+teams.map(team=>'<option>'+esc(team)+'</option>').join("");
   if([...$("#lineups-fixture").options].some(option=>option.value===oldFixture))$("#lineups-fixture").value=oldFixture;
   if([...$("#lineups-team").options].some(option=>option.value===oldTeam))$("#lineups-team").value=oldTeam;
 }
 async function loadProbableLineups(refresh=false){
+  const refreshButton=$("#lineups-refresh"), refreshLabel=refreshButton?.textContent;
+  if(refresh&&refreshButton?.disabled)return;
+  if(refresh&&refreshButton){refreshButton.disabled=true;refreshButton.textContent="Controllo fonti…";}
   const target=$("#lineups-content");
-  target.innerHTML='<div class="analysis-empty">'+(refresh?'Aggiornamento di 8 testate in corso&':'Caricamento probabili formazioni&')+'</div>';
+  const meta=$("#lineups-meta");
+  const showWarning=message=>{
+    let notice=meta.querySelector("[data-lineups-warning]");
+    if(!notice){
+      notice=document.createElement("p");
+      notice.dataset.lineupsWarning="";
+      notice.className="job-health warning";
+      notice.style.margin="10px 0 0";
+      notice.setAttribute("role","status");
+      meta.append(notice);
+    }
+    notice.textContent=message;
+  };
+  target.innerHTML='<div class="analysis-empty">'+(refresh?'Aggiornamento delle fonti in corso…':'Caricamento probabili formazioni…')+'</div>';
   try{
     probableLineupsData=await api(refresh?"/api/probable-lineups/refresh":"/api/probable-lineups",refresh?{method:"POST"}:{});
     populateProbableFilters();
     const date=new Date(probableLineupsData.generated_at);
-    $("#lineups-meta").textContent=(probableLineupsData.fixtures||[]).length+' partite � aggiornato '+date.toLocaleString("it-IT");
+    const stale=probableLineupsData.stale===true;
+    const warning=probableLineupsData.warning;
+    const age=probableLineupsData.cache_age_seconds;
+    const generated=probableLineupsData.generated_at&&!Number.isNaN(date.getTime())
+      ? "ultimo controllo fonti "+date.toLocaleString("it-IT") : "aggiornamento non disponibile";
+    meta.textContent=(probableLineupsData.fixtures||[]).length+" partite · "+generated;
+    if(stale&&warning&&!probableLineupsData.outdated_model)showWarning(warning);
+    if(Number.isInteger(age)&&age>=0)meta.append(" · cache di "+(age<60?age+" s":Math.floor(age/60)+" min"));
     $("#lineups-sources").innerHTML=(probableLineupsData.sources||[]).map(source=>
       '<a class="source-status '+esc(source.status)+'" href="'+esc(source.url)+'" target="_blank" rel="noopener">'+
       '<span class="source-status-dot"></span><span class="source-status-copy"><strong>'+esc(source.label)+'</strong>'+
-      '<small>'+(source.status==="ok"?"Disponibile e inclusa nel consenso":"Non disponibile � esclusa dal consenso")+'</small></span>'+
-      '<span class="source-open">Apri fonte!�</span></a>'
+      '<small>'+(source.status==="ok"?"Fonte consultata: disponibilità indicata per ogni partita":source.status==="stale"?"Pubblicazione precedente: in attesa di aggiornamento":"Non disponibile · esclusa dal consenso")+'</small></span>'+
+      '<span class="source-open">Apri fonte ↗</span></a>'
     ).join("");
     renderProbableLineups();
-    if(refresh)toast("Probabili formazioni aggiornate");
+    if(probableLineupsData.refresh_status==="checked_no_current_lineups"){const message=document.createElement("p");message.className="hint";message.textContent=probableLineupsData.message;meta.append(message);if(refresh)toast(probableLineupsData.message);}
+    else if(refresh&&!stale&&!warning)toast("Probabili formazioni aggiornate");
   }catch(error){
+    if(refresh)showWarning("Aggiornamento non riuscito. "+error.message);
     target.innerHTML='<div class="analysis-empty">'+esc(error.message)+'</div>';
-  }
+  }finally{if(refresh&&refreshButton){refreshButton.disabled=false;refreshButton.textContent=refreshLabel;}}
 }
 $("#lineups-fixture").onchange=renderProbableLineups;
 $("#lineups-team").onchange=renderProbableLineups;
 $("#lineups-player").oninput=renderProbableLineups;
 $("#lineups-refresh").onclick=()=>loadProbableLineups(true);
-function showView(id){if(id==="imports")$("#import-season-label").textContent=state.season;document.querySelectorAll(".view").forEach(v=>v.classList.toggle("active",v.id===id));document.querySelectorAll(".nav").forEach(n=>n.classList.toggle("active",n.dataset.view===id));$("#page-title").textContent={overview:"Panoramica",imports:"Importazioni",teams:"Squadre",statistics:"Statistiche",analysis:"Analisi e previsioni",transfers:"Trasferimenti Serie A",tools:"Strumenti"}[id];if(id==="imports")loadJobs();if(id==="statistics")loadStatistics();if(id==="transfers")loadTransfers()}
+function showView(id){
+if(!state.user)return;
+if(state.user.role!=="admin"&&["overview","imports","tactical-roles","tools","admin-users","admin-analytics","vt90-review"].includes(id))return;
+fetch("/api/analytics/pageview",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({view:id})}).catch(()=>{});if(id==="imports")$("#import-season-label").textContent=state.season;document.querySelectorAll(".view").forEach(v=>v.classList.toggle("active",v.id===id));document.querySelectorAll(".nav").forEach(n=>n.classList.toggle("active",n.dataset.view===id));$("#page-title").textContent={overview:"Panoramica",imports:"Importazioni",teams:"Squadre",statistics:"Statistiche",analysis:"Analisi e previsioni",fantacalcio:"Fantacalcio.it","tactical-roles":"Ruoli Tattici",transfers:"Trasferimenti Serie A",tools:"Strumenti","account-settings":"Impostazioni","admin-users":"Utenti","admin-analytics":"Analytics","probable-lineups":"Probabili formazioni","player-form":"Forma calciatori"}[id]||"Tattica 90";if(id==="imports")loadJobs();if(id==="statistics")loadStatistics();if(id==="transfers")loadTransfers()}
 async function loadSeasons(){
   const rows=await api("/api/seasons");
   const select=$("#season");
-  select.innerHTML=rows.map(row=>'<option value="'+esc(row.value)+'">'+esc(row.label)+(row.is_next?" � prossima stagione":"")+"</option>").join("");
+  select.innerHTML=rows.map(row=>'<option value="'+esc(row.value)+'">'+esc(row.label)+(row.is_next?" � prossima stagione":"")+"</option>").join("");
   const chosen=rows.find(row=>row.is_current)||rows[0];
   state.season=chosen.value;
   select.value=chosen.value;
 }
-document.querySelectorAll(".nav").forEach(n=>n.onclick=()=>showView(n.dataset.view));$("#reset-import-filters").onclick=resetImportFilters;$("#stop-all-jobs").onclick=cancelAllJobs;document.querySelectorAll(".job-start").forEach(b=>b.onclick=()=>startJob(b.dataset.kind));document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>{state.statsTab=b.dataset.tab;document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("active",x===b));loadStatistics()});$("#team-search").oninput=renderTeams;$("#run-analysis").onclick=runAnalysis;$("#load-stats").onclick=loadStatistics;$("#run-command").onclick=runCommand;$("#close-player").onclick=()=>$("#player-modal").classList.remove("open");$("#player-modal").onclick=e=>{if(e.target.id==="player-modal")e.currentTarget.classList.remove("open")};$("#season").onchange=async e=>{state.season=e.target.value;await Promise.all([loadOverview(),loadTeams()]);loadStatistics()};$("#refresh").onclick=()=>Promise.all([loadOverview(),loadTeams()]).then(()=>toast("Dati aggiornati"));renderTools();loadSeasons().then(()=>Promise.all([loadOverview(),loadTeams(),loadCommandCatalog()])).catch(e=>toast(e.message));
+document.querySelectorAll(".nav").forEach(n=>n.onclick=()=>showView(n.dataset.view));$("#reset-import-filters").onclick=resetImportFilters;$("#stop-all-jobs").onclick=cancelAllJobs;document.querySelectorAll(".job-start").forEach(b=>b.onclick=()=>startJob(b.dataset.kind));document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>{state.statsTab=b.dataset.tab;document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("active",x===b));loadStatistics()});$("#team-search").oninput=renderTeams;$("#run-analysis").onclick=runAnalysis;$("#load-stats").onclick=loadStatistics;$("#run-command").onclick=runCommand;$("#close-player").onclick=()=>$("#player-modal").classList.remove("open");$("#player-modal").onclick=e=>{if(e.target.id==="player-modal")e.currentTarget.classList.remove("open")};$("#season").onchange=async e=>{state.season=e.target.value;try{await Promise.all([loadOverview(),loadTeams()]);const active=document.querySelector(".view.active");if(active)showView(active.id);if(typeof fcState!=="undefined"){fcState.loaded=false;if(active?.id==="fantacalcio")await loadFantacalcio()}}catch(error){toast(error.message)}};$("#refresh").onclick=()=>Promise.all([loadOverview(),loadTeams()]).then(()=>toast("Dati aggiornati")).catch(error=>toast(error.message));renderTools();accountReady.then(account=>loadSeasons().then(()=>Promise.all([
+  account.user.role==="admin"?loadOverview():Promise.resolve(),
+  loadTeams(),
+  account.user.role==="admin"?loadCommandCatalog():Promise.resolve()
+]))).catch(e=>toast(e.message));
 
+
+window.addEventListener("DOMContentLoaded",()=>{
+  const logout=document.querySelector("#logout");
+  if(!logout)return;
+  logout.addEventListener("click",async()=>{
+    logout.disabled=true;
+    try{await window.fantagentSignOut();window.location.assign("/");}
+    catch(error){logout.disabled=false;toast(error.message||"Uscita non riuscita. Riprova.");}
+  });
+});
+
+async function loadAdminUsers(){
+  const rows=await api("/api/admin/users");
+  const target=document.querySelector("#admin-users-table");
+  target.innerHTML='<table><thead><tr><th>Account</th><th>Piano</th><th>Ruolo</th><th>Stato</th><th>Ultimo accesso</th><th></th></tr></thead><tbody>'+rows.map(row=>'<tr><td><strong>'+esc(row.display_name||"")+'</strong><br><small>'+esc(row.email)+'</small></td><td><select data-field="plan" data-user-id="'+row.id+'"><option value="scout" '+(row.plan==="scout"?"selected":"")+'>Basic</option><option value="pro" '+(row.plan==="pro"?"selected":"")+'>Premium</option><option value="admin" '+(row.plan==="admin"?"selected":"")+'>Admin</option></select></td><td><select data-field="role" data-user-id="'+row.id+'"><option value="user" '+(row.role==="user"?"selected":"")+'>Utente</option><option value="admin" '+(row.role==="admin"?"selected":"")+'>Admin</option></select></td><td><select data-field="status" data-user-id="'+row.id+'"><option value="active" '+(row.status!=="suspended"?"selected":"")+'>Attivo</option><option value="suspended" '+(row.status==="suspended"?"selected":"")+'>Sospeso</option></select></td><td>'+esc(row.last_login_at||"Mai")+'</td><td><button class="secondary admin-user-save" data-user-id="'+row.id+'">Salva</button></td></tr>').join('')+'</tbody></table>';
+  target.querySelectorAll(".admin-user-save").forEach(button=>button.onclick=async()=>{
+    const id=button.dataset.userId;
+    const values={};
+    target.querySelectorAll('[data-user-id="'+id+'"]').forEach(input=>{if(input.dataset.field)values[input.dataset.field]=input.value});
+    try{await api("/api/admin/users/"+id,{method:"PATCH",headers:{"Content-Type":"application/json"},body:JSON.stringify(values)});toast("Utente aggiornato");await loadAdminUsers()}catch(error){toast(error.message)}
+  });
+}
+
+async function loadAdminAnalytics(){
+  const data=await api("/api/admin/analytics?days="+document.querySelector("#analytics-window").value);
+  const totals=data.totals;
+  document.querySelector("#admin-analytics-metrics").innerHTML=[
+    ["Utenti attivi",totals.active_users_15m,"ultimi 15 min"],["Sessioni attive",totals.active_sessions_15m,"ultimi 15 min"],["Account totali",totals.total_users,totals.verified_users+" verificati"],["Eventi",totals.events,"finestra selezionata"]
+  ].map(item=>'<article class="metric"><small>'+item[0]+'</small><strong>'+item[1]+'</strong><span>'+item[2]+'</span></article>').join('');
+  document.querySelector("#analytics-pages").innerHTML='<table><thead><tr><th>Percorso</th><th>Visite</th><th>Utenti</th></tr></thead><tbody>'+data.top_pages.map(row=>'<tr><td>'+esc(row.path)+'</td><td>'+row.views+'</td><td>'+row.users+'</td></tr>').join('')+'</tbody></table>';
+  document.querySelector("#analytics-daily").innerHTML='<table><thead><tr><th>Giorno</th><th>Utenti</th><th>Sessioni</th><th>Eventi</th></tr></thead><tbody>'+data.daily.map(row=>'<tr><td>'+esc(row.day)+'</td><td>'+row.users+'</td><td>'+row.sessions+'</td><td>'+row.events+'</td></tr>').join('')+'</tbody></table>';
+  document.querySelector("#analytics-recent").innerHTML='<table><thead><tr><th>Quando</th><th>Utente</th><th>Metodo</th><th>Percorso</th><th>Esito</th><th>ms</th></tr></thead><tbody>'+data.recent.map(row=>'<tr><td>'+esc(row.created_at)+'</td><td>'+esc(row.display_name||"Anonimo")+'</td><td>'+esc(row.method)+'</td><td>'+esc(row.path)+'</td><td>'+row.status_code+'</td><td>'+row.duration_ms+'</td></tr>').join('')+'</tbody></table>';
+}
+
+window.addEventListener("DOMContentLoaded",async()=>{
+  try{
+    const account=await accountReady;
+    if(account.user.role!=="admin"){
+      document.querySelectorAll("[data-admin-only]").forEach(item=>item.hidden=true);
+      showView("fantacalcio");
+    }else{
+      document.querySelectorAll("[data-admin-only]").forEach(item=>item.removeAttribute("data-admin-only"));
+    }
+    const premium=account.user.role==="admin"||["pro","premium"].includes(account.user.plan);
+    if(premium)document.querySelectorAll("[data-premium-only]").forEach(item=>item.removeAttribute("data-premium-only"));
+    else{
+      const note=document.createElement("p");note.className="hint";
+      note.textContent="Piano Basic: prova Crea rosa e Valuta rosa con i limiti indicati nei rispettivi tab. Con Premium tutte le funzioni rosa sono illimitate.";
+      document.querySelector(".fc-tabs").after(note);
+    }
+    const eyebrow=document.querySelector("header .eyebrow");
+    if(eyebrow)eyebrow.textContent=account.user.role==="admin"?"CENTRO OPERATIVO":"IL TUO FANTACALCIO";
+    const plan=document.querySelector("#account-plan");
+    if(plan)plan.textContent=account.user.role==="admin"?"Admin":premium?"Premium":"Basic";
+    const adminNav=document.querySelector('[data-view="admin-users"]');
+    if(adminNav) adminNav.addEventListener("click",loadAdminUsers);
+    const analyticsNav=document.querySelector('[data-view="admin-analytics"]');
+    if(analyticsNav) analyticsNav.addEventListener("click",loadAdminAnalytics);
+    const analyticsWindow=document.querySelector("#analytics-window");
+    if(analyticsWindow) analyticsWindow.onchange=loadAdminAnalytics;
+  }catch(error){document.querySelectorAll("[data-admin-only]").forEach(item=>item.hidden=true)}
+});
+window.addEventListener("DOMContentLoaded",async()=>{
+  const form=document.querySelector("#account-preferences-form");
+  if(!form)return;
+  try{
+    const account=await accountReady;
+    const workspace=document.querySelector("#workspace-name");
+    const favorite=document.querySelector("#favorite-team");
+    workspace.value=account.user.workspace_name||"";
+    const teams=await api("/api/teams?season="+state.season);
+    favorite.innerHTML='<option value="">Nessuna squadra preferita</option>'+teams.map(team=>'<option value="'+esc(team.name)+'">'+esc(team.name)+'</option>').join("");
+    favorite.value=account.user.favorite_team||"";
+    form.onsubmit=async event=>{
+      event.preventDefault();
+      const message=document.querySelector("#preferences-message");
+      try{
+        await api("/api/account/preferences",{method:"PUT",headers:{"Content-Type":"application/json"},body:JSON.stringify({workspace_name:workspace.value,favorite_team:favorite.value})});
+        const badge=document.querySelector("#account-workspace");if(badge){badge.textContent=workspace.value||"Workspace";badge.title=favorite.value?"Squadra preferita: "+favorite.value:"Nessuna squadra preferita"}
+        message.textContent="Preferenze salvate.";toast("Preferenze aggiornate");
+      }catch(error){message.textContent=error.message}
+    };
+  }catch(error){form.innerHTML="<p>Impossibile caricare le impostazioni.</p>"}
+});

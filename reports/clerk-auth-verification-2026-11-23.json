@@ -1,0 +1,52 @@
+{
+  "date": "2026-11-23",
+  "status": "prepared_waiting_for_clerk_application",
+  "active_auth_provider": "local",
+  "real_social_oauth_tested": false,
+  "missing_configuration": [
+    "CLERK_PUBLISHABLE_KEY",
+    "CLERK_SECRET_KEY"
+  ],
+  "migration": "048_clerk_auth.sql",
+  "migration_applied": true,
+  "python_tests_passed": 160,
+  "test_command": ".venv/bin/python -m pytest -q clerk_auth_test.py billing_regression_test.py billing_offers_test.py plan_access_test.py main_plan_integration_test.py saas_regression_test.py",
+  "frontend_command": "node clerk_auth_frontend_test.cjs",
+  "frontend_contract_groups_passed": 4,
+  "frontend_clerk_sdk_stubbed": true,
+  "checks": [
+    "real_RSA_signatures",
+    "issuer_and_authorized_party",
+    "expired_unsigned_foreign_and_pending_sessions_denied",
+    "legacy_cookie_disabled_in_clerk_mode",
+    "local_basic_premium_admin_and_suspended_roles",
+    "no_automatic_email_account_merge",
+    "legacy_password_link_preserves_local_id_and_paid_entitlement",
+    "five_link_attempts_per_fifteen_minutes",
+    "verified_primary_email_required",
+    "cross_origin_link_denied",
+    "fresh_frontend_tokens",
+    "no_tokens_added_to_external_origin_requests",
+    "local_desktop_mobile_login_and_logout",
+    "callback_query_strings_not_logged"
+  ],
+  "remaining": [
+    "create_or_connect_Clerk_development_application",
+    "enable_Google_and_Facebook_connections",
+    "configure_instance_keys_without_exposing_secrets",
+    "verify_existing_admin_binding_before_switch",
+    "activate_AUTH_PROVIDER_clerk_and_test_real_social_login"
+  ],
+  "cleanup": {
+    "remaining_auth_migration_qa_users": 0,
+    "user_auth_identities": 0,
+    "auth_link_attempts": 0
+  },
+  "browser_evidence": "clerk-local-browser-2026-11-23.json",
+  "references": [
+    "https://clerk.com/docs/js-frontend/getting-started/quickstart",
+    "https://clerk.com/docs/guides/configure/auth-strategies/social-connections/google",
+    "https://clerk.com/docs/guides/configure/auth-strategies/social-connections/facebook",
+    "https://clerk.com/docs/guides/sessions/session-tokens"
+  ]
+}

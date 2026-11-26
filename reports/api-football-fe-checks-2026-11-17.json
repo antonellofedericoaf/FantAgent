@@ -1,0 +1,112 @@
+[
+  {
+    "role": "basic",
+    "endpoint": "/api/leagues/serie-a/api-football/stats?season=2026-2027&page=1&page_size=40",
+    "status": 200,
+    "seconds": 2.33,
+    "rows": 40,
+    "total": 3489,
+    "entitlement": null
+  },
+  {
+    "role": "basic",
+    "endpoint": "/api/player-form/serie-a?season=2026-2027&page=1&page_size=40",
+    "status": 200,
+    "seconds": 0.04,
+    "rows": 7,
+    "total": 7,
+    "entitlement": {
+      "locked": true,
+      "visible": 7,
+      "total": 395,
+      "limit": 7,
+      "feature": "player_form",
+      "upgrade_url": "/premium"
+    }
+  },
+  {
+    "role": "premium",
+    "endpoint": "/api/leagues/serie-a/api-football/stats?season=2026-2027&page=1&page_size=40",
+    "status": 200,
+    "seconds": 0.08,
+    "rows": 40,
+    "total": 3489,
+    "entitlement": null
+  },
+  {
+    "role": "premium",
+    "endpoint": "/api/player-form/serie-a?season=2026-2027&page=1&page_size=40",
+    "status": 200,
+    "seconds": 0.04,
+    "rows": 40,
+    "total": 395,
+    "entitlement": {
+      "locked": false,
+      "visible": 395,
+      "total": 395,
+      "limit": null,
+      "feature": "player_form",
+      "upgrade_url": "/premium"
+    }
+  },
+  {
+    "role": "admin",
+    "endpoint": "/api/leagues/serie-a/api-football/stats?season=2026-2027&page=1&page_size=40",
+    "status": 200,
+    "seconds": 0.09,
+    "rows": 40,
+    "total": 3489,
+    "entitlement": null
+  },
+  {
+    "role": "admin",
+    "endpoint": "/api/player-form/serie-a?season=2026-2027&page=1&page_size=40",
+    "status": 200,
+    "seconds": 0.04,
+    "rows": 40,
+    "total": 395,
+    "entitlement": {
+      "locked": false,
+      "visible": 395,
+      "total": 395,
+      "limit": null,
+      "feature": "player_form",
+      "upgrade_url": "/premium"
+    }
+  },
+  {
+    "role": "admin",
+    "endpoint": "/api/leagues/serie-a/api-football/stats?season=2025-2026&page=1&page_size=40",
+    "status": 200,
+    "seconds": 8.38,
+    "rows": 40,
+    "total": 11928,
+    "entitlement": null
+  },
+  {
+    "role": "admin",
+    "endpoint": "/api/teams/Inter/analysis?season=2026-2027",
+    "status": 200,
+    "seconds": 4.53,
+    "rows": 0,
+    "total": null,
+    "entitlement": null,
+    "analysis_keys": [
+      "algorithm_version",
+      "team",
+      "season",
+      "lineup",
+      "recent_lineup",
+      "predictions",
+      "alternatives",
+      "active_injuries",
+      "active_availability",
+      "alerts",
+      "players_analyzed",
+      "data_quality",
+      "next_match",
+      "schedule_load",
+      "entitlement_usage"
+    ]
+  }
+]

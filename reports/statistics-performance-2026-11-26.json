@@ -1,0 +1,32 @@
+{
+  "summary": [
+    {
+      "seconds": 20.1448,
+      "total": 622
+    },
+    {
+      "seconds": 0.0062,
+      "total": 622
+    }
+  ],
+  "aggregate": [
+    {
+      "seconds": 3.3651,
+      "total": 510
+    },
+    {
+      "seconds": 0.0019,
+      "total": 510
+    }
+  ],
+  "advanced_matches": [
+    {
+      "seconds": 4.1025,
+      "total": 168
+    },
+    {
+      "seconds": 0.0278,
+      "total": 168
+    }
+  ]
+}

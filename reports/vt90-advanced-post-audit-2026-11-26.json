@@ -1,0 +1,7 @@
+{
+  "manual_severity_edit_keeps_advanced": true,
+  "advanced_source_invalidates_votes": true,
+  "audit_rolled_back": true,
+  "persisted_advanced_reproducible": 262,
+  "http_calls_sofascore": 0
+}

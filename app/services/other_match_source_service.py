@@ -270,7 +270,7 @@ class OtherMatchSourceService:
                     ).all()
                     authoritative = [
                         row for row in existing
-                        if row.source in {"diretta", "sofascore"}
+                        if row.source in {"diretta", "api_football"}
                         and (row.played or (row.minutes or 0) > 0)
                     ]
                     if authoritative:

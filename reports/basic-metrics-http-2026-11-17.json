@@ -1,0 +1,47 @@
+{
+  "anonymous_admin_config_http": 401,
+  "basic_admin_config_http": 403,
+  "premium_admin_config_http": 403,
+  "admin_admin_config_http": 200,
+  "billing_enabled": false,
+  "eligible_quoted_players": 496,
+  "premium_repeated_creation_http": 200,
+  "generated_roster_size": 25,
+  "premium_variants_differ": true,
+  "individual_match_metrics_samples": 7,
+  "individual_sample": {
+    "passes_attempted": 48,
+    "key_passes": 2,
+    "dribbles_attempted": 0,
+    "dribbles_successful": 0,
+    "duels_total": 6,
+    "duels_won": 3,
+    "duels_lost": 3,
+    "duels_won_percentage": 50.0,
+    "fouls_committed": 0,
+    "fouls_suffered": 1
+  },
+  "eligibility_counts": {
+    "None": 407,
+    "False": 2645,
+    "True": 633
+  },
+  "canonical_examples": [
+    {
+      "id": 27,
+      "name": "Anguissa Frank",
+      "external_id": "3406"
+    },
+    {
+      "id": 166,
+      "name": "Paz Nico",
+      "external_id": "350037"
+    },
+    {
+      "id": 1416,
+      "name": "Spence Djed",
+      "external_id": "19235"
+    }
+  ],
+  "temporary_qa_users_remaining": 0
+}

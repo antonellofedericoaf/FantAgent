@@ -14,6 +14,7 @@ from app.services.data_quality_service import (
     DataQualityService,
 )
 from app.services.fixture_service import FixtureService
+from app.services.formation_history_service import same_squad
 from app.services.schedule_load_service import (
     ScheduleLoadService,
 )
@@ -26,7 +27,15 @@ from app.models.availability import UNAVAILABLE_STATUSES
 
 class TeamAnalysisService:
 
-    def analyze(
+    ALGORITHM_VERSION = "api_lineup_v2_incremental_two_views"
+
+    def analyze(self, team_name, season=None, formation='auto', **filters):
+        from app.services.api_team_analysis_service import ApiTeamAnalysisService
+        from app.normalization.season import football_season_from_date
+        from datetime import date
+        return ApiTeamAnalysisService().analyze(team_name,season or football_season_from_date(date.today()),formation=formation,**filters)
+
+    def analyze_legacy(
         self,
         team_name,
         season=None,
@@ -42,8 +51,16 @@ class TeamAnalysisService:
             season=season,
             competition_scope=competition_scope,
             competition=competition,
-            limit=1,
+            official_only=official_only,
+            friendlies_only=friendlies_only,
+            limit=None,
         )
+        fixtures = [
+            fixture for fixture in fixtures
+            if fixture.get("source") in {"diretta", "api_football"}
+            and (same_squad(fixture.get("home_team"), team_name)
+                 or same_squad(fixture.get("away_team"), team_name))
+        ][:1]
         target_match_id = (
             fixtures[0]["external_match_id"]
             if fixtures
@@ -61,35 +78,16 @@ class TeamAnalysisService:
         )
         formation_history = lineup.get("formation_analysis") or {}
         if formation in {None, "auto"}:
-            candidates = [lineup]
-            for candidate_formation in ProbableLineupService.FORMATIONS:
-                if candidate_formation == lineup["formation"]:
-                    continue
-                candidates.append(ProbableLineupService().select(
-                    team_name=team_name,
-                    season=season,
-                    formation=candidate_formation,
-                    competition_scope=competition_scope,
-                    competition=competition,
-                    official_only=official_only,
-                    friendlies_only=friendlies_only,
+            lineup = self._choose_formation(
+                lineup, ProbableLineupService().select,
+                formation_history,
+                dict(
+                    team_name=team_name, season=season,
+                    competition_scope=competition_scope, competition=competition,
+                    official_only=official_only, friendlies_only=friendlies_only,
                     target_external_match_id=target_match_id,
-                ))
-            complete = [
-                candidate for candidate in candidates
-                if len(candidate["starters"]) == 11
-            ]
-            if complete:
-                selected_lineup = max(
-                    complete,
-                    key=self._lineup_selection_score,
-                )
-                if selected_lineup["formation"] != lineup["formation"]:
-                    selected_lineup["formation_selection_reason"] = (
-                        "best_compatible_eleven"
-                    )
-                selected_lineup["formation_analysis"] = formation_history
-                lineup = selected_lineup
+                ),
+            )
 
         recent_lineup = RecentProbableLineupService().select(
             team_name=team_name,
@@ -101,33 +99,23 @@ class TeamAnalysisService:
             friendlies_only=friendlies_only,
             target_external_match_id=target_match_id,
         )
-        if len(recent_lineup.get("starters", [])) < 11:
-            recent_candidates = [recent_lineup]
-            for candidate_formation in ProbableLineupService.FORMATIONS:
-                if candidate_formation == recent_lineup["formation"]:
-                    continue
-                recent_candidates.append(
-                    RecentProbableLineupService().select(
-                        team_name=team_name,
-                        season=season,
-                        formation=candidate_formation,
-                        competition_scope=competition_scope,
-                        competition=competition,
-                        official_only=official_only,
-                        friendlies_only=friendlies_only,
-                        target_external_match_id=target_match_id,
-                    )
-                )
-            complete_recent = [
-                candidate
-                for candidate in recent_candidates
-                if len(candidate.get("starters", [])) == 11
-            ]
-            if complete_recent:
-                recent_lineup = max(
-                    complete_recent,
-                    key=self._lineup_selection_score,
-                )
+        recent_lineup["formation_analysis"] = formation_history
+        if formation in {None, "auto"}:
+            recent_lineup.update(ProbableLineupService._formation_metadata(formation_history))
+        recent_lineup["formation_selection_reason"] = lineup.get(
+            "formation_selection_reason", "observed_formation_history",
+        )
+        if formation in {None, "auto"}:
+            recent_lineup = self._choose_formation(
+                recent_lineup, RecentProbableLineupService().select,
+                formation_history,
+                dict(
+                    team_name=team_name, season=season,
+                    competition_scope=competition_scope, competition=competition,
+                    official_only=official_only, friendlies_only=friendlies_only,
+                    target_external_match_id=target_match_id,
+                ),
+            )
         predictions = StarterPredictionService().predict(
             team_name=team_name,
             season=season,
@@ -141,16 +129,14 @@ class TeamAnalysisService:
         )
         tactical_profiles = {
             row["player_id"]: row
-            for row in TacticalRoleService().find(team_name)
+            for row in TacticalRoleService().find_for_players(
+                [row["player_id"] for row in predictions]
+            )
         }
         for row in predictions:
             tactical = tactical_profiles.get(row.get("player_id"), {})
-            row["tactical_position"] = tactical.get(
-                "primary_position"
-            )
-            row["tactical_positions"] = tactical.get(
-                "positions", []
-            )
+            row["tactical_position"] = tactical.get("primary_position")
+            row["tactical_positions"] = tactical.get("positions", [])
             row["tactical_source"] = tactical.get("source")
 
         schedule_load = (
@@ -248,6 +234,7 @@ class TeamAnalysisService:
         )
 
         return {
+            "algorithm_version": self.ALGORITHM_VERSION,
             "team": team_name,
             "season": season,
             "lineup": lineup,
@@ -263,23 +250,58 @@ class TeamAnalysisService:
             "schedule_load": schedule_load,
         }
 
+    @classmethod
+    def _choose_formation(cls, initial, select, history, filters):
+        if history.get("selection_reason") == "latest_observed_lineup" and history.get("formation"):
+            return initial
+        starters = initial.get("starters", [])
+        adaptations = sum(bool(row.get("role_fallback")) for row in starters)
+        if len(starters) == 11 and not adaptations and history.get("formation"):
+            return initial
+
+        observed = {
+            row["formation"] for row in history.get("history", [])
+        }
+        candidates = [initial]
+        for shape in ProbableLineupService.FORMATIONS:
+            if shape == initial["formation"]:
+                continue
+            # A complete historical shape can change only for better role fit
+            # within observed tactical alternatives. Shortages justify exploration.
+            if len(starters) == 11 and observed and shape not in observed:
+                continue
+            candidates.append(select(formation=shape, **filters))
+
+        def score(candidate):
+            rows = candidate.get("starters", [])
+            return (
+                len(rows),
+                -sum(bool(row.get("role_fallback")) for row in rows),
+                candidate["formation"] == history.get("formation"),
+                candidate["formation"] in observed,
+                cls._lineup_selection_score(candidate),
+            )
+        chosen = max(candidates, key=score)
+        chosen["formation_analysis"] = history
+        chosen.update(ProbableLineupService._formation_metadata(history))
+        if not history.get("formation"):
+            chosen["formation_selection_reason"] = "fallback_no_formation_history"
+        elif chosen["formation"] != initial["formation"]:
+            chosen["formation_selection_reason"] = (
+                "historical_formation_shortages"
+                if len(starters) < 11 else "observed_alternative_better_role_fit"
+            )
+        return chosen
+
     @staticmethod
     def _lineup_selection_score(lineup):
         starters = lineup.get("starters", [])
-        reliable_probability = sum(
-            ProbableLineupService._selection_probability(player)
-            for player in starters
+        return (
+            len(starters),
+            -sum(bool(row.get("role_fallback")) for row in starters),
+            sum(ProbableLineupService._selection_probability(row) for row in starters),
         )
-        low_evidence = sum(
-            1
-            for player in starters
-            if (
-                player.get("transfer_context")
-                == "blended_after_transfer"
-                and (player.get("current_team_sample_size") or 0) < 3
-            )
-        )
-        return (len(starters), reliable_probability, -low_evidence)
+
     @staticmethod
     def _alerts(
         lineup,
@@ -290,6 +312,27 @@ class TeamAnalysisService:
         availability=None,
     ):
         alerts = []
+        history = lineup.get("formation_analysis") or {}
+        if history:
+            coverage = history.get("coverage") or {}
+            latest = history.get("latest_observation_date") or "nessuna"
+            age = history.get("evidence_age_days")
+            age_text = f", età {age} giorni" if age is not None else ""
+            alerts.append(
+                "Modulo: ultima osservazione "
+                f"{latest}{age_text}; copertura "
+                f'{coverage.get("matches_with_formation", 0)}/'
+                f'{coverage.get("eligible_matches", 0)} gare. '
+                "L'accordo storico non è certezza attuale."
+            )
+        if lineup.get("formation_is_fallback"):
+            alerts.append(
+                "Modulo di ripiego: storico insufficiente nei filtri richiesti; "
+                "nessuna confidenza tattica attribuita al modulo predefinito."
+            )
+        adapted = sum(bool(row.get("role_fallback")) for row in lineup["starters"])
+        if adapted:
+            alerts.append(f"{adapted} ruoli adattati o non verificati nell'undici stimato.")
         low_confidence = sum(
             row["confidence"] < 40
             for row in lineup["starters"]

@@ -1,0 +1,26 @@
+[
+  {
+    "role": "premium",
+    "mobile": false,
+    "teams": 20,
+    "js_errors": [],
+    "overflow": false,
+    "profile_checked": true
+  },
+  {
+    "role": "basic",
+    "mobile": true,
+    "teams": 20,
+    "js_errors": [],
+    "overflow": false,
+    "profile_checked": false
+  },
+  {
+    "role": "admin",
+    "mobile": true,
+    "teams": 20,
+    "js_errors": [],
+    "overflow": false,
+    "profile_checked": true
+  }
+]

@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#071426">
+  <title>Basic e Premium · Tattica 90</title>
+  <link rel="stylesheet" href="/static/styles.css">
+  <link rel="stylesheet" href="/static/plans.css?v=20261123-billing-offers">
+  <script src="/static/auth_provider.js?v=20261123-clerk5-brand"></script>
+  <script defer src="/static/premium.js?v=20261123-stripe-test"></script>
+</head>
+<body class="premium-page">
+  <a class="plan-skip" href="#plans-main">Vai ai piani</a>
+  <main class="premium-shell" id="plans-main">
+    <nav class="premium-nav" aria-label="Navigazione">
+      <a class="premium-brand" href="/"><img src="/static/fantagent-mark.png" alt="" width="44" height="44"><span>Tattica 90<small>Football intelligence</small></span></a>
+      <a class="plan-text-link" href="/app">← Torna alla dashboard</a>
+    </nav>
+    <header class="premium-hero">
+      <p class="plan-kicker">IL TUO PROSSIMO PASSO</p>
+      <h1>Leggi il gioco.<br><span>Scegli con più dati.</span></h1>
+      <p>Esplora Tattica 90 con Basic. Con Premium accedi a tutti i risultati disponibili e generi analisi senza limite giornaliero.</p>
+      <p id="current-plan" class="premium-current" role="status">Verifica del tuo piano in corso…</p>
+    </header>
+
+    <div class="premium-plans" aria-label="Piani disponibili">
+      <article class="premium-card" aria-labelledby="basic-title">
+        <div class="premium-card-top"><p class="plan-kicker">PER INIZIARE</p><span id="basic-current" class="plan-current" hidden>Piano attuale</span></div>
+        <h2 id="basic-title">Basic</h2>
+        <p>Un primo sguardo alle scelte della giornata.</p>
+        <ul class="premium-benefits">
+          <li><strong><span data-limit="analysis">3</span> analisi</strong> al giorno</li>
+          <li><strong><span data-limit="player_form">7</span> calciatori</strong> nella Forma</li>
+          <li><strong><span data-limit="deals">7</span> Affari e Plusvalenze</strong></li>
+          <li><strong><span data-limit="probable_lineups">1</span> partita</strong> nelle Probabili formazioni</li><li><strong><span data-limit="squad_create">1</span> creazione rosa</strong> per account</li><li><strong><span data-limit="squad_save">1</span> rosa salvata</strong> per account</li><li><strong><span data-limit="squad_evaluate">1</span> valutazione e <span data-limit="squad_advice">1</span> consiglio di scambio</strong> per account</li>
+        </ul>
+        <p class="premium-note">Le analisi si rinnovano a mezzanotte, ora italiana (Europe/Rome). I calciatori dell’anteprima Forma restano gli stessi tra le modalità.</p>
+        <a class="plan-manage" href="/app">Esplora la dashboard</a>
+      </article>
+      <article class="premium-card premium-card-featured" aria-labelledby="premium-title">
+        <div class="premium-card-top"><p class="plan-kicker">TUTTO IL CAMPO A DISPOSIZIONE</p><span id="premium-current" class="plan-current" hidden>Piano attuale</span></div>
+        <h2 id="premium-title">Premium</h2><p class="premium-price"><strong data-premium-price>2,99 €</strong> <span id="premium-price-interval">/ mese</span></p>
+        <p>La visione completa per preparare la tua formazione.</p>
+        <fieldset class="premium-durations" id="billing-offers">
+          <legend>Scegli la durata</legend>
+          <label class="premium-duration-option"><input type="radio" name="billing-offer" value="monthly" checked><span><strong>Mensile · <span data-offer-price="monthly">2,99 €</span></strong><small data-offer-discount="monthly">Pagamento ogni mese</small></span></label>
+          <label class="premium-duration-option"><input type="radio" name="billing-offer" value="semiannual" disabled><span><strong>6 mesi · <span data-offer-price="semiannual">12,56 €</span></strong><small data-offer-discount="semiannual">Risparmi il 30%</small></span></label>
+          <label class="premium-duration-option"><input type="radio" name="billing-offer" value="annual" disabled><span><strong>12 mesi · <span data-offer-price="annual">14,35 €</span></strong><small data-offer-discount="annual">Risparmi il 60%</small></span></label>
+        </fieldset>
+        <p id="billing-period-notice" class="premium-note" aria-live="polite">Pagamento anticipato del periodo scelto, con rinnovo automatico.</p>
+        <ul class="premium-benefits">
+          <li><strong>Analisi senza limite</strong> giornaliero</li>
+          <li><strong>Tutti i calciatori</strong> e tutte le modalità Forma</li>
+          <li><strong>Tutti gli Affari e le Plusvalenze</strong></li>
+          <li><strong>Tutte le partite</strong> nelle Probabili formazioni</li>
+          <li><strong>Creazione, salvataggio e valutazione rose senza limiti</strong></li><li><strong>Consigli di scambio e combinazioni illimitati</strong></li>
+        </ul>
+        <p id="purchase-info" class="premium-note">Verifica della disponibilità degli abbonamenti…</p>
+        <button class="plan-upgrade" id="checkout" type="button" disabled>Passa a Premium</button>
+        <a class="plan-manage" id="login" href="/?login=1" hidden>Accedi per gestire il piano</a>
+      </article>
+    </div>
+
+    <section class="premium-comparison" aria-labelledby="comparison-title">
+      <p class="plan-kicker">A COLPO D’OCCHIO</p><h2 id="comparison-title">Cosa cambia per le tue scelte</h2>
+      <table>
+        <caption class="plan-sr-only">Confronto delle funzionalità Basic e Premium</caption>
+        <thead><tr><th scope="col">Funzionalità</th><th scope="col">Basic</th><th scope="col">Premium</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Analisi della squadra</th><td><span data-limit="analysis">3</span> al giorno</td><td>Senza limite giornaliero</td></tr>
+          <tr><th scope="row">Forma calciatori</th><td><span data-limit="player_form">7</span> calciatori, gli stessi tra le modalità</td><td>Tutti i calciatori disponibili</td></tr>
+          <tr><th scope="row">Affari e Plusvalenze</th><td><span data-limit="deals">7</span> affari</td><td>Tutti i risultati disponibili</td></tr>
+          <tr><th scope="row">Probabili formazioni</th><td><span data-limit="probable_lineups">1</span> partita</td><td>Tutte le partite disponibili</td></tr>
+          <tr><th scope="row">Crea rosa</th><td><span data-limit="squad_create">1</span> creazione per account</td><td>Creazioni e varianti illimitate</td></tr><tr><th scope="row">Valuta rosa</th><td><span data-limit="squad_save">1</span> rosa salvata e <span data-limit="squad_evaluate">1</span> valutazione per account</td><td>Rose e valutazioni illimitate</td></tr><tr><th scope="row">Consigli di scambio</th><td><span data-limit="squad_advice">1</span> consiglio per account, condiviso fra valutazione e obiettivi</td><td>Consigli e combinazioni illimitati</td></tr>
+        </tbody>
+      </table>
+      <p class="premium-note">Basic mostra un’anteprima selezionata dal servizio. Filtri e ordinamento non ampliano l’anteprima. Premium dà accesso ai dati disponibili: la copertura dipende dalle fonti.</p>
+    </section>
+
+    <section class="premium-subscription" id="subscription" aria-labelledby="subscription-title">
+      <div><p class="plan-kicker">IL TUO ACCOUNT</p><h2 id="subscription-title">Piano e abbonamento</h2></div>
+      <p id="usage" class="premium-usage" aria-live="polite"></p>
+      <p id="subscription-info" class="premium-note"></p>
+      <div class="premium-actions"><button class="plan-manage" id="portal" type="button" hidden disabled>Gestisci abbonamento</button><button class="plan-manage" id="refresh-status" type="button">Aggiorna stato del piano</button></div>
+      <p id="message" role="status" aria-live="polite"></p>
+    </section>
+    <noscript><p class="premium-note">Puoi confrontare i piani qui sopra. Per verificare il piano e gestire l’abbonamento abilita JavaScript.</p></noscript>
+    <footer class="premium-footer">Tattica 90 · Football intelligence <a class="plan-text-link" href="/app">Torna in campo →</a></footer>
+  </main>
+</body>
+</html>

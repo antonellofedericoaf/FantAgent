@@ -1,0 +1,908 @@
+[
+  {
+    "route": "player-form",
+    "query": "Saelemaekers",
+    "seconds": 0.147,
+    "calculation": {
+      "status": "ready",
+      "generated_at": "2026-11-17 15:31:06.217584+01:00"
+    },
+    "rows": [
+      {
+        "player": "Saelemaekers Alexis",
+        "minutes": 0,
+        "form_score": null,
+        "sample_status": "unavailable",
+        "confidence": 0.0,
+        "availability_status": "unavailable",
+        "comparison_recent_games": 5,
+        "comparison_previous_games": 5
+      }
+    ]
+  },
+  {
+    "route": "player-form",
+    "query": "Samardzic",
+    "seconds": 0.065,
+    "calculation": {
+      "status": "ready",
+      "generated_at": "2026-11-17 15:31:06.217584+01:00"
+    },
+    "rows": [
+      {
+        "player": "Samardzic Lazar",
+        "minutes": 102,
+        "form_score": null,
+        "sample_status": "low_minutes",
+        "confidence": 7.0,
+        "availability_status": "no_reported_absence",
+        "comparison_recent_games": 5,
+        "comparison_previous_games": 5
+      }
+    ]
+  },
+  {
+    "route": "player-form",
+    "query": "",
+    "seconds": 0.068,
+    "calculation": {
+      "status": "ready",
+      "generated_at": "2026-11-17 15:31:06.217584+01:00"
+    },
+    "rows": [
+      {
+        "player": "Stankovic Filip",
+        "minutes": 450,
+        "form_score": 88.2,
+        "sample_status": "qualified",
+        "confidence": 44.8,
+        "availability_status": "no_reported_absence",
+        "comparison_recent_games": 5,
+        "comparison_previous_games": 5
+      },
+      {
+        "player": "Zalewski Nicola",
+        "minutes": 309,
+        "form_score": 83.2,
+        "sample_status": "qualified",
+        "confidence": 55.7,
+        "availability_status": "no_reported_absence",
+        "comparison_recent_games": 5,
+        "comparison_previous_games": 5
+      },
+      {
+        "player": "Calvani Gabriele",
+        "minutes": 350,
+        "form_score": 83.1,
+        "sample_status": "qualified",
+        "confidence": 77.8,
+        "availability_status": "no_reported_absence",
+        "comparison_recent_games": 5,
+        "comparison_previous_games": 5
+      },
+      {
+        "player": "Caqueret Maxence",
+        "minutes": 271,
+        "form_score": 82.9,
+        "sample_status": "qualified",
+        "confidence": 44.0,
+        "availability_status": "no_reported_absence",
+        "comparison_recent_games": 5,
+        "comparison_previous_games": 5
+      },
+      {
+        "player": "Ghedjemis Fares",
+        "minutes": 430,
+        "form_score": 81.5,
+        "sample_status": "qualified",
+        "confidence": 90.0,
+        "availability_status": "no_reported_absence",
+        "comparison_recent_games": 5,
+        "comparison_previous_games": 5
+      },
+      {
+        "player": "Elmas Eljif",
+        "minutes": 251,
+        "form_score": 80.5,
+        "sample_status": "qualified",
+        "confidence": 46.5,
+        "availability_status": "no_reported_absence",
+        "comparison_recent_games": 5,
+        "comparison_previous_games": 5
+      },
+      {
+        "player": "Akanji Manuel",
+        "minutes": 405,
+        "form_score": 78.6,
+        "sample_status": "qualified",
+        "confidence": 87.8,
+        "availability_status": "no_reported_absence",
+        "comparison_recent_games": 5,
+        "comparison_previous_games": 5
+      },
+      {
+        "player": "Douglas Luiz",
+        "minutes": 407,
+        "form_score": 77.7,
+        "sample_status": "qualified",
+        "confidence": 73.7,
+        "availability_status": "no_reported_absence",
+        "comparison_recent_games": 5,
+        "comparison_previous_games": 5
+      },
+      {
+        "player": "M. Soulé",
+        "minutes": 439,
+        "form_score": 76.1,
+        "sample_status": "qualified",
+        "confidence": 76.9,
+        "availability_status": "no_reported_absence",
+        "comparison_recent_games": 5,
+        "comparison_previous_games": 5
+      },
+      {
+        "player": "Malen Donyell",
+        "minutes": 254,
+        "form_score": 75.5,
+        "sample_status": "qualified",
+        "confidence": 56.4,
+        "availability_status": "no_reported_absence",
+        "comparison_recent_games": 5,
+        "comparison_previous_games": 5
+      },
+      {
+        "player": "Mandas Christos",
+        "minutes": 450,
+        "form_score": 74.5,
+        "sample_status": "qualified",
+        "confidence": 59.2,
+        "availability_status": "no_reported_absence",
+        "comparison_recent_games": 5,
+        "comparison_previous_games": 5
+      },
+      {
+        "player": "Kouadio Eddy",
+        "minutes": 234,
+        "form_score": 74.5,
+        "sample_status": "qualified",
+        "confidence": 52.0,
+        "availability_status": "no_reported_absence",
+        "comparison_recent_games": 5,
+        "comparison_previous_games": 5
+      },
+      {
+        "player": "J. Vasquez",
+        "minutes": 450,
+        "form_score": 74.4,
+        "sample_status": "qualified",
+        "confidence": 97.8,
+        "availability_status": "no_reported_absence",
+        "comparison_recent_games": 5,
+        "comparison_previous_games": 5
+      },
+      {
+        "player": "Isaksen Gustav",
+        "minutes": 399,
+        "form_score": 73.7,
+        "sample_status": "qualified",
+        "confidence": 86.7,
+        "availability_status": "no_reported_absence",
+        "comparison_recent_games": 5,
+        "comparison_previous_games": 5
+      },
+      {
+        "player": "Krstovic Nikola",
+        "minutes": 430,
+        "form_score": 73.4,
+        "sample_status": "qualified",
+        "confidence": 93.3,
+        "availability_status": "no_reported_absence",
+        "comparison_recent_games": 5,
+        "comparison_previous_games": 5
+      },
+      {
+        "player": "Pulisic Christian",
+        "minutes": 358,
+        "form_score": 73.4,
+        "sample_status": "qualified",
+        "confidence": 70.3,
+        "availability_status": "no_reported_absence",
+        "comparison_recent_games": 5,
+        "comparison_previous_games": 5
+      },
+      {
+        "player": "Moreira Diego",
+        "minutes": 269,
+        "form_score": 73.1,
+        "sample_status": "qualified",
+        "confidence": 43.6,
+        "availability_status": "no_reported_absence",
+        "comparison_recent_games": 5,
+        "comparison_previous_games": 5
+      },
+      {
+        "player": "N. Paz",
+        "minutes": 314,
+        "form_score": 71.8,
+        "sample_status": "qualified",
+        "confidence": 58.1,
+        "availability_status": "no_reported_absence",
+        "comparison_recent_games": 5,
+        "comparison_previous_games": 5
+      },
+      {
+        "player": "Belghali Rafik",
+        "minutes": 407,
+        "form_score": 71.7,
+        "sample_status": "qualified",
+        "confidence": 88.6,
+        "availability_status": "no_reported_absence",
+        "comparison_recent_games": 5,
+        "comparison_previous_games": 5
+      },
+      {
+        "player": "Calhanoglu Hakan",
+        "minutes": 287,
+        "form_score": 71.5,
+        "sample_status": "qualified",
+        "confidence": 52.3,
+        "availability_status": "no_reported_absence",
+        "comparison_recent_games": 5,
+        "comparison_previous_games": 5
+      },
+      {
+        "player": "Carlos Augusto",
+        "minutes": 381,
+        "form_score": 70.8,
+        "sample_status": "qualified",
+        "confidence": 81.8,
+        "availability_status": "no_reported_absence",
+        "comparison_recent_games": 5,
+        "comparison_previous_games": 5
+      },
+      {
+        "player": "Perez Kike",
+        "minutes": 366,
+        "form_score": 70.8,
+        "sample_status": "qualified",
+        "confidence": 58.9,
+        "availability_status": "no_reported_absence",
+        "comparison_recent_games": 5,
+        "comparison_previous_games": 5
+      },
+      {
+        "player": "De Ketelaere Charles",
+        "minutes": 437,
+        "form_score": 70.6,
+        "sample_status": "qualified",
+        "confidence": 72.0,
+        "availability_status": "no_reported_absence",
+        "comparison_recent_games": 5,
+        "comparison_previous_games": 5
+      },
+      {
+        "player": "Calo Giacomo",
+        "minutes": 427,
+        "form_score": 68.1,
+        "sample_status": "qualified",
+        "confidence": 77.1,
+        "availability_status": "no_reported_absence",
+        "comparison_recent_games": 5,
+        "comparison_previous_games": 5
+      },
+      {
+        "player": "Varela Gustavo",
+        "minutes": 422,
+        "form_score": 67.8,
+        "sample_status": "qualified",
+        "confidence": 91.6,
+        "availability_status": "no_reported_absence",
+        "comparison_recent_games": 5,
+        "comparison_previous_games": 5
+      },
+      {
+        "player": "Hermoso",
+        "minutes": 246,
+        "form_score": 66.3,
+        "sample_status": "qualified",
+        "confidence": 50.6,
+        "availability_status": "no_reported_absence",
+        "comparison_recent_games": 5,
+        "comparison_previous_games": 5
+      },
+      {
+        "player": "Sierro Vincent",
+        "minutes": 306,
+        "form_score": 66.2,
+        "sample_status": "qualified",
+        "confidence": 54.4,
+        "availability_status": "no_reported_absence",
+        "comparison_recent_games": 5,
+        "comparison_previous_games": 5
+      },
+      {
+        "player": "Gaspar Kialonda",
+        "minutes": 270,
+        "form_score": 66.1,
+        "sample_status": "qualified",
+        "confidence": 53.8,
+        "availability_status": "no_reported_absence",
+        "comparison_recent_games": 5,
+        "comparison_previous_games": 5
+      },
+      {
+        "player": "Politano Matteo",
+        "minutes": 233,
+        "form_score": 66.0,
+        "sample_status": "qualified",
+        "confidence": 49.0,
+        "availability_status": "no_reported_absence",
+        "comparison_recent_games": 5,
+        "comparison_previous_games": 5
+      },
+      {
+        "player": "A. Rabiot",
+        "minutes": 270,
+        "form_score": 65.7,
+        "sample_status": "qualified",
+        "confidence": 46.9,
+        "availability_status": "no_reported_absence",
+        "comparison_recent_games": 5,
+        "comparison_previous_games": 5
+      },
+      {
+        "player": "Fabbian Giovanni",
+        "minutes": 229,
+        "form_score": 65.6,
+        "sample_status": "qualified",
+        "confidence": 38.5,
+        "availability_status": "no_reported_absence",
+        "comparison_recent_games": 5,
+        "comparison_previous_games": 5
+      },
+      {
+        "player": "Matic Nemanja",
+        "minutes": 265,
+        "form_score": 64.8,
+        "sample_status": "qualified",
+        "confidence": 35.4,
+        "availability_status": "no_reported_absence",
+        "comparison_recent_games": 5,
+        "comparison_previous_games": 5
+      },
+      {
+        "player": "Koopmeiners Teun",
+        "minutes": 283,
+        "form_score": 64.3,
+        "sample_status": "qualified",
+        "confidence": 46.6,
+        "availability_status": "no_reported_absence",
+        "comparison_recent_games": 5,
+        "comparison_previous_games": 5
+      },
+      {
+        "player": "Schmid Romano",
+        "minutes": 389,
+        "form_score": 64.0,
+        "sample_status": "qualified",
+        "confidence": 67.6,
+        "availability_status": "no_reported_absence",
+        "comparison_recent_games": 5,
+        "comparison_previous_games": 5
+      },
+      {
+        "player": "Casale Nicolo",
+        "minutes": 408,
+        "form_score": 63.8,
+        "sample_status": "qualified",
+        "confidence": 84.0,
+        "availability_status": "no_reported_absence",
+        "comparison_recent_games": 5,
+        "comparison_previous_games": 5
+      },
+      {
+        "player": "Álex Jiménez",
+        "minutes": 414,
+        "form_score": 63.1,
+        "sample_status": "qualified",
+        "confidence": 86.9,
+        "availability_status": "no_reported_absence",
+        "comparison_recent_games": 5,
+        "comparison_previous_games": 5
+      },
+      {
+        "player": "O. Provstgaard",
+        "minutes": 301,
+        "form_score": 62.5,
+        "sample_status": "qualified",
+        "confidence": 66.9,
+        "availability_status": "no_reported_absence",
+        "comparison_recent_games": 5,
+        "comparison_previous_games": 5
+      },
+      {
+        "player": "Gila Mario",
+        "minutes": 264,
+        "form_score": 62.2,
+        "sample_status": "qualified",
+        "confidence": 58.7,
+        "availability_status": "no_reported_absence",
+        "comparison_recent_games": 5,
+        "comparison_previous_games": 5
+      },
+      {
+        "player": "Junior Messias",
+        "minutes": 314,
+        "form_score": 61.6,
+        "sample_status": "qualified",
+        "confidence": 59.5,
+        "availability_status": "no_reported_absence",
+        "comparison_recent_games": 5,
+        "comparison_previous_games": 5
+      },
+      {
+        "player": "Goglichidze Saba",
+        "minutes": 405,
+        "form_score": 61.5,
+        "sample_status": "qualified",
+        "confidence": 87.8,
+        "availability_status": "no_reported_absence",
+        "comparison_recent_games": 5,
+        "comparison_previous_games": 5
+      }
+    ]
+  },
+  {
+    "route": "player-form/serie-a",
+    "query": "Saelemaekers",
+    "seconds": 0.054,
+    "calculation": {
+      "status": "ready",
+      "generated_at": "2026-11-17 15:31:08.731943+01:00"
+    },
+    "rows": [
+      {
+        "player": "Saelemaekers Alexis",
+        "minutes": 185,
+        "form_score": null,
+        "sample_status": "low_minutes",
+        "confidence": 7.1,
+        "availability_status": "unavailable",
+        "comparison_recent_games": 5,
+        "comparison_previous_games": 5
+      }
+    ]
+  },
+  {
+    "route": "player-form/serie-a",
+    "query": "Samardzic",
+    "seconds": 0.049,
+    "calculation": {
+      "status": "ready",
+      "generated_at": "2026-11-17 15:31:08.731943+01:00"
+    },
+    "rows": [
+      {
+        "player": "Samardzic Lazar",
+        "minutes": 389,
+        "form_score": null,
+        "sample_status": "low_coverage",
+        "confidence": 25.9,
+        "availability_status": "no_reported_absence",
+        "comparison_recent_games": 5,
+        "comparison_previous_games": 5
+      }
+    ]
+  },
+  {
+    "route": "player-form/serie-a",
+    "query": "",
+    "seconds": 0.08,
+    "calculation": {
+      "status": "ready",
+      "generated_at": "2026-11-17 15:31:08.731943+01:00"
+    },
+    "rows": [
+      {
+        "player": "Mandas Christos",
+        "minutes": 990,
+        "form_score": 94.9,
+        "sample_status": "qualified",
+        "confidence": 83.6,
+        "availability_status": "no_reported_absence",
+        "comparison_recent_games": 5,
+        "comparison_previous_games": 5
+      },
+      {
+        "player": "L. Balerdi",
+        "minutes": 416,
+        "form_score": 94.9,
+        "sample_status": "qualified",
+        "confidence": 36.2,
+        "availability_status": "no_reported_absence",
+        "comparison_recent_games": 5,
+        "comparison_previous_games": 5
+      },
+      {
+        "player": "Malen Donyell",
+        "minutes": 652,
+        "form_score": 91.2,
+        "sample_status": "qualified",
+        "confidence": 59.2,
+        "availability_status": "no_reported_absence",
+        "comparison_recent_games": 5,
+        "comparison_previous_games": 5
+      },
+      {
+        "player": "Hermoso",
+        "minutes": 725,
+        "form_score": 86.9,
+        "sample_status": "qualified",
+        "confidence": 67.4,
+        "availability_status": "no_reported_absence",
+        "comparison_recent_games": 5,
+        "comparison_previous_games": 5
+      },
+      {
+        "player": "Caprile Elia",
+        "minutes": 990,
+        "form_score": 85.1,
+        "sample_status": "qualified",
+        "confidence": 83.6,
+        "availability_status": "no_reported_absence",
+        "comparison_recent_games": 5,
+        "comparison_previous_games": 5
+      },
+      {
+        "player": "N. Paz",
+        "minutes": 824,
+        "form_score": 84.7,
+        "sample_status": "qualified",
+        "confidence": 60.6,
+        "availability_status": "no_reported_absence",
+        "comparison_recent_games": 5,
+        "comparison_previous_games": 5
+      },
+      {
+        "player": "M. Thuram",
+        "minutes": 723,
+        "form_score": 83.9,
+        "sample_status": "qualified",
+        "confidence": 68.2,
+        "availability_status": "no_reported_absence",
+        "comparison_recent_games": 5,
+        "comparison_previous_games": 5
+      },
+      {
+        "player": "Carlos Augusto",
+        "minutes": 625,
+        "form_score": 81.7,
+        "sample_status": "qualified",
+        "confidence": 56.6,
+        "availability_status": "no_reported_absence",
+        "comparison_recent_games": 5,
+        "comparison_previous_games": 5
+      },
+      {
+        "player": "Calhanoglu Hakan",
+        "minutes": 485,
+        "form_score": 81.6,
+        "sample_status": "qualified",
+        "confidence": 40.1,
+        "availability_status": "no_reported_absence",
+        "comparison_recent_games": 5,
+        "comparison_previous_games": 5
+      },
+      {
+        "player": "Krstovic Nikola",
+        "minutes": 711,
+        "form_score": 80.3,
+        "sample_status": "qualified",
+        "confidence": 62.6,
+        "availability_status": "no_reported_absence",
+        "comparison_recent_games": 5,
+        "comparison_previous_games": 5
+      },
+      {
+        "player": "Pulisic Christian",
+        "minutes": 550,
+        "form_score": 80.1,
+        "sample_status": "qualified",
+        "confidence": 46.6,
+        "availability_status": "no_reported_absence",
+        "comparison_recent_games": 5,
+        "comparison_previous_games": 5
+      },
+      {
+        "player": "Maignan Mike",
+        "minutes": 990,
+        "form_score": 80.0,
+        "sample_status": "qualified",
+        "confidence": 75.0,
+        "availability_status": "no_reported_absence",
+        "comparison_recent_games": 5,
+        "comparison_previous_games": 5
+      },
+      {
+        "player": "M. Soulé",
+        "minutes": 763,
+        "form_score": 79.5,
+        "sample_status": "qualified",
+        "confidence": 54.6,
+        "availability_status": "no_reported_absence",
+        "comparison_recent_games": 5,
+        "comparison_previous_games": 5
+      },
+      {
+        "player": "De Bruyne Kevin",
+        "minutes": 623,
+        "form_score": 79.4,
+        "sample_status": "qualified",
+        "confidence": 45.0,
+        "availability_status": "no_reported_absence",
+        "comparison_recent_games": 5,
+        "comparison_previous_games": 5
+      },
+      {
+        "player": "Calo Giacomo",
+        "minutes": 946,
+        "form_score": 77.5,
+        "sample_status": "qualified",
+        "confidence": 69.9,
+        "availability_status": "no_reported_absence",
+        "comparison_recent_games": 5,
+        "comparison_previous_games": 5
+      },
+      {
+        "player": "E. Lulli",
+        "minutes": 485,
+        "form_score": 77.3,
+        "sample_status": "qualified",
+        "confidence": 35.0,
+        "availability_status": "no_reported_absence",
+        "comparison_recent_games": 5,
+        "comparison_previous_games": 5
+      },
+      {
+        "player": "Cittadini Giorgio",
+        "minutes": 521,
+        "form_score": 76.4,
+        "sample_status": "qualified",
+        "confidence": 47.1,
+        "availability_status": "no_reported_absence",
+        "comparison_recent_games": 5,
+        "comparison_previous_games": 5
+      },
+      {
+        "player": "Bracaglia Gabriele",
+        "minutes": 766,
+        "form_score": 76.2,
+        "sample_status": "qualified",
+        "confidence": 65.9,
+        "availability_status": "no_reported_absence",
+        "comparison_recent_games": 5,
+        "comparison_previous_games": 5
+      },
+      {
+        "player": "A. Rabiot",
+        "minutes": 666,
+        "form_score": 76.0,
+        "sample_status": "qualified",
+        "confidence": 45.5,
+        "availability_status": "no_reported_absence",
+        "comparison_recent_games": 5,
+        "comparison_previous_games": 5
+      },
+      {
+        "player": "Calvani Gabriele",
+        "minutes": 874,
+        "form_score": 74.7,
+        "sample_status": "qualified",
+        "confidence": 80.7,
+        "availability_status": "no_reported_absence",
+        "comparison_recent_games": 5,
+        "comparison_previous_games": 5
+      },
+      {
+        "player": "Varela Gustavo",
+        "minutes": 850,
+        "form_score": 74.0,
+        "sample_status": "qualified",
+        "confidence": 75.8,
+        "availability_status": "no_reported_absence",
+        "comparison_recent_games": 5,
+        "comparison_previous_games": 5
+      },
+      {
+        "player": "Akanji Manuel",
+        "minutes": 818,
+        "form_score": 73.5,
+        "sample_status": "qualified",
+        "confidence": 73.3,
+        "availability_status": "no_reported_absence",
+        "comparison_recent_games": 5,
+        "comparison_previous_games": 5
+      },
+      {
+        "player": "Coulibaly Lassana",
+        "minutes": 599,
+        "form_score": 73.0,
+        "sample_status": "qualified",
+        "confidence": 35.3,
+        "availability_status": "no_reported_absence",
+        "comparison_recent_games": 5,
+        "comparison_previous_games": 5
+      },
+      {
+        "player": "Diouf Andy",
+        "minutes": 694,
+        "form_score": 72.4,
+        "sample_status": "qualified",
+        "confidence": 47.1,
+        "availability_status": "no_reported_absence",
+        "comparison_recent_games": 5,
+        "comparison_previous_games": 5
+      },
+      {
+        "player": "Bisseck Yann",
+        "minutes": 676,
+        "form_score": 72.3,
+        "sample_status": "qualified",
+        "confidence": 59.5,
+        "availability_status": "no_reported_absence",
+        "comparison_recent_games": 5,
+        "comparison_previous_games": 5
+      },
+      {
+        "player": "Politano Matteo",
+        "minutes": 579,
+        "form_score": 71.2,
+        "sample_status": "qualified",
+        "confidence": 44.3,
+        "availability_status": "no_reported_absence",
+        "comparison_recent_games": 5,
+        "comparison_previous_games": 5
+      },
+      {
+        "player": "Njie Alieu",
+        "minutes": 675,
+        "form_score": 71.1,
+        "sample_status": "qualified",
+        "confidence": 53.9,
+        "availability_status": "no_reported_absence",
+        "comparison_recent_games": 5,
+        "comparison_previous_games": 5
+      },
+      {
+        "player": "Barella Nicolo",
+        "minutes": 842,
+        "form_score": 70.7,
+        "sample_status": "qualified",
+        "confidence": 58.8,
+        "availability_status": "no_reported_absence",
+        "comparison_recent_games": 5,
+        "comparison_previous_games": 5
+      },
+      {
+        "player": "Kouadio Eddy",
+        "minutes": 765,
+        "form_score": 70.0,
+        "sample_status": "qualified",
+        "confidence": 69.5,
+        "availability_status": "no_reported_absence",
+        "comparison_recent_games": 5,
+        "comparison_previous_games": 5
+      },
+      {
+        "player": "De Ketelaere Charles",
+        "minutes": 852,
+        "form_score": 69.8,
+        "sample_status": "qualified",
+        "confidence": 60.4,
+        "availability_status": "no_reported_absence",
+        "comparison_recent_games": 5,
+        "comparison_previous_games": 5
+      },
+      {
+        "player": "Gaspar Kialonda",
+        "minutes": 606,
+        "form_score": 68.9,
+        "sample_status": "qualified",
+        "confidence": 51.9,
+        "availability_status": "no_reported_absence",
+        "comparison_recent_games": 5,
+        "comparison_previous_games": 5
+      },
+      {
+        "player": "Perrone Maximo",
+        "minutes": 592,
+        "form_score": 68.8,
+        "sample_status": "qualified",
+        "confidence": 40.2,
+        "availability_status": "no_reported_absence",
+        "comparison_recent_games": 5,
+        "comparison_previous_games": 5
+      },
+      {
+        "player": "Kaiki",
+        "minutes": 467,
+        "form_score": 68.2,
+        "sample_status": "qualified",
+        "confidence": 39.9,
+        "availability_status": "no_reported_absence",
+        "comparison_recent_games": 5,
+        "comparison_previous_games": 5
+      },
+      {
+        "player": "Schmid Romano",
+        "minutes": 837,
+        "form_score": 67.7,
+        "sample_status": "qualified",
+        "confidence": 53.8,
+        "availability_status": "no_reported_absence",
+        "comparison_recent_games": 5,
+        "comparison_previous_games": 5
+      },
+      {
+        "player": "Z. Celik",
+        "minutes": 599,
+        "form_score": 67.4,
+        "sample_status": "qualified",
+        "confidence": 37.9,
+        "availability_status": "no_reported_absence",
+        "comparison_recent_games": 5,
+        "comparison_previous_games": 5
+      },
+      {
+        "player": "Esposito Francesco Pio",
+        "minutes": 579,
+        "form_score": 67.2,
+        "sample_status": "qualified",
+        "confidence": 50.5,
+        "availability_status": "no_reported_absence",
+        "comparison_recent_games": 5,
+        "comparison_previous_games": 5
+      },
+      {
+        "player": "J. Vasquez",
+        "minutes": 881,
+        "form_score": 67.0,
+        "sample_status": "qualified",
+        "confidence": 78.4,
+        "availability_status": "no_reported_absence",
+        "comparison_recent_games": 5,
+        "comparison_previous_games": 5
+      },
+      {
+        "player": "J. Ramon",
+        "minutes": 931,
+        "form_score": 66.8,
+        "sample_status": "qualified",
+        "confidence": 80.4,
+        "availability_status": "no_reported_absence",
+        "comparison_recent_games": 5,
+        "comparison_previous_games": 5
+      },
+      {
+        "player": "Gila Mario",
+        "minutes": 785,
+        "form_score": 66.3,
+        "sample_status": "qualified",
+        "confidence": 67.8,
+        "availability_status": "no_reported_absence",
+        "comparison_recent_games": 5,
+        "comparison_previous_games": 5
+      },
+      {
+        "player": "Ghedjemis Fares",
+        "minutes": 686,
+        "form_score": 66.2,
+        "sample_status": "qualified",
+        "confidence": 56.9,
+        "availability_status": "no_reported_absence",
+        "comparison_recent_games": 5,
+        "comparison_previous_games": 5
+      }
+    ]
+  }
+]

@@ -1,0 +1,138 @@
+{
+  "success": true,
+  "matches": 10,
+  "player_performances": 319,
+  "mapped": 319,
+  "duplicates": 0,
+  "http_calls": 7,
+  "vt90_unchanged": true,
+  "teams": [
+    {
+      "source_event_id": 16285088,
+      "source_team": "Atalanta",
+      "players": 16,
+      "mapped": 16
+    },
+    {
+      "source_event_id": 16285088,
+      "source_team": "Inter",
+      "players": 16,
+      "mapped": 16
+    },
+    {
+      "source_event_id": 16285089,
+      "source_team": "Cagliari",
+      "players": 16,
+      "mapped": 16
+    },
+    {
+      "source_event_id": 16285089,
+      "source_team": "Como",
+      "players": 16,
+      "mapped": 16
+    },
+    {
+      "source_event_id": 16285090,
+      "source_team": "Bologna",
+      "players": 16,
+      "mapped": 16
+    },
+    {
+      "source_event_id": 16285090,
+      "source_team": "Udinese",
+      "players": 16,
+      "mapped": 16
+    },
+    {
+      "source_event_id": 16285091,
+      "source_team": "Juventus",
+      "players": 16,
+      "mapped": 16
+    },
+    {
+      "source_event_id": 16285091,
+      "source_team": "Venezia",
+      "players": 16,
+      "mapped": 16
+    },
+    {
+      "source_event_id": 16285092,
+      "source_team": "Lazio",
+      "players": 16,
+      "mapped": 16
+    },
+    {
+      "source_event_id": 16285092,
+      "source_team": "Lecce",
+      "players": 16,
+      "mapped": 16
+    },
+    {
+      "source_event_id": 16285093,
+      "source_team": "Fiorentina",
+      "players": 15,
+      "mapped": 15
+    },
+    {
+      "source_event_id": 16285093,
+      "source_team": "Monza",
+      "players": 16,
+      "mapped": 16
+    },
+    {
+      "source_event_id": 16285094,
+      "source_team": "Genoa",
+      "players": 16,
+      "mapped": 16
+    },
+    {
+      "source_event_id": 16285094,
+      "source_team": "Sassuolo",
+      "players": 16,
+      "mapped": 16
+    },
+    {
+      "source_event_id": 16285095,
+      "source_team": "AS Roma",
+      "players": 16,
+      "mapped": 16
+    },
+    {
+      "source_event_id": 16285095,
+      "source_team": "Parma",
+      "players": 16,
+      "mapped": 16
+    },
+    {
+      "source_event_id": 16285096,
+      "source_team": "SSC Napoli",
+      "players": 16,
+      "mapped": 16
+    },
+    {
+      "source_event_id": 16285096,
+      "source_team": "Torino",
+      "players": 16,
+      "mapped": 16
+    },
+    {
+      "source_event_id": 16285098,
+      "source_team": "AC Milan",
+      "players": 16,
+      "mapped": 16
+    },
+    {
+      "source_event_id": 16285098,
+      "source_team": "Frosinone",
+      "players": 16,
+      "mapped": 16
+    }
+  ],
+  "http_smoke_player": {
+    "player_id": 399,
+    "match_id": 4501,
+    "source_player_name": "Mike Maignan",
+    "home_team": "Milan",
+    "away_team": "Frosinone"
+  }
+}

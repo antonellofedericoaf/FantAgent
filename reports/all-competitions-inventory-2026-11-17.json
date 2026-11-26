@@ -1,0 +1,92 @@
+{
+  "coverage": [
+    {
+      "league_id": 1236,
+      "competition": "Como Cup",
+      "finished": 3,
+      "games_with_minutes": 0,
+      "games_with_rating": 0
+    },
+    {
+      "league_id": 137,
+      "competition": "Coppa Italia",
+      "finished": 19,
+      "games_with_minutes": 19,
+      "games_with_rating": 19
+    },
+    {
+      "league_id": 667,
+      "competition": "Friendlies Clubs",
+      "finished": 104,
+      "games_with_minutes": 0,
+      "games_with_rating": 0
+    },
+    {
+      "league_id": 135,
+      "competition": "Serie A",
+      "finished": 110,
+      "games_with_minutes": 110,
+      "games_with_rating": 110
+    },
+    {
+      "league_id": 2,
+      "competition": "UEFA Champions League",
+      "finished": 16,
+      "games_with_minutes": 16,
+      "games_with_rating": 16
+    },
+    {
+      "league_id": 848,
+      "competition": "UEFA Europa Conference League",
+      "finished": 5,
+      "games_with_minutes": 5,
+      "games_with_rating": 5
+    },
+    {
+      "league_id": 3,
+      "competition": "UEFA Europa League",
+      "finished": 8,
+      "games_with_minutes": 8,
+      "games_with_rating": 8
+    }
+  ],
+  "snapshots": [
+    {
+      "namespace": "analysis",
+      "snapshots": 20
+    },
+    {
+      "namespace": "deals-v2",
+      "snapshots": 1
+    },
+    {
+      "namespace": "league-advanced-aggregate-v2-sources",
+      "snapshots": 1
+    },
+    {
+      "namespace": "league-advanced-stats-v2-sources",
+      "snapshots": 2
+    },
+    {
+      "namespace": "league-summary",
+      "snapshots": 4
+    },
+    {
+      "namespace": "player-form-v2-sources",
+      "snapshots": 8
+    },
+    {
+      "namespace": "serie-a-form",
+      "snapshots": 1
+    }
+  ],
+  "pending_snapshots": 0,
+  "active_imports": 0,
+  "final_import_status": "completed",
+  "coverage_warnings": {
+    "Presenze o formazioni parziali.": 89,
+    "Formazioni non disponibili; risposta conservata per verifica.": 18
+  },
+  "requests_in_completed_import": 162,
+  "remaining_after_import": 243
+}

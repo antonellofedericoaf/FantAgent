@@ -1,0 +1,18 @@
+{
+  "current_provider": "local",
+  "real_social_oauth_tested": false,
+  "checks": {
+    "1365": {
+      "login_and_logout": true,
+      "javascript_errors": 0,
+      "login_overflow": false
+    },
+    "390": {
+      "login_and_logout": true,
+      "javascript_errors": 0,
+      "login_overflow": false
+    },
+    "access_log_queries_hidden": true
+  },
+  "qa_user_removed": true
+}

@@ -1,0 +1,8 @@
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "{\"integration_shape\":{\"checkout_type\":\"hosted\",\"provider\":\"checkout_studio\",\"origin_context\":\"web\"},\"type\":\"guide\",\"instructions\":\"Use the doc_links from your chosen decision tree path to guide the merchant's Stripe integration. Each link points to the recommended integration approach for their use case.\",\"decision_trees\":[],\"status\":\"accepted\",\"use_cases\":[],\"guide_id\":\"iguide_61VmSH9nsPictRYsf410OJFpwe4St\"}"
+    }
+  ]
+}

@@ -12,6 +12,8 @@ class FantacalcioStrategicSquadService(StrategicV5):
 
     @staticmethod
     def _match_count(season):
+        from functools import cache
+        same_club = cache(same_team)
         db = SessionLocal()
         try:
             membership_season = db.execute(text("""
@@ -35,7 +37,7 @@ class FantacalcioStrategicSquadService(StrategicV5):
             return sum(
                 1 for _, home, away in matches
                 if any(
-                    same_team(home, team) or same_team(away, team)
+                    same_club(home, team) or same_club(away, team)
                     for team in teams
                 )
             )

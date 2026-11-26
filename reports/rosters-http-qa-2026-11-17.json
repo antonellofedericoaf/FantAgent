@@ -1,0 +1,48 @@
+{
+  "permissions": {
+    "anonymous": {
+      "GET /players": 401,
+      "POST /optimize": 401,
+      "POST /evaluate": 401,
+      "GET /saved": 401
+    },
+    "basic": {
+      "GET /players": 403,
+      "POST /optimize": 403,
+      "POST /evaluate": 403,
+      "GET /saved": 403
+    }
+  },
+  "alternatives": [
+    {
+      "seconds": 0.663,
+      "cost": 417,
+      "quality": 63.1
+    },
+    {
+      "seconds": 0.684,
+      "cost": 417,
+      "quality": 63.6
+    },
+    {
+      "seconds": 0.6,
+      "cost": 417,
+      "quality": 63.1
+    },
+    {
+      "seconds": 0.605,
+      "cost": 417,
+      "quality": 63.6
+    },
+    {
+      "seconds": 0.576,
+      "cost": 417,
+      "quality": 63.3
+    }
+  ],
+  "distinct_alternatives": 4,
+  "other_owner": {
+    "get": 404,
+    "evaluate": 400
+  }
+}

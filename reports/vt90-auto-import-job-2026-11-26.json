@@ -1,0 +1,18 @@
+{
+  "id": "758f388689a6",
+  "kind": "vt90-drafts",
+  "season": "2026-2027",
+  "command": [
+    "app.web.import_vt90_drafts",
+    "--season",
+    "2026-2027"
+  ],
+  "status": "running",
+  "pid": 67710,
+  "started_at": "2026-11-26T08:50:01",
+  "finished_at": null,
+  "returncode": null,
+  "last_output_at": null,
+  "health": "starting",
+  "log_path": "data/web_jobs/758f388689a6.log"
+}

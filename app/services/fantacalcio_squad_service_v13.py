@@ -1,6 +1,9 @@
 from bisect import bisect_right
+from copy import deepcopy
+import random
+import secrets
 from collections import Counter
-from itertools import combinations, product
+from itertools import combinations
 
 from app.services.fantacalcio_squad_service_v12 import (
     FantacalcioStrategicSquadService as StrategicV12,
@@ -8,26 +11,99 @@ from app.services.fantacalcio_squad_service_v12 import (
 
 
 class FantacalcioStrategicSquadService(StrategicV12):
-    MODEL_VERSION = "fantacalcio_squad_v4.1"
+    MODEL_VERSION = "fantacalcio_squad_v4.4"
 
     TARGET_PROPOSAL_LIMITS = {
         1: {1: 3, 2: 3, 3: 3, 4: 3},
         2: {2: 4, 3: 3, 4: 3},
     }
 
-    def optimize(self, season, budget, budget_shares=None):
-        if budget_shares is None:
-            return super().optimize(season, budget)
-        shares = self._validated_budget_shares(budget_shares)
-        configured = type(
-            "ConfiguredFantacalcioSquadService",
-            (type(self),),
-            {"ROLE_BUDGET_SHARES": shares},
-        )
+    def pool(self, season):
+        from app.services.derived_result_service import DerivedResultService
+        cached = getattr(self, "_request_pools", {})
+        if season not in cached:
+            # Only football inputs are shared; user squads never enter this cache.
+            cached[season] = DerivedResultService.get_or_compute(
+                "squad-pool", {"season": season, "model": self.MODEL_VERSION},
+                lambda: self._eligible_pool(season),
+            )
+            self._request_pools = cached
+        rows = cached[season]
+        if rows:
+            self._last_weighting = rows[0]["season_weighting"]
+            self.CURRENT_SEASON_WEIGHT = self._last_weighting["current_weight"]
+            self.PREVIOUS_SEASON_WEIGHT = self._last_weighting["historical_weight"]
+        from app.services.vt90_service import Vt90Service
+        store=Vt90Service();index=store.summary_index(store.load(season))
+        history_indexes={}
+        decorated=[]
+        for row in rows:
+            item={**row,"components":{**(row.get("components") or {}),**index.get(row.get("player_id"),{})}}
+            histories=[]
+            for history in row.get("season_history") or []:
+                historic=history.get("season")
+                if historic not in history_indexes:history_indexes[historic]=store.summary_index(store.load(historic)) if historic else {}
+                histories.append({**history,**history_indexes[historic].get(row.get("player_id"),{})})
+            item["season_history"]=histories;decorated.append(item)
+        return [row for row in decorated if row.get("serie_a_eligible", True)] if getattr(self, "_for_optimization", False) else decorated
+
+    def _eligible_pool(self, season):
+        from app.services.serie_a_eligibility_service import SerieAEligibilityService
+        rows = super().pool(season)
+        statuses = SerieAEligibilityService.statuses(season)
+        for row in rows:
+            status = statuses.get(row.get("player_id"), {})
+            row["serie_a_eligible"] = status.get("eligible") is True
+            row["serie_a_reason"] = status.get("reason", "Identità da verificare")
+            if not row["serie_a_eligible"]:
+                row["archived_quality_score"] = row["quality_score"]
+                row["quality_score"] = 0
+        return rows
+
+    def _form_scores(self, season):
+        from app.services.derived_result_service import DerivedResultService
+        from app.services.form_snapshot_service import FormSnapshotService
+        params={"season":season,"role":None,"window":3,"trend":None,"competitions":"all"}
+        rows=DerivedResultService.get_or_compute("player-form-v2-sources",params,
+            lambda:FormSnapshotService().build(season,window=3,competitions="all"),read_only=True)
+        return {row["player_id"]:row.get("legacy_performance_score",row["form_score"]) for row in rows if row.get("player_id") is not None and row.get("legacy_performance_score",row.get("form_score")) is not None}
+
+    def optimize(self, season, budget, budget_shares=None, *, diversify=False):
+        if budget_shares is not None:
+            shares = self._validated_budget_shares(budget_shares)
+            configured = type("ConfiguredFantacalcioSquadService", (type(self),),
+                              {"ROLE_BUDGET_SHARES": shares})
+            service = configured(self.fantacalcio, self.form)
+            service._request_pools = getattr(self, "_request_pools", {})
+            result = service.optimize(season, budget, diversify=diversify)
+            result["custom_budget_shares"] = True
+            return result
+        if not diversify:
+            previous = getattr(self, "_for_optimization", False)
+            self._for_optimization = True
+            try:
+                return super().optimize(season, budget)
+            finally:
+                self._for_optimization = previous
+        original = [row for row in self.pool(season) if row.get("serie_a_eligible", True)]
+        rng = random.Random(secrets.randbits(128))
+        varied = deepcopy(original)
+        for row in varied:
+            row["quality_score"] += rng.uniform(-3, 3)
+        varied.sort(key=lambda r: (r["classic_role"], -r["quality_score"], r["classic_current"]))
+        configured = type("AlternativeSquadService", (type(self),),
+                          {"pool": lambda instance, value: varied})
         service = configured(self.fantacalcio, self.form)
+        service._last_weighting = self._last_weighting
+        service.CURRENT_SEASON_WEIGHT = self.CURRENT_SEASON_WEIGHT
+        service.PREVIOUS_SEASON_WEIGHT = self.PREVIOUS_SEASON_WEIGHT
         result = service.optimize(season, budget)
-        result["model_version"] = self.MODEL_VERSION
-        result["custom_budget_shares"] = True
+        scores = {r["external_player_id"]: r["quality_score"] for r in original}
+        # Keep the displayed quality and benchmarks on the unmodified model.
+        for row in result["players"]:
+            row["quality_score"] = scores[row["external_player_id"]]
+        result["average_quality"] = self._average_score(result["players"])
+        result["alternative"] = True
         return result
 
     def evaluate(self, season, external_player_ids, budget=None):
@@ -59,6 +135,8 @@ class FantacalcioStrategicSquadService(StrategicV12):
                 f"Le QA attuali portano la rosa a {current_cost}, oltre il budget "
                 f"iniziale di {initial_budget}. I cambi proposti riportano la rosa entro budget."
             )
+        from app.services.squad_quality_service import SquadQualityService
+        result["quality_review"] = SquadQualityService.review(result)
         return result
 
     def target_suggestions(
@@ -72,7 +150,7 @@ class FantacalcioStrategicSquadService(StrategicV12):
         ))
         if not 1 <= len(target_ids) <= 2:
             raise ValueError("Seleziona uno o due calciatori da acquistare.")
-        missing = [value for value in target_ids if value not in by_id]
+        missing = [value for value in target_ids if value not in by_id or not by_id[value].get("serie_a_eligible", True)]
         if missing:
             raise ValueError("Uno degli obiettivi non è presente nell'ultimo listone.")
         already_owned = [by_id[value]["player_name"] for value in target_ids if value in selected_ids]
@@ -105,6 +183,7 @@ class FantacalcioStrategicSquadService(StrategicV12):
                 if row["classic_role"] == role
                 and row["external_player_id"] not in selected_ids
                 and row["external_player_id"] not in target_ids
+                and row.get("serie_a_eligible", True)
             ]
             candidates[role] = sorted(
                 rows,
@@ -133,31 +212,7 @@ class FantacalcioStrategicSquadService(StrategicV12):
                 signature = tuple(sorted(fillers.items()))
                 frontier = frontier_cache.get(signature)
                 if frontier is None:
-                    groups = [
-                        list(combinations(candidates[role], count))
-                        for role, count in signature
-                    ]
-                    grouped_options = product(*groups) if groups else [()]
-                    options = []
-                    for grouped in grouped_options:
-                        extra = tuple(
-                            row for group in grouped for row in group
-                        )
-                        price = target_price + sum(
-                            row["classic_current"] for row in extra
-                        )
-                        score = target_score + sum(
-                            row.get("quality_score", 0) for row in extra
-                        )
-                        options.append((price, score, tuple(targets) + extra))
-                    best_score = None
-                    frontier = []
-                    for price, score, incoming in sorted(
-                        options, key=lambda item: (item[0], -item[1])
-                    ):
-                        if best_score is None or score > best_score:
-                            best_score = score
-                            frontier.append((price, score, incoming))
+                    frontier = self._incoming_frontier(candidates, signature, targets)
                     frontier_cache[signature] = frontier
                 if not frontier:
                     continue
@@ -252,7 +307,7 @@ class FantacalcioStrategicSquadService(StrategicV12):
 
     def _multi_changes(self, pool, selected, budget):
         selected_ids = {row["external_player_id"] for row in selected}
-        outside = [row for row in pool if row["external_player_id"] not in selected_ids]
+        outside = [row for row in pool if row["external_player_id"] not in selected_ids and row.get("serie_a_eligible", True)]
         candidates = {}
         for role in self.ROLE_LIMITS:
             role_rows = [row for row in outside if row["classic_role"] == role]
@@ -269,21 +324,7 @@ class FantacalcioStrategicSquadService(StrategicV12):
                 signature = tuple(sorted(Counter(row["classic_role"] for row in outgoing).items()))
                 frontier = frontier_cache.get(signature)
                 if frontier is None:
-                    groups = [list(combinations(candidates[role], count)) for role, count in signature]
-                    options = []
-                    for grouped in product(*groups):
-                        incoming = tuple(row for group in grouped for row in group)
-                        options.append((
-                            sum(row["classic_current"] for row in incoming),
-                            sum(row.get("quality_score", 0) for row in incoming),
-                            incoming,
-                        ))
-                    best_score = None
-                    frontier = []
-                    for price, score, incoming in sorted(options, key=lambda item: (item[0], -item[1])):
-                        if best_score is None or score > best_score:
-                            best_score = score
-                            frontier.append((price, score, incoming))
+                    frontier = self._incoming_frontier(candidates, signature)
                     frontier_cache[signature] = frontier
                 if not frontier:
                     continue
@@ -323,6 +364,29 @@ class FantacalcioStrategicSquadService(StrategicV12):
             if len(unique_proposals) == 10:
                 break
         return unique_proposals
+
+    @staticmethod
+    def _incoming_frontier(candidates, signature, targets=()):
+        """Combine Pareto fronts per role, preserving the exact best affordable score."""
+        def prune(options):
+            best = float("-inf")
+            result = []
+            for price, score, rows in sorted(options, key=lambda item: (item[0], -item[1])):
+                if score > best:
+                    result.append((price, score, rows))
+                    best = score
+            return result
+
+        frontier = [(sum(r["classic_current"] for r in targets),
+                     sum(r.get("quality_score", 0) for r in targets), tuple(targets))]
+        for role, count in signature:
+            role_front = prune((sum(r["classic_current"] for r in group),
+                                sum(r.get("quality_score", 0) for r in group), group)
+                               for group in combinations(candidates[role], count))
+            frontier = prune((price + other_price, score + other_score, rows + other_rows)
+                             for price, score, rows in frontier
+                             for other_price, other_score, other_rows in role_front)
+        return frontier
 
     @staticmethod
     def _suggestion_player(row):

@@ -1,0 +1,60 @@
+{
+  "merged": 940,
+  "clusters": 645,
+  "moved": {
+    "moved:player_merges": 0,
+    "moved:player_suspensions": 0,
+    "moved:player_injuries": 0,
+    "moved:fantacalcio_quotation_snapshots": 0,
+    "moved:api_football_datasets": 34125,
+    "moved:player_tactical_profiles": 0,
+    "moved:lineups": 1232,
+    "moved:appearances": 16474,
+    "moved:fantacalcio_stat_snapshots": 0,
+    "moved:starter_predictions": 0,
+    "moved:player_team_memberships": 461,
+    "moved:player_external_identities": 638,
+    "moved:events": 0,
+    "moved:player_scores": 0,
+    "moved:player_availability_events": 0,
+    "moved:player_external_season_stats": 1034,
+    "moved:player_team_seasons": 367
+  },
+  "backup": {
+    "backup": "/home/antonellofederico/projects/FantAgent/data/player_identity_backups/players-20261117T102611Z-4c1340ff.jsonl.gz",
+    "manifest": "/home/antonellofederico/projects/FantAgent/data/player_identity_backups/players-20261117T102611Z-4c1340ff.jsonl.gz.manifest.json",
+    "file": "players-20261117T102611Z-4c1340ff.jsonl.gz",
+    "sha256": "0c1e8f6393fd15ede48bb912b9132e66e613b33d44a4a098fe58223a3387b4fe",
+    "counts": {
+      "api_football_datasets": 34777,
+      "api_football_roster_changes": 461,
+      "appearance_advanced_stats": 16745,
+      "appearances": 46380,
+      "fantacalcio_quotation_snapshots": 5993,
+      "fantacalcio_stat_snapshots": 4309,
+      "lineups": 3763,
+      "player_external_identities": 2180,
+      "player_external_season_stats": 1049,
+      "player_injuries": 1017,
+      "player_merges": 6,
+      "player_stats": 29575,
+      "player_tactical_profiles": 525,
+      "player_team_memberships": 1063,
+      "player_team_seasons": 453,
+      "players": 1585,
+      "starter_predictions": 136
+    },
+    "created_at": "2026-11-17T10:26:19.581790+00:00"
+  },
+  "unresolved": [
+    {
+      "api_id": "441134",
+      "reason": "multiple_diretta_identities",
+      "candidate_ids": [
+        240,
+        241
+      ]
+    }
+  ],
+  "preserved_audit": "Gli audit di rosa conservano gli ID originari; gli alias rimandano al canonico."
+}

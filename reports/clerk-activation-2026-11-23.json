@@ -1,0 +1,73 @@
+{
+  "date": "2026-11-23",
+  "status": "active_development",
+  "active_auth_provider": "clerk",
+  "development_key_pair_verified": true,
+  "admin": {
+    "existing_local_id": 3,
+    "requested_email_assigned": true,
+    "local_role_plan_preferences_preserved": true,
+    "clerk_identity_bound": true,
+    "provisioned_by_explicit_owner_request": true
+  },
+  "real_clerk_browser_session_verified": true,
+  "primary_server_verified": true,
+  "proof": {
+    "basic_user_active": {
+      "http": 200,
+      "premium": false
+    },
+    "premium_user_active": {
+      "http": 200,
+      "premium": true
+    },
+    "basic_admin_active": {
+      "http": 200,
+      "premium": true
+    },
+    "premium_user_suspended": {
+      "http": 401,
+      "premium": null
+    },
+    "stripe_checkout_with_clerk": {
+      "status": 200,
+      "annual_price_cents": 1435,
+      "expired_after_test": true
+    },
+    "logout": true,
+    "real_widget_desktop_mobile": {
+      "google": true,
+      "facebook": true,
+      "apple": true,
+      "javascript_errors": 0,
+      "overflow": false
+    }
+  },
+  "oauth_redirects": {
+    "Google": {
+      "authorization_redirect_reached": true,
+      "completed_with_personal_account": false
+    },
+    "Facebook": {
+      "authorization_redirect_reached": true,
+      "completed_with_personal_account": false
+    }
+  },
+  "personal_social_signin_completed": false,
+  "python_tests_passed": 160,
+  "cleanup": {
+    "clerk_qa_users_deleted": 1,
+    "local_qa_users_deleted": 1,
+    "remaining_local_qa_users": 0,
+    "remaining_external_identities": 1,
+    "isolated_test_server_stopped": true
+  },
+  "screenshots": [
+    "clerk-active-login-2026-11-23.png",
+    "clerk-real-login-390-2026-11-23.png"
+  ],
+  "remaining": [
+    "owner_first_Google_signin",
+    "production_Clerk_and_OAuth_credentials_when_publishing"
+  ]
+}

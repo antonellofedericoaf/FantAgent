@@ -1,0 +1,117 @@
+{
+  "scope": "Presenze API del turno 21–23 novembre senza voto Diretta associato; questo elenco non equivale a errori di download.",
+  "unmatched_api_appearances": 41,
+  "longer_appearances": [
+    {
+      "player": "Éderson",
+      "minutes": 68,
+      "date": "22.11.26",
+      "team": "Atalanta"
+    },
+    {
+      "player": "Łukasz Skorupski",
+      "minutes": 90,
+      "date": "22.11.26",
+      "team": "Bologna"
+    },
+    {
+      "player": "Y. Trepy",
+      "minutes": 25,
+      "date": "21.11.26",
+      "team": "Cagliari"
+    },
+    {
+      "player": "Vitinha",
+      "minutes": 27,
+      "date": "22.11.26",
+      "team": "Genoa"
+    },
+    {
+      "player": "Leo Østigård",
+      "minutes": 90,
+      "date": "22.11.26",
+      "team": "Genoa"
+    },
+    {
+      "player": "J. Vasquez",
+      "minutes": 90,
+      "date": "22.11.26",
+      "team": "Genoa"
+    },
+    {
+      "player": "Bremer",
+      "minutes": 90,
+      "date": "22.11.26",
+      "team": "Juventus"
+    },
+    {
+      "player": "K. Ndri",
+      "minutes": 86,
+      "date": "21.11.26",
+      "team": "Lecce"
+    },
+    {
+      "player": "Jan Ziółkowski",
+      "minutes": 16,
+      "date": "23.11.26",
+      "team": "Monza"
+    },
+    {
+      "player": "F. Ondoa",
+      "minutes": 16,
+      "date": "23.11.26",
+      "team": "Monza"
+    },
+    {
+      "player": "R. Højlund",
+      "minutes": 82,
+      "date": "21.11.26",
+      "team": "Napoli"
+    },
+    {
+      "player": "E. Lulli",
+      "minutes": 56,
+      "date": "21.11.26",
+      "team": "Roma"
+    },
+    {
+      "player": "M. Koné",
+      "minutes": 90,
+      "date": "21.11.26",
+      "team": "Roma"
+    },
+    {
+      "player": "K. Bowie",
+      "minutes": 45,
+      "date": "22.11.26",
+      "team": "Sassuolo"
+    }
+  ],
+  "confirmed_identity_examples": [
+    {
+      "api_id": 804,
+      "api_name": "Éderson",
+      "diretta_id": 64,
+      "diretta_name": "Ederson"
+    },
+    {
+      "api_id": 759,
+      "api_name": "Łukasz Skorupski",
+      "diretta_id": 87,
+      "diretta_name": "Skorupski Lukasz"
+    },
+    {
+      "api_id": 1208,
+      "api_name": "Vitinha",
+      "diretta_id": 270,
+      "diretta_name": "Vitinha"
+    },
+    {
+      "api_id": 1248,
+      "api_name": "Bremer",
+      "diretta_id": 309,
+      "diretta_name": "Bremer"
+    }
+  ],
+  "action_taken": "Nessuna nuova unione o attribuzione basata soltanto su somiglianza dei nomi."
+}

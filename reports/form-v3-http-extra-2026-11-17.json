@@ -1,0 +1,397 @@
+{
+  "basic": [
+    {
+      "query": {
+        "page_size": 40
+      },
+      "keys": [
+        "rows",
+        "total",
+        "page",
+        "page_size",
+        "pages",
+        "entitlement",
+        "calculation",
+        "model"
+      ],
+      "rows": 7,
+      "pagination": {
+        "total": 7,
+        "page": 1,
+        "page_size": 40,
+        "pages": 1
+      },
+      "entitlement": {
+        "locked": true,
+        "visible": 7,
+        "total": 588,
+        "limit": 7,
+        "feature": "player_form",
+        "upgrade_url": "/premium"
+      }
+    },
+    {
+      "query": {
+        "page_size": 40,
+        "role": "goalkeeper"
+      },
+      "keys": [
+        "rows",
+        "total",
+        "page",
+        "page_size",
+        "pages",
+        "entitlement",
+        "calculation",
+        "model"
+      ],
+      "rows": 2,
+      "pagination": {
+        "total": 2,
+        "page": 1,
+        "page_size": 40,
+        "pages": 1
+      },
+      "entitlement": {
+        "locked": true,
+        "visible": 7,
+        "total": 588,
+        "limit": 7,
+        "feature": "player_form",
+        "upgrade_url": "/premium"
+      }
+    },
+    {
+      "query": {
+        "page_size": 40,
+        "player_name": "Samardzic"
+      },
+      "keys": [
+        "rows",
+        "total",
+        "page",
+        "page_size",
+        "pages",
+        "entitlement",
+        "calculation",
+        "model"
+      ],
+      "rows": 0,
+      "pagination": {
+        "total": 0,
+        "page": 1,
+        "page_size": 40,
+        "pages": 0
+      },
+      "entitlement": {
+        "locked": true,
+        "visible": 7,
+        "total": 588,
+        "limit": 7,
+        "feature": "player_form",
+        "upgrade_url": "/premium"
+      }
+    },
+    {
+      "query": {
+        "page_size": 40,
+        "sample": "ranked"
+      },
+      "keys": [
+        "rows",
+        "total",
+        "page",
+        "page_size",
+        "pages",
+        "entitlement",
+        "calculation",
+        "model"
+      ],
+      "rows": 6,
+      "pagination": {
+        "total": 6,
+        "page": 1,
+        "page_size": 40,
+        "pages": 1
+      },
+      "entitlement": {
+        "locked": true,
+        "visible": 7,
+        "total": 588,
+        "limit": 7,
+        "feature": "player_form",
+        "upgrade_url": "/premium"
+      }
+    }
+  ],
+  "premium": [
+    {
+      "query": {
+        "page_size": 40
+      },
+      "keys": [
+        "rows",
+        "total",
+        "page",
+        "page_size",
+        "pages",
+        "entitlement",
+        "calculation",
+        "model"
+      ],
+      "rows": 40,
+      "pagination": {
+        "total": 602,
+        "page": 1,
+        "page_size": 40,
+        "pages": 16
+      },
+      "entitlement": {
+        "locked": false,
+        "visible": 588,
+        "total": 588,
+        "limit": null,
+        "feature": "player_form",
+        "upgrade_url": "/premium"
+      }
+    },
+    {
+      "query": {
+        "page_size": 40,
+        "role": "goalkeeper"
+      },
+      "keys": [
+        "rows",
+        "total",
+        "page",
+        "page_size",
+        "pages",
+        "entitlement",
+        "calculation",
+        "model"
+      ],
+      "rows": 40,
+      "pagination": {
+        "total": 74,
+        "page": 1,
+        "page_size": 40,
+        "pages": 2
+      },
+      "entitlement": {
+        "locked": false,
+        "visible": 588,
+        "total": 588,
+        "limit": null,
+        "feature": "player_form",
+        "upgrade_url": "/premium"
+      }
+    },
+    {
+      "query": {
+        "page_size": 40,
+        "player_name": "Samardzic"
+      },
+      "keys": [
+        "rows",
+        "total",
+        "page",
+        "page_size",
+        "pages",
+        "entitlement",
+        "calculation",
+        "model"
+      ],
+      "rows": 1,
+      "pagination": {
+        "total": 1,
+        "page": 1,
+        "page_size": 40,
+        "pages": 1
+      },
+      "entitlement": {
+        "locked": false,
+        "visible": 588,
+        "total": 588,
+        "limit": null,
+        "feature": "player_form",
+        "upgrade_url": "/premium"
+      }
+    },
+    {
+      "query": {
+        "page_size": 40,
+        "sample": "ranked"
+      },
+      "keys": [
+        "rows",
+        "total",
+        "page",
+        "page_size",
+        "pages",
+        "entitlement",
+        "calculation",
+        "model"
+      ],
+      "rows": 40,
+      "pagination": {
+        "total": 195,
+        "page": 1,
+        "page_size": 40,
+        "pages": 5
+      },
+      "entitlement": {
+        "locked": false,
+        "visible": 588,
+        "total": 588,
+        "limit": null,
+        "feature": "player_form",
+        "upgrade_url": "/premium"
+      }
+    }
+  ],
+  "admin": [
+    {
+      "query": {
+        "page_size": 40
+      },
+      "keys": [
+        "rows",
+        "total",
+        "page",
+        "page_size",
+        "pages",
+        "entitlement",
+        "calculation",
+        "model"
+      ],
+      "rows": 40,
+      "pagination": {
+        "total": 602,
+        "page": 1,
+        "page_size": 40,
+        "pages": 16
+      },
+      "entitlement": {
+        "locked": false,
+        "visible": 588,
+        "total": 588,
+        "limit": null,
+        "feature": "player_form",
+        "upgrade_url": "/premium"
+      }
+    },
+    {
+      "query": {
+        "page_size": 40,
+        "role": "goalkeeper"
+      },
+      "keys": [
+        "rows",
+        "total",
+        "page",
+        "page_size",
+        "pages",
+        "entitlement",
+        "calculation",
+        "model"
+      ],
+      "rows": 40,
+      "pagination": {
+        "total": 74,
+        "page": 1,
+        "page_size": 40,
+        "pages": 2
+      },
+      "entitlement": {
+        "locked": false,
+        "visible": 588,
+        "total": 588,
+        "limit": null,
+        "feature": "player_form",
+        "upgrade_url": "/premium"
+      }
+    },
+    {
+      "query": {
+        "page_size": 40,
+        "player_name": "Samardzic"
+      },
+      "keys": [
+        "rows",
+        "total",
+        "page",
+        "page_size",
+        "pages",
+        "entitlement",
+        "calculation",
+        "model"
+      ],
+      "rows": 1,
+      "pagination": {
+        "total": 1,
+        "page": 1,
+        "page_size": 40,
+        "pages": 1
+      },
+      "entitlement": {
+        "locked": false,
+        "visible": 588,
+        "total": 588,
+        "limit": null,
+        "feature": "player_form",
+        "upgrade_url": "/premium"
+      }
+    },
+    {
+      "query": {
+        "page_size": 40,
+        "sample": "ranked"
+      },
+      "keys": [
+        "rows",
+        "total",
+        "page",
+        "page_size",
+        "pages",
+        "entitlement",
+        "calculation",
+        "model"
+      ],
+      "rows": 40,
+      "pagination": {
+        "total": 195,
+        "page": 1,
+        "page_size": 40,
+        "pages": 5
+      },
+      "entitlement": {
+        "locked": false,
+        "visible": 588,
+        "total": 588,
+        "limit": null,
+        "feature": "player_form",
+        "upgrade_url": "/premium"
+      }
+    }
+  ],
+  "cold_variant": {
+    "initial_status": 202,
+    "seconds_until_ready": 10.158,
+    "calculation": {
+      "status": "ready",
+      "generated_at": "2026-11-17 15:46:12.862407+01:00"
+    }
+  },
+  "analysis": {
+    "calculation": {
+      "status": "ready",
+      "generated_at": "2026-11-17 15:31:49.923435+01:00"
+    },
+    "seconds": [
+      0.021,
+      0.022
+    ],
+    "starters": 11
+  },
+  "import_guard_ready": true
+}

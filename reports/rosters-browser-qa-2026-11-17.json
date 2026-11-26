@@ -1,0 +1,123 @@
+{
+  "build_loading": true,
+  "saved_roster": {
+    "count": 25,
+    "role_order": [
+      "P",
+      "P",
+      "P",
+      "D",
+      "D",
+      "D",
+      "D",
+      "D",
+      "D",
+      "D",
+      "D",
+      "C",
+      "C",
+      "C",
+      "C",
+      "C",
+      "C",
+      "C",
+      "C",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A"
+    ],
+    "checkboxes": 0
+  },
+  "evaluation_loading": true,
+  "evaluate_seconds": 0.907,
+  "combinations_seconds": 0.292,
+  "combinations_count": 12,
+  "new_roster_page_size": 40,
+  "forecast_surfaces": [
+    {
+      "tag": "SPAN",
+      "text": "28.4%\nINDICATORE RIALZO",
+      "color": "rgb(173, 194, 216)",
+      "bg": "rgb(16, 42, 71)"
+    },
+    {
+      "tag": "STRONG",
+      "text": "28.4%",
+      "color": "rgb(234, 243, 255)",
+      "bg": "rgba(0, 0, 0, 0)"
+    },
+    {
+      "tag": "SPAN",
+      "text": "43.1%\nINDICATORE CALO",
+      "color": "rgb(173, 194, 216)",
+      "bg": "rgb(16, 42, 71)"
+    },
+    {
+      "tag": "STRONG",
+      "text": "43.1%",
+      "color": "rgb(234, 243, 255)",
+      "bg": "rgba(0, 0, 0, 0)"
+    },
+    {
+      "tag": "SPAN",
+      "text": "100%\nCOPERTURA DATI",
+      "color": "rgb(173, 194, 216)",
+      "bg": "rgb(16, 42, 71)"
+    },
+    {
+      "tag": "STRONG",
+      "text": "100%",
+      "color": "rgb(234, 243, 255)",
+      "bg": "rgba(0, 0, 0, 0)"
+    },
+    {
+      "tag": "SPAN",
+      "text": "60%\nTITOLARITÀ RECENTE",
+      "color": "rgb(173, 194, 216)",
+      "bg": "rgb(16, 42, 71)"
+    },
+    {
+      "tag": "STRONG",
+      "text": "60%",
+      "color": "rgb(234, 243, 255)",
+      "bg": "rgba(0, 0, 0, 0)"
+    },
+    {
+      "tag": "SPAN",
+      "text": "7.34\nVOTO MEDIO",
+      "color": "rgb(173, 194, 216)",
+      "bg": "rgb(16, 42, 71)"
+    },
+    {
+      "tag": "STRONG",
+      "text": "7.34",
+      "color": "rgb(234, 243, 255)",
+      "bg": "rgba(0, 0, 0, 0)"
+    },
+    {
+      "tag": "SPAN",
+      "text": "6.95\nFANTAMEDIA",
+      "color": "rgb(173, 194, 216)",
+      "bg": "rgb(16, 42, 71)"
+    },
+    {
+      "tag": "STRONG",
+      "text": "6.95",
+      "color": "rgb(234, 243, 255)",
+      "bg": "rgba(0, 0, 0, 0)"
+    },
+    {
+      "tag": "P",
+      "text": "Valore da monitorare: margine non ancora netto.",
+      "color": "rgb(234, 243, 255)",
+      "bg": "rgb(20, 61, 69)"
+    }
+  ],
+  "page_errors": [],
+  "test_rosters_removed": [
+    6
+  ]
+}

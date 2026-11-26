@@ -317,6 +317,11 @@ class LeagueCollectService:
                 run.get("new_completed_matches", 0)
                 for run in runs
             ),
+            "match_rows_inserted": sum(run.get("match_rows_inserted", 0) for run in runs),
+            "match_rows_updated": sum(run.get("match_rows_updated", 0) for run in runs),
+            "fixture_rows_inserted": sum(run.get("fixture_rows_inserted", 0) for run in runs),
+            "fixture_rows_updated": sum(run.get("fixture_rows_updated", 0) for run in runs),
+            "matches_missing_ratings": sum(run.get("matches_missing_ratings", 0) for run in runs),
             "profiles_skipped_no_new_match": sum(
                 run.get("profiles_skipped_no_new_match", 0)
                 for run in runs

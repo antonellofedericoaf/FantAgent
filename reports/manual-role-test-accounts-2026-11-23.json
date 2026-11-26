@@ -1,0 +1,42 @@
+{
+  "accounts": [
+    {
+      "test_role": "basic",
+      "username": "test_basic",
+      "email": "tattica90-basic+clerk_test@example.com",
+      "local_id": 82,
+      "password_variable": "TEST_BASIC_PASSWORD",
+      "clerk_subject": "user_3MWd2qiNnA0k1Egon3neitHnBFJ",
+      "password_login_verified": true,
+      "verified_plan": "basic",
+      "verified_role": "user"
+    },
+    {
+      "test_role": "premium",
+      "username": "test_premium",
+      "email": "tattica90-premium+clerk_test@example.com",
+      "local_id": 83,
+      "password_variable": "TEST_PREMIUM_PASSWORD",
+      "clerk_subject": "user_3MWd2tS3IZe2E40KPJ4rbC8O45p",
+      "password_login_verified": true,
+      "verified_plan": "premium",
+      "verified_role": "user"
+    },
+    {
+      "test_role": "admin",
+      "username": "test_admin",
+      "email": "tattica90-admin+clerk_test@example.com",
+      "local_id": 84,
+      "password_variable": "TEST_ADMIN_PASSWORD",
+      "clerk_subject": "user_3MWd2wO5uC6CIOnNYEzoutwEkRt",
+      "password_login_verified": true,
+      "verified_plan": "premium",
+      "verified_role": "admin"
+    }
+  ],
+  "persistent": true,
+  "clerk_environment": "development",
+  "passwords_in_dotenv_only": true,
+  "basic_starts_with_unused_trials": true,
+  "password_login_verified_for_all": true
+}

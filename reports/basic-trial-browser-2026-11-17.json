@@ -1,0 +1,10 @@
+{
+  "create_once": true,
+  "save_once": true,
+  "evaluate_once": true,
+  "advice_count": 1,
+  "shared_advice_quota": true,
+  "apply_allowed": true,
+  "price_cents": 899,
+  "page_errors": []
+}

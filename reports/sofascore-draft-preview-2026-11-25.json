@@ -1,0 +1,400 @@
+{
+  "source": "SofaScore www host",
+  "season": "2026-2027",
+  "round": 12,
+  "sample_matches": 3,
+  "draft_count": 14,
+  "occurrences": 16,
+  "database_writes": 0,
+  "app_integration": false,
+  "drafts": [
+    {
+      "sofascore_event_id": 16285095,
+      "match_name": "Parma - AS Roma",
+      "sofascore_player_id": 1516324,
+      "nome_giocatore": "Mariano Troilo",
+      "squadra": "Parma",
+      "codice_evento": "ERR_MOVIMENTO_GOL",
+      "gravita": "GRAVE",
+      "dettaglio_grezzo": {
+        "errorLeadToAGoal": 1
+      },
+      "occurrences": 1,
+      "status": "DRAFT",
+      "needs_human_review": true,
+      "id_partita": null,
+      "id_giocatore": null,
+      "source_url": "https://www.sofascore.com/api/v1/event/16285095/lineups",
+      "mapping_status": "exact_name_and_fixture_candidate",
+      "mapping_candidates": [
+        {
+          "id_partita": 4430,
+          "id_giocatore": 477
+        }
+      ],
+      "note_opzionali": "errorLeadToAGoal: 1"
+    },
+    {
+      "sofascore_event_id": 16285095,
+      "match_name": "Parma - AS Roma",
+      "sofascore_player_id": 1086199,
+      "nome_giocatore": "Franco Carboni",
+      "squadra": "Parma",
+      "codice_evento": "ERR_NON_GOL",
+      "gravita": "GRAVE",
+      "dettaglio_grezzo": {
+        "errorLeadToAShot": 1
+      },
+      "occurrences": 1,
+      "status": "DRAFT",
+      "needs_human_review": true,
+      "id_partita": null,
+      "id_giocatore": null,
+      "source_url": "https://www.sofascore.com/api/v1/event/16285095/lineups",
+      "mapping_status": "exact_name_and_fixture_candidate",
+      "mapping_candidates": [
+        {
+          "id_partita": 4430,
+          "id_giocatore": 472
+        }
+      ],
+      "note_opzionali": "errorLeadToAShot: 1"
+    },
+    {
+      "sofascore_event_id": 16285095,
+      "match_name": "Parma - AS Roma",
+      "sofascore_player_id": 1067204,
+      "nome_giocatore": "Giovanni Fabbian",
+      "squadra": "Parma",
+      "codice_evento": "GOL_SBAGLIATO_CLAM",
+      "gravita": "GRAVE",
+      "dettaglio_grezzo": {
+        "bigChanceMissed": 1
+      },
+      "occurrences": 1,
+      "status": "DRAFT",
+      "needs_human_review": true,
+      "id_partita": null,
+      "id_giocatore": null,
+      "source_url": "https://www.sofascore.com/api/v1/event/16285095/lineups",
+      "mapping_status": "exact_name_and_fixture_candidate",
+      "mapping_candidates": [
+        {
+          "id_partita": 4430,
+          "id_giocatore": 197
+        }
+      ],
+      "note_opzionali": "bigChanceMissed: 1"
+    },
+    {
+      "sofascore_event_id": 16285095,
+      "match_name": "Parma - AS Roma",
+      "sofascore_player_id": 1486729,
+      "nome_giocatore": "Nesta Elphege",
+      "squadra": "Parma",
+      "codice_evento": "GOL_SBAGLIATO_CLAM",
+      "gravita": "GRAVE",
+      "dettaglio_grezzo": {
+        "bigChanceMissed": 2
+      },
+      "occurrences": 2,
+      "status": "DRAFT",
+      "needs_human_review": true,
+      "id_partita": null,
+      "id_giocatore": null,
+      "source_url": "https://www.sofascore.com/api/v1/event/16285095/lineups",
+      "mapping_status": "exact_name_and_fixture_candidate",
+      "mapping_candidates": [
+        {
+          "id_partita": 4430,
+          "id_giocatore": 491
+        }
+      ],
+      "note_opzionali": "bigChanceMissed: 2"
+    },
+    {
+      "sofascore_event_id": 16285095,
+      "match_name": "Parma - AS Roma",
+      "sofascore_player_id": 611210,
+      "nome_giocatore": "Gianluca Mancini",
+      "squadra": "AS Roma",
+      "codice_evento": "GOL_SBAGLIATO_CLAM",
+      "gravita": "GRAVE",
+      "dettaglio_grezzo": {
+        "bigChanceMissed": 1
+      },
+      "occurrences": 1,
+      "status": "DRAFT",
+      "needs_human_review": true,
+      "id_partita": null,
+      "id_giocatore": null,
+      "source_url": "https://www.sofascore.com/api/v1/event/16285095/lineups",
+      "mapping_status": "exact_name_and_fixture_candidate",
+      "mapping_candidates": [
+        {
+          "id_partita": 4430,
+          "id_giocatore": 503
+        }
+      ],
+      "note_opzionali": "bigChanceMissed: 1"
+    },
+    {
+      "sofascore_event_id": 16285088,
+      "match_name": "Atalanta - Inter",
+      "sofascore_player_id": 826185,
+      "nome_giocatore": "Raoul Bellanova",
+      "squadra": "Atalanta",
+      "codice_evento": "ERR_NON_GOL",
+      "gravita": "GRAVE",
+      "dettaglio_grezzo": {
+        "errorLeadToAShot": 1
+      },
+      "occurrences": 1,
+      "status": "DRAFT",
+      "needs_human_review": true,
+      "id_partita": null,
+      "id_giocatore": null,
+      "source_url": "https://www.sofascore.com/api/v1/event/16285088/lineups",
+      "mapping_status": "exact_name_and_fixture_candidate",
+      "mapping_candidates": [
+        {
+          "id_partita": 4521,
+          "id_giocatore": 61
+        }
+      ],
+      "note_opzionali": "errorLeadToAShot: 1"
+    },
+    {
+      "sofascore_event_id": 16285088,
+      "match_name": "Atalanta - Inter",
+      "sofascore_player_id": 1012176,
+      "nome_giocatore": "Giorgio Scalvini",
+      "squadra": "Atalanta",
+      "codice_evento": "ERR_NON_GOL",
+      "gravita": "GRAVE",
+      "dettaglio_grezzo": {
+        "errorLeadToAShot": 1
+      },
+      "occurrences": 1,
+      "status": "DRAFT",
+      "needs_human_review": true,
+      "id_partita": null,
+      "id_giocatore": null,
+      "source_url": "https://www.sofascore.com/api/v1/event/16285088/lineups",
+      "mapping_status": "exact_name_and_fixture_candidate",
+      "mapping_candidates": [
+        {
+          "id_partita": 4521,
+          "id_giocatore": 59
+        }
+      ],
+      "note_opzionali": "errorLeadToAShot: 1"
+    },
+    {
+      "sofascore_event_id": 16285088,
+      "match_name": "Atalanta - Inter",
+      "sofascore_player_id": 132318,
+      "nome_giocatore": "Davide Zappacosta",
+      "squadra": "Atalanta",
+      "codice_evento": "RIGORE_CAUSATO_GOL",
+      "gravita": "GRAVE",
+      "dettaglio_grezzo": {
+        "penaltyConceded": 1
+      },
+      "occurrences": 1,
+      "status": "DRAFT",
+      "needs_human_review": true,
+      "id_partita": null,
+      "id_giocatore": null,
+      "codici_da_verificare": [
+        "RIGORE_CAUSATO_GOL",
+        "RIGORE_CAUSATO_NO_GOL"
+      ],
+      "motivo": "Proposta da confermare: un solo rigore avversario e un rigore causato nel conteggio; l’incidente non identifica esplicitamente l’autore del fallo.",
+      "source_url": "https://www.sofascore.com/api/v1/event/16285088/lineups",
+      "mapping_status": "exact_name_and_fixture_candidate",
+      "mapping_candidates": [
+        {
+          "id_partita": 4521,
+          "id_giocatore": 60
+        }
+      ],
+      "note_opzionali": "penaltyConceded: 1",
+      "penalty_evidence": {
+        "incident_id": 370974518,
+        "minute": 76,
+        "added_time": null,
+        "outcome": "goal",
+        "association": "unique_opponent_penalty_candidate_not_explicit_foul_actor"
+      }
+    },
+    {
+      "sofascore_event_id": 16285088,
+      "match_name": "Atalanta - Inter",
+      "sofascore_player_id": 946888,
+      "nome_giocatore": "Éderson",
+      "squadra": "Atalanta",
+      "codice_evento": "ERR_NON_GOL",
+      "gravita": "GRAVE",
+      "dettaglio_grezzo": {
+        "errorLeadToAShot": 1
+      },
+      "occurrences": 1,
+      "status": "DRAFT",
+      "needs_human_review": true,
+      "id_partita": null,
+      "id_giocatore": null,
+      "source_url": "https://www.sofascore.com/api/v1/event/16285088/lineups",
+      "mapping_status": "exact_name_and_fixture_candidate",
+      "mapping_candidates": [
+        {
+          "id_partita": 4521,
+          "id_giocatore": 804
+        }
+      ],
+      "note_opzionali": "errorLeadToAShot: 1"
+    },
+    {
+      "sofascore_event_id": 16285088,
+      "match_name": "Atalanta - Inter",
+      "sofascore_player_id": 960441,
+      "nome_giocatore": "Charles De Ketelaere",
+      "squadra": "Atalanta",
+      "codice_evento": "GOL_SBAGLIATO_CLAM",
+      "gravita": "GRAVE",
+      "dettaglio_grezzo": {
+        "bigChanceMissed": 1
+      },
+      "occurrences": 1,
+      "status": "DRAFT",
+      "needs_human_review": true,
+      "id_partita": null,
+      "id_giocatore": null,
+      "source_url": "https://www.sofascore.com/api/v1/event/16285088/lineups",
+      "mapping_status": "exact_name_and_fixture_candidate",
+      "mapping_candidates": [
+        {
+          "id_partita": 4521,
+          "id_giocatore": 63
+        }
+      ],
+      "note_opzionali": "bigChanceMissed: 1"
+    },
+    {
+      "sofascore_event_id": 16285088,
+      "match_name": "Atalanta - Inter",
+      "sofascore_player_id": 826188,
+      "nome_giocatore": "Alessandro Bastoni",
+      "squadra": "Inter",
+      "codice_evento": "RIGORE_CAUSATO_GOL",
+      "gravita": "GRAVE",
+      "dettaglio_grezzo": {
+        "penaltyConceded": 1
+      },
+      "occurrences": 1,
+      "status": "DRAFT",
+      "needs_human_review": true,
+      "id_partita": null,
+      "id_giocatore": null,
+      "codici_da_verificare": [
+        "RIGORE_CAUSATO_GOL",
+        "RIGORE_CAUSATO_NO_GOL"
+      ],
+      "motivo": "Proposta da confermare: un solo rigore avversario e un rigore causato nel conteggio; l’incidente non identifica esplicitamente l’autore del fallo.",
+      "source_url": "https://www.sofascore.com/api/v1/event/16285088/lineups",
+      "mapping_status": "exact_name_and_fixture_candidate",
+      "mapping_candidates": [
+        {
+          "id_partita": 4521,
+          "id_giocatore": 277
+        }
+      ],
+      "note_opzionali": "penaltyConceded: 1",
+      "penalty_evidence": {
+        "incident_id": 370975743,
+        "minute": 90,
+        "added_time": 1,
+        "outcome": "goal",
+        "association": "unique_opponent_penalty_candidate_not_explicit_foul_actor"
+      }
+    },
+    {
+      "sofascore_event_id": 16285088,
+      "match_name": "Atalanta - Inter",
+      "sofascore_player_id": 1156616,
+      "nome_giocatore": "Francesco Pio Esposito",
+      "squadra": "Inter",
+      "codice_evento": "GOL_SBAGLIATO_CLAM",
+      "gravita": "GRAVE",
+      "dettaglio_grezzo": {
+        "bigChanceMissed": 2
+      },
+      "occurrences": 2,
+      "status": "DRAFT",
+      "needs_human_review": true,
+      "id_partita": null,
+      "id_giocatore": null,
+      "source_url": "https://www.sofascore.com/api/v1/event/16285088/lineups",
+      "mapping_status": "exact_name_and_fixture_candidate",
+      "mapping_candidates": [
+        {
+          "id_partita": 4521,
+          "id_giocatore": 297
+        }
+      ],
+      "note_opzionali": "bigChanceMissed: 2"
+    },
+    {
+      "sofascore_event_id": 16285088,
+      "match_name": "Atalanta - Inter",
+      "sofascore_player_id": 791702,
+      "nome_giocatore": "Marcus Thuram",
+      "squadra": "Inter",
+      "codice_evento": "GOL_SBAGLIATO_CLAM",
+      "gravita": "GRAVE",
+      "dettaglio_grezzo": {
+        "bigChanceMissed": 1
+      },
+      "occurrences": 1,
+      "status": "DRAFT",
+      "needs_human_review": true,
+      "id_partita": null,
+      "id_giocatore": null,
+      "source_url": "https://www.sofascore.com/api/v1/event/16285088/lineups",
+      "mapping_status": "exact_name_and_fixture_candidate",
+      "mapping_candidates": [
+        {
+          "id_partita": 4521,
+          "id_giocatore": 303
+        }
+      ],
+      "note_opzionali": "bigChanceMissed: 1"
+    },
+    {
+      "sofascore_event_id": 16285089,
+      "match_name": "Como - Cagliari",
+      "sofascore_player_id": 2049928,
+      "nome_giocatore": "Paul Mendy",
+      "squadra": "Cagliari",
+      "codice_evento": "GOL_SBAGLIATO_CLAM",
+      "gravita": "GRAVE",
+      "dettaglio_grezzo": {
+        "bigChanceMissed": 1
+      },
+      "occurrences": 1,
+      "status": "DRAFT",
+      "needs_human_review": true,
+      "id_partita": null,
+      "id_giocatore": null,
+      "source_url": "https://www.sofascore.com/api/v1/event/16285089/lineups",
+      "mapping_status": "exact_name_and_fixture_candidate",
+      "mapping_candidates": [
+        {
+          "id_partita": 4260,
+          "id_giocatore": 144
+        }
+      ],
+      "note_opzionali": "bigChanceMissed: 1"
+    }
+  ]
+}

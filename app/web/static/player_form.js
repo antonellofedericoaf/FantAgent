@@ -1,72 +1,46 @@
-const formNav=document.createElement("button");
-formNav.className="nav";formNav.dataset.view="player-form";formNav.textContent="Forma calciatori";
+/* Prepared form snapshots. Filtering changes the view, never the calculation. */
+const formNav=document.createElement('button');formNav.className='nav';formNav.dataset.view='player-form';formNav.textContent='Forma calciatori';
 document.querySelector('button[data-view="analysis"]').after(formNav);
-const formSection=document.createElement("section");
-formSection.id="player-form";formSection.className="view";
-formSection.innerHTML=
-'<article class="panel form-intro"><div><p class="eyebrow">SOFASCORE · SOLO CLUB</p><h2>Stato di forma e andamento</h2><p>Forma confronta i calciatori dello stesso ruolo. Chi sale e Chi scende confrontano le ultime N partite con le N immediatamente precedenti. Sono richieste N gare giocate per Forma e 2 × N per l’andamento.</p></div><label>Finestra<select id="form-window"><option value="3">Ultime 3</option><option value="5" selected>Ultime 5</option><option value="8">Ultime 8</option><option value="10">Ultime 10</option><option value="15">Ultime 15</option><option value="30">Ultime 30</option></select></label></article>'+
-'<div class="tabs trend-tabs"><button class="trend-tab active" data-trend="">Più in forma</button><button class="trend-tab" data-trend="rising">Chi sale</button><button class="trend-tab" data-trend="falling">Chi scende</button></div>'+
-'<div class="tabs form-mode-tabs"><button class="form-mode-tab active" data-form-mode="standard">Forma consolidata</button><button class="form-mode-tab" data-form-mode="serie-a">Forma Serie A</button></div>'+
-'<div class="tabs form-tabs"><button class="form-tab active" data-role="">Tutti</button><button class="form-tab" data-role="goalkeeper">Portieri</button><button class="form-tab" data-role="defender">Difensori</button><button class="form-tab" data-role="midfielder">Centrocampisti</button><button class="form-tab" data-role="forward">Attaccanti</button></div>'+
-'<article class="panel form-method"><p class="eyebrow">PESI DEL MODELLO</p><div id="form-weights" class="weight-grid"></div></article>'+
-'<article class="panel table-scroll"><div id="player-form-table" class="analysis-empty">Apri la pagina per calcolare la forma.</div></article>';
-document.querySelector("#tools").before(formSection);
-let activeFormRole="",activeFormTrend="",activeFormMode="standard";
-const formWeights={
-goalkeeper:[["Voto medio",35],["Titolare",10],["Parate / 90",40],["Minuti per gara",15]],
-defender:[["Voto medio",25],["Titolare",10],["Contrasti / 90",20],["Intercetti / 90",20],["Duelli vinti / 90",15],["Gol + assist / 90",10]],
-midfielder:[["Voto medio",25],["Titolare",10],["Passaggi chiave / 90",20],["Precisione passaggi",15],["Azioni difensive / 90",10],["Assist / 90",10],["Gol / 90",10]],
-forward:[["Voto medio",25],["Titolare",10],["Gol / 90",25],["Assist / 90",15],["Tiri in porta / 90",15],["Passaggi chiave / 90",10]]};
-const allWeightLabels=[["Portieri","Voto, titolarità, parate e continuità"],["Difensori","Voto, titolarità, contrasti, intercetti e duelli"],["Centrocampisti","Voto, titolarità, creazione e fase difensiva"],["Attaccanti","Voto, titolarità, gol, assist e pericolosità"]];
-function formScore(value){const safe=Math.max(0,Math.min(100,Number(value||0)));return '<div class="form-score"><strong>'+safe.toFixed(1)+'</strong><span><i style="width:'+safe+'%"></i></span></div>'}
-function trendScore(value){const n=Number(value||0),positive=n>0;return '<strong class="trend-value '+(positive?"up":"down")+'">'+(positive?"+":"")+n.toFixed(1)+'</strong>'}
-const serieAWeightLabels=[["45%","Ultima prestazione Serie A"],["25%","Rendimento Serie A accumulato"],["20%","Media voto e fantamedia Fantacalcio.it"],["10%","Andamento reale della QA"]];
-function renderSerieAWeights(){$("#form-weights").innerHTML=serieAWeightLabels.map(item=>'<span><strong>'+item[0]+'</strong>'+esc(item[1])+'</span>').join("")}
-function qaScenarioCell(value,key){const row=value?.[key];if(!row)return "-";const change=Number(row.change||0);return '<strong class="'+(change>0?"trend-value up":change<0?"trend-value down":"")+'">'+(change>0?"+":"")+change+'</strong><small> → '+row.projected_qa+'</small>'}
-function renderFormWeights(role){const rows=role?formWeights[role]:allWeightLabels;$("#form-weights").innerHTML=rows.map(item=>'<span><strong>'+esc(role?item[1]+"%":item[0])+'</strong>'+esc(role?item[0]:item[1])+'</span>').join("")}
+const formSection=document.createElement('section');formSection.id='player-form';formSection.className='view';
+formSection.innerHTML=`<article class="panel form-intro"><div><p class="eyebrow">INDICE DI FORMA FANTACALCIO</p><h2>Chi acquistare nel breve periodo</h2><p>Ordina i calciatori per IFF: rendimento assoluto, slancio e continuità di gol o assist.</p></div><label>Partite<select id="form-competitions"><option value="all">Tutte, incluse le amichevoli</option><option value="official">Solo gare ufficiali</option><option value="serie-a">Solo Serie A</option></select></label><label>Finestra massima<select id="form-window">${[3,5,8,10,15,30].map(n=>`<option value="${n}" ${n===3?'selected':''}>${n} gare contro ${n} precedenti</option>`).join('')}</select></label></article><div class="tabs form-mode-tabs"><button class="form-mode-tab active" data-form-mode="standard">Forma recente</button><button class="form-mode-tab" data-form-mode="serie-a">Rendimento stagionale</button></div><article class="panel form-guide"><strong>IFF = P recente + 0,40 × Delta + bonus striscia</strong><p>Il rendimento assoluto premia anche i bomber già in forma. La fantamedia considera solo le gare giocate; una sola assenza per finestra non penalizza. Con gol o assist in almeno metà delle gare di calendario, il bonus striscia vale +0,35.</p><p>Le finestre sono consecutive: il Delta confronta il periodo recente con quello immediatamente precedente. Nel tab stagionale l’IFF usa le ultime 5 contro le 5 precedenti di Serie A; la fantamedia dell’intera stagione resta separata.</p><details class="form-method"><summary>Regolamento e fonte dei voti</summary><p>+3 gol su azione · +2,5 gol su rigore · +1 assist · +3 rigore parato · −0,5 ammonizione · −1 espulsione · −3 rigore sbagliato · −2 autogol · −1 gol subito dal portiere. Un fantavoto per partita già disponibile ha precedenza; altrimenti è calcolato dal voto API-Football. Dati mancanti e calcoli parziali sono segnalati.</p></details></article><div class="tabs trend-tabs"><button class="trend-tab active" data-trend="">Tutti gli andamenti</button><button class="trend-tab" data-trend="rising">In crescita</button><button class="trend-tab" data-trend="falling">In calo</button><button class="trend-tab" data-trend="stable">Stabili</button><button class="trend-tab" data-trend="insufficient_data">Senza confronto</button></div><article class="panel"><div class="football-filters"><label>Ruolo<select id="form-role"><option value="">Tutti i ruoli</option><option value="goalkeeper">Portieri</option><option value="defender">Difensori</option><option value="midfielder">Centrocampisti</option><option value="forward">Attaccanti</option></select></label><label>Mostra<select id="form-sample"><option value="all">Tutti i calciatori</option><option value="ranked">Con indice valutabile</option><option value="substitutes">Subentranti e poco impiego</option><option value="unavailable">Indisponibilità segnalata</option></select></label><label>Stato IFF<select id="form-status"><option value="">Tutti gli stati</option><option>TOP IN FIRE</option><option>IN ASCESA</option><option>IN CALO</option><option>STABILE</option><option>SENZA CONFRONTO</option><option>DA VERIFICARE</option></select></label><label>Cerca calciatore<input id="form-search" maxlength="100" placeholder="Nome o cognome"></label></div><p id="form-snapshot-meta" class="hint" role="status"></p></article><article class="panel table-scroll"><div id="player-form-table"></div></article>`;
+document.querySelector('#tools').before(formSection);
+let activeFormRole='',activeFormTrend='',activeFormMode='standard',activeFormSort=null;
+const formPercent=v=>v==null?'—':esc(v)+'%';
+function formScore(v){return v==null?'<span class="muted-value">Non valutabile</span>':`<strong class="iff-score">${Number(v).toLocaleString('it-IT',{minimumFractionDigits:2,maximumFractionDigits:2})}</strong>`}
+function formIFF(v,r){return formScore(v)+(r.fantasy_missing_counters?.length?`<small class="iff-partial" title="${esc('Contributi non disponibili: '+r.fantasy_missing_counters.join(', '))}">FV calcolato parziale</small>`:r.sample_provisional?'<small class="hint">Campione provvisorio</small>':'')}
+function formState(v){return `<span class="iff-state ${v==='TOP IN FIRE'?'hot':v==='IN ASCESA'?'up':v==='IN CALO'?'down':''}">${esc(v||'—')}</span>`}
+
+const playerFormPager=new ServerPagination($('#player-form-table'),'player-form-pagination',()=>loadPlayerForm(),'Pagine della forma calciatori');
+function playerFormQueryKey(){return JSON.stringify([state.season,activeFormMode,activeFormRole,activeFormTrend,$('#form-window').value,$('#form-competitions').value,$('#form-sample').value,$('#form-status').value,$('#form-search').value,activeFormSort])}
+function formAvailability(v,r){if(!['review','unavailable'].includes(v))return '';const names={review:'Da verificare',unavailable:'Indisponibilità segnalata'};return `<details class="form-availability ${esc(v||'review')}"><summary>${esc(names[v]||'Da verificare')}${r.availability_conflict?' · fonti discordanti':''}</summary><p>${esc(r.availability_reason||'Verificare le informazioni disponibili per la prossima gara.')}</p>${(r.availability_evidence||[]).filter((e,i,a)=>a.findIndex(x=>x.date===e.date&&x.source===e.source&&x.reason===e.reason)===i).map(e=>`<small>${esc(e.date)} · ${esc(e.source)} · ${esc(e.reason)}</small>`).join('')}</details>`}
+function formComparisonReason(r){return !r.comparison_previous_games?'Periodo precedente non ancora disponibile':r.calendar_coverage_complete===false?'Statistiche individuali mancanti per una gara di calendario':'Fantavoti mancanti per una o più presenze'}
+function formComparisonScore(v,r){return v==null?`<span class="muted-value" title="${esc(formComparisonReason(r))}" aria-label="${esc(formComparisonReason(r))}">—</span>`:formScore(v)}
+function formTrend(v,r){if(v==null)return `<span class="muted-value" title="${esc(formComparisonReason(r))}">—</span>`;const n=Number(v);return `<strong class="trend-value ${n>0?'up':n<0?'down':''}">${n>0?'+':''}${n.toLocaleString('it-IT',{minimumFractionDigits:2,maximumFractionDigits:2})}</strong><small>${r.comparison_recent_games} vs ${r.comparison_previous_games} gare</small>`}
+
 async function loadPlayerForm(){
-if(activeFormMode==="serie-a"){
-  renderSerieAWeights();
-  const params=new URLSearchParams({season:state.season});
-  if(activeFormRole)params.set("role",activeFormRole);
-  if(activeFormTrend)params.set("direction",activeFormTrend);
-  try{
-    const rows=await api("/api/player-form/serie-a?"+params);
-    const columns=[
-      ["Forma Serie A","serie_a_score",formScore],
-      ["Andamento","trend",(v,row)=>v==="rising"?trendScore(row.trend_delta):v==="falling"?trendScore(row.trend_delta):'<strong>Stabile</strong>'],
-      ["Giocatore","player",(v,row)=>'<a class="player-link" data-player-id="'+row.player_id+'" data-team="'+esc(row.team)+'">'+esc(v)+'</a>'],
-      ["Squadra","team"],["Ruolo","position"],["PG Serie A","matches"],["Tit.","starts"],
-      ["Titolarità","starter_percentage",v=>v+"%"],["Minuti","minutes"],
-      ["Voto Sofa","average_rating"],["Gol","goals"],["Assist","assists"],
-      ["Ultima gara","last_match_score"],["Base precedente","previous_score"],
-      ["PV Fantacalcio","fantacalcio_appearances"],["MV Fantacalcio","fantacalcio_rating"],
-      ["QI","qa_initial"],["QA","qa_current"],
-      ["Δ QA","qa_change",v=>'<strong class="'+(Number(v)>0?"trend-value up":Number(v)<0?"trend-value down":"")+'">'+(Number(v)>0?"+":"")+val(v)+'</strong>'],
-      ["FV 5,5","qa_scenarios",v=>qaScenarioCell(v,"rating_55"),v=>v?.rating_55?.change],
-      ["FV 6","qa_scenarios",v=>qaScenarioCell(v,"rating_60"),v=>v?.rating_60?.change],
-      ["FV 6,5","qa_scenarios",v=>qaScenarioCell(v,"rating_65"),v=>v?.rating_65?.change],
-      ["FV 7","qa_scenarios",v=>qaScenarioCell(v,"rating_70"),v=>v?.rating_70?.change],
-      ["6 + assist","qa_scenarios",v=>qaScenarioCell(v,"assist_70"),v=>v?.assist_70?.change],
-      ["6,5 + assist","qa_scenarios",v=>qaScenarioCell(v,"assist_75"),v=>v?.assist_75?.change],
-      ["6,5 + gol","qa_scenarios",v=>qaScenarioCell(v,"goal_95"),v=>v?.goal_95?.change],
-      ["7 + gol","qa_scenarios",v=>qaScenarioCell(v,"goal_100"),v=>v?.goal_100?.change],
-      ["7 + G+A","qa_scenarios",v=>qaScenarioCell(v,"goal_assist_110"),v=>v?.goal_assist_110?.change],
-      ["Fantamedia","fantasy_average"],
-    ];
-    $("#player-form-table").innerHTML=table(rows,columns);bindPlayerLinks();
-  }catch(error){$("#player-form-table").innerHTML='<div class="analysis-empty">'+esc(error.message)+'</div>'}
-  return;
+ const key=playerFormQueryKey(),request=playerFormPager.begin(key,true,()=>playerFormQueryKey()===key);
+ $('#player-form-table').innerHTML='<div class="analysis-empty">Lettura dei risultati salvati…</div>';
+ try{
+  const params=new URLSearchParams({season:state.season});playerFormPager.params(params);
+  if(activeFormMode==='standard'){params.set('window',$('#form-window').value);params.set('competitions',$('#form-competitions').value)}
+  if(activeFormRole)params.set('role',activeFormRole);
+  if(activeFormTrend)params.set(activeFormMode==='standard'?'trend':'direction',activeFormTrend);
+  params.set('sample',$('#form-sample').value);if($('#form-status').value)params.set('form_state',$('#form-status').value);if($('#form-search').value.trim())params.set('player_name',$('#form-search').value.trim());
+  if(activeFormSort){params.set('sort_by',activeFormSort.field);params.set('order',activeFormSort.order)}
+  const data=await api((activeFormMode==='serie-a'?'/api/player-form/serie-a':'/api/player-form')+'?'+params,request.options);
+  const rows=playerFormPager.accept(data,request);if(rows===null)return;
+  const counts=data.trend_counts||{};document.querySelectorAll('.trend-tab').forEach(b=>{const names={'':'Tutti gli andamenti',rising:'In crescita',falling:'In calo',stable:'Stabili',insufficient_data:'Senza confronto'};const count=b.dataset.trend?counts[b.dataset.trend]||0:Object.values(counts).reduce((a,b)=>a+b,0);b.textContent=names[b.dataset.trend]+' · '+count});
+  const stamp=data.calculation?.generated_at;$('#form-snapshot-meta').textContent=(stamp?'Risultati preparati il '+new Date(stamp).toLocaleString('it-IT')+'. ':'')+(data.calculation?.message||'');
+  const columns=[['Calciatore','player',(v,r)=>`<a class="player-link" data-player-id="${Number(r.player_id)}">${esc(v)}</a><small>${esc(r.team)}</small>${formAvailability(r.availability_status,r)}`],['IFF','iff',formIFF],['Stato','form_state',formState],['P recente · fantamedia ponderata','p_recent',formComparisonScore],['Delta · slancio','delta',formTrend],['Presenze recenti','g_recent'],['Bonus striscia','bonus_streak',v=>v?'+0,35':'—'],['Media FV sulle giocate','mean_performance',formScore],['Fattore presenza','presence_factor',v=>v==null?'—':esc(Number(v).toFixed(2))],['P precedente','previous_score',formComparisonScore],...(activeFormMode==='serie-a'?[['Fantamedia stagionale','season_fantasy_average',formScore],['P stagionale','season_fantasy_score',formScore],['Presenze stagionali','matches']]:[]),['Assenze nella finestra','absences'],['FV disponibili','fantasy_vote_samples',(v,r)=>`${v} / ${r.g_recent}`],['Gol','goals'],['Assist','assists'],['Minuti','minutes'],['Voto medio API','average_rating'],['VT90 puro medio','vt90'],['VT90 calibrato medio','vt90_calibrated'],['Ultima presenza','last_observed_at',v=>v?esc(new Date(v).toLocaleDateString('it-IT')):'—']];
+  $('#player-form-table').innerHTML=rows.length?table(rows,columns):'<div class="analysis-empty">Nessun risultato per questi filtri o statistiche non ancora disponibili per le gare selezionate.</div>';
+  playerFormPager.bindSorts($('#player-form-table'),columns,activeFormSort?[activeFormSort]:[],(field,order)=>{activeFormSort={field,order};playerFormPager.invalidate();loadPlayerForm()},columns.map(c=>c[1]));bindPlayerLinks();
+ }catch(error){if(playerFormPager.fail(error,request))$('#player-form-table').innerHTML=`<div class="analysis-empty">${esc(error.message)}</div>`}
 }
-$("#player-form-table").innerHTML='<div class="analysis-empty">Calcolo in corso…</div>';renderFormWeights(activeFormRole);
-try{const params=new URLSearchParams({season:state.season,window:$("#form-window").value});if(activeFormRole)params.set("role",activeFormRole);if(activeFormTrend)params.set("trend",activeFormTrend);
-const rows=await api("/api/player-form?"+params);
-const comparison=activeFormTrend?[["Variazione","trend_delta",trendScore],["Forma precedente","previous_score",formScore],["Voto precedente","previous_rating"],["Tit. precedente","previous_starter_percentage",v=>v+"%"]]:[];
-const columns=[["#","rank",(v,row)=>String(rows.indexOf(row)+1)],...comparison,["Forma attuale","form_score",formScore],["Giocatore","player",(v,row)=>'<a class="player-link" data-player-id="'+row.player_id+'">'+esc(v)+'</a>'],["Squadra","team"],["Ruolo","role_label"],["PG","matches"],["Tit.","starts"],["Titolarità","starter_percentage",v=>v+"%"],["Minuti","minutes"],["Voto","average_rating"],["Gol","goals"],["Rigori","penalty_goals"],["Assist","assists"],["Gol/90","goals_per90"],["Assist/90","assists_per90"],["Parate/90","saves_per90"],["Contrasti/90","tackles_per90"],["Intercetti/90","interceptions_per90"],["Duelli/90","duels_per90"],["Chiave/90","key_passes_per90"],["In porta/90","shots_on_target_per90"],["Precisione","pass_accuracy",v=>v==null?"-":v+"%"]];
-$("#player-form-table").innerHTML=table(rows,columns);bindPlayerLinks()}catch(error){$("#player-form-table").innerHTML='<div class="analysis-empty">'+esc(error.message)+'</div>'}}
-document.querySelectorAll(".form-tab").forEach(button=>button.onclick=()=>{activeFormRole=button.dataset.role;document.querySelectorAll(".form-tab").forEach(item=>item.classList.toggle("active",item===button));loadPlayerForm()});
-document.querySelectorAll(".trend-tab").forEach(button=>button.onclick=()=>{activeFormTrend=button.dataset.trend;document.querySelectorAll(".trend-tab").forEach(item=>item.classList.toggle("active",item===button));loadPlayerForm()});
-$("#form-window").onchange=loadPlayerForm;
-const originalShowViewForForm=showView;showView=function(id){originalShowViewForForm(id);if(id==="player-form"){$("#page-title").textContent="Forma calciatori";loadPlayerForm()}};
-document.querySelectorAll(".form-mode-tab").forEach(button=>button.onclick=()=>{activeFormMode=button.dataset.formMode;document.querySelectorAll(".form-mode-tab").forEach(item=>item.classList.toggle("active",item===button));const incremental=activeFormMode==="serie-a";document.querySelector(".form-intro .eyebrow").textContent=incremental?"SERIE A · SOFASCORE + FANTACALCIO.IT":"SOFASCORE · SOLO CLUB";document.querySelector(".form-intro p:not(.eyebrow)").textContent=incremental?"Calcolo incrementale dalla prima giornata di Serie A, integrato con media voto, fantamedia e variazioni QA reali di Fantacalcio.it.":"Forma confronta i calciatori dello stesso ruolo. Chi sale e Chi scende confrontano le ultime N partite con le N immediatamente precedenti. Sono richieste N gare giocate per Forma e 2 × N per l’andamento.";document.querySelector(".form-intro label").style.display=incremental?"none":"";loadPlayerForm()});
-formNav.onclick=()=>showView("player-form");
+const originalShowViewForForm=showView;showView=function(id){originalShowViewForForm(id);if(id==='player-form'){$('#page-title').textContent='Forma calciatori';loadPlayerForm()}};formNav.onclick=()=>showView('player-form');
+for(const selector of ['#form-window','#form-competitions','#form-sample','#form-status'])$(selector).onchange=()=>{playerFormPager.invalidate();loadPlayerForm()};
+$('#form-role').onchange=e=>{activeFormRole=e.target.value;playerFormPager.invalidate();loadPlayerForm()};
+let formSearchTimer;$('#form-search').oninput=()=>{clearTimeout(formSearchTimer);formSearchTimer=setTimeout(()=>{playerFormPager.invalidate();loadPlayerForm()},300)};
+document.querySelectorAll('.trend-tab').forEach(button=>button.onclick=()=>{activeFormTrend=button.dataset.trend;document.querySelectorAll('.trend-tab').forEach(b=>b.classList.toggle('active',b===button));playerFormPager.invalidate();loadPlayerForm()});
+document.querySelectorAll('.form-mode-tab').forEach(button=>button.onclick=()=>{activeFormMode=button.dataset.formMode;activeFormSort=null;playerFormPager.invalidate();document.querySelectorAll('.form-mode-tab').forEach(b=>b.classList.toggle('active',b===button));document.querySelectorAll('.form-intro label').forEach(label=>label.hidden=activeFormMode==='serie-a');loadPlayerForm()});
+document.addEventListener('change',e=>{if(e.target.matches('#season'))playerFormPager.invalidate()},true);
+window.addEventListener('snapshot:pending',e=>{if(String(e.detail.url).includes('/api/player-form'))$('#form-snapshot-meta').textContent='Preparazione in background. La vista si aggiornerà appena il risultato sarà pronto.'});

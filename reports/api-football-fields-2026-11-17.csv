@@ -1,0 +1,2106 @@
+season,dataset,temporal_scope,json_path,records_with_field,records_with_value,dataset_records,value_types,frontend
+2025-2026,coach,current_snapshot,age,50,39,50,int,DB
+2025-2026,coach,current_snapshot,birth.country,50,39,50,str,DB
+2025-2026,coach,current_snapshot,birth.date,50,39,50,str,DB
+2025-2026,coach,current_snapshot,birth.place,50,36,50,str,DB
+2025-2026,coach,current_snapshot,career[].end,50,40,50,str,DB
+2025-2026,coach,current_snapshot,career[].start,50,50,50,str,DB
+2025-2026,coach,current_snapshot,career[].team.id,50,50,50,int,DB
+2025-2026,coach,current_snapshot,career[].team.logo,50,50,50,str,DB
+2025-2026,coach,current_snapshot,career[].team.name,50,50,50,str,DB
+2025-2026,coach,current_snapshot,firstname,50,39,50,str,DB
+2025-2026,coach,current_snapshot,height,50,22,50,str,DB
+2025-2026,coach,current_snapshot,id,50,50,50,int,DB
+2025-2026,coach,current_snapshot,lastname,50,39,50,str,DB
+2025-2026,coach,current_snapshot,name,50,50,50,str,DB
+2025-2026,coach,current_snapshot,nationality,50,39,50,str,DB
+2025-2026,coach,current_snapshot,photo,50,50,50,str,DB
+2025-2026,coach,current_snapshot,team.id,50,50,50,int,DB
+2025-2026,coach,current_snapshot,team.logo,50,50,50,str,DB
+2025-2026,coach,current_snapshot,team.name,50,50,50,str,DB
+2025-2026,coach,current_snapshot,weight,50,19,50,str,DB
+2025-2026,fixture,season,fixture.date,380,380,380,str,Parziale: partite/formazioni
+2025-2026,fixture,season,fixture.id,380,380,380,int,DB
+2025-2026,fixture,season,fixture.periods.first,380,380,380,int,DB
+2025-2026,fixture,season,fixture.periods.second,380,380,380,int,DB
+2025-2026,fixture,season,fixture.referee,380,380,380,str,DB
+2025-2026,fixture,season,fixture.status.elapsed,380,380,380,int,Parziale: partite/formazioni
+2025-2026,fixture,season,fixture.status.extra,380,366,380,int,Parziale: partite/formazioni
+2025-2026,fixture,season,fixture.status.long,380,380,380,str,Parziale: partite/formazioni
+2025-2026,fixture,season,fixture.status.short,380,380,380,str,Parziale: partite/formazioni
+2025-2026,fixture,season,fixture.timestamp,380,380,380,int,DB
+2025-2026,fixture,season,fixture.timezone,380,380,380,str,DB
+2025-2026,fixture,season,fixture.venue.city,380,380,380,str,DB
+2025-2026,fixture,season,fixture.venue.id,380,244,380,int,DB
+2025-2026,fixture,season,fixture.venue.name,380,380,380,str,DB
+2025-2026,fixture,season,goals.away,380,380,380,int,Parziale: partite/formazioni
+2025-2026,fixture,season,goals.home,380,380,380,int,Parziale: partite/formazioni
+2025-2026,fixture,season,league.country,380,380,380,str,DB
+2025-2026,fixture,season,league.flag,380,380,380,str,DB
+2025-2026,fixture,season,league.id,380,380,380,int,DB
+2025-2026,fixture,season,league.logo,380,380,380,str,DB
+2025-2026,fixture,season,league.name,380,380,380,str,DB
+2025-2026,fixture,season,league.round,380,380,380,str,DB
+2025-2026,fixture,season,league.season,380,380,380,int,DB
+2025-2026,fixture,season,league.standings,380,380,380,bool,DB
+2025-2026,fixture,season,score.extratime.away,380,0,380,,DB
+2025-2026,fixture,season,score.extratime.home,380,0,380,,DB
+2025-2026,fixture,season,score.fulltime.away,380,380,380,int,DB
+2025-2026,fixture,season,score.fulltime.home,380,380,380,int,DB
+2025-2026,fixture,season,score.halftime.away,380,380,380,int,DB
+2025-2026,fixture,season,score.halftime.home,380,380,380,int,DB
+2025-2026,fixture,season,score.penalty.away,380,0,380,,DB
+2025-2026,fixture,season,score.penalty.home,380,0,380,,DB
+2025-2026,fixture,season,teams.away.id,380,380,380,int,Parziale: partite/formazioni
+2025-2026,fixture,season,teams.away.logo,380,380,380,str,Parziale: partite/formazioni
+2025-2026,fixture,season,teams.away.name,380,380,380,str,Parziale: partite/formazioni
+2025-2026,fixture,season,teams.away.winner,380,281,380,bool,Parziale: partite/formazioni
+2025-2026,fixture,season,teams.home.id,380,380,380,int,Parziale: partite/formazioni
+2025-2026,fixture,season,teams.home.logo,380,380,380,str,Parziale: partite/formazioni
+2025-2026,fixture,season,teams.home.name,380,380,380,str,Parziale: partite/formazioni
+2025-2026,fixture,season,teams.home.winner,380,281,380,bool,Parziale: partite/formazioni
+2025-2026,fixture_detail,season,events[].assist.id,380,380,380,int,DB
+2025-2026,fixture_detail,season,events[].assist.name,380,380,380,str,DB
+2025-2026,fixture_detail,season,events[].comments,380,368,380,str,DB
+2025-2026,fixture_detail,season,events[].detail,380,380,380,str,DB
+2025-2026,fixture_detail,season,events[].player.id,380,380,380,int,DB
+2025-2026,fixture_detail,season,events[].player.name,380,380,380,str,DB
+2025-2026,fixture_detail,season,events[].team.id,380,380,380,int,DB
+2025-2026,fixture_detail,season,events[].team.logo,380,380,380,str,DB
+2025-2026,fixture_detail,season,events[].team.name,380,380,380,str,DB
+2025-2026,fixture_detail,season,events[].time.elapsed,380,380,380,int,DB
+2025-2026,fixture_detail,season,events[].time.extra,380,180,380,int,DB
+2025-2026,fixture_detail,season,events[].type,380,380,380,str,DB
+2025-2026,fixture_detail,season,fixture.date,380,380,380,str,Parziale: partite/formazioni
+2025-2026,fixture_detail,season,fixture.id,380,380,380,int,DB
+2025-2026,fixture_detail,season,fixture.periods.first,380,380,380,int,DB
+2025-2026,fixture_detail,season,fixture.periods.second,380,380,380,int,DB
+2025-2026,fixture_detail,season,fixture.referee,380,380,380,str,DB
+2025-2026,fixture_detail,season,fixture.status.elapsed,380,380,380,int,Parziale: partite/formazioni
+2025-2026,fixture_detail,season,fixture.status.extra,380,366,380,int,Parziale: partite/formazioni
+2025-2026,fixture_detail,season,fixture.status.long,380,380,380,str,Parziale: partite/formazioni
+2025-2026,fixture_detail,season,fixture.status.short,380,380,380,str,Parziale: partite/formazioni
+2025-2026,fixture_detail,season,fixture.timestamp,380,380,380,int,DB
+2025-2026,fixture_detail,season,fixture.timezone,380,380,380,str,DB
+2025-2026,fixture_detail,season,fixture.venue.city,380,380,380,str,DB
+2025-2026,fixture_detail,season,fixture.venue.id,380,244,380,int,DB
+2025-2026,fixture_detail,season,fixture.venue.name,380,380,380,str,DB
+2025-2026,fixture_detail,season,goals.away,380,380,380,int,Parziale: partite/formazioni
+2025-2026,fixture_detail,season,goals.home,380,380,380,int,Parziale: partite/formazioni
+2025-2026,fixture_detail,season,league.country,380,380,380,str,DB
+2025-2026,fixture_detail,season,league.flag,380,380,380,str,DB
+2025-2026,fixture_detail,season,league.id,380,380,380,int,DB
+2025-2026,fixture_detail,season,league.logo,380,380,380,str,DB
+2025-2026,fixture_detail,season,league.name,380,380,380,str,DB
+2025-2026,fixture_detail,season,league.round,380,380,380,str,DB
+2025-2026,fixture_detail,season,league.season,380,380,380,int,DB
+2025-2026,fixture_detail,season,league.standings,380,380,380,bool,DB
+2025-2026,fixture_detail,season,lineups[].coach.id,380,380,380,int,DB
+2025-2026,fixture_detail,season,lineups[].coach.name,380,380,380,str,DB
+2025-2026,fixture_detail,season,lineups[].coach.photo,380,380,380,str,DB
+2025-2026,fixture_detail,season,lineups[].formation,380,380,380,str,Parziale: partite/formazioni
+2025-2026,fixture_detail,season,lineups[].startXI[].player.grid,380,380,380,str,DB
+2025-2026,fixture_detail,season,lineups[].startXI[].player.id,380,380,380,int,DB
+2025-2026,fixture_detail,season,lineups[].startXI[].player.name,380,380,380,str,DB
+2025-2026,fixture_detail,season,lineups[].startXI[].player.number,380,380,380,int,DB
+2025-2026,fixture_detail,season,lineups[].startXI[].player.pos,380,380,380,str,DB
+2025-2026,fixture_detail,season,lineups[].substitutes[].player.grid,380,0,380,,DB
+2025-2026,fixture_detail,season,lineups[].substitutes[].player.id,380,380,380,int,DB
+2025-2026,fixture_detail,season,lineups[].substitutes[].player.name,380,380,380,str,DB
+2025-2026,fixture_detail,season,lineups[].substitutes[].player.number,380,380,380,int,DB
+2025-2026,fixture_detail,season,lineups[].substitutes[].player.pos,380,380,380,str,DB
+2025-2026,fixture_detail,season,lineups[].team.colors.goalkeeper.border,380,380,380,str,DB
+2025-2026,fixture_detail,season,lineups[].team.colors.goalkeeper.number,380,380,380,str,DB
+2025-2026,fixture_detail,season,lineups[].team.colors.goalkeeper.primary,380,380,380,str,DB
+2025-2026,fixture_detail,season,lineups[].team.colors.player.border,380,380,380,str,DB
+2025-2026,fixture_detail,season,lineups[].team.colors.player.number,380,380,380,str,DB
+2025-2026,fixture_detail,season,lineups[].team.colors.player.primary,380,380,380,str,DB
+2025-2026,fixture_detail,season,lineups[].team.id,380,380,380,int,DB
+2025-2026,fixture_detail,season,lineups[].team.logo,380,380,380,str,DB
+2025-2026,fixture_detail,season,lineups[].team.name,380,380,380,str,DB
+2025-2026,fixture_detail,season,players[].players[].player.id,380,380,380,int,DB
+2025-2026,fixture_detail,season,players[].players[].player.name,380,380,380,str,DB
+2025-2026,fixture_detail,season,players[].players[].player.photo,380,380,380,str,DB
+2025-2026,fixture_detail,season,players[].players[].statistics[].cards.red,380,380,380,int,DB: metrica non esposta
+2025-2026,fixture_detail,season,players[].players[].statistics[].cards.yellow,380,380,380,int,DB: metrica non esposta
+2025-2026,fixture_detail,season,players[].players[].statistics[].dribbles.attempts,380,380,380,int,Si: Statistiche/Forma
+2025-2026,fixture_detail,season,players[].players[].statistics[].dribbles.past,380,380,380,int,DB: metrica non esposta
+2025-2026,fixture_detail,season,players[].players[].statistics[].dribbles.success,380,380,380,int,Si: Statistiche/Forma
+2025-2026,fixture_detail,season,players[].players[].statistics[].duels.total,380,380,380,int,DB: metrica non esposta
+2025-2026,fixture_detail,season,players[].players[].statistics[].duels.won,380,380,380,int,Si: Statistiche/Forma
+2025-2026,fixture_detail,season,players[].players[].statistics[].fouls.committed,380,380,380,int,Si: Statistiche/Forma
+2025-2026,fixture_detail,season,players[].players[].statistics[].fouls.drawn,380,380,380,int,Si: Statistiche/Forma
+2025-2026,fixture_detail,season,players[].players[].statistics[].games.captain,380,380,380,bool,DB: metrica non esposta
+2025-2026,fixture_detail,season,players[].players[].statistics[].games.minutes,380,380,380,int,Si: Statistiche/Forma
+2025-2026,fixture_detail,season,players[].players[].statistics[].games.number,380,380,380,int,DB: metrica non esposta
+2025-2026,fixture_detail,season,players[].players[].statistics[].games.position,380,380,380,str,DB: metrica non esposta
+2025-2026,fixture_detail,season,players[].players[].statistics[].games.rating,380,380,380,str,Si: Statistiche/Forma
+2025-2026,fixture_detail,season,players[].players[].statistics[].games.substitute,380,380,380,bool,DB: metrica non esposta
+2025-2026,fixture_detail,season,players[].players[].statistics[].goals.assists,380,380,380,int,Si: Statistiche/Forma
+2025-2026,fixture_detail,season,players[].players[].statistics[].goals.conceded,380,380,380,int,DB: metrica non esposta
+2025-2026,fixture_detail,season,players[].players[].statistics[].goals.saves,380,380,380,int,Si: Statistiche/Forma
+2025-2026,fixture_detail,season,players[].players[].statistics[].goals.total,380,343,380,int,Si: Statistiche/Forma
+2025-2026,fixture_detail,season,players[].players[].statistics[].offsides,380,355,380,int,DB: metrica non esposta
+2025-2026,fixture_detail,season,players[].players[].statistics[].passes.accuracy,380,380,380,str,DB: metrica non esposta
+2025-2026,fixture_detail,season,players[].players[].statistics[].passes.key,380,380,380,int,Si: Statistiche/Forma
+2025-2026,fixture_detail,season,players[].players[].statistics[].passes.total,380,380,380,int,Si: Statistiche/Forma
+2025-2026,fixture_detail,season,players[].players[].statistics[].penalty.commited,380,95,380,int,DB: metrica non esposta
+2025-2026,fixture_detail,season,players[].players[].statistics[].penalty.missed,380,380,380,int,DB: metrica non esposta
+2025-2026,fixture_detail,season,players[].players[].statistics[].penalty.saved,380,380,380,int,DB: metrica non esposta
+2025-2026,fixture_detail,season,players[].players[].statistics[].penalty.scored,380,380,380,int,Si: Statistiche/Forma
+2025-2026,fixture_detail,season,players[].players[].statistics[].penalty.won,380,61,380,int,DB: metrica non esposta
+2025-2026,fixture_detail,season,players[].players[].statistics[].shots.on,380,380,380,int,Si: Statistiche/Forma
+2025-2026,fixture_detail,season,players[].players[].statistics[].shots.total,380,380,380,int,Si: Statistiche/Forma
+2025-2026,fixture_detail,season,players[].players[].statistics[].tackles.blocks,380,380,380,int,DB: metrica non esposta
+2025-2026,fixture_detail,season,players[].players[].statistics[].tackles.interceptions,380,380,380,int,Si: Statistiche/Forma
+2025-2026,fixture_detail,season,players[].players[].statistics[].tackles.total,380,380,380,int,Si: Statistiche/Forma
+2025-2026,fixture_detail,season,players[].team.id,380,380,380,int,DB
+2025-2026,fixture_detail,season,players[].team.logo,380,380,380,str,DB
+2025-2026,fixture_detail,season,players[].team.name,380,380,380,str,DB
+2025-2026,fixture_detail,season,players[].team.update,380,380,380,str,DB
+2025-2026,fixture_detail,season,score.extratime.away,380,0,380,,DB
+2025-2026,fixture_detail,season,score.extratime.home,380,0,380,,DB
+2025-2026,fixture_detail,season,score.fulltime.away,380,380,380,int,DB
+2025-2026,fixture_detail,season,score.fulltime.home,380,380,380,int,DB
+2025-2026,fixture_detail,season,score.halftime.away,380,380,380,int,DB
+2025-2026,fixture_detail,season,score.halftime.home,380,380,380,int,DB
+2025-2026,fixture_detail,season,score.penalty.away,380,0,380,,DB
+2025-2026,fixture_detail,season,score.penalty.home,380,0,380,,DB
+2025-2026,fixture_detail,season,statistics[].statistics[Ball Possession].value,380,380,380,str,DB
+2025-2026,fixture_detail,season,statistics[].statistics[Blocked Shots].value,380,380,380,int,DB
+2025-2026,fixture_detail,season,statistics[].statistics[Corner Kicks].value,380,380,380,int,DB
+2025-2026,fixture_detail,season,statistics[].statistics[Fouls].value,380,380,380,int,DB
+2025-2026,fixture_detail,season,statistics[].statistics[Goalkeeper Saves].value,380,380,380,int,DB
+2025-2026,fixture_detail,season,statistics[].statistics[Offsides].value,380,355,380,int,DB
+2025-2026,fixture_detail,season,statistics[].statistics[Passes %].value,380,380,380,str,DB
+2025-2026,fixture_detail,season,statistics[].statistics[Passes accurate].value,380,380,380,int,DB
+2025-2026,fixture_detail,season,statistics[].statistics[Red Cards].value,380,54,380,int,DB
+2025-2026,fixture_detail,season,statistics[].statistics[Shots insidebox].value,380,380,380,int,DB
+2025-2026,fixture_detail,season,statistics[].statistics[Shots off Goal].value,380,380,380,int,DB
+2025-2026,fixture_detail,season,statistics[].statistics[Shots on Goal].value,380,380,380,int,DB
+2025-2026,fixture_detail,season,statistics[].statistics[Shots outsidebox].value,380,380,380,int,DB
+2025-2026,fixture_detail,season,statistics[].statistics[Total Shots].value,380,380,380,int,DB
+2025-2026,fixture_detail,season,statistics[].statistics[Total passes].value,380,380,380,int,DB
+2025-2026,fixture_detail,season,statistics[].statistics[Yellow Cards].value,380,369,380,int,DB
+2025-2026,fixture_detail,season,statistics[].statistics[].type,380,380,380,str,DB
+2025-2026,fixture_detail,season,statistics[].statistics[].value,380,380,380,int;str,DB
+2025-2026,fixture_detail,season,statistics[].statistics[expected_goals].value,380,380,380,str,DB
+2025-2026,fixture_detail,season,statistics[].statistics[goals_prevented].value,380,380,380,str,DB
+2025-2026,fixture_detail,season,statistics[].team.id,380,380,380,int,DB
+2025-2026,fixture_detail,season,statistics[].team.logo,380,380,380,str,DB
+2025-2026,fixture_detail,season,statistics[].team.name,380,380,380,str,DB
+2025-2026,fixture_detail,season,teams.away.id,380,380,380,int,Parziale: partite/formazioni
+2025-2026,fixture_detail,season,teams.away.logo,380,380,380,str,Parziale: partite/formazioni
+2025-2026,fixture_detail,season,teams.away.name,380,380,380,str,Parziale: partite/formazioni
+2025-2026,fixture_detail,season,teams.away.winner,380,281,380,bool,Parziale: partite/formazioni
+2025-2026,fixture_detail,season,teams.home.id,380,380,380,int,Parziale: partite/formazioni
+2025-2026,fixture_detail,season,teams.home.logo,380,380,380,str,Parziale: partite/formazioni
+2025-2026,fixture_detail,season,teams.home.name,380,380,380,str,Parziale: partite/formazioni
+2025-2026,fixture_detail,season,teams.home.winner,380,281,380,bool,Parziale: partite/formazioni
+2025-2026,fixture_event,season,assist.id,6115,4187,6115,int,DB: eventi ufficiali non collegati alla timeline FE
+2025-2026,fixture_event,season,assist.name,6115,4187,6115,str,DB: eventi ufficiali non collegati alla timeline FE
+2025-2026,fixture_event,season,comments,6115,1453,6115,str,DB: eventi ufficiali non collegati alla timeline FE
+2025-2026,fixture_event,season,detail,6115,6114,6115,str,DB: eventi ufficiali non collegati alla timeline FE
+2025-2026,fixture_event,season,player.id,6115,6091,6115,int,DB: eventi ufficiali non collegati alla timeline FE
+2025-2026,fixture_event,season,player.name,6115,6091,6115,str,DB: eventi ufficiali non collegati alla timeline FE
+2025-2026,fixture_event,season,team.id,6115,6115,6115,int,DB: eventi ufficiali non collegati alla timeline FE
+2025-2026,fixture_event,season,team.logo,6115,6115,6115,str,DB: eventi ufficiali non collegati alla timeline FE
+2025-2026,fixture_event,season,team.name,6115,6115,6115,str,DB: eventi ufficiali non collegati alla timeline FE
+2025-2026,fixture_event,season,time.elapsed,6115,6115,6115,int,DB: eventi ufficiali non collegati alla timeline FE
+2025-2026,fixture_event,season,time.extra,6115,295,6115,int,DB: eventi ufficiali non collegati alla timeline FE
+2025-2026,fixture_event,season,type,6115,6115,6115,str,DB: eventi ufficiali non collegati alla timeline FE
+2025-2026,fixture_period_statistics,season,statistics[Ball Possession].value,760,760,760,str,DB
+2025-2026,fixture_period_statistics,season,statistics[Blocked Shots].value,760,760,760,int,DB
+2025-2026,fixture_period_statistics,season,statistics[Corner Kicks].value,760,760,760,int,DB
+2025-2026,fixture_period_statistics,season,statistics[Fouls].value,760,760,760,int,DB
+2025-2026,fixture_period_statistics,season,statistics[Goalkeeper Saves].value,760,760,760,int,DB
+2025-2026,fixture_period_statistics,season,statistics[Offsides].value,760,710,760,int,DB
+2025-2026,fixture_period_statistics,season,statistics[Passes %].value,760,760,760,str,DB
+2025-2026,fixture_period_statistics,season,statistics[Passes accurate].value,760,760,760,int,DB
+2025-2026,fixture_period_statistics,season,statistics[Red Cards].value,760,108,760,int,DB
+2025-2026,fixture_period_statistics,season,statistics[Shots insidebox].value,760,760,760,int,DB
+2025-2026,fixture_period_statistics,season,statistics[Shots off Goal].value,760,760,760,int,DB
+2025-2026,fixture_period_statistics,season,statistics[Shots on Goal].value,760,760,760,int,DB
+2025-2026,fixture_period_statistics,season,statistics[Shots outsidebox].value,760,760,760,int,DB
+2025-2026,fixture_period_statistics,season,statistics[Total Shots].value,760,760,760,int,DB
+2025-2026,fixture_period_statistics,season,statistics[Total passes].value,760,760,760,int,DB
+2025-2026,fixture_period_statistics,season,statistics[Yellow Cards].value,760,738,760,int,DB
+2025-2026,fixture_period_statistics,season,statistics[].type,760,760,760,str,DB
+2025-2026,fixture_period_statistics,season,statistics[].value,760,760,760,int;str,DB
+2025-2026,fixture_period_statistics,season,statistics[expected_goals].value,760,760,760,str,DB
+2025-2026,fixture_period_statistics,season,statistics[goals_prevented].value,760,760,760,str,DB
+2025-2026,fixture_period_statistics,season,statistics_1h[Ball Possession].value,760,760,760,str,DB
+2025-2026,fixture_period_statistics,season,statistics_1h[Blocked Shots].value,760,760,760,int,DB
+2025-2026,fixture_period_statistics,season,statistics_1h[Corner Kicks].value,760,760,760,int,DB
+2025-2026,fixture_period_statistics,season,statistics_1h[Fouls].value,760,0,760,,DB
+2025-2026,fixture_period_statistics,season,statistics_1h[Goalkeeper Saves].value,760,760,760,int,DB
+2025-2026,fixture_period_statistics,season,statistics_1h[Offsides].value,760,710,760,int,DB
+2025-2026,fixture_period_statistics,season,statistics_1h[Passes %].value,760,760,760,str,DB
+2025-2026,fixture_period_statistics,season,statistics_1h[Passes accurate].value,760,760,760,int,DB
+2025-2026,fixture_period_statistics,season,statistics_1h[Red Cards].value,760,108,760,int,DB
+2025-2026,fixture_period_statistics,season,statistics_1h[Shots insidebox].value,760,760,760,int,DB
+2025-2026,fixture_period_statistics,season,statistics_1h[Shots off Goal].value,760,760,760,int,DB
+2025-2026,fixture_period_statistics,season,statistics_1h[Shots on Goal].value,760,760,760,int,DB
+2025-2026,fixture_period_statistics,season,statistics_1h[Shots outsidebox].value,760,760,760,int,DB
+2025-2026,fixture_period_statistics,season,statistics_1h[Total Shots].value,760,760,760,int,DB
+2025-2026,fixture_period_statistics,season,statistics_1h[Total passes].value,760,760,760,int,DB
+2025-2026,fixture_period_statistics,season,statistics_1h[Yellow Cards].value,760,736,760,int,DB
+2025-2026,fixture_period_statistics,season,statistics_1h[].type,760,760,760,str,DB
+2025-2026,fixture_period_statistics,season,statistics_1h[].value,760,760,760,int;str,DB
+2025-2026,fixture_period_statistics,season,statistics_1h[expected_goals].value,760,760,760,str,DB
+2025-2026,fixture_period_statistics,season,statistics_1h[goals_prevented].value,760,0,760,,DB
+2025-2026,fixture_period_statistics,season,statistics_2h[Ball Possession].value,760,760,760,str,DB
+2025-2026,fixture_period_statistics,season,statistics_2h[Blocked Shots].value,760,760,760,int,DB
+2025-2026,fixture_period_statistics,season,statistics_2h[Corner Kicks].value,760,760,760,int,DB
+2025-2026,fixture_period_statistics,season,statistics_2h[Fouls].value,760,0,760,,DB
+2025-2026,fixture_period_statistics,season,statistics_2h[Goalkeeper Saves].value,760,760,760,int,DB
+2025-2026,fixture_period_statistics,season,statistics_2h[Offsides].value,760,710,760,int,DB
+2025-2026,fixture_period_statistics,season,statistics_2h[Passes %].value,760,760,760,str,DB
+2025-2026,fixture_period_statistics,season,statistics_2h[Passes accurate].value,760,760,760,int,DB
+2025-2026,fixture_period_statistics,season,statistics_2h[Red Cards].value,760,108,760,int,DB
+2025-2026,fixture_period_statistics,season,statistics_2h[Shots insidebox].value,760,760,760,int,DB
+2025-2026,fixture_period_statistics,season,statistics_2h[Shots off Goal].value,760,760,760,int,DB
+2025-2026,fixture_period_statistics,season,statistics_2h[Shots on Goal].value,760,760,760,int,DB
+2025-2026,fixture_period_statistics,season,statistics_2h[Shots outsidebox].value,760,760,760,int,DB
+2025-2026,fixture_period_statistics,season,statistics_2h[Total Shots].value,760,760,760,int,DB
+2025-2026,fixture_period_statistics,season,statistics_2h[Total passes].value,760,760,760,int,DB
+2025-2026,fixture_period_statistics,season,statistics_2h[Yellow Cards].value,760,738,760,int,DB
+2025-2026,fixture_period_statistics,season,statistics_2h[].type,760,760,760,str,DB
+2025-2026,fixture_period_statistics,season,statistics_2h[].value,760,760,760,int;str,DB
+2025-2026,fixture_period_statistics,season,statistics_2h[expected_goals].value,760,760,760,str,DB
+2025-2026,fixture_period_statistics,season,statistics_2h[goals_prevented].value,760,0,760,,DB
+2025-2026,fixture_period_statistics,season,team.id,760,760,760,int,DB
+2025-2026,fixture_period_statistics,season,team.logo,760,760,760,str,DB
+2025-2026,fixture_period_statistics,season,team.name,760,760,760,str,DB
+2025-2026,fixture_team_statistics,season,statistics[Ball Possession].value,760,760,760,str,DB
+2025-2026,fixture_team_statistics,season,statistics[Blocked Shots].value,760,760,760,int,DB
+2025-2026,fixture_team_statistics,season,statistics[Corner Kicks].value,760,760,760,int,DB
+2025-2026,fixture_team_statistics,season,statistics[Fouls].value,760,760,760,int,DB
+2025-2026,fixture_team_statistics,season,statistics[Goalkeeper Saves].value,760,760,760,int,DB
+2025-2026,fixture_team_statistics,season,statistics[Offsides].value,760,710,760,int,DB
+2025-2026,fixture_team_statistics,season,statistics[Passes %].value,760,760,760,str,DB
+2025-2026,fixture_team_statistics,season,statistics[Passes accurate].value,760,760,760,int,DB
+2025-2026,fixture_team_statistics,season,statistics[Red Cards].value,760,108,760,int,DB
+2025-2026,fixture_team_statistics,season,statistics[Shots insidebox].value,760,760,760,int,DB
+2025-2026,fixture_team_statistics,season,statistics[Shots off Goal].value,760,760,760,int,DB
+2025-2026,fixture_team_statistics,season,statistics[Shots on Goal].value,760,760,760,int,DB
+2025-2026,fixture_team_statistics,season,statistics[Shots outsidebox].value,760,760,760,int,DB
+2025-2026,fixture_team_statistics,season,statistics[Total Shots].value,760,760,760,int,DB
+2025-2026,fixture_team_statistics,season,statistics[Total passes].value,760,760,760,int,DB
+2025-2026,fixture_team_statistics,season,statistics[Yellow Cards].value,760,738,760,int,DB
+2025-2026,fixture_team_statistics,season,statistics[].type,760,760,760,str,DB
+2025-2026,fixture_team_statistics,season,statistics[].value,760,760,760,int;str,DB
+2025-2026,fixture_team_statistics,season,statistics[expected_goals].value,760,760,760,str,DB
+2025-2026,fixture_team_statistics,season,statistics[goals_prevented].value,760,760,760,str,DB
+2025-2026,fixture_team_statistics,season,team.id,760,760,760,int,DB
+2025-2026,fixture_team_statistics,season,team.logo,760,760,760,str,DB
+2025-2026,fixture_team_statistics,season,team.name,760,760,760,str,DB
+2025-2026,injury,season,fixture.date,3030,3030,3030,str,DB: nessuna attivazione automatica di indisponibilita
+2025-2026,injury,season,fixture.id,3030,3030,3030,int,DB: nessuna attivazione automatica di indisponibilita
+2025-2026,injury,season,fixture.timestamp,3030,3030,3030,int,DB: nessuna attivazione automatica di indisponibilita
+2025-2026,injury,season,fixture.timezone,3030,3030,3030,str,DB: nessuna attivazione automatica di indisponibilita
+2025-2026,injury,season,league.country,3030,3030,3030,str,DB: nessuna attivazione automatica di indisponibilita
+2025-2026,injury,season,league.flag,3030,3030,3030,str,DB: nessuna attivazione automatica di indisponibilita
+2025-2026,injury,season,league.id,3030,3030,3030,int,DB: nessuna attivazione automatica di indisponibilita
+2025-2026,injury,season,league.logo,3030,3030,3030,str,DB: nessuna attivazione automatica di indisponibilita
+2025-2026,injury,season,league.name,3030,3030,3030,str,DB: nessuna attivazione automatica di indisponibilita
+2025-2026,injury,season,league.season,3030,3030,3030,int,DB: nessuna attivazione automatica di indisponibilita
+2025-2026,injury,season,player.id,3030,3030,3030,int,DB: nessuna attivazione automatica di indisponibilita
+2025-2026,injury,season,player.name,3030,3030,3030,str,DB: nessuna attivazione automatica di indisponibilita
+2025-2026,injury,season,player.photo,3030,3030,3030,str,DB: nessuna attivazione automatica di indisponibilita
+2025-2026,injury,season,player.reason,3030,3030,3030,str,DB: nessuna attivazione automatica di indisponibilita
+2025-2026,injury,season,player.type,3030,3030,3030,str,DB: nessuna attivazione automatica di indisponibilita
+2025-2026,injury,season,team.id,3030,3030,3030,int,DB: nessuna attivazione automatica di indisponibilita
+2025-2026,injury,season,team.logo,3030,3030,3030,str,DB: nessuna attivazione automatica di indisponibilita
+2025-2026,injury,season,team.name,3030,3030,3030,str,DB: nessuna attivazione automatica di indisponibilita
+2025-2026,league,season,country.code,1,1,1,str,DB
+2025-2026,league,season,country.flag,1,1,1,str,DB
+2025-2026,league,season,country.name,1,1,1,str,DB
+2025-2026,league,season,league.id,1,1,1,int,DB
+2025-2026,league,season,league.logo,1,1,1,str,DB
+2025-2026,league,season,league.name,1,1,1,str,DB
+2025-2026,league,season,league.type,1,1,1,str,DB
+2025-2026,league,season,seasons[].coverage.fixtures.events,1,1,1,bool,DB
+2025-2026,league,season,seasons[].coverage.fixtures.lineups,1,1,1,bool,DB
+2025-2026,league,season,seasons[].coverage.fixtures.statistics_fixtures,1,1,1,bool,DB
+2025-2026,league,season,seasons[].coverage.fixtures.statistics_players,1,1,1,bool,DB
+2025-2026,league,season,seasons[].coverage.injuries,1,1,1,bool,DB
+2025-2026,league,season,seasons[].coverage.odds,1,1,1,bool,DB
+2025-2026,league,season,seasons[].coverage.players,1,1,1,bool,DB
+2025-2026,league,season,seasons[].coverage.predictions,1,1,1,bool,DB
+2025-2026,league,season,seasons[].coverage.standings,1,1,1,bool,DB
+2025-2026,league,season,seasons[].coverage.top_assists,1,1,1,bool,DB
+2025-2026,league,season,seasons[].coverage.top_cards,1,1,1,bool,DB
+2025-2026,league,season,seasons[].coverage.top_scorers,1,1,1,bool,DB
+2025-2026,league,season,seasons[].current,1,1,1,bool,DB
+2025-2026,league,season,seasons[].end,1,1,1,str,DB
+2025-2026,league,season,seasons[].start,1,1,1,str,DB
+2025-2026,league,season,seasons[].year,1,1,1,int,DB
+2025-2026,player_profile,current_snapshot,age,1015,1012,1015,int,Parziale: nome; dettagli anagrafici solo DB
+2025-2026,player_profile,current_snapshot,birth.country,1015,882,1015,str,Parziale: nome; dettagli anagrafici solo DB
+2025-2026,player_profile,current_snapshot,birth.date,1015,882,1015,str,Parziale: nome; dettagli anagrafici solo DB
+2025-2026,player_profile,current_snapshot,birth.place,1015,715,1015,str,Parziale: nome; dettagli anagrafici solo DB
+2025-2026,player_profile,current_snapshot,firstname,1015,882,1015,str,Parziale: nome; dettagli anagrafici solo DB
+2025-2026,player_profile,current_snapshot,height,1015,823,1015,str,Parziale: nome; dettagli anagrafici solo DB
+2025-2026,player_profile,current_snapshot,id,1015,1015,1015,int,Parziale: nome; dettagli anagrafici solo DB
+2025-2026,player_profile,current_snapshot,injured,824,824,1015,bool,Parziale: nome; dettagli anagrafici solo DB
+2025-2026,player_profile,current_snapshot,lastname,1015,882,1015,str,Parziale: nome; dettagli anagrafici solo DB
+2025-2026,player_profile,current_snapshot,name,1015,1015,1015,str,Parziale: nome; dettagli anagrafici solo DB
+2025-2026,player_profile,current_snapshot,nationality,1015,882,1015,str,Parziale: nome; dettagli anagrafici solo DB
+2025-2026,player_profile,current_snapshot,number,191,189,1015,int,Parziale: nome; dettagli anagrafici solo DB
+2025-2026,player_profile,current_snapshot,photo,1015,1015,1015,str,Parziale: nome; dettagli anagrafici solo DB
+2025-2026,player_profile,current_snapshot,position,191,190,1015,str,Parziale: nome; dettagli anagrafici solo DB
+2025-2026,player_profile,current_snapshot,weight,1015,756,1015,str,Parziale: nome; dettagli anagrafici solo DB
+2025-2026,player_season,season,player.age,876,874,876,int,DB
+2025-2026,player_season,season,player.birth.country,876,798,876,str,DB
+2025-2026,player_season,season,player.birth.date,876,798,876,str,DB
+2025-2026,player_season,season,player.birth.place,876,670,876,str,DB
+2025-2026,player_season,season,player.firstname,876,798,876,str,DB
+2025-2026,player_season,season,player.height,876,759,876,str,DB
+2025-2026,player_season,season,player.id,876,876,876,int,DB
+2025-2026,player_season,season,player.injured,876,876,876,bool,DB
+2025-2026,player_season,season,player.lastname,876,798,876,str,DB
+2025-2026,player_season,season,player.name,876,876,876,str,DB
+2025-2026,player_season,season,player.nationality,876,798,876,str,DB
+2025-2026,player_season,season,player.photo,876,876,876,str,DB
+2025-2026,player_season,season,player.weight,876,707,876,str,DB
+2025-2026,player_season,season,statistics.cards.red,876,825,876,int,DB
+2025-2026,player_season,season,statistics.cards.yellow,876,825,876,int,DB
+2025-2026,player_season,season,statistics.cards.yellowred,876,776,876,int,DB
+2025-2026,player_season,season,statistics.dribbles.attempts,876,531,876,int,DB
+2025-2026,player_season,season,statistics.dribbles.past,876,0,876,,DB
+2025-2026,player_season,season,statistics.dribbles.success,876,492,876,int,DB
+2025-2026,player_season,season,statistics.duels.total,876,611,876,int,DB
+2025-2026,player_season,season,statistics.duels.won,876,598,876,int,DB
+2025-2026,player_season,season,statistics.fouls.committed,876,540,876,int,DB
+2025-2026,player_season,season,statistics.fouls.drawn,876,550,876,int,DB
+2025-2026,player_season,season,statistics.games.appearences,876,825,876,int,Parziale: storico esterno
+2025-2026,player_season,season,statistics.games.captain,876,876,876,bool,DB
+2025-2026,player_season,season,statistics.games.lineups,876,825,876,int,Parziale: storico esterno
+2025-2026,player_season,season,statistics.games.minutes,876,629,876,int,Parziale: storico esterno
+2025-2026,player_season,season,statistics.games.number,876,776,876,int,DB
+2025-2026,player_season,season,statistics.games.position,876,876,876,str,DB
+2025-2026,player_season,season,statistics.games.rating,876,623,876,str,Parziale: storico esterno
+2025-2026,player_season,season,statistics.goals.assists,876,825,876,int,Parziale: storico esterno
+2025-2026,player_season,season,statistics.goals.conceded,876,825,876,int,DB
+2025-2026,player_season,season,statistics.goals.saves,876,45,876,int,DB
+2025-2026,player_season,season,statistics.goals.total,876,793,876,int,Parziale: storico esterno
+2025-2026,player_season,season,statistics.league.country,876,876,876,str,DB
+2025-2026,player_season,season,statistics.league.flag,876,876,876,str,DB
+2025-2026,player_season,season,statistics.league.id,876,876,876,int,DB
+2025-2026,player_season,season,statistics.league.logo,876,876,876,str,DB
+2025-2026,player_season,season,statistics.league.name,876,876,876,str,DB
+2025-2026,player_season,season,statistics.league.season,876,876,876,int,DB
+2025-2026,player_season,season,statistics.passes.accuracy,876,578,876,int,DB
+2025-2026,player_season,season,statistics.passes.key,876,519,876,int,DB
+2025-2026,player_season,season,statistics.passes.total,876,628,876,int,DB
+2025-2026,player_season,season,statistics.penalty.commited,876,87,876,int,DB
+2025-2026,player_season,season,statistics.penalty.missed,876,825,876,int,DB
+2025-2026,player_season,season,statistics.penalty.saved,876,48,876,int,DB
+2025-2026,player_season,season,statistics.penalty.scored,876,825,876,int,DB
+2025-2026,player_season,season,statistics.penalty.won,876,51,876,int,DB
+2025-2026,player_season,season,statistics.shots.on,876,445,876,int,DB
+2025-2026,player_season,season,statistics.shots.total,876,503,876,int,DB
+2025-2026,player_season,season,statistics.substitutes.bench,876,776,876,int,DB
+2025-2026,player_season,season,statistics.substitutes.in,876,825,876,int,DB
+2025-2026,player_season,season,statistics.substitutes.out,876,776,876,int,DB
+2025-2026,player_season,season,statistics.tackles.blocks,876,400,876,int,DB
+2025-2026,player_season,season,statistics.tackles.interceptions,876,491,876,int,DB
+2025-2026,player_season,season,statistics.tackles.total,876,531,876,int,DB
+2025-2026,player_season,season,statistics.team.id,876,876,876,int,DB
+2025-2026,player_season,season,statistics.team.logo,876,876,876,str,DB
+2025-2026,player_season,season,statistics.team.name,876,876,876,str,DB
+2025-2026,player_seasons,career,available_seasons[],1016,1002,1016,int,DB
+2025-2026,player_seasons,career,player_id,1016,1016,1016,int,DB
+2025-2026,player_teams,career,seasons[],6866,5328,6866,int;str,DB
+2025-2026,player_teams,career,team.id,6866,6866,6866,int,DB
+2025-2026,player_teams,career,team.logo,6866,6866,6866,str,DB
+2025-2026,player_teams,career,team.name,6866,6866,6866,str,DB
+2025-2026,sidelined,career,end,3215,3061,3215,str,DB
+2025-2026,sidelined,career,start,3215,3215,3215,str,DB
+2025-2026,sidelined,career,type,3215,3215,3215,str,DB
+2025-2026,squad,current_snapshot,players[].age,20,20,20,int,Parziale: conferma rosa attiva per ID; dettagli API solo DB
+2025-2026,squad,current_snapshot,players[].id,20,20,20,int,Parziale: conferma rosa attiva per ID; dettagli API solo DB
+2025-2026,squad,current_snapshot,players[].name,20,20,20,str,Parziale: conferma rosa attiva per ID; dettagli API solo DB
+2025-2026,squad,current_snapshot,players[].number,20,20,20,int,Parziale: conferma rosa attiva per ID; dettagli API solo DB
+2025-2026,squad,current_snapshot,players[].photo,20,20,20,str,Parziale: conferma rosa attiva per ID; dettagli API solo DB
+2025-2026,squad,current_snapshot,players[].position,20,20,20,str,Parziale: conferma rosa attiva per ID; dettagli API solo DB
+2025-2026,squad,current_snapshot,team.id,20,20,20,int,Parziale: conferma rosa attiva per ID; dettagli API solo DB
+2025-2026,squad,current_snapshot,team.logo,20,20,20,str,Parziale: conferma rosa attiva per ID; dettagli API solo DB
+2025-2026,squad,current_snapshot,team.name,20,20,20,str,Parziale: conferma rosa attiva per ID; dettagli API solo DB
+2025-2026,standing,season,all.draw,20,20,20,int,DB
+2025-2026,standing,season,all.goals.against,20,20,20,int,DB
+2025-2026,standing,season,all.goals.for,20,20,20,int,DB
+2025-2026,standing,season,all.lose,20,20,20,int,DB
+2025-2026,standing,season,all.played,20,20,20,int,DB
+2025-2026,standing,season,all.win,20,20,20,int,DB
+2025-2026,standing,season,away.draw,20,20,20,int,DB
+2025-2026,standing,season,away.goals.against,20,20,20,int,DB
+2025-2026,standing,season,away.goals.for,20,20,20,int,DB
+2025-2026,standing,season,away.lose,20,20,20,int,DB
+2025-2026,standing,season,away.played,20,20,20,int,DB
+2025-2026,standing,season,away.win,20,20,20,int,DB
+2025-2026,standing,season,description,20,10,20,str,DB
+2025-2026,standing,season,form,20,20,20,str,DB
+2025-2026,standing,season,goalsDiff,20,20,20,int,DB
+2025-2026,standing,season,group,20,20,20,str,DB
+2025-2026,standing,season,home.draw,20,20,20,int,DB
+2025-2026,standing,season,home.goals.against,20,20,20,int,DB
+2025-2026,standing,season,home.goals.for,20,20,20,int,DB
+2025-2026,standing,season,home.lose,20,20,20,int,DB
+2025-2026,standing,season,home.played,20,20,20,int,DB
+2025-2026,standing,season,home.win,20,20,20,int,DB
+2025-2026,standing,season,points,20,20,20,int,DB
+2025-2026,standing,season,rank,20,20,20,int,DB
+2025-2026,standing,season,status,20,20,20,str,DB
+2025-2026,standing,season,team.id,20,20,20,int,DB
+2025-2026,standing,season,team.logo,20,20,20,str,DB
+2025-2026,standing,season,team.name,20,20,20,str,DB
+2025-2026,standing,season,update,20,20,20,str,DB
+2025-2026,team,season,team.code,20,20,20,str,Parziale: identita squadra
+2025-2026,team,season,team.country,20,20,20,str,Parziale: identita squadra
+2025-2026,team,season,team.founded,20,20,20,int,Parziale: identita squadra
+2025-2026,team,season,team.id,20,20,20,int,Parziale: identita squadra
+2025-2026,team,season,team.logo,20,20,20,str,Parziale: identita squadra
+2025-2026,team,season,team.name,20,20,20,str,Parziale: identita squadra
+2025-2026,team,season,team.national,20,20,20,bool,Parziale: identita squadra
+2025-2026,team,season,venue.address,20,20,20,str,Parziale: identita squadra
+2025-2026,team,season,venue.capacity,20,20,20,int,Parziale: identita squadra
+2025-2026,team,season,venue.city,20,20,20,str,Parziale: identita squadra
+2025-2026,team,season,venue.id,20,20,20,int,Parziale: identita squadra
+2025-2026,team,season,venue.image,20,20,20,str,Parziale: identita squadra
+2025-2026,team,season,venue.name,20,20,20,str,Parziale: identita squadra
+2025-2026,team,season,venue.surface,20,20,20,str,Parziale: identita squadra
+2025-2026,team_season,season,biggest.goals.against.away,20,20,20,int,DB: vista SQL disponibile
+2025-2026,team_season,season,biggest.goals.against.home,20,20,20,int,DB: vista SQL disponibile
+2025-2026,team_season,season,biggest.goals.for.away,20,20,20,int,DB: vista SQL disponibile
+2025-2026,team_season,season,biggest.goals.for.home,20,20,20,int,DB: vista SQL disponibile
+2025-2026,team_season,season,biggest.loses.away,20,20,20,str,DB: vista SQL disponibile
+2025-2026,team_season,season,biggest.loses.home,20,20,20,str,DB: vista SQL disponibile
+2025-2026,team_season,season,biggest.streak.draws,20,20,20,int,DB: vista SQL disponibile
+2025-2026,team_season,season,biggest.streak.loses,20,20,20,int,DB: vista SQL disponibile
+2025-2026,team_season,season,biggest.streak.wins,20,20,20,int,DB: vista SQL disponibile
+2025-2026,team_season,season,biggest.wins.away,20,19,20,str,DB: vista SQL disponibile
+2025-2026,team_season,season,biggest.wins.home,20,20,20,str,DB: vista SQL disponibile
+2025-2026,team_season,season,cards.red..percentage,2,2,20,str,DB: vista SQL disponibile
+2025-2026,team_season,season,cards.red..total,2,2,20,int,DB: vista SQL disponibile
+2025-2026,team_season,season,cards.red.0-15.percentage,20,4,20,str,DB: vista SQL disponibile
+2025-2026,team_season,season,cards.red.0-15.total,20,4,20,int,DB: vista SQL disponibile
+2025-2026,team_season,season,cards.red.106-120.percentage,20,0,20,,DB: vista SQL disponibile
+2025-2026,team_season,season,cards.red.106-120.total,20,0,20,,DB: vista SQL disponibile
+2025-2026,team_season,season,cards.red.16-30.percentage,20,4,20,str,DB: vista SQL disponibile
+2025-2026,team_season,season,cards.red.16-30.total,20,4,20,int,DB: vista SQL disponibile
+2025-2026,team_season,season,cards.red.31-45.percentage,20,4,20,str,DB: vista SQL disponibile
+2025-2026,team_season,season,cards.red.31-45.total,20,4,20,int,DB: vista SQL disponibile
+2025-2026,team_season,season,cards.red.46-60.percentage,20,10,20,str,DB: vista SQL disponibile
+2025-2026,team_season,season,cards.red.46-60.total,20,10,20,int,DB: vista SQL disponibile
+2025-2026,team_season,season,cards.red.61-75.percentage,20,6,20,str,DB: vista SQL disponibile
+2025-2026,team_season,season,cards.red.61-75.total,20,6,20,int,DB: vista SQL disponibile
+2025-2026,team_season,season,cards.red.76-90.percentage,20,11,20,str,DB: vista SQL disponibile
+2025-2026,team_season,season,cards.red.76-90.total,20,11,20,int,DB: vista SQL disponibile
+2025-2026,team_season,season,cards.red.91-105.percentage,20,8,20,str,DB: vista SQL disponibile
+2025-2026,team_season,season,cards.red.91-105.total,20,8,20,int,DB: vista SQL disponibile
+2025-2026,team_season,season,cards.yellow..percentage,6,6,20,str,DB: vista SQL disponibile
+2025-2026,team_season,season,cards.yellow..total,6,6,20,int,DB: vista SQL disponibile
+2025-2026,team_season,season,cards.yellow.0-15.percentage,20,20,20,str,DB: vista SQL disponibile
+2025-2026,team_season,season,cards.yellow.0-15.total,20,20,20,int,DB: vista SQL disponibile
+2025-2026,team_season,season,cards.yellow.106-120.percentage,20,0,20,,DB: vista SQL disponibile
+2025-2026,team_season,season,cards.yellow.106-120.total,20,0,20,,DB: vista SQL disponibile
+2025-2026,team_season,season,cards.yellow.16-30.percentage,20,20,20,str,DB: vista SQL disponibile
+2025-2026,team_season,season,cards.yellow.16-30.total,20,20,20,int,DB: vista SQL disponibile
+2025-2026,team_season,season,cards.yellow.31-45.percentage,20,20,20,str,DB: vista SQL disponibile
+2025-2026,team_season,season,cards.yellow.31-45.total,20,20,20,int,DB: vista SQL disponibile
+2025-2026,team_season,season,cards.yellow.46-60.percentage,20,20,20,str,DB: vista SQL disponibile
+2025-2026,team_season,season,cards.yellow.46-60.total,20,20,20,int,DB: vista SQL disponibile
+2025-2026,team_season,season,cards.yellow.61-75.percentage,20,20,20,str,DB: vista SQL disponibile
+2025-2026,team_season,season,cards.yellow.61-75.total,20,20,20,int,DB: vista SQL disponibile
+2025-2026,team_season,season,cards.yellow.76-90.percentage,20,20,20,str,DB: vista SQL disponibile
+2025-2026,team_season,season,cards.yellow.76-90.total,20,20,20,int,DB: vista SQL disponibile
+2025-2026,team_season,season,cards.yellow.91-105.percentage,20,20,20,str,DB: vista SQL disponibile
+2025-2026,team_season,season,cards.yellow.91-105.total,20,20,20,int,DB: vista SQL disponibile
+2025-2026,team_season,season,clean_sheet.away,20,20,20,int,DB: vista SQL disponibile
+2025-2026,team_season,season,clean_sheet.home,20,20,20,int,DB: vista SQL disponibile
+2025-2026,team_season,season,clean_sheet.total,20,20,20,int,DB: vista SQL disponibile
+2025-2026,team_season,season,failed_to_score.away,20,20,20,int,DB: vista SQL disponibile
+2025-2026,team_season,season,failed_to_score.home,20,20,20,int,DB: vista SQL disponibile
+2025-2026,team_season,season,failed_to_score.total,20,20,20,int,DB: vista SQL disponibile
+2025-2026,team_season,season,fixtures.draws.away,20,20,20,int,DB: vista SQL disponibile
+2025-2026,team_season,season,fixtures.draws.home,20,20,20,int,DB: vista SQL disponibile
+2025-2026,team_season,season,fixtures.draws.total,20,20,20,int,DB: vista SQL disponibile
+2025-2026,team_season,season,fixtures.loses.away,20,20,20,int,DB: vista SQL disponibile
+2025-2026,team_season,season,fixtures.loses.home,20,20,20,int,DB: vista SQL disponibile
+2025-2026,team_season,season,fixtures.loses.total,20,20,20,int,DB: vista SQL disponibile
+2025-2026,team_season,season,fixtures.played.away,20,20,20,int,DB: vista SQL disponibile
+2025-2026,team_season,season,fixtures.played.home,20,20,20,int,DB: vista SQL disponibile
+2025-2026,team_season,season,fixtures.played.total,20,20,20,int,DB: vista SQL disponibile
+2025-2026,team_season,season,fixtures.wins.away,20,20,20,int,DB: vista SQL disponibile
+2025-2026,team_season,season,fixtures.wins.home,20,20,20,int,DB: vista SQL disponibile
+2025-2026,team_season,season,fixtures.wins.total,20,20,20,int,DB: vista SQL disponibile
+2025-2026,team_season,season,form,20,20,20,str,DB: vista SQL disponibile
+2025-2026,team_season,season,goals.against.average.away,20,20,20,str,DB: vista SQL disponibile
+2025-2026,team_season,season,goals.against.average.home,20,20,20,str,DB: vista SQL disponibile
+2025-2026,team_season,season,goals.against.average.total,20,20,20,str,DB: vista SQL disponibile
+2025-2026,team_season,season,goals.against.minute.0-15.percentage,20,20,20,str,DB: vista SQL disponibile
+2025-2026,team_season,season,goals.against.minute.0-15.total,20,20,20,int,DB: vista SQL disponibile
+2025-2026,team_season,season,goals.against.minute.106-120.percentage,20,0,20,,DB: vista SQL disponibile
+2025-2026,team_season,season,goals.against.minute.106-120.total,20,0,20,,DB: vista SQL disponibile
+2025-2026,team_season,season,goals.against.minute.16-30.percentage,20,19,20,str,DB: vista SQL disponibile
+2025-2026,team_season,season,goals.against.minute.16-30.total,20,19,20,int,DB: vista SQL disponibile
+2025-2026,team_season,season,goals.against.minute.31-45.percentage,20,20,20,str,DB: vista SQL disponibile
+2025-2026,team_season,season,goals.against.minute.31-45.total,20,20,20,int,DB: vista SQL disponibile
+2025-2026,team_season,season,goals.against.minute.46-60.percentage,20,20,20,str,DB: vista SQL disponibile
+2025-2026,team_season,season,goals.against.minute.46-60.total,20,20,20,int,DB: vista SQL disponibile
+2025-2026,team_season,season,goals.against.minute.61-75.percentage,20,20,20,str,DB: vista SQL disponibile
+2025-2026,team_season,season,goals.against.minute.61-75.total,20,20,20,int,DB: vista SQL disponibile
+2025-2026,team_season,season,goals.against.minute.76-90.percentage,20,20,20,str,DB: vista SQL disponibile
+2025-2026,team_season,season,goals.against.minute.76-90.total,20,20,20,int,DB: vista SQL disponibile
+2025-2026,team_season,season,goals.against.minute.91-105.percentage,20,0,20,,DB: vista SQL disponibile
+2025-2026,team_season,season,goals.against.minute.91-105.total,20,0,20,,DB: vista SQL disponibile
+2025-2026,team_season,season,goals.against.total.away,20,20,20,int,DB: vista SQL disponibile
+2025-2026,team_season,season,goals.against.total.home,20,20,20,int,DB: vista SQL disponibile
+2025-2026,team_season,season,goals.against.total.total,20,20,20,int,DB: vista SQL disponibile
+2025-2026,team_season,season,goals.against.under_over.0.5.over,20,20,20,int,DB: vista SQL disponibile
+2025-2026,team_season,season,goals.against.under_over.0.5.under,20,20,20,int,DB: vista SQL disponibile
+2025-2026,team_season,season,goals.against.under_over.1.5.over,20,20,20,int,DB: vista SQL disponibile
+2025-2026,team_season,season,goals.against.under_over.1.5.under,20,20,20,int,DB: vista SQL disponibile
+2025-2026,team_season,season,goals.against.under_over.2.5.over,20,20,20,int,DB: vista SQL disponibile
+2025-2026,team_season,season,goals.against.under_over.2.5.under,20,20,20,int,DB: vista SQL disponibile
+2025-2026,team_season,season,goals.against.under_over.3.5.over,20,20,20,int,DB: vista SQL disponibile
+2025-2026,team_season,season,goals.against.under_over.3.5.under,20,20,20,int,DB: vista SQL disponibile
+2025-2026,team_season,season,goals.against.under_over.4.5.over,20,20,20,int,DB: vista SQL disponibile
+2025-2026,team_season,season,goals.against.under_over.4.5.under,20,20,20,int,DB: vista SQL disponibile
+2025-2026,team_season,season,goals.for.average.away,20,20,20,str,DB: vista SQL disponibile
+2025-2026,team_season,season,goals.for.average.home,20,20,20,str,DB: vista SQL disponibile
+2025-2026,team_season,season,goals.for.average.total,20,20,20,str,DB: vista SQL disponibile
+2025-2026,team_season,season,goals.for.minute.0-15.percentage,20,20,20,str,DB: vista SQL disponibile
+2025-2026,team_season,season,goals.for.minute.0-15.total,20,20,20,int,DB: vista SQL disponibile
+2025-2026,team_season,season,goals.for.minute.106-120.percentage,20,0,20,,DB: vista SQL disponibile
+2025-2026,team_season,season,goals.for.minute.106-120.total,20,0,20,,DB: vista SQL disponibile
+2025-2026,team_season,season,goals.for.minute.16-30.percentage,20,20,20,str,DB: vista SQL disponibile
+2025-2026,team_season,season,goals.for.minute.16-30.total,20,20,20,int,DB: vista SQL disponibile
+2025-2026,team_season,season,goals.for.minute.31-45.percentage,20,20,20,str,DB: vista SQL disponibile
+2025-2026,team_season,season,goals.for.minute.31-45.total,20,20,20,int,DB: vista SQL disponibile
+2025-2026,team_season,season,goals.for.minute.46-60.percentage,20,20,20,str,DB: vista SQL disponibile
+2025-2026,team_season,season,goals.for.minute.46-60.total,20,20,20,int,DB: vista SQL disponibile
+2025-2026,team_season,season,goals.for.minute.61-75.percentage,20,20,20,str,DB: vista SQL disponibile
+2025-2026,team_season,season,goals.for.minute.61-75.total,20,20,20,int,DB: vista SQL disponibile
+2025-2026,team_season,season,goals.for.minute.76-90.percentage,20,20,20,str,DB: vista SQL disponibile
+2025-2026,team_season,season,goals.for.minute.76-90.total,20,20,20,int,DB: vista SQL disponibile
+2025-2026,team_season,season,goals.for.minute.91-105.percentage,20,0,20,,DB: vista SQL disponibile
+2025-2026,team_season,season,goals.for.minute.91-105.total,20,0,20,,DB: vista SQL disponibile
+2025-2026,team_season,season,goals.for.total.away,20,20,20,int,DB: vista SQL disponibile
+2025-2026,team_season,season,goals.for.total.home,20,20,20,int,DB: vista SQL disponibile
+2025-2026,team_season,season,goals.for.total.total,20,20,20,int,DB: vista SQL disponibile
+2025-2026,team_season,season,goals.for.under_over.0.5.over,20,20,20,int,DB: vista SQL disponibile
+2025-2026,team_season,season,goals.for.under_over.0.5.under,20,20,20,int,DB: vista SQL disponibile
+2025-2026,team_season,season,goals.for.under_over.1.5.over,20,20,20,int,DB: vista SQL disponibile
+2025-2026,team_season,season,goals.for.under_over.1.5.under,20,20,20,int,DB: vista SQL disponibile
+2025-2026,team_season,season,goals.for.under_over.2.5.over,20,20,20,int,DB: vista SQL disponibile
+2025-2026,team_season,season,goals.for.under_over.2.5.under,20,20,20,int,DB: vista SQL disponibile
+2025-2026,team_season,season,goals.for.under_over.3.5.over,20,20,20,int,DB: vista SQL disponibile
+2025-2026,team_season,season,goals.for.under_over.3.5.under,20,20,20,int,DB: vista SQL disponibile
+2025-2026,team_season,season,goals.for.under_over.4.5.over,20,20,20,int,DB: vista SQL disponibile
+2025-2026,team_season,season,goals.for.under_over.4.5.under,20,20,20,int,DB: vista SQL disponibile
+2025-2026,team_season,season,league.country,20,20,20,str,DB: vista SQL disponibile
+2025-2026,team_season,season,league.flag,20,20,20,str,DB: vista SQL disponibile
+2025-2026,team_season,season,league.id,20,20,20,int,DB: vista SQL disponibile
+2025-2026,team_season,season,league.logo,20,20,20,str,DB: vista SQL disponibile
+2025-2026,team_season,season,league.name,20,20,20,str,DB: vista SQL disponibile
+2025-2026,team_season,season,league.season,20,20,20,int,DB: vista SQL disponibile
+2025-2026,team_season,season,lineups[].formation,20,20,20,str,DB: vista SQL disponibile
+2025-2026,team_season,season,lineups[].played,20,20,20,int,DB: vista SQL disponibile
+2025-2026,team_season,season,penalty.missed.percentage,20,20,20,str,DB: vista SQL disponibile
+2025-2026,team_season,season,penalty.missed.total,20,20,20,int,DB: vista SQL disponibile
+2025-2026,team_season,season,penalty.scored.percentage,20,20,20,str,DB: vista SQL disponibile
+2025-2026,team_season,season,penalty.scored.total,20,20,20,int,DB: vista SQL disponibile
+2025-2026,team_season,season,penalty.total,20,20,20,int,DB: vista SQL disponibile
+2025-2026,team_season,season,team.id,20,20,20,int,DB: vista SQL disponibile
+2025-2026,team_season,season,team.logo,20,20,20,str,DB: vista SQL disponibile
+2025-2026,team_season,season,team.name,20,20,20,str,DB: vista SQL disponibile
+2025-2026,topassists,season,player.age,20,20,20,int,DB
+2025-2026,topassists,season,player.birth.country,20,20,20,str,DB
+2025-2026,topassists,season,player.birth.date,20,20,20,str,DB
+2025-2026,topassists,season,player.birth.place,20,20,20,str,DB
+2025-2026,topassists,season,player.firstname,20,20,20,str,DB
+2025-2026,topassists,season,player.height,20,20,20,str,DB
+2025-2026,topassists,season,player.id,20,20,20,int,DB
+2025-2026,topassists,season,player.injured,20,20,20,bool,DB
+2025-2026,topassists,season,player.lastname,20,20,20,str,DB
+2025-2026,topassists,season,player.name,20,20,20,str,DB
+2025-2026,topassists,season,player.nationality,20,20,20,str,DB
+2025-2026,topassists,season,player.photo,20,20,20,str,DB
+2025-2026,topassists,season,player.weight,20,20,20,str,DB
+2025-2026,topassists,season,statistics[].cards.red,20,20,20,int,DB
+2025-2026,topassists,season,statistics[].cards.yellow,20,20,20,int,DB
+2025-2026,topassists,season,statistics[].cards.yellowred,20,19,20,int,DB
+2025-2026,topassists,season,statistics[].dribbles.attempts,20,20,20,int,DB
+2025-2026,topassists,season,statistics[].dribbles.past,20,0,20,,DB
+2025-2026,topassists,season,statistics[].dribbles.success,20,20,20,int,DB
+2025-2026,topassists,season,statistics[].duels.total,20,20,20,int,DB
+2025-2026,topassists,season,statistics[].duels.won,20,20,20,int,DB
+2025-2026,topassists,season,statistics[].fouls.committed,20,20,20,int,DB
+2025-2026,topassists,season,statistics[].fouls.drawn,20,20,20,int,DB
+2025-2026,topassists,season,statistics[].games.appearences,20,20,20,int,DB
+2025-2026,topassists,season,statistics[].games.captain,20,20,20,bool,DB
+2025-2026,topassists,season,statistics[].games.lineups,20,20,20,int,DB
+2025-2026,topassists,season,statistics[].games.minutes,20,20,20,int,DB
+2025-2026,topassists,season,statistics[].games.number,20,19,20,int,DB
+2025-2026,topassists,season,statistics[].games.position,20,20,20,str,DB
+2025-2026,topassists,season,statistics[].games.rating,20,20,20,str,DB
+2025-2026,topassists,season,statistics[].goals.assists,20,20,20,int,DB
+2025-2026,topassists,season,statistics[].goals.conceded,20,20,20,int,DB
+2025-2026,topassists,season,statistics[].goals.saves,20,0,20,,DB
+2025-2026,topassists,season,statistics[].goals.total,20,20,20,int,DB
+2025-2026,topassists,season,statistics[].league.country,20,20,20,str,DB
+2025-2026,topassists,season,statistics[].league.flag,20,20,20,str,DB
+2025-2026,topassists,season,statistics[].league.id,20,20,20,int,DB
+2025-2026,topassists,season,statistics[].league.logo,20,20,20,str,DB
+2025-2026,topassists,season,statistics[].league.name,20,20,20,str,DB
+2025-2026,topassists,season,statistics[].league.season,20,20,20,int,DB
+2025-2026,topassists,season,statistics[].passes.accuracy,20,19,20,int,DB
+2025-2026,topassists,season,statistics[].passes.key,20,20,20,int,DB
+2025-2026,topassists,season,statistics[].passes.total,20,20,20,int,DB
+2025-2026,topassists,season,statistics[].penalty.commited,20,3,20,int,DB
+2025-2026,topassists,season,statistics[].penalty.missed,20,20,20,int,DB
+2025-2026,topassists,season,statistics[].penalty.saved,20,0,20,,DB
+2025-2026,topassists,season,statistics[].penalty.scored,20,20,20,int,DB
+2025-2026,topassists,season,statistics[].penalty.won,20,6,20,int,DB
+2025-2026,topassists,season,statistics[].shots.on,20,20,20,int,DB
+2025-2026,topassists,season,statistics[].shots.total,20,20,20,int,DB
+2025-2026,topassists,season,statistics[].substitutes.bench,20,19,20,int,DB
+2025-2026,topassists,season,statistics[].substitutes.in,20,20,20,int,DB
+2025-2026,topassists,season,statistics[].substitutes.out,20,19,20,int,DB
+2025-2026,topassists,season,statistics[].tackles.blocks,20,16,20,int,DB
+2025-2026,topassists,season,statistics[].tackles.interceptions,20,19,20,int,DB
+2025-2026,topassists,season,statistics[].tackles.total,20,20,20,int,DB
+2025-2026,topassists,season,statistics[].team.id,20,20,20,int,DB
+2025-2026,topassists,season,statistics[].team.logo,20,20,20,str,DB
+2025-2026,topassists,season,statistics[].team.name,20,20,20,str,DB
+2025-2026,topredcards,season,player.age,20,20,20,int,DB
+2025-2026,topredcards,season,player.birth.country,20,20,20,str,DB
+2025-2026,topredcards,season,player.birth.date,20,20,20,str,DB
+2025-2026,topredcards,season,player.birth.place,20,19,20,str,DB
+2025-2026,topredcards,season,player.firstname,20,20,20,str,DB
+2025-2026,topredcards,season,player.height,20,20,20,str,DB
+2025-2026,topredcards,season,player.id,20,20,20,int,DB
+2025-2026,topredcards,season,player.injured,20,20,20,bool,DB
+2025-2026,topredcards,season,player.lastname,20,20,20,str,DB
+2025-2026,topredcards,season,player.name,20,20,20,str,DB
+2025-2026,topredcards,season,player.nationality,20,20,20,str,DB
+2025-2026,topredcards,season,player.photo,20,20,20,str,DB
+2025-2026,topredcards,season,player.weight,20,20,20,str,DB
+2025-2026,topredcards,season,statistics[].cards.red,20,20,20,int,DB
+2025-2026,topredcards,season,statistics[].cards.yellow,20,20,20,int,DB
+2025-2026,topredcards,season,statistics[].cards.yellowred,20,17,20,int,DB
+2025-2026,topredcards,season,statistics[].dribbles.attempts,20,20,20,int,DB
+2025-2026,topredcards,season,statistics[].dribbles.past,20,0,20,,DB
+2025-2026,topredcards,season,statistics[].dribbles.success,20,19,20,int,DB
+2025-2026,topredcards,season,statistics[].duels.total,20,20,20,int,DB
+2025-2026,topredcards,season,statistics[].duels.won,20,20,20,int,DB
+2025-2026,topredcards,season,statistics[].fouls.committed,20,20,20,int,DB
+2025-2026,topredcards,season,statistics[].fouls.drawn,20,20,20,int,DB
+2025-2026,topredcards,season,statistics[].games.appearences,20,20,20,int,DB
+2025-2026,topredcards,season,statistics[].games.captain,20,20,20,bool,DB
+2025-2026,topredcards,season,statistics[].games.lineups,20,20,20,int,DB
+2025-2026,topredcards,season,statistics[].games.minutes,20,20,20,int,DB
+2025-2026,topredcards,season,statistics[].games.number,20,17,20,int,DB
+2025-2026,topredcards,season,statistics[].games.position,20,20,20,str,DB
+2025-2026,topredcards,season,statistics[].games.rating,20,20,20,str,DB
+2025-2026,topredcards,season,statistics[].goals.assists,20,20,20,int,DB
+2025-2026,topredcards,season,statistics[].goals.conceded,20,20,20,int,DB
+2025-2026,topredcards,season,statistics[].goals.saves,20,0,20,,DB
+2025-2026,topredcards,season,statistics[].goals.total,20,18,20,int,DB
+2025-2026,topredcards,season,statistics[].league.country,20,20,20,str,DB
+2025-2026,topredcards,season,statistics[].league.flag,20,20,20,str,DB
+2025-2026,topredcards,season,statistics[].league.id,20,20,20,int,DB
+2025-2026,topredcards,season,statistics[].league.logo,20,20,20,str,DB
+2025-2026,topredcards,season,statistics[].league.name,20,20,20,str,DB
+2025-2026,topredcards,season,statistics[].league.season,20,20,20,int,DB
+2025-2026,topredcards,season,statistics[].passes.accuracy,20,18,20,int,DB
+2025-2026,topredcards,season,statistics[].passes.key,20,19,20,int,DB
+2025-2026,topredcards,season,statistics[].passes.total,20,20,20,int,DB
+2025-2026,topredcards,season,statistics[].penalty.commited,20,6,20,int,DB
+2025-2026,topredcards,season,statistics[].penalty.missed,20,20,20,int,DB
+2025-2026,topredcards,season,statistics[].penalty.saved,20,0,20,,DB
+2025-2026,topredcards,season,statistics[].penalty.scored,20,20,20,int,DB
+2025-2026,topredcards,season,statistics[].penalty.won,20,4,20,int,DB
+2025-2026,topredcards,season,statistics[].shots.on,20,19,20,int,DB
+2025-2026,topredcards,season,statistics[].shots.total,20,20,20,int,DB
+2025-2026,topredcards,season,statistics[].substitutes.bench,20,17,20,int,DB
+2025-2026,topredcards,season,statistics[].substitutes.in,20,20,20,int,DB
+2025-2026,topredcards,season,statistics[].substitutes.out,20,17,20,int,DB
+2025-2026,topredcards,season,statistics[].tackles.blocks,20,17,20,int,DB
+2025-2026,topredcards,season,statistics[].tackles.interceptions,20,20,20,int,DB
+2025-2026,topredcards,season,statistics[].tackles.total,20,20,20,int,DB
+2025-2026,topredcards,season,statistics[].team.id,20,20,20,int,DB
+2025-2026,topredcards,season,statistics[].team.logo,20,20,20,str,DB
+2025-2026,topredcards,season,statistics[].team.name,20,20,20,str,DB
+2025-2026,topscorers,season,player.age,20,20,20,int,DB
+2025-2026,topscorers,season,player.birth.country,20,20,20,str,DB
+2025-2026,topscorers,season,player.birth.date,20,20,20,str,DB
+2025-2026,topscorers,season,player.birth.place,20,19,20,str,DB
+2025-2026,topscorers,season,player.firstname,20,20,20,str,DB
+2025-2026,topscorers,season,player.height,20,20,20,str,DB
+2025-2026,topscorers,season,player.id,20,20,20,int,DB
+2025-2026,topscorers,season,player.injured,20,20,20,bool,DB
+2025-2026,topscorers,season,player.lastname,20,20,20,str,DB
+2025-2026,topscorers,season,player.name,20,20,20,str,DB
+2025-2026,topscorers,season,player.nationality,20,20,20,str,DB
+2025-2026,topscorers,season,player.photo,20,20,20,str,DB
+2025-2026,topscorers,season,player.weight,20,20,20,str,DB
+2025-2026,topscorers,season,statistics[].cards.red,20,20,20,int,DB
+2025-2026,topscorers,season,statistics[].cards.yellow,20,20,20,int,DB
+2025-2026,topscorers,season,statistics[].cards.yellowred,20,19,20,int,DB
+2025-2026,topscorers,season,statistics[].dribbles.attempts,20,20,20,int,DB
+2025-2026,topscorers,season,statistics[].dribbles.past,20,0,20,,DB
+2025-2026,topscorers,season,statistics[].dribbles.success,20,20,20,int,DB
+2025-2026,topscorers,season,statistics[].duels.total,20,20,20,int,DB
+2025-2026,topscorers,season,statistics[].duels.won,20,20,20,int,DB
+2025-2026,topscorers,season,statistics[].fouls.committed,20,20,20,int,DB
+2025-2026,topscorers,season,statistics[].fouls.drawn,20,20,20,int,DB
+2025-2026,topscorers,season,statistics[].games.appearences,20,20,20,int,DB
+2025-2026,topscorers,season,statistics[].games.captain,20,20,20,bool,DB
+2025-2026,topscorers,season,statistics[].games.lineups,20,20,20,int,DB
+2025-2026,topscorers,season,statistics[].games.minutes,20,20,20,int,DB
+2025-2026,topscorers,season,statistics[].games.number,20,19,20,int,DB
+2025-2026,topscorers,season,statistics[].games.position,20,20,20,str,DB
+2025-2026,topscorers,season,statistics[].games.rating,20,20,20,str,DB
+2025-2026,topscorers,season,statistics[].goals.assists,20,20,20,int,DB
+2025-2026,topscorers,season,statistics[].goals.conceded,20,20,20,int,DB
+2025-2026,topscorers,season,statistics[].goals.saves,20,0,20,,DB
+2025-2026,topscorers,season,statistics[].goals.total,20,20,20,int,DB
+2025-2026,topscorers,season,statistics[].league.country,20,20,20,str,DB
+2025-2026,topscorers,season,statistics[].league.flag,20,20,20,str,DB
+2025-2026,topscorers,season,statistics[].league.id,20,20,20,int,DB
+2025-2026,topscorers,season,statistics[].league.logo,20,20,20,str,DB
+2025-2026,topscorers,season,statistics[].league.name,20,20,20,str,DB
+2025-2026,topscorers,season,statistics[].league.season,20,20,20,int,DB
+2025-2026,topscorers,season,statistics[].passes.accuracy,20,19,20,int,DB
+2025-2026,topscorers,season,statistics[].passes.key,20,20,20,int,DB
+2025-2026,topscorers,season,statistics[].passes.total,20,20,20,int,DB
+2025-2026,topscorers,season,statistics[].penalty.commited,20,0,20,,DB
+2025-2026,topscorers,season,statistics[].penalty.missed,20,20,20,int,DB
+2025-2026,topscorers,season,statistics[].penalty.saved,20,0,20,,DB
+2025-2026,topscorers,season,statistics[].penalty.scored,20,20,20,int,DB
+2025-2026,topscorers,season,statistics[].penalty.won,20,8,20,int,DB
+2025-2026,topscorers,season,statistics[].shots.on,20,20,20,int,DB
+2025-2026,topscorers,season,statistics[].shots.total,20,20,20,int,DB
+2025-2026,topscorers,season,statistics[].substitutes.bench,20,19,20,int,DB
+2025-2026,topscorers,season,statistics[].substitutes.in,20,20,20,int,DB
+2025-2026,topscorers,season,statistics[].substitutes.out,20,19,20,int,DB
+2025-2026,topscorers,season,statistics[].tackles.blocks,20,14,20,int,DB
+2025-2026,topscorers,season,statistics[].tackles.interceptions,20,19,20,int,DB
+2025-2026,topscorers,season,statistics[].tackles.total,20,20,20,int,DB
+2025-2026,topscorers,season,statistics[].team.id,20,20,20,int,DB
+2025-2026,topscorers,season,statistics[].team.logo,20,20,20,str,DB
+2025-2026,topscorers,season,statistics[].team.name,20,20,20,str,DB
+2025-2026,topyellowcards,season,player.age,20,20,20,int,DB
+2025-2026,topyellowcards,season,player.birth.country,20,20,20,str,DB
+2025-2026,topyellowcards,season,player.birth.date,20,20,20,str,DB
+2025-2026,topyellowcards,season,player.birth.place,20,20,20,str,DB
+2025-2026,topyellowcards,season,player.firstname,20,20,20,str,DB
+2025-2026,topyellowcards,season,player.height,20,20,20,str,DB
+2025-2026,topyellowcards,season,player.id,20,20,20,int,DB
+2025-2026,topyellowcards,season,player.injured,20,20,20,bool,DB
+2025-2026,topyellowcards,season,player.lastname,20,20,20,str,DB
+2025-2026,topyellowcards,season,player.name,20,20,20,str,DB
+2025-2026,topyellowcards,season,player.nationality,20,20,20,str,DB
+2025-2026,topyellowcards,season,player.photo,20,20,20,str,DB
+2025-2026,topyellowcards,season,player.weight,20,20,20,str,DB
+2025-2026,topyellowcards,season,statistics[].cards.red,20,20,20,int,DB
+2025-2026,topyellowcards,season,statistics[].cards.yellow,20,20,20,int,DB
+2025-2026,topyellowcards,season,statistics[].cards.yellowred,20,19,20,int,DB
+2025-2026,topyellowcards,season,statistics[].dribbles.attempts,20,20,20,int,DB
+2025-2026,topyellowcards,season,statistics[].dribbles.past,20,0,20,,DB
+2025-2026,topyellowcards,season,statistics[].dribbles.success,20,18,20,int,DB
+2025-2026,topyellowcards,season,statistics[].duels.total,20,20,20,int,DB
+2025-2026,topyellowcards,season,statistics[].duels.won,20,20,20,int,DB
+2025-2026,topyellowcards,season,statistics[].fouls.committed,20,20,20,int,DB
+2025-2026,topyellowcards,season,statistics[].fouls.drawn,20,20,20,int,DB
+2025-2026,topyellowcards,season,statistics[].games.appearences,20,20,20,int,DB
+2025-2026,topyellowcards,season,statistics[].games.captain,20,20,20,bool,DB
+2025-2026,topyellowcards,season,statistics[].games.lineups,20,20,20,int,DB
+2025-2026,topyellowcards,season,statistics[].games.minutes,20,20,20,int,DB
+2025-2026,topyellowcards,season,statistics[].games.number,20,19,20,int,DB
+2025-2026,topyellowcards,season,statistics[].games.position,20,20,20,str,DB
+2025-2026,topyellowcards,season,statistics[].games.rating,20,20,20,str,DB
+2025-2026,topyellowcards,season,statistics[].goals.assists,20,20,20,int,DB
+2025-2026,topyellowcards,season,statistics[].goals.conceded,20,20,20,int,DB
+2025-2026,topyellowcards,season,statistics[].goals.saves,20,0,20,,DB
+2025-2026,topyellowcards,season,statistics[].goals.total,20,19,20,int,DB
+2025-2026,topyellowcards,season,statistics[].league.country,20,20,20,str,DB
+2025-2026,topyellowcards,season,statistics[].league.flag,20,20,20,str,DB
+2025-2026,topyellowcards,season,statistics[].league.id,20,20,20,int,DB
+2025-2026,topyellowcards,season,statistics[].league.logo,20,20,20,str,DB
+2025-2026,topyellowcards,season,statistics[].league.name,20,20,20,str,DB
+2025-2026,topyellowcards,season,statistics[].league.season,20,20,20,int,DB
+2025-2026,topyellowcards,season,statistics[].passes.accuracy,20,19,20,int,DB
+2025-2026,topyellowcards,season,statistics[].passes.key,20,20,20,int,DB
+2025-2026,topyellowcards,season,statistics[].passes.total,20,20,20,int,DB
+2025-2026,topyellowcards,season,statistics[].penalty.commited,20,6,20,int,DB
+2025-2026,topyellowcards,season,statistics[].penalty.missed,20,20,20,int,DB
+2025-2026,topyellowcards,season,statistics[].penalty.saved,20,0,20,,DB
+2025-2026,topyellowcards,season,statistics[].penalty.scored,20,20,20,int,DB
+2025-2026,topyellowcards,season,statistics[].penalty.won,20,0,20,,DB
+2025-2026,topyellowcards,season,statistics[].shots.on,20,18,20,int,DB
+2025-2026,topyellowcards,season,statistics[].shots.total,20,19,20,int,DB
+2025-2026,topyellowcards,season,statistics[].substitutes.bench,20,19,20,int,DB
+2025-2026,topyellowcards,season,statistics[].substitutes.in,20,20,20,int,DB
+2025-2026,topyellowcards,season,statistics[].substitutes.out,20,19,20,int,DB
+2025-2026,topyellowcards,season,statistics[].tackles.blocks,20,19,20,int,DB
+2025-2026,topyellowcards,season,statistics[].tackles.interceptions,20,20,20,int,DB
+2025-2026,topyellowcards,season,statistics[].tackles.total,20,20,20,int,DB
+2025-2026,topyellowcards,season,statistics[].team.id,20,20,20,int,DB
+2025-2026,topyellowcards,season,statistics[].team.logo,20,20,20,str,DB
+2025-2026,topyellowcards,season,statistics[].team.name,20,20,20,str,DB
+2025-2026,transfers,career,player.id,7066,7066,7066,int,DB: pagina trasferimenti usa le evidenze locali
+2025-2026,transfers,career,player.name,7066,7066,7066,str,DB: pagina trasferimenti usa le evidenze locali
+2025-2026,transfers,career,transfers[].date,7066,7066,7066,str,DB: pagina trasferimenti usa le evidenze locali
+2025-2026,transfers,career,transfers[].teams.in.id,7066,7031,7066,int,DB: pagina trasferimenti usa le evidenze locali
+2025-2026,transfers,career,transfers[].teams.in.logo,7066,7031,7066,str,DB: pagina trasferimenti usa le evidenze locali
+2025-2026,transfers,career,transfers[].teams.in.name,7066,7049,7066,str,DB: pagina trasferimenti usa le evidenze locali
+2025-2026,transfers,career,transfers[].teams.out.id,7066,7059,7066,int,DB: pagina trasferimenti usa le evidenze locali
+2025-2026,transfers,career,transfers[].teams.out.logo,7066,7059,7066,str,DB: pagina trasferimenti usa le evidenze locali
+2025-2026,transfers,career,transfers[].teams.out.name,7066,7061,7066,str,DB: pagina trasferimenti usa le evidenze locali
+2025-2026,transfers,career,transfers[].type,7066,7048,7066,str,DB: pagina trasferimenti usa le evidenze locali
+2025-2026,transfers,career,update,7066,7066,7066,str,DB: pagina trasferimenti usa le evidenze locali
+2025-2026,trophies,career,country,7381,7381,7381,str,DB
+2025-2026,trophies,career,league,7381,7381,7381,str,DB
+2025-2026,trophies,career,place,7381,7381,7381,str,DB
+2025-2026,trophies,career,season,7381,4200,7381,str,DB
+2026-2027,coach,current_snapshot,age,51,43,51,int,DB
+2026-2027,coach,current_snapshot,birth.country,51,43,51,str,DB
+2026-2027,coach,current_snapshot,birth.date,51,43,51,str,DB
+2026-2027,coach,current_snapshot,birth.place,51,40,51,str,DB
+2026-2027,coach,current_snapshot,career[].end,51,44,51,str,DB
+2026-2027,coach,current_snapshot,career[].start,51,51,51,str,DB
+2026-2027,coach,current_snapshot,career[].team.id,51,51,51,int,DB
+2026-2027,coach,current_snapshot,career[].team.logo,51,51,51,str,DB
+2026-2027,coach,current_snapshot,career[].team.name,51,51,51,str,DB
+2026-2027,coach,current_snapshot,firstname,51,43,51,str,DB
+2026-2027,coach,current_snapshot,height,51,23,51,str,DB
+2026-2027,coach,current_snapshot,id,51,51,51,int,DB
+2026-2027,coach,current_snapshot,lastname,51,43,51,str,DB
+2026-2027,coach,current_snapshot,name,51,51,51,str,DB
+2026-2027,coach,current_snapshot,nationality,51,43,51,str,DB
+2026-2027,coach,current_snapshot,photo,51,51,51,str,DB
+2026-2027,coach,current_snapshot,team.id,51,51,51,int,DB
+2026-2027,coach,current_snapshot,team.logo,51,51,51,str,DB
+2026-2027,coach,current_snapshot,team.name,51,51,51,str,DB
+2026-2027,coach,current_snapshot,weight,51,20,51,str,DB
+2026-2027,fixture,season,fixture.date,380,380,380,str,Parziale: partite/formazioni
+2026-2027,fixture,season,fixture.id,380,380,380,int,DB
+2026-2027,fixture,season,fixture.periods.first,380,110,380,int,DB
+2026-2027,fixture,season,fixture.periods.second,380,110,380,int,DB
+2026-2027,fixture,season,fixture.referee,380,110,380,str,DB
+2026-2027,fixture,season,fixture.status.elapsed,380,110,380,int,Parziale: partite/formazioni
+2026-2027,fixture,season,fixture.status.extra,380,34,380,int,Parziale: partite/formazioni
+2026-2027,fixture,season,fixture.status.long,380,380,380,str,Parziale: partite/formazioni
+2026-2027,fixture,season,fixture.status.short,380,380,380,str,Parziale: partite/formazioni
+2026-2027,fixture,season,fixture.timestamp,380,380,380,int,DB
+2026-2027,fixture,season,fixture.timezone,380,380,380,str,DB
+2026-2027,fixture,season,fixture.venue.city,380,380,380,str,DB
+2026-2027,fixture,season,fixture.venue.id,380,129,380,int,DB
+2026-2027,fixture,season,fixture.venue.name,380,311,380,str,DB
+2026-2027,fixture,season,goals.away,380,110,380,int,Parziale: partite/formazioni
+2026-2027,fixture,season,goals.home,380,110,380,int,Parziale: partite/formazioni
+2026-2027,fixture,season,league.country,380,380,380,str,DB
+2026-2027,fixture,season,league.flag,380,380,380,str,DB
+2026-2027,fixture,season,league.id,380,380,380,int,DB
+2026-2027,fixture,season,league.logo,380,380,380,str,DB
+2026-2027,fixture,season,league.name,380,380,380,str,DB
+2026-2027,fixture,season,league.round,380,380,380,str,DB
+2026-2027,fixture,season,league.season,380,380,380,int,DB
+2026-2027,fixture,season,league.standings,380,380,380,bool,DB
+2026-2027,fixture,season,score.extratime.away,380,0,380,,DB
+2026-2027,fixture,season,score.extratime.home,380,0,380,,DB
+2026-2027,fixture,season,score.fulltime.away,380,110,380,int,DB
+2026-2027,fixture,season,score.fulltime.home,380,110,380,int,DB
+2026-2027,fixture,season,score.halftime.away,380,110,380,int,DB
+2026-2027,fixture,season,score.halftime.home,380,110,380,int,DB
+2026-2027,fixture,season,score.penalty.away,380,0,380,,DB
+2026-2027,fixture,season,score.penalty.home,380,0,380,,DB
+2026-2027,fixture,season,teams.away.id,380,380,380,int,Parziale: partite/formazioni
+2026-2027,fixture,season,teams.away.logo,380,380,380,str,Parziale: partite/formazioni
+2026-2027,fixture,season,teams.away.name,380,380,380,str,Parziale: partite/formazioni
+2026-2027,fixture,season,teams.away.winner,380,91,380,bool,Parziale: partite/formazioni
+2026-2027,fixture,season,teams.home.id,380,380,380,int,Parziale: partite/formazioni
+2026-2027,fixture,season,teams.home.logo,380,380,380,str,Parziale: partite/formazioni
+2026-2027,fixture,season,teams.home.name,380,380,380,str,Parziale: partite/formazioni
+2026-2027,fixture,season,teams.home.winner,380,91,380,bool,Parziale: partite/formazioni
+2026-2027,fixture_detail,season,events[].assist.id,110,110,110,int,DB
+2026-2027,fixture_detail,season,events[].assist.name,110,110,110,str,DB
+2026-2027,fixture_detail,season,events[].comments,110,104,110,str,DB
+2026-2027,fixture_detail,season,events[].detail,110,110,110,str,DB
+2026-2027,fixture_detail,season,events[].player.id,110,110,110,int,DB
+2026-2027,fixture_detail,season,events[].player.name,110,110,110,str,DB
+2026-2027,fixture_detail,season,events[].team.id,110,110,110,int,DB
+2026-2027,fixture_detail,season,events[].team.logo,110,110,110,str,DB
+2026-2027,fixture_detail,season,events[].team.name,110,110,110,str,DB
+2026-2027,fixture_detail,season,events[].time.elapsed,110,110,110,int,DB
+2026-2027,fixture_detail,season,events[].time.extra,110,50,110,int,DB
+2026-2027,fixture_detail,season,events[].type,110,110,110,str,DB
+2026-2027,fixture_detail,season,fixture.date,110,110,110,str,Parziale: partite/formazioni
+2026-2027,fixture_detail,season,fixture.id,110,110,110,int,DB
+2026-2027,fixture_detail,season,fixture.periods.first,110,110,110,int,DB
+2026-2027,fixture_detail,season,fixture.periods.second,110,110,110,int,DB
+2026-2027,fixture_detail,season,fixture.referee,110,110,110,str,DB
+2026-2027,fixture_detail,season,fixture.status.elapsed,110,110,110,int,Parziale: partite/formazioni
+2026-2027,fixture_detail,season,fixture.status.extra,110,34,110,int,Parziale: partite/formazioni
+2026-2027,fixture_detail,season,fixture.status.long,110,110,110,str,Parziale: partite/formazioni
+2026-2027,fixture_detail,season,fixture.status.short,110,110,110,str,Parziale: partite/formazioni
+2026-2027,fixture_detail,season,fixture.timestamp,110,110,110,int,DB
+2026-2027,fixture_detail,season,fixture.timezone,110,110,110,str,DB
+2026-2027,fixture_detail,season,fixture.venue.city,110,110,110,str,DB
+2026-2027,fixture_detail,season,fixture.venue.id,110,74,110,int,DB
+2026-2027,fixture_detail,season,fixture.venue.name,110,110,110,str,DB
+2026-2027,fixture_detail,season,goals.away,110,110,110,int,Parziale: partite/formazioni
+2026-2027,fixture_detail,season,goals.home,110,110,110,int,Parziale: partite/formazioni
+2026-2027,fixture_detail,season,league.country,110,110,110,str,DB
+2026-2027,fixture_detail,season,league.flag,110,110,110,str,DB
+2026-2027,fixture_detail,season,league.id,110,110,110,int,DB
+2026-2027,fixture_detail,season,league.logo,110,110,110,str,DB
+2026-2027,fixture_detail,season,league.name,110,110,110,str,DB
+2026-2027,fixture_detail,season,league.round,110,110,110,str,DB
+2026-2027,fixture_detail,season,league.season,110,110,110,int,DB
+2026-2027,fixture_detail,season,league.standings,110,110,110,bool,DB
+2026-2027,fixture_detail,season,lineups[].coach.id,110,110,110,int,DB
+2026-2027,fixture_detail,season,lineups[].coach.name,110,110,110,str,DB
+2026-2027,fixture_detail,season,lineups[].coach.photo,110,110,110,str,DB
+2026-2027,fixture_detail,season,lineups[].formation,110,110,110,str,Parziale: partite/formazioni
+2026-2027,fixture_detail,season,lineups[].startXI[].player.grid,110,110,110,str,DB
+2026-2027,fixture_detail,season,lineups[].startXI[].player.id,110,110,110,int,DB
+2026-2027,fixture_detail,season,lineups[].startXI[].player.name,110,110,110,str,DB
+2026-2027,fixture_detail,season,lineups[].startXI[].player.number,110,110,110,int,DB
+2026-2027,fixture_detail,season,lineups[].startXI[].player.pos,110,110,110,str,DB
+2026-2027,fixture_detail,season,lineups[].substitutes[].player.grid,110,0,110,,DB
+2026-2027,fixture_detail,season,lineups[].substitutes[].player.id,110,110,110,int,DB
+2026-2027,fixture_detail,season,lineups[].substitutes[].player.name,110,110,110,str,DB
+2026-2027,fixture_detail,season,lineups[].substitutes[].player.number,110,110,110,int,DB
+2026-2027,fixture_detail,season,lineups[].substitutes[].player.pos,110,110,110,str,DB
+2026-2027,fixture_detail,season,lineups[].team.colors,31,0,110,,DB
+2026-2027,fixture_detail,season,lineups[].team.colors.goalkeeper.border,79,79,110,str,DB
+2026-2027,fixture_detail,season,lineups[].team.colors.goalkeeper.number,79,79,110,str,DB
+2026-2027,fixture_detail,season,lineups[].team.colors.goalkeeper.primary,79,79,110,str,DB
+2026-2027,fixture_detail,season,lineups[].team.colors.player.border,79,79,110,str,DB
+2026-2027,fixture_detail,season,lineups[].team.colors.player.number,79,79,110,str,DB
+2026-2027,fixture_detail,season,lineups[].team.colors.player.primary,79,79,110,str,DB
+2026-2027,fixture_detail,season,lineups[].team.id,110,110,110,int,DB
+2026-2027,fixture_detail,season,lineups[].team.logo,110,110,110,str,DB
+2026-2027,fixture_detail,season,lineups[].team.name,110,110,110,str,DB
+2026-2027,fixture_detail,season,players[].players[].player.id,110,110,110,int,DB
+2026-2027,fixture_detail,season,players[].players[].player.name,110,110,110,str,DB
+2026-2027,fixture_detail,season,players[].players[].player.photo,110,110,110,str,DB
+2026-2027,fixture_detail,season,players[].players[].statistics[].cards.red,110,110,110,int,DB: metrica non esposta
+2026-2027,fixture_detail,season,players[].players[].statistics[].cards.yellow,110,110,110,int,DB: metrica non esposta
+2026-2027,fixture_detail,season,players[].players[].statistics[].dribbles.attempts,110,110,110,int,Si: Statistiche/Forma
+2026-2027,fixture_detail,season,players[].players[].statistics[].dribbles.past,110,77,110,int,DB: metrica non esposta
+2026-2027,fixture_detail,season,players[].players[].statistics[].dribbles.success,110,110,110,int,Si: Statistiche/Forma
+2026-2027,fixture_detail,season,players[].players[].statistics[].duels.total,110,110,110,int,DB: metrica non esposta
+2026-2027,fixture_detail,season,players[].players[].statistics[].duels.won,110,110,110,int,Si: Statistiche/Forma
+2026-2027,fixture_detail,season,players[].players[].statistics[].fouls.committed,110,110,110,int,Si: Statistiche/Forma
+2026-2027,fixture_detail,season,players[].players[].statistics[].fouls.drawn,110,110,110,int,Si: Statistiche/Forma
+2026-2027,fixture_detail,season,players[].players[].statistics[].games.captain,110,110,110,bool,DB: metrica non esposta
+2026-2027,fixture_detail,season,players[].players[].statistics[].games.minutes,110,110,110,int,Si: Statistiche/Forma
+2026-2027,fixture_detail,season,players[].players[].statistics[].games.number,110,110,110,int,DB: metrica non esposta
+2026-2027,fixture_detail,season,players[].players[].statistics[].games.position,110,110,110,str,DB: metrica non esposta
+2026-2027,fixture_detail,season,players[].players[].statistics[].games.rating,110,110,110,str,Si: Statistiche/Forma
+2026-2027,fixture_detail,season,players[].players[].statistics[].games.substitute,110,110,110,bool,DB: metrica non esposta
+2026-2027,fixture_detail,season,players[].players[].statistics[].goals.assists,110,110,110,int,Si: Statistiche/Forma
+2026-2027,fixture_detail,season,players[].players[].statistics[].goals.conceded,110,77,110,int,DB: metrica non esposta
+2026-2027,fixture_detail,season,players[].players[].statistics[].goals.saves,110,110,110,int,Si: Statistiche/Forma
+2026-2027,fixture_detail,season,players[].players[].statistics[].goals.total,110,109,110,int,Si: Statistiche/Forma
+2026-2027,fixture_detail,season,players[].players[].statistics[].offsides,110,109,110,int,DB: metrica non esposta
+2026-2027,fixture_detail,season,players[].players[].statistics[].passes.accuracy,110,110,110,str,DB: metrica non esposta
+2026-2027,fixture_detail,season,players[].players[].statistics[].passes.key,110,110,110,int,Si: Statistiche/Forma
+2026-2027,fixture_detail,season,players[].players[].statistics[].passes.total,110,110,110,int,Si: Statistiche/Forma
+2026-2027,fixture_detail,season,players[].players[].statistics[].penalty.commited,110,15,110,int,DB: metrica non esposta
+2026-2027,fixture_detail,season,players[].players[].statistics[].penalty.missed,110,77,110,int,DB: metrica non esposta
+2026-2027,fixture_detail,season,players[].players[].statistics[].penalty.saved,110,77,110,int,DB: metrica non esposta
+2026-2027,fixture_detail,season,players[].players[].statistics[].penalty.scored,110,110,110,int,Si: Statistiche/Forma
+2026-2027,fixture_detail,season,players[].players[].statistics[].penalty.won,110,12,110,int,DB: metrica non esposta
+2026-2027,fixture_detail,season,players[].players[].statistics[].shots.on,110,110,110,int,Si: Statistiche/Forma
+2026-2027,fixture_detail,season,players[].players[].statistics[].shots.total,110,110,110,int,Si: Statistiche/Forma
+2026-2027,fixture_detail,season,players[].players[].statistics[].tackles.blocks,110,110,110,int,DB: metrica non esposta
+2026-2027,fixture_detail,season,players[].players[].statistics[].tackles.interceptions,110,110,110,int,Si: Statistiche/Forma
+2026-2027,fixture_detail,season,players[].players[].statistics[].tackles.total,110,110,110,int,Si: Statistiche/Forma
+2026-2027,fixture_detail,season,players[].team.id,110,110,110,int,DB
+2026-2027,fixture_detail,season,players[].team.logo,110,110,110,str,DB
+2026-2027,fixture_detail,season,players[].team.name,110,110,110,str,DB
+2026-2027,fixture_detail,season,players[].team.update,110,110,110,str,DB
+2026-2027,fixture_detail,season,score.extratime.away,110,0,110,,DB
+2026-2027,fixture_detail,season,score.extratime.home,110,0,110,,DB
+2026-2027,fixture_detail,season,score.fulltime.away,110,110,110,int,DB
+2026-2027,fixture_detail,season,score.fulltime.home,110,110,110,int,DB
+2026-2027,fixture_detail,season,score.halftime.away,110,110,110,int,DB
+2026-2027,fixture_detail,season,score.halftime.home,110,110,110,int,DB
+2026-2027,fixture_detail,season,score.penalty.away,110,0,110,,DB
+2026-2027,fixture_detail,season,score.penalty.home,110,0,110,,DB
+2026-2027,fixture_detail,season,statistics[].statistics[Ball Possession].value,110,110,110,str,DB
+2026-2027,fixture_detail,season,statistics[].statistics[Blocked Shots].value,109,109,110,int,DB
+2026-2027,fixture_detail,season,statistics[].statistics[Corner Kicks].value,110,110,110,int,DB
+2026-2027,fixture_detail,season,statistics[].statistics[Fouls].value,110,110,110,int,DB
+2026-2027,fixture_detail,season,statistics[].statistics[Free Kicks].value,44,44,110,int,DB
+2026-2027,fixture_detail,season,statistics[].statistics[Goalkeeper Saves].value,110,110,110,int,DB
+2026-2027,fixture_detail,season,statistics[].statistics[Offsides].value,110,109,110,int,DB
+2026-2027,fixture_detail,season,statistics[].statistics[Passes %].value,66,66,110,str,DB
+2026-2027,fixture_detail,season,statistics[].statistics[Passes accurate].value,110,110,110,int,DB
+2026-2027,fixture_detail,season,statistics[].statistics[Red Cards].value,110,50,110,int,DB
+2026-2027,fixture_detail,season,statistics[].statistics[Shots insidebox].value,110,110,110,int,DB
+2026-2027,fixture_detail,season,statistics[].statistics[Shots off Goal].value,110,110,110,int,DB
+2026-2027,fixture_detail,season,statistics[].statistics[Shots on Goal].value,110,110,110,int,DB
+2026-2027,fixture_detail,season,statistics[].statistics[Shots outsidebox].value,110,110,110,int,DB
+2026-2027,fixture_detail,season,statistics[].statistics[Total Shots].value,110,110,110,int,DB
+2026-2027,fixture_detail,season,statistics[].statistics[Total passes].value,110,110,110,int,DB
+2026-2027,fixture_detail,season,statistics[].statistics[Yellow Cards].value,110,107,110,int,DB
+2026-2027,fixture_detail,season,statistics[].statistics[].type,110,110,110,str,DB
+2026-2027,fixture_detail,season,statistics[].statistics[].value,110,110,110,int;str,DB
+2026-2027,fixture_detail,season,statistics[].statistics[expected_goals].value,110,110,110,str,DB
+2026-2027,fixture_detail,season,statistics[].statistics[goals_prevented].value,66,66,110,str,DB
+2026-2027,fixture_detail,season,statistics[].team.id,110,110,110,int,DB
+2026-2027,fixture_detail,season,statistics[].team.logo,110,110,110,str,DB
+2026-2027,fixture_detail,season,statistics[].team.name,110,110,110,str,DB
+2026-2027,fixture_detail,season,teams.away.id,110,110,110,int,Parziale: partite/formazioni
+2026-2027,fixture_detail,season,teams.away.logo,110,110,110,str,Parziale: partite/formazioni
+2026-2027,fixture_detail,season,teams.away.name,110,110,110,str,Parziale: partite/formazioni
+2026-2027,fixture_detail,season,teams.away.winner,110,91,110,bool,Parziale: partite/formazioni
+2026-2027,fixture_detail,season,teams.home.id,110,110,110,int,Parziale: partite/formazioni
+2026-2027,fixture_detail,season,teams.home.logo,110,110,110,str,Parziale: partite/formazioni
+2026-2027,fixture_detail,season,teams.home.name,110,110,110,str,Parziale: partite/formazioni
+2026-2027,fixture_detail,season,teams.home.winner,110,91,110,bool,Parziale: partite/formazioni
+2026-2027,fixture_event,season,assist.id,1824,1312,1824,int,DB: eventi ufficiali non collegati alla timeline FE
+2026-2027,fixture_event,season,assist.name,1824,1313,1824,str,DB: eventi ufficiali non collegati alla timeline FE
+2026-2027,fixture_event,season,comments,1824,366,1824,str,DB: eventi ufficiali non collegati alla timeline FE
+2026-2027,fixture_event,season,detail,1824,1824,1824,str,DB: eventi ufficiali non collegati alla timeline FE
+2026-2027,fixture_event,season,player.id,1824,1811,1824,int,DB: eventi ufficiali non collegati alla timeline FE
+2026-2027,fixture_event,season,player.name,1824,1819,1824,str,DB: eventi ufficiali non collegati alla timeline FE
+2026-2027,fixture_event,season,team.id,1824,1824,1824,int,DB: eventi ufficiali non collegati alla timeline FE
+2026-2027,fixture_event,season,team.logo,1824,1824,1824,str,DB: eventi ufficiali non collegati alla timeline FE
+2026-2027,fixture_event,season,team.name,1824,1824,1824,str,DB: eventi ufficiali non collegati alla timeline FE
+2026-2027,fixture_event,season,time.elapsed,1824,1824,1824,int,DB: eventi ufficiali non collegati alla timeline FE
+2026-2027,fixture_event,season,time.extra,1824,82,1824,int,DB: eventi ufficiali non collegati alla timeline FE
+2026-2027,fixture_event,season,type,1824,1824,1824,str,DB: eventi ufficiali non collegati alla timeline FE
+2026-2027,fixture_period_statistics,season,statistics[Ball Possession].value,220,220,220,str,DB
+2026-2027,fixture_period_statistics,season,statistics[Blocked Shots].value,218,218,220,int,DB
+2026-2027,fixture_period_statistics,season,statistics[Corner Kicks].value,220,220,220,int,DB
+2026-2027,fixture_period_statistics,season,statistics[Fouls].value,220,220,220,int,DB
+2026-2027,fixture_period_statistics,season,statistics[Free Kicks].value,88,88,220,int,DB
+2026-2027,fixture_period_statistics,season,statistics[Goalkeeper Saves].value,220,220,220,int,DB
+2026-2027,fixture_period_statistics,season,statistics[Offsides].value,220,218,220,int,DB
+2026-2027,fixture_period_statistics,season,statistics[Passes %].value,132,132,220,str,DB
+2026-2027,fixture_period_statistics,season,statistics[Passes accurate].value,220,220,220,int,DB
+2026-2027,fixture_period_statistics,season,statistics[Red Cards].value,220,100,220,int,DB
+2026-2027,fixture_period_statistics,season,statistics[Shots insidebox].value,220,220,220,int,DB
+2026-2027,fixture_period_statistics,season,statistics[Shots off Goal].value,220,220,220,int,DB
+2026-2027,fixture_period_statistics,season,statistics[Shots on Goal].value,220,220,220,int,DB
+2026-2027,fixture_period_statistics,season,statistics[Shots outsidebox].value,220,220,220,int,DB
+2026-2027,fixture_period_statistics,season,statistics[Total Shots].value,220,220,220,int,DB
+2026-2027,fixture_period_statistics,season,statistics[Total passes].value,220,220,220,int,DB
+2026-2027,fixture_period_statistics,season,statistics[Yellow Cards].value,220,214,220,int,DB
+2026-2027,fixture_period_statistics,season,statistics[].type,220,220,220,str,DB
+2026-2027,fixture_period_statistics,season,statistics[].value,220,220,220,int;str,DB
+2026-2027,fixture_period_statistics,season,statistics[expected_goals].value,220,220,220,str,DB
+2026-2027,fixture_period_statistics,season,statistics[goals_prevented].value,132,132,220,str,DB
+2026-2027,fixture_period_statistics,season,statistics_1h[Ball Possession].value,220,220,220,str,DB
+2026-2027,fixture_period_statistics,season,statistics_1h[Blocked Shots].value,218,218,220,int,DB
+2026-2027,fixture_period_statistics,season,statistics_1h[Corner Kicks].value,220,220,220,int,DB
+2026-2027,fixture_period_statistics,season,statistics_1h[Fouls].value,220,88,220,int,DB
+2026-2027,fixture_period_statistics,season,statistics_1h[Free Kicks].value,88,88,220,int,DB
+2026-2027,fixture_period_statistics,season,statistics_1h[Goalkeeper Saves].value,220,220,220,int,DB
+2026-2027,fixture_period_statistics,season,statistics_1h[Offsides].value,220,218,220,int,DB
+2026-2027,fixture_period_statistics,season,statistics_1h[Passes %].value,132,132,220,str,DB
+2026-2027,fixture_period_statistics,season,statistics_1h[Passes accurate].value,220,220,220,int,DB
+2026-2027,fixture_period_statistics,season,statistics_1h[Red Cards].value,220,100,220,int,DB
+2026-2027,fixture_period_statistics,season,statistics_1h[Shots insidebox].value,220,220,220,int,DB
+2026-2027,fixture_period_statistics,season,statistics_1h[Shots off Goal].value,220,220,220,int,DB
+2026-2027,fixture_period_statistics,season,statistics_1h[Shots on Goal].value,220,220,220,int,DB
+2026-2027,fixture_period_statistics,season,statistics_1h[Shots outsidebox].value,220,220,220,int,DB
+2026-2027,fixture_period_statistics,season,statistics_1h[Total Shots].value,220,220,220,int,DB
+2026-2027,fixture_period_statistics,season,statistics_1h[Total passes].value,220,220,220,int,DB
+2026-2027,fixture_period_statistics,season,statistics_1h[Yellow Cards].value,220,214,220,int,DB
+2026-2027,fixture_period_statistics,season,statistics_1h[].type,220,220,220,str,DB
+2026-2027,fixture_period_statistics,season,statistics_1h[].value,220,220,220,int;str,DB
+2026-2027,fixture_period_statistics,season,statistics_1h[expected_goals].value,220,220,220,str,DB
+2026-2027,fixture_period_statistics,season,statistics_1h[goals_prevented].value,132,0,220,,DB
+2026-2027,fixture_period_statistics,season,statistics_2h[Ball Possession].value,220,220,220,str,DB
+2026-2027,fixture_period_statistics,season,statistics_2h[Blocked Shots].value,218,218,220,int,DB
+2026-2027,fixture_period_statistics,season,statistics_2h[Corner Kicks].value,220,220,220,int,DB
+2026-2027,fixture_period_statistics,season,statistics_2h[Fouls].value,220,88,220,int,DB
+2026-2027,fixture_period_statistics,season,statistics_2h[Free Kicks].value,88,88,220,int,DB
+2026-2027,fixture_period_statistics,season,statistics_2h[Goalkeeper Saves].value,220,220,220,int,DB
+2026-2027,fixture_period_statistics,season,statistics_2h[Offsides].value,220,218,220,int,DB
+2026-2027,fixture_period_statistics,season,statistics_2h[Passes %].value,132,132,220,str,DB
+2026-2027,fixture_period_statistics,season,statistics_2h[Passes accurate].value,220,220,220,int,DB
+2026-2027,fixture_period_statistics,season,statistics_2h[Red Cards].value,220,100,220,int,DB
+2026-2027,fixture_period_statistics,season,statistics_2h[Shots insidebox].value,220,220,220,int,DB
+2026-2027,fixture_period_statistics,season,statistics_2h[Shots off Goal].value,220,220,220,int,DB
+2026-2027,fixture_period_statistics,season,statistics_2h[Shots on Goal].value,220,220,220,int,DB
+2026-2027,fixture_period_statistics,season,statistics_2h[Shots outsidebox].value,220,220,220,int,DB
+2026-2027,fixture_period_statistics,season,statistics_2h[Total Shots].value,220,220,220,int,DB
+2026-2027,fixture_period_statistics,season,statistics_2h[Total passes].value,220,220,220,int,DB
+2026-2027,fixture_period_statistics,season,statistics_2h[Yellow Cards].value,220,214,220,int,DB
+2026-2027,fixture_period_statistics,season,statistics_2h[].type,220,220,220,str,DB
+2026-2027,fixture_period_statistics,season,statistics_2h[].value,220,220,220,int;str,DB
+2026-2027,fixture_period_statistics,season,statistics_2h[expected_goals].value,220,220,220,str,DB
+2026-2027,fixture_period_statistics,season,statistics_2h[goals_prevented].value,132,0,220,,DB
+2026-2027,fixture_period_statistics,season,team.id,220,220,220,int,DB
+2026-2027,fixture_period_statistics,season,team.logo,220,220,220,str,DB
+2026-2027,fixture_period_statistics,season,team.name,220,220,220,str,DB
+2026-2027,fixture_team_statistics,season,statistics[Ball Possession].value,220,220,220,str,DB
+2026-2027,fixture_team_statistics,season,statistics[Blocked Shots].value,218,218,220,int,DB
+2026-2027,fixture_team_statistics,season,statistics[Corner Kicks].value,220,220,220,int,DB
+2026-2027,fixture_team_statistics,season,statistics[Fouls].value,220,220,220,int,DB
+2026-2027,fixture_team_statistics,season,statistics[Free Kicks].value,88,88,220,int,DB
+2026-2027,fixture_team_statistics,season,statistics[Goalkeeper Saves].value,220,220,220,int,DB
+2026-2027,fixture_team_statistics,season,statistics[Offsides].value,220,218,220,int,DB
+2026-2027,fixture_team_statistics,season,statistics[Passes %].value,132,132,220,str,DB
+2026-2027,fixture_team_statistics,season,statistics[Passes accurate].value,220,220,220,int,DB
+2026-2027,fixture_team_statistics,season,statistics[Red Cards].value,220,100,220,int,DB
+2026-2027,fixture_team_statistics,season,statistics[Shots insidebox].value,220,220,220,int,DB
+2026-2027,fixture_team_statistics,season,statistics[Shots off Goal].value,220,220,220,int,DB
+2026-2027,fixture_team_statistics,season,statistics[Shots on Goal].value,220,220,220,int,DB
+2026-2027,fixture_team_statistics,season,statistics[Shots outsidebox].value,220,220,220,int,DB
+2026-2027,fixture_team_statistics,season,statistics[Total Shots].value,220,220,220,int,DB
+2026-2027,fixture_team_statistics,season,statistics[Total passes].value,220,220,220,int,DB
+2026-2027,fixture_team_statistics,season,statistics[Yellow Cards].value,220,214,220,int,DB
+2026-2027,fixture_team_statistics,season,statistics[].type,220,220,220,str,DB
+2026-2027,fixture_team_statistics,season,statistics[].value,220,220,220,int;str,DB
+2026-2027,fixture_team_statistics,season,statistics[expected_goals].value,220,220,220,str,DB
+2026-2027,fixture_team_statistics,season,statistics[goals_prevented].value,132,132,220,str,DB
+2026-2027,fixture_team_statistics,season,team.id,220,220,220,int,DB
+2026-2027,fixture_team_statistics,season,team.logo,220,220,220,str,DB
+2026-2027,fixture_team_statistics,season,team.name,220,220,220,str,DB
+2026-2027,injury,season,fixture.date,1243,1243,1243,str,DB: nessuna attivazione automatica di indisponibilita
+2026-2027,injury,season,fixture.id,1243,1243,1243,int,DB: nessuna attivazione automatica di indisponibilita
+2026-2027,injury,season,fixture.timestamp,1243,1243,1243,int,DB: nessuna attivazione automatica di indisponibilita
+2026-2027,injury,season,fixture.timezone,1243,1243,1243,str,DB: nessuna attivazione automatica di indisponibilita
+2026-2027,injury,season,league.country,1243,1243,1243,str,DB: nessuna attivazione automatica di indisponibilita
+2026-2027,injury,season,league.flag,1243,1243,1243,str,DB: nessuna attivazione automatica di indisponibilita
+2026-2027,injury,season,league.id,1243,1243,1243,int,DB: nessuna attivazione automatica di indisponibilita
+2026-2027,injury,season,league.logo,1243,1243,1243,str,DB: nessuna attivazione automatica di indisponibilita
+2026-2027,injury,season,league.name,1243,1243,1243,str,DB: nessuna attivazione automatica di indisponibilita
+2026-2027,injury,season,league.season,1243,1243,1243,int,DB: nessuna attivazione automatica di indisponibilita
+2026-2027,injury,season,player.id,1243,1243,1243,int,DB: nessuna attivazione automatica di indisponibilita
+2026-2027,injury,season,player.name,1243,1243,1243,str,DB: nessuna attivazione automatica di indisponibilita
+2026-2027,injury,season,player.photo,1243,1243,1243,str,DB: nessuna attivazione automatica di indisponibilita
+2026-2027,injury,season,player.reason,1243,1243,1243,str,DB: nessuna attivazione automatica di indisponibilita
+2026-2027,injury,season,player.type,1243,1243,1243,str,DB: nessuna attivazione automatica di indisponibilita
+2026-2027,injury,season,team.id,1243,1243,1243,int,DB: nessuna attivazione automatica di indisponibilita
+2026-2027,injury,season,team.logo,1243,1243,1243,str,DB: nessuna attivazione automatica di indisponibilita
+2026-2027,injury,season,team.name,1243,1243,1243,str,DB: nessuna attivazione automatica di indisponibilita
+2026-2027,league,season,country.code,1,1,1,str,DB
+2026-2027,league,season,country.flag,1,1,1,str,DB
+2026-2027,league,season,country.name,1,1,1,str,DB
+2026-2027,league,season,league.id,1,1,1,int,DB
+2026-2027,league,season,league.logo,1,1,1,str,DB
+2026-2027,league,season,league.name,1,1,1,str,DB
+2026-2027,league,season,league.type,1,1,1,str,DB
+2026-2027,league,season,seasons[].coverage.fixtures.events,1,1,1,bool,DB
+2026-2027,league,season,seasons[].coverage.fixtures.lineups,1,1,1,bool,DB
+2026-2027,league,season,seasons[].coverage.fixtures.statistics_fixtures,1,1,1,bool,DB
+2026-2027,league,season,seasons[].coverage.fixtures.statistics_players,1,1,1,bool,DB
+2026-2027,league,season,seasons[].coverage.injuries,1,1,1,bool,DB
+2026-2027,league,season,seasons[].coverage.odds,1,1,1,bool,DB
+2026-2027,league,season,seasons[].coverage.players,1,1,1,bool,DB
+2026-2027,league,season,seasons[].coverage.predictions,1,1,1,bool,DB
+2026-2027,league,season,seasons[].coverage.standings,1,1,1,bool,DB
+2026-2027,league,season,seasons[].coverage.top_assists,1,1,1,bool,DB
+2026-2027,league,season,seasons[].coverage.top_cards,1,1,1,bool,DB
+2026-2027,league,season,seasons[].coverage.top_scorers,1,1,1,bool,DB
+2026-2027,league,season,seasons[].current,1,1,1,bool,DB
+2026-2027,league,season,seasons[].end,1,1,1,str,DB
+2026-2027,league,season,seasons[].start,1,1,1,str,DB
+2026-2027,league,season,seasons[].year,1,1,1,int,DB
+2026-2027,player_profile,current_snapshot,age,688,688,688,int,Parziale: nome; dettagli anagrafici solo DB
+2026-2027,player_profile,current_snapshot,birth.country,688,612,688,str,Parziale: nome; dettagli anagrafici solo DB
+2026-2027,player_profile,current_snapshot,birth.date,688,612,688,str,Parziale: nome; dettagli anagrafici solo DB
+2026-2027,player_profile,current_snapshot,birth.place,688,491,688,str,Parziale: nome; dettagli anagrafici solo DB
+2026-2027,player_profile,current_snapshot,firstname,688,612,688,str,Parziale: nome; dettagli anagrafici solo DB
+2026-2027,player_profile,current_snapshot,height,688,570,688,str,Parziale: nome; dettagli anagrafici solo DB
+2026-2027,player_profile,current_snapshot,id,688,688,688,int,Parziale: nome; dettagli anagrafici solo DB
+2026-2027,player_profile,current_snapshot,injured,641,641,688,bool,Parziale: nome; dettagli anagrafici solo DB
+2026-2027,player_profile,current_snapshot,lastname,688,612,688,str,Parziale: nome; dettagli anagrafici solo DB
+2026-2027,player_profile,current_snapshot,name,688,688,688,str,Parziale: nome; dettagli anagrafici solo DB
+2026-2027,player_profile,current_snapshot,nationality,688,612,688,str,Parziale: nome; dettagli anagrafici solo DB
+2026-2027,player_profile,current_snapshot,number,47,45,688,int,Parziale: nome; dettagli anagrafici solo DB
+2026-2027,player_profile,current_snapshot,photo,688,688,688,str,Parziale: nome; dettagli anagrafici solo DB
+2026-2027,player_profile,current_snapshot,position,47,47,688,str,Parziale: nome; dettagli anagrafici solo DB
+2026-2027,player_profile,current_snapshot,weight,688,525,688,str,Parziale: nome; dettagli anagrafici solo DB
+2026-2027,player_season,season,player.age,655,655,655,int,DB
+2026-2027,player_season,season,player.birth.country,655,606,655,str,DB
+2026-2027,player_season,season,player.birth.date,655,606,655,str,DB
+2026-2027,player_season,season,player.birth.place,655,492,655,str,DB
+2026-2027,player_season,season,player.firstname,655,606,655,str,DB
+2026-2027,player_season,season,player.height,655,571,655,str,DB
+2026-2027,player_season,season,player.id,655,655,655,int,DB
+2026-2027,player_season,season,player.injured,655,655,655,bool,DB
+2026-2027,player_season,season,player.lastname,655,606,655,str,DB
+2026-2027,player_season,season,player.name,655,655,655,str,DB
+2026-2027,player_season,season,player.nationality,655,606,655,str,DB
+2026-2027,player_season,season,player.photo,655,655,655,str,DB
+2026-2027,player_season,season,player.weight,655,529,655,str,DB
+2026-2027,player_season,season,statistics.cards.red,655,655,655,int,DB
+2026-2027,player_season,season,statistics.cards.yellow,655,655,655,int,DB
+2026-2027,player_season,season,statistics.cards.yellowred,655,655,655,int,DB
+2026-2027,player_season,season,statistics.dribbles.attempts,655,560,655,int,DB
+2026-2027,player_season,season,statistics.dribbles.past,655,0,655,,DB
+2026-2027,player_season,season,statistics.dribbles.success,655,553,655,int,DB
+2026-2027,player_season,season,statistics.duels.total,655,577,655,int,DB
+2026-2027,player_season,season,statistics.duels.won,655,572,655,int,DB
+2026-2027,player_season,season,statistics.fouls.committed,655,553,655,int,DB
+2026-2027,player_season,season,statistics.fouls.drawn,655,553,655,int,DB
+2026-2027,player_season,season,statistics.games.appearences,655,655,655,int,Parziale: storico esterno
+2026-2027,player_season,season,statistics.games.captain,655,655,655,bool,DB
+2026-2027,player_season,season,statistics.games.lineups,655,655,655,int,Parziale: storico esterno
+2026-2027,player_season,season,statistics.games.minutes,655,584,655,int,Parziale: storico esterno
+2026-2027,player_season,season,statistics.games.number,655,655,655,int,DB
+2026-2027,player_season,season,statistics.games.position,655,655,655,str,DB
+2026-2027,player_season,season,statistics.games.rating,655,582,655,str,Parziale: storico esterno
+2026-2027,player_season,season,statistics.goals.assists,655,655,655,int,Parziale: storico esterno
+2026-2027,player_season,season,statistics.goals.conceded,655,655,655,int,DB
+2026-2027,player_season,season,statistics.goals.saves,655,521,655,int,DB
+2026-2027,player_season,season,statistics.goals.total,655,655,655,int,Parziale: storico esterno
+2026-2027,player_season,season,statistics.league.country,655,655,655,str,DB
+2026-2027,player_season,season,statistics.league.flag,655,655,655,str,DB
+2026-2027,player_season,season,statistics.league.id,655,655,655,int,DB
+2026-2027,player_season,season,statistics.league.logo,655,655,655,str,DB
+2026-2027,player_season,season,statistics.league.name,655,655,655,str,DB
+2026-2027,player_season,season,statistics.league.season,655,655,655,int,DB
+2026-2027,player_season,season,statistics.passes.accuracy,655,500,655,int,DB
+2026-2027,player_season,season,statistics.passes.key,655,557,655,int,DB
+2026-2027,player_season,season,statistics.passes.total,655,583,655,int,DB
+2026-2027,player_season,season,statistics.penalty.commited,655,224,655,int,DB
+2026-2027,player_season,season,statistics.penalty.missed,655,639,655,int,DB
+2026-2027,player_season,season,statistics.penalty.saved,655,30,655,int,DB
+2026-2027,player_season,season,statistics.penalty.scored,655,655,655,int,DB
+2026-2027,player_season,season,statistics.penalty.won,655,223,655,int,DB
+2026-2027,player_season,season,statistics.shots.on,655,548,655,int,DB
+2026-2027,player_season,season,statistics.shots.total,655,563,655,int,DB
+2026-2027,player_season,season,statistics.substitutes.bench,655,655,655,int,DB
+2026-2027,player_season,season,statistics.substitutes.in,655,655,655,int,DB
+2026-2027,player_season,season,statistics.substitutes.out,655,655,655,int,DB
+2026-2027,player_season,season,statistics.tackles.blocks,655,534,655,int,DB
+2026-2027,player_season,season,statistics.tackles.interceptions,655,545,655,int,DB
+2026-2027,player_season,season,statistics.tackles.total,655,555,655,int,DB
+2026-2027,player_season,season,statistics.team.id,655,655,655,int,DB
+2026-2027,player_season,season,statistics.team.logo,655,655,655,str,DB
+2026-2027,player_season,season,statistics.team.name,655,655,655,str,DB
+2026-2027,player_seasons,career,available_seasons[],1012,995,1012,int,DB
+2026-2027,player_seasons,career,player_id,1012,1012,1012,int,DB
+2026-2027,player_teams,career,seasons[],7588,6011,7588,int;str,DB
+2026-2027,player_teams,career,team.id,7588,7588,7588,int,DB
+2026-2027,player_teams,career,team.logo,7588,7588,7588,str,DB
+2026-2027,player_teams,career,team.name,7588,7588,7588,str,DB
+2026-2027,prediction,current_snapshot,comparison.att.away,270,270,270,str,DB: non usate per addestramento o calibrazione
+2026-2027,prediction,current_snapshot,comparison.att.home,270,270,270,str,DB: non usate per addestramento o calibrazione
+2026-2027,prediction,current_snapshot,comparison.def.away,270,270,270,str,DB: non usate per addestramento o calibrazione
+2026-2027,prediction,current_snapshot,comparison.def.home,270,270,270,str,DB: non usate per addestramento o calibrazione
+2026-2027,prediction,current_snapshot,comparison.form.away,270,270,270,str,DB: non usate per addestramento o calibrazione
+2026-2027,prediction,current_snapshot,comparison.form.home,270,270,270,str,DB: non usate per addestramento o calibrazione
+2026-2027,prediction,current_snapshot,comparison.goals.away,270,270,270,str,DB: non usate per addestramento o calibrazione
+2026-2027,prediction,current_snapshot,comparison.goals.home,270,270,270,str,DB: non usate per addestramento o calibrazione
+2026-2027,prediction,current_snapshot,comparison.h2h.away,270,270,270,str,DB: non usate per addestramento o calibrazione
+2026-2027,prediction,current_snapshot,comparison.h2h.home,270,270,270,str,DB: non usate per addestramento o calibrazione
+2026-2027,prediction,current_snapshot,comparison.poisson_distribution.away,270,270,270,str,DB: non usate per addestramento o calibrazione
+2026-2027,prediction,current_snapshot,comparison.poisson_distribution.home,270,270,270,str,DB: non usate per addestramento o calibrazione
+2026-2027,prediction,current_snapshot,comparison.total.away,270,270,270,str,DB: non usate per addestramento o calibrazione
+2026-2027,prediction,current_snapshot,comparison.total.home,270,270,270,str,DB: non usate per addestramento o calibrazione
+2026-2027,prediction,current_snapshot,h2h[].fixture.date,270,270,270,str,DB: non usate per addestramento o calibrazione
+2026-2027,prediction,current_snapshot,h2h[].fixture.id,270,270,270,int,DB: non usate per addestramento o calibrazione
+2026-2027,prediction,current_snapshot,h2h[].fixture.periods.first,270,270,270,int,DB: non usate per addestramento o calibrazione
+2026-2027,prediction,current_snapshot,h2h[].fixture.periods.second,270,270,270,int,DB: non usate per addestramento o calibrazione
+2026-2027,prediction,current_snapshot,h2h[].fixture.referee,270,270,270,str,DB: non usate per addestramento o calibrazione
+2026-2027,prediction,current_snapshot,h2h[].fixture.status.elapsed,270,270,270,int,DB: non usate per addestramento o calibrazione
+2026-2027,prediction,current_snapshot,h2h[].fixture.status.extra,270,251,270,int,DB: non usate per addestramento o calibrazione
+2026-2027,prediction,current_snapshot,h2h[].fixture.status.long,270,270,270,str,DB: non usate per addestramento o calibrazione
+2026-2027,prediction,current_snapshot,h2h[].fixture.status.short,270,270,270,str,DB: non usate per addestramento o calibrazione
+2026-2027,prediction,current_snapshot,h2h[].fixture.timestamp,270,270,270,int,DB: non usate per addestramento o calibrazione
+2026-2027,prediction,current_snapshot,h2h[].fixture.timezone,270,270,270,str,DB: non usate per addestramento o calibrazione
+2026-2027,prediction,current_snapshot,h2h[].fixture.venue.city,270,270,270,str,DB: non usate per addestramento o calibrazione
+2026-2027,prediction,current_snapshot,h2h[].fixture.venue.id,270,270,270,int,DB: non usate per addestramento o calibrazione
+2026-2027,prediction,current_snapshot,h2h[].fixture.venue.name,270,270,270,str,DB: non usate per addestramento o calibrazione
+2026-2027,prediction,current_snapshot,h2h[].goals.away,270,270,270,int,DB: non usate per addestramento o calibrazione
+2026-2027,prediction,current_snapshot,h2h[].goals.home,270,270,270,int,DB: non usate per addestramento o calibrazione
+2026-2027,prediction,current_snapshot,h2h[].league.country,270,270,270,str,DB: non usate per addestramento o calibrazione
+2026-2027,prediction,current_snapshot,h2h[].league.flag,270,270,270,str,DB: non usate per addestramento o calibrazione
+2026-2027,prediction,current_snapshot,h2h[].league.id,270,270,270,int,DB: non usate per addestramento o calibrazione
+2026-2027,prediction,current_snapshot,h2h[].league.logo,270,270,270,str,DB: non usate per addestramento o calibrazione
+2026-2027,prediction,current_snapshot,h2h[].league.name,270,270,270,str,DB: non usate per addestramento o calibrazione
+2026-2027,prediction,current_snapshot,h2h[].league.round,270,270,270,str,DB: non usate per addestramento o calibrazione
+2026-2027,prediction,current_snapshot,h2h[].league.season,270,270,270,int,DB: non usate per addestramento o calibrazione
+2026-2027,prediction,current_snapshot,h2h[].league.standings,270,270,270,bool,DB: non usate per addestramento o calibrazione
+2026-2027,prediction,current_snapshot,h2h[].score.extratime.away,270,14,270,int,DB: non usate per addestramento o calibrazione
+2026-2027,prediction,current_snapshot,h2h[].score.extratime.home,270,14,270,int,DB: non usate per addestramento o calibrazione
+2026-2027,prediction,current_snapshot,h2h[].score.fulltime.away,270,270,270,int,DB: non usate per addestramento o calibrazione
+2026-2027,prediction,current_snapshot,h2h[].score.fulltime.home,270,270,270,int,DB: non usate per addestramento o calibrazione
+2026-2027,prediction,current_snapshot,h2h[].score.halftime.away,270,270,270,int,DB: non usate per addestramento o calibrazione
+2026-2027,prediction,current_snapshot,h2h[].score.halftime.home,270,270,270,int,DB: non usate per addestramento o calibrazione
+2026-2027,prediction,current_snapshot,h2h[].score.penalty.away,270,15,270,int,DB: non usate per addestramento o calibrazione
+2026-2027,prediction,current_snapshot,h2h[].score.penalty.home,270,15,270,int,DB: non usate per addestramento o calibrazione
+2026-2027,prediction,current_snapshot,h2h[].teams.away.id,270,270,270,int,DB: non usate per addestramento o calibrazione
+2026-2027,prediction,current_snapshot,h2h[].teams.away.logo,270,270,270,str,DB: non usate per addestramento o calibrazione
+2026-2027,prediction,current_snapshot,h2h[].teams.away.name,270,270,270,str,DB: non usate per addestramento o calibrazione
+2026-2027,prediction,current_snapshot,h2h[].teams.away.winner,270,270,270,bool,DB: non usate per addestramento o calibrazione
+2026-2027,prediction,current_snapshot,h2h[].teams.home.id,270,270,270,int,DB: non usate per addestramento o calibrazione
+2026-2027,prediction,current_snapshot,h2h[].teams.home.logo,270,270,270,str,DB: non usate per addestramento o calibrazione
+2026-2027,prediction,current_snapshot,h2h[].teams.home.name,270,270,270,str,DB: non usate per addestramento o calibrazione
+2026-2027,prediction,current_snapshot,h2h[].teams.home.winner,270,270,270,bool,DB: non usate per addestramento o calibrazione
+2026-2027,prediction,current_snapshot,league.country,270,270,270,str,DB: non usate per addestramento o calibrazione
+2026-2027,prediction,current_snapshot,league.flag,270,270,270,str,DB: non usate per addestramento o calibrazione
+2026-2027,prediction,current_snapshot,league.id,270,270,270,int,DB: non usate per addestramento o calibrazione
+2026-2027,prediction,current_snapshot,league.logo,270,270,270,str,DB: non usate per addestramento o calibrazione
+2026-2027,prediction,current_snapshot,league.name,270,270,270,str,DB: non usate per addestramento o calibrazione
+2026-2027,prediction,current_snapshot,league.season,270,270,270,int,DB: non usate per addestramento o calibrazione
+2026-2027,prediction,current_snapshot,predictions.advice,270,270,270,str,DB: non usate per addestramento o calibrazione
+2026-2027,prediction,current_snapshot,predictions.goals.away,270,269,270,str,DB: non usate per addestramento o calibrazione
+2026-2027,prediction,current_snapshot,predictions.goals.home,270,269,270,str,DB: non usate per addestramento o calibrazione
+2026-2027,prediction,current_snapshot,predictions.percent.away,270,270,270,str,DB: non usate per addestramento o calibrazione
+2026-2027,prediction,current_snapshot,predictions.percent.draw,270,270,270,str,DB: non usate per addestramento o calibrazione
+2026-2027,prediction,current_snapshot,predictions.percent.home,270,270,270,str,DB: non usate per addestramento o calibrazione
+2026-2027,prediction,current_snapshot,predictions.under_over,270,66,270,str,DB: non usate per addestramento o calibrazione
+2026-2027,prediction,current_snapshot,predictions.win_or_draw,270,270,270,bool,DB: non usate per addestramento o calibrazione
+2026-2027,prediction,current_snapshot,predictions.winner.comment,270,215,270,str,DB: non usate per addestramento o calibrazione
+2026-2027,prediction,current_snapshot,predictions.winner.id,270,269,270,int,DB: non usate per addestramento o calibrazione
+2026-2027,prediction,current_snapshot,predictions.winner.name,270,269,270,str,DB: non usate per addestramento o calibrazione
+2026-2027,prediction,current_snapshot,teams.away.id,270,270,270,int,DB: non usate per addestramento o calibrazione
+2026-2027,prediction,current_snapshot,teams.away.last_5.att,270,270,270,str,DB: non usate per addestramento o calibrazione
+2026-2027,prediction,current_snapshot,teams.away.last_5.def,270,270,270,str,DB: non usate per addestramento o calibrazione
+2026-2027,prediction,current_snapshot,teams.away.last_5.form,270,270,270,str,DB: non usate per addestramento o calibrazione
+2026-2027,prediction,current_snapshot,teams.away.last_5.goals.against.average,270,270,270,str,DB: non usate per addestramento o calibrazione
+2026-2027,prediction,current_snapshot,teams.away.last_5.goals.against.total,270,270,270,int,DB: non usate per addestramento o calibrazione
+2026-2027,prediction,current_snapshot,teams.away.last_5.goals.for.average,270,270,270,str,DB: non usate per addestramento o calibrazione
+2026-2027,prediction,current_snapshot,teams.away.last_5.goals.for.total,270,270,270,int,DB: non usate per addestramento o calibrazione
+2026-2027,prediction,current_snapshot,teams.away.last_5.played,270,270,270,int,DB: non usate per addestramento o calibrazione
+2026-2027,prediction,current_snapshot,teams.away.league.biggest.goals.against.away,270,270,270,int,DB: non usate per addestramento o calibrazione
+2026-2027,prediction,current_snapshot,teams.away.league.biggest.goals.against.home,270,270,270,int,DB: non usate per addestramento o calibrazione
+2026-2027,prediction,current_snapshot,teams.away.league.biggest.goals.for.away,270,270,270,int,DB: non usate per addestramento o calibrazione
+2026-2027,prediction,current_snapshot,teams.away.league.biggest.goals.for.home,270,270,270,int,DB: non usate per addestramento o calibrazione
+2026-2027,prediction,current_snapshot,teams.away.league.biggest.loses.away,270,230,270,str,DB: non usate per addestramento o calibrazione
+2026-2027,prediction,current_snapshot,teams.away.league.biggest.loses.home,270,217,270,str,DB: non usate per addestramento o calibrazione
+2026-2027,prediction,current_snapshot,teams.away.league.biggest.streak.draws,270,270,270,int,DB: non usate per addestramento o calibrazione
+2026-2027,prediction,current_snapshot,teams.away.league.biggest.streak.loses,270,270,270,int,DB: non usate per addestramento o calibrazione
+2026-2027,prediction,current_snapshot,teams.away.league.biggest.streak.wins,270,270,270,int,DB: non usate per addestramento o calibrazione
+2026-2027,prediction,current_snapshot,teams.away.league.biggest.wins.away,270,230,270,str,DB: non usate per addestramento o calibrazione
+2026-2027,prediction,current_snapshot,teams.away.league.biggest.wins.home,270,242,270,str,DB: non usate per addestramento o calibrazione
+2026-2027,prediction,current_snapshot,teams.away.league.cards.red.0-15.percentage,270,14,270,str,DB: non usate per addestramento o calibrazione
+2026-2027,prediction,current_snapshot,teams.away.league.cards.red.0-15.total,270,14,270,int,DB: non usate per addestramento o calibrazione
+2026-2027,prediction,current_snapshot,teams.away.league.cards.red.106-120.percentage,270,0,270,,DB: non usate per addestramento o calibrazione
+2026-2027,prediction,current_snapshot,teams.away.league.cards.red.106-120.total,270,0,270,,DB: non usate per addestramento o calibrazione
+2026-2027,prediction,current_snapshot,teams.away.league.cards.red.16-30.percentage,270,0,270,,DB: non usate per addestramento o calibrazione
+2026-2027,prediction,current_snapshot,teams.away.league.cards.red.16-30.total,270,0,270,,DB: non usate per addestramento o calibrazione
+2026-2027,prediction,current_snapshot,teams.away.league.cards.red.31-45.percentage,270,26,270,str,DB: non usate per addestramento o calibrazione
+2026-2027,prediction,current_snapshot,teams.away.league.cards.red.31-45.total,270,26,270,int,DB: non usate per addestramento o calibrazione
+2026-2027,prediction,current_snapshot,teams.away.league.cards.red.46-60.percentage,270,14,270,str,DB: non usate per addestramento o calibrazione
+2026-2027,prediction,current_snapshot,teams.away.league.cards.red.46-60.total,270,14,270,int,DB: non usate per addestramento o calibrazione
+2026-2027,prediction,current_snapshot,teams.away.league.cards.red.61-75.percentage,270,13,270,str,DB: non usate per addestramento o calibrazione
+2026-2027,prediction,current_snapshot,teams.away.league.cards.red.61-75.total,270,13,270,int,DB: non usate per addestramento o calibrazione
+2026-2027,prediction,current_snapshot,teams.away.league.cards.red.76-90.percentage,270,42,270,str,DB: non usate per addestramento o calibrazione
+2026-2027,prediction,current_snapshot,teams.away.league.cards.red.76-90.total,270,42,270,int,DB: non usate per addestramento o calibrazione
+2026-2027,prediction,current_snapshot,teams.away.league.cards.red.91-105.percentage,270,66,270,str,DB: non usate per addestramento o calibrazione
+2026-2027,prediction,current_snapshot,teams.away.league.cards.red.91-105.total,270,66,270,int,DB: non usate per addestramento o calibrazione
+2026-2027,prediction,current_snapshot,teams.away.league.cards.yellow..percentage,29,29,270,str,DB: non usate per addestramento o calibrazione
+2026-2027,prediction,current_snapshot,teams.away.league.cards.yellow..total,29,29,270,int,DB: non usate per addestramento o calibrazione
+2026-2027,prediction,current_snapshot,teams.away.league.cards.yellow.0-15.percentage,270,178,270,str,DB: non usate per addestramento o calibrazione
+2026-2027,prediction,current_snapshot,teams.away.league.cards.yellow.0-15.total,270,178,270,int,DB: non usate per addestramento o calibrazione
+2026-2027,prediction,current_snapshot,teams.away.league.cards.yellow.106-120.percentage,270,0,270,,DB: non usate per addestramento o calibrazione
+2026-2027,prediction,current_snapshot,teams.away.league.cards.yellow.106-120.total,270,0,270,,DB: non usate per addestramento o calibrazione
+2026-2027,prediction,current_snapshot,teams.away.league.cards.yellow.16-30.percentage,270,203,270,str,DB: non usate per addestramento o calibrazione
+2026-2027,prediction,current_snapshot,teams.away.league.cards.yellow.16-30.total,270,203,270,int,DB: non usate per addestramento o calibrazione
+2026-2027,prediction,current_snapshot,teams.away.league.cards.yellow.31-45.percentage,270,257,270,str,DB: non usate per addestramento o calibrazione
+2026-2027,prediction,current_snapshot,teams.away.league.cards.yellow.31-45.total,270,257,270,int,DB: non usate per addestramento o calibrazione
+2026-2027,prediction,current_snapshot,teams.away.league.cards.yellow.46-60.percentage,270,242,270,str,DB: non usate per addestramento o calibrazione
+2026-2027,prediction,current_snapshot,teams.away.league.cards.yellow.46-60.total,270,242,270,int,DB: non usate per addestramento o calibrazione
+2026-2027,prediction,current_snapshot,teams.away.league.cards.yellow.61-75.percentage,270,270,270,str,DB: non usate per addestramento o calibrazione
+2026-2027,prediction,current_snapshot,teams.away.league.cards.yellow.61-75.total,270,270,270,int,DB: non usate per addestramento o calibrazione
+2026-2027,prediction,current_snapshot,teams.away.league.cards.yellow.76-90.percentage,270,270,270,str,DB: non usate per addestramento o calibrazione
+2026-2027,prediction,current_snapshot,teams.away.league.cards.yellow.76-90.total,270,270,270,int,DB: non usate per addestramento o calibrazione
+2026-2027,prediction,current_snapshot,teams.away.league.cards.yellow.91-105.percentage,270,228,270,str,DB: non usate per addestramento o calibrazione
+2026-2027,prediction,current_snapshot,teams.away.league.cards.yellow.91-105.total,270,228,270,int,DB: non usate per addestramento o calibrazione
+2026-2027,prediction,current_snapshot,teams.away.league.clean_sheet.away,270,270,270,int,DB: non usate per addestramento o calibrazione
+2026-2027,prediction,current_snapshot,teams.away.league.clean_sheet.home,270,270,270,int,DB: non usate per addestramento o calibrazione
+2026-2027,prediction,current_snapshot,teams.away.league.clean_sheet.total,270,270,270,int,DB: non usate per addestramento o calibrazione
+2026-2027,prediction,current_snapshot,teams.away.league.failed_to_score.away,270,270,270,int,DB: non usate per addestramento o calibrazione
+2026-2027,prediction,current_snapshot,teams.away.league.failed_to_score.home,270,270,270,int,DB: non usate per addestramento o calibrazione
+2026-2027,prediction,current_snapshot,teams.away.league.failed_to_score.total,270,270,270,int,DB: non usate per addestramento o calibrazione
+2026-2027,prediction,current_snapshot,teams.away.league.fixtures.draws.away,270,270,270,int,DB: non usate per addestramento o calibrazione
+2026-2027,prediction,current_snapshot,teams.away.league.fixtures.draws.home,270,270,270,int,DB: non usate per addestramento o calibrazione
+2026-2027,prediction,current_snapshot,teams.away.league.fixtures.draws.total,270,270,270,int,DB: non usate per addestramento o calibrazione
+2026-2027,prediction,current_snapshot,teams.away.league.fixtures.loses.away,270,270,270,int,DB: non usate per addestramento o calibrazione
+2026-2027,prediction,current_snapshot,teams.away.league.fixtures.loses.home,270,270,270,int,DB: non usate per addestramento o calibrazione
+2026-2027,prediction,current_snapshot,teams.away.league.fixtures.loses.total,270,270,270,int,DB: non usate per addestramento o calibrazione
+2026-2027,prediction,current_snapshot,teams.away.league.fixtures.played.away,270,270,270,int,DB: non usate per addestramento o calibrazione
+2026-2027,prediction,current_snapshot,teams.away.league.fixtures.played.home,270,270,270,int,DB: non usate per addestramento o calibrazione
+2026-2027,prediction,current_snapshot,teams.away.league.fixtures.played.total,270,270,270,int,DB: non usate per addestramento o calibrazione
+2026-2027,prediction,current_snapshot,teams.away.league.fixtures.wins.away,270,270,270,int,DB: non usate per addestramento o calibrazione
+2026-2027,prediction,current_snapshot,teams.away.league.fixtures.wins.home,270,270,270,int,DB: non usate per addestramento o calibrazione
+2026-2027,prediction,current_snapshot,teams.away.league.fixtures.wins.total,270,270,270,int,DB: non usate per addestramento o calibrazione
+2026-2027,prediction,current_snapshot,teams.away.league.form,270,270,270,str,DB: non usate per addestramento o calibrazione
+2026-2027,prediction,current_snapshot,teams.away.league.goals.against.average.away,270,270,270,str,DB: non usate per addestramento o calibrazione
+2026-2027,prediction,current_snapshot,teams.away.league.goals.against.average.home,270,270,270,str,DB: non usate per addestramento o calibrazione
+2026-2027,prediction,current_snapshot,teams.away.league.goals.against.average.total,270,270,270,str,DB: non usate per addestramento o calibrazione
+2026-2027,prediction,current_snapshot,teams.away.league.goals.against.minute.0-15.percentage,270,244,270,str,DB: non usate per addestramento o calibrazione
+2026-2027,prediction,current_snapshot,teams.away.league.goals.against.minute.0-15.total,270,244,270,int,DB: non usate per addestramento o calibrazione
+2026-2027,prediction,current_snapshot,teams.away.league.goals.against.minute.106-120.percentage,270,0,270,,DB: non usate per addestramento o calibrazione
+2026-2027,prediction,current_snapshot,teams.away.league.goals.against.minute.106-120.total,270,0,270,,DB: non usate per addestramento o calibrazione
+2026-2027,prediction,current_snapshot,teams.away.league.goals.against.minute.16-30.percentage,270,256,270,str,DB: non usate per addestramento o calibrazione
+2026-2027,prediction,current_snapshot,teams.away.league.goals.against.minute.16-30.total,270,256,270,int,DB: non usate per addestramento o calibrazione
+2026-2027,prediction,current_snapshot,teams.away.league.goals.against.minute.31-45.percentage,270,256,270,str,DB: non usate per addestramento o calibrazione
+2026-2027,prediction,current_snapshot,teams.away.league.goals.against.minute.31-45.total,270,256,270,int,DB: non usate per addestramento o calibrazione
+2026-2027,prediction,current_snapshot,teams.away.league.goals.against.minute.46-60.percentage,270,245,270,str,DB: non usate per addestramento o calibrazione
+2026-2027,prediction,current_snapshot,teams.away.league.goals.against.minute.46-60.total,270,245,270,int,DB: non usate per addestramento o calibrazione
+2026-2027,prediction,current_snapshot,teams.away.league.goals.against.minute.61-75.percentage,270,244,270,str,DB: non usate per addestramento o calibrazione
+2026-2027,prediction,current_snapshot,teams.away.league.goals.against.minute.61-75.total,270,244,270,int,DB: non usate per addestramento o calibrazione
+2026-2027,prediction,current_snapshot,teams.away.league.goals.against.minute.76-90.percentage,270,270,270,str,DB: non usate per addestramento o calibrazione
+2026-2027,prediction,current_snapshot,teams.away.league.goals.against.minute.76-90.total,270,270,270,int,DB: non usate per addestramento o calibrazione
+2026-2027,prediction,current_snapshot,teams.away.league.goals.against.minute.91-105.percentage,270,54,270,str,DB: non usate per addestramento o calibrazione
+2026-2027,prediction,current_snapshot,teams.away.league.goals.against.minute.91-105.total,270,54,270,int,DB: non usate per addestramento o calibrazione
+2026-2027,prediction,current_snapshot,teams.away.league.goals.against.total.away,270,270,270,int,DB: non usate per addestramento o calibrazione
+2026-2027,prediction,current_snapshot,teams.away.league.goals.against.total.home,270,270,270,int,DB: non usate per addestramento o calibrazione
+2026-2027,prediction,current_snapshot,teams.away.league.goals.against.total.total,270,270,270,int,DB: non usate per addestramento o calibrazione
+2026-2027,prediction,current_snapshot,teams.away.league.goals.against.under_over.0.5.over,270,270,270,int,DB: non usate per addestramento o calibrazione
+2026-2027,prediction,current_snapshot,teams.away.league.goals.against.under_over.0.5.under,270,270,270,int,DB: non usate per addestramento o calibrazione
+2026-2027,prediction,current_snapshot,teams.away.league.goals.against.under_over.1.5.over,270,270,270,int,DB: non usate per addestramento o calibrazione
+2026-2027,prediction,current_snapshot,teams.away.league.goals.against.under_over.1.5.under,270,270,270,int,DB: non usate per addestramento o calibrazione
+2026-2027,prediction,current_snapshot,teams.away.league.goals.against.under_over.2.5.over,270,270,270,int,DB: non usate per addestramento o calibrazione
+2026-2027,prediction,current_snapshot,teams.away.league.goals.against.under_over.2.5.under,270,270,270,int,DB: non usate per addestramento o calibrazione
+2026-2027,prediction,current_snapshot,teams.away.league.goals.against.under_over.3.5.over,270,270,270,int,DB: non usate per addestramento o calibrazione
+2026-2027,prediction,current_snapshot,teams.away.league.goals.against.under_over.3.5.under,270,270,270,int,DB: non usate per addestramento o calibrazione
+2026-2027,prediction,current_snapshot,teams.away.league.goals.against.under_over.4.5.over,270,270,270,int,DB: non usate per addestramento o calibrazione
+2026-2027,prediction,current_snapshot,teams.away.league.goals.against.under_over.4.5.under,270,270,270,int,DB: non usate per addestramento o calibrazione
+2026-2027,prediction,current_snapshot,teams.away.league.goals.for.average.away,270,270,270,str,DB: non usate per addestramento o calibrazione
+2026-2027,prediction,current_snapshot,teams.away.league.goals.for.average.home,270,270,270,str,DB: non usate per addestramento o calibrazione
+2026-2027,prediction,current_snapshot,teams.away.league.goals.for.average.total,270,270,270,str,DB: non usate per addestramento o calibrazione
+2026-2027,prediction,current_snapshot,teams.away.league.goals.for.minute.0-15.percentage,270,217,270,str,DB: non usate per addestramento o calibrazione
+2026-2027,prediction,current_snapshot,teams.away.league.goals.for.minute.0-15.total,270,217,270,int,DB: non usate per addestramento o calibrazione
+2026-2027,prediction,current_snapshot,teams.away.league.goals.for.minute.106-120.percentage,270,0,270,,DB: non usate per addestramento o calibrazione
+2026-2027,prediction,current_snapshot,teams.away.league.goals.for.minute.106-120.total,270,0,270,,DB: non usate per addestramento o calibrazione
+2026-2027,prediction,current_snapshot,teams.away.league.goals.for.minute.16-30.percentage,270,256,270,str,DB: non usate per addestramento o calibrazione
+2026-2027,prediction,current_snapshot,teams.away.league.goals.for.minute.16-30.total,270,256,270,int,DB: non usate per addestramento o calibrazione
+2026-2027,prediction,current_snapshot,teams.away.league.goals.for.minute.31-45.percentage,270,255,270,str,DB: non usate per addestramento o calibrazione
+2026-2027,prediction,current_snapshot,teams.away.league.goals.for.minute.31-45.total,270,255,270,int,DB: non usate per addestramento o calibrazione
+2026-2027,prediction,current_snapshot,teams.away.league.goals.for.minute.46-60.percentage,270,243,270,str,DB: non usate per addestramento o calibrazione
+2026-2027,prediction,current_snapshot,teams.away.league.goals.for.minute.46-60.total,270,243,270,int,DB: non usate per addestramento o calibrazione
+2026-2027,prediction,current_snapshot,teams.away.league.goals.for.minute.61-75.percentage,270,230,270,str,DB: non usate per addestramento o calibrazione
+2026-2027,prediction,current_snapshot,teams.away.league.goals.for.minute.61-75.total,270,230,270,int,DB: non usate per addestramento o calibrazione
+2026-2027,prediction,current_snapshot,teams.away.league.goals.for.minute.76-90.percentage,270,257,270,str,DB: non usate per addestramento o calibrazione
+2026-2027,prediction,current_snapshot,teams.away.league.goals.for.minute.76-90.total,270,257,270,int,DB: non usate per addestramento o calibrazione
+2026-2027,prediction,current_snapshot,teams.away.league.goals.for.minute.91-105.percentage,270,54,270,str,DB: non usate per addestramento o calibrazione
+2026-2027,prediction,current_snapshot,teams.away.league.goals.for.minute.91-105.total,270,54,270,int,DB: non usate per addestramento o calibrazione
+2026-2027,prediction,current_snapshot,teams.away.league.goals.for.total.away,270,270,270,int,DB: non usate per addestramento o calibrazione
+2026-2027,prediction,current_snapshot,teams.away.league.goals.for.total.home,270,270,270,int,DB: non usate per addestramento o calibrazione
+2026-2027,prediction,current_snapshot,teams.away.league.goals.for.total.total,270,270,270,int,DB: non usate per addestramento o calibrazione
+2026-2027,prediction,current_snapshot,teams.away.league.goals.for.under_over.0.5.over,270,270,270,int,DB: non usate per addestramento o calibrazione
+2026-2027,prediction,current_snapshot,teams.away.league.goals.for.under_over.0.5.under,270,270,270,int,DB: non usate per addestramento o calibrazione
+2026-2027,prediction,current_snapshot,teams.away.league.goals.for.under_over.1.5.over,270,270,270,int,DB: non usate per addestramento o calibrazione
+2026-2027,prediction,current_snapshot,teams.away.league.goals.for.under_over.1.5.under,270,270,270,int,DB: non usate per addestramento o calibrazione
+2026-2027,prediction,current_snapshot,teams.away.league.goals.for.under_over.2.5.over,270,270,270,int,DB: non usate per addestramento o calibrazione
+2026-2027,prediction,current_snapshot,teams.away.league.goals.for.under_over.2.5.under,270,270,270,int,DB: non usate per addestramento o calibrazione
+2026-2027,prediction,current_snapshot,teams.away.league.goals.for.under_over.3.5.over,270,270,270,int,DB: non usate per addestramento o calibrazione
+2026-2027,prediction,current_snapshot,teams.away.league.goals.for.under_over.3.5.under,270,270,270,int,DB: non usate per addestramento o calibrazione
+2026-2027,prediction,current_snapshot,teams.away.league.goals.for.under_over.4.5.over,270,270,270,int,DB: non usate per addestramento o calibrazione
+2026-2027,prediction,current_snapshot,teams.away.league.goals.for.under_over.4.5.under,270,270,270,int,DB: non usate per addestramento o calibrazione
+2026-2027,prediction,current_snapshot,teams.away.league.lineups[].formation,270,270,270,str,DB: non usate per addestramento o calibrazione
+2026-2027,prediction,current_snapshot,teams.away.league.lineups[].played,270,270,270,int,DB: non usate per addestramento o calibrazione
+2026-2027,prediction,current_snapshot,teams.away.league.penalty.missed.percentage,270,270,270,str,DB: non usate per addestramento o calibrazione
+2026-2027,prediction,current_snapshot,teams.away.league.penalty.missed.total,270,270,270,int,DB: non usate per addestramento o calibrazione
+2026-2027,prediction,current_snapshot,teams.away.league.penalty.scored.percentage,270,270,270,str,DB: non usate per addestramento o calibrazione
+2026-2027,prediction,current_snapshot,teams.away.league.penalty.scored.total,270,270,270,int,DB: non usate per addestramento o calibrazione
+2026-2027,prediction,current_snapshot,teams.away.league.penalty.total,270,270,270,int,DB: non usate per addestramento o calibrazione
+2026-2027,prediction,current_snapshot,teams.away.logo,270,270,270,str,DB: non usate per addestramento o calibrazione
+2026-2027,prediction,current_snapshot,teams.away.name,270,270,270,str,DB: non usate per addestramento o calibrazione
+2026-2027,prediction,current_snapshot,teams.home.id,270,270,270,int,DB: non usate per addestramento o calibrazione
+2026-2027,prediction,current_snapshot,teams.home.last_5.att,270,270,270,str,DB: non usate per addestramento o calibrazione
+2026-2027,prediction,current_snapshot,teams.home.last_5.def,270,270,270,str,DB: non usate per addestramento o calibrazione
+2026-2027,prediction,current_snapshot,teams.home.last_5.form,270,270,270,str,DB: non usate per addestramento o calibrazione
+2026-2027,prediction,current_snapshot,teams.home.last_5.goals.against.average,270,270,270,str,DB: non usate per addestramento o calibrazione
+2026-2027,prediction,current_snapshot,teams.home.last_5.goals.against.total,270,270,270,int,DB: non usate per addestramento o calibrazione
+2026-2027,prediction,current_snapshot,teams.home.last_5.goals.for.average,270,270,270,str,DB: non usate per addestramento o calibrazione
+2026-2027,prediction,current_snapshot,teams.home.last_5.goals.for.total,270,270,270,int,DB: non usate per addestramento o calibrazione
+2026-2027,prediction,current_snapshot,teams.home.last_5.played,270,270,270,int,DB: non usate per addestramento o calibrazione
+2026-2027,prediction,current_snapshot,teams.home.league.biggest.goals.against.away,270,270,270,int,DB: non usate per addestramento o calibrazione
+2026-2027,prediction,current_snapshot,teams.home.league.biggest.goals.against.home,270,270,270,int,DB: non usate per addestramento o calibrazione
+2026-2027,prediction,current_snapshot,teams.home.league.biggest.goals.for.away,270,270,270,int,DB: non usate per addestramento o calibrazione
+2026-2027,prediction,current_snapshot,teams.home.league.biggest.goals.for.home,270,270,270,int,DB: non usate per addestramento o calibrazione
+2026-2027,prediction,current_snapshot,teams.home.league.biggest.loses.away,270,229,270,str,DB: non usate per addestramento o calibrazione
+2026-2027,prediction,current_snapshot,teams.home.league.biggest.loses.home,270,215,270,str,DB: non usate per addestramento o calibrazione
+2026-2027,prediction,current_snapshot,teams.home.league.biggest.streak.draws,270,270,270,int,DB: non usate per addestramento o calibrazione
+2026-2027,prediction,current_snapshot,teams.home.league.biggest.streak.loses,270,270,270,int,DB: non usate per addestramento o calibrazione
+2026-2027,prediction,current_snapshot,teams.home.league.biggest.streak.wins,270,270,270,int,DB: non usate per addestramento o calibrazione
+2026-2027,prediction,current_snapshot,teams.home.league.biggest.wins.away,270,229,270,str,DB: non usate per addestramento o calibrazione
+2026-2027,prediction,current_snapshot,teams.home.league.biggest.wins.home,270,244,270,str,DB: non usate per addestramento o calibrazione
+2026-2027,prediction,current_snapshot,teams.home.league.cards.red.0-15.percentage,270,13,270,str,DB: non usate per addestramento o calibrazione
+2026-2027,prediction,current_snapshot,teams.home.league.cards.red.0-15.total,270,13,270,int,DB: non usate per addestramento o calibrazione
+2026-2027,prediction,current_snapshot,teams.home.league.cards.red.106-120.percentage,270,0,270,,DB: non usate per addestramento o calibrazione
+2026-2027,prediction,current_snapshot,teams.home.league.cards.red.106-120.total,270,0,270,,DB: non usate per addestramento o calibrazione
+2026-2027,prediction,current_snapshot,teams.home.league.cards.red.16-30.percentage,270,0,270,,DB: non usate per addestramento o calibrazione
+2026-2027,prediction,current_snapshot,teams.home.league.cards.red.16-30.total,270,0,270,,DB: non usate per addestramento o calibrazione
+2026-2027,prediction,current_snapshot,teams.home.league.cards.red.31-45.percentage,270,28,270,str,DB: non usate per addestramento o calibrazione
+2026-2027,prediction,current_snapshot,teams.home.league.cards.red.31-45.total,270,28,270,int,DB: non usate per addestramento o calibrazione
+2026-2027,prediction,current_snapshot,teams.home.league.cards.red.46-60.percentage,270,13,270,str,DB: non usate per addestramento o calibrazione
+2026-2027,prediction,current_snapshot,teams.home.league.cards.red.46-60.total,270,13,270,int,DB: non usate per addestramento o calibrazione
+2026-2027,prediction,current_snapshot,teams.home.league.cards.red.61-75.percentage,270,14,270,str,DB: non usate per addestramento o calibrazione
+2026-2027,prediction,current_snapshot,teams.home.league.cards.red.61-75.total,270,14,270,int,DB: non usate per addestramento o calibrazione
+2026-2027,prediction,current_snapshot,teams.home.league.cards.red.76-90.percentage,270,39,270,str,DB: non usate per addestramento o calibrazione
+2026-2027,prediction,current_snapshot,teams.home.league.cards.red.76-90.total,270,39,270,int,DB: non usate per addestramento o calibrazione
+2026-2027,prediction,current_snapshot,teams.home.league.cards.red.91-105.percentage,270,69,270,str,DB: non usate per addestramento o calibrazione
+2026-2027,prediction,current_snapshot,teams.home.league.cards.red.91-105.total,270,69,270,int,DB: non usate per addestramento o calibrazione
+2026-2027,prediction,current_snapshot,teams.home.league.cards.yellow..percentage,25,25,270,str,DB: non usate per addestramento o calibrazione
+2026-2027,prediction,current_snapshot,teams.home.league.cards.yellow..total,25,25,270,int,DB: non usate per addestramento o calibrazione
+2026-2027,prediction,current_snapshot,teams.home.league.cards.yellow.0-15.percentage,270,173,270,str,DB: non usate per addestramento o calibrazione
+2026-2027,prediction,current_snapshot,teams.home.league.cards.yellow.0-15.total,270,173,270,int,DB: non usate per addestramento o calibrazione
+2026-2027,prediction,current_snapshot,teams.home.league.cards.yellow.106-120.percentage,270,0,270,,DB: non usate per addestramento o calibrazione
+2026-2027,prediction,current_snapshot,teams.home.league.cards.yellow.106-120.total,270,0,270,,DB: non usate per addestramento o calibrazione
+2026-2027,prediction,current_snapshot,teams.home.league.cards.yellow.16-30.percentage,270,202,270,str,DB: non usate per addestramento o calibrazione
+2026-2027,prediction,current_snapshot,teams.home.league.cards.yellow.16-30.total,270,202,270,int,DB: non usate per addestramento o calibrazione
+2026-2027,prediction,current_snapshot,teams.home.league.cards.yellow.31-45.percentage,270,256,270,str,DB: non usate per addestramento o calibrazione
+2026-2027,prediction,current_snapshot,teams.home.league.cards.yellow.31-45.total,270,256,270,int,DB: non usate per addestramento o calibrazione
+2026-2027,prediction,current_snapshot,teams.home.league.cards.yellow.46-60.percentage,270,244,270,str,DB: non usate per addestramento o calibrazione
+2026-2027,prediction,current_snapshot,teams.home.league.cards.yellow.46-60.total,270,244,270,int,DB: non usate per addestramento o calibrazione
+2026-2027,prediction,current_snapshot,teams.home.league.cards.yellow.61-75.percentage,270,270,270,str,DB: non usate per addestramento o calibrazione
+2026-2027,prediction,current_snapshot,teams.home.league.cards.yellow.61-75.total,270,270,270,int,DB: non usate per addestramento o calibrazione
+2026-2027,prediction,current_snapshot,teams.home.league.cards.yellow.76-90.percentage,270,270,270,str,DB: non usate per addestramento o calibrazione
+2026-2027,prediction,current_snapshot,teams.home.league.cards.yellow.76-90.total,270,270,270,int,DB: non usate per addestramento o calibrazione
+2026-2027,prediction,current_snapshot,teams.home.league.cards.yellow.91-105.percentage,270,231,270,str,DB: non usate per addestramento o calibrazione
+2026-2027,prediction,current_snapshot,teams.home.league.cards.yellow.91-105.total,270,231,270,int,DB: non usate per addestramento o calibrazione
+2026-2027,prediction,current_snapshot,teams.home.league.clean_sheet.away,270,270,270,int,DB: non usate per addestramento o calibrazione
+2026-2027,prediction,current_snapshot,teams.home.league.clean_sheet.home,270,270,270,int,DB: non usate per addestramento o calibrazione
+2026-2027,prediction,current_snapshot,teams.home.league.clean_sheet.total,270,270,270,int,DB: non usate per addestramento o calibrazione
+2026-2027,prediction,current_snapshot,teams.home.league.failed_to_score.away,270,270,270,int,DB: non usate per addestramento o calibrazione
+2026-2027,prediction,current_snapshot,teams.home.league.failed_to_score.home,270,270,270,int,DB: non usate per addestramento o calibrazione
+2026-2027,prediction,current_snapshot,teams.home.league.failed_to_score.total,270,270,270,int,DB: non usate per addestramento o calibrazione
+2026-2027,prediction,current_snapshot,teams.home.league.fixtures.draws.away,270,270,270,int,DB: non usate per addestramento o calibrazione
+2026-2027,prediction,current_snapshot,teams.home.league.fixtures.draws.home,270,270,270,int,DB: non usate per addestramento o calibrazione
+2026-2027,prediction,current_snapshot,teams.home.league.fixtures.draws.total,270,270,270,int,DB: non usate per addestramento o calibrazione
+2026-2027,prediction,current_snapshot,teams.home.league.fixtures.loses.away,270,270,270,int,DB: non usate per addestramento o calibrazione
+2026-2027,prediction,current_snapshot,teams.home.league.fixtures.loses.home,270,270,270,int,DB: non usate per addestramento o calibrazione
+2026-2027,prediction,current_snapshot,teams.home.league.fixtures.loses.total,270,270,270,int,DB: non usate per addestramento o calibrazione
+2026-2027,prediction,current_snapshot,teams.home.league.fixtures.played.away,270,270,270,int,DB: non usate per addestramento o calibrazione
+2026-2027,prediction,current_snapshot,teams.home.league.fixtures.played.home,270,270,270,int,DB: non usate per addestramento o calibrazione
+2026-2027,prediction,current_snapshot,teams.home.league.fixtures.played.total,270,270,270,int,DB: non usate per addestramento o calibrazione
+2026-2027,prediction,current_snapshot,teams.home.league.fixtures.wins.away,270,270,270,int,DB: non usate per addestramento o calibrazione
+2026-2027,prediction,current_snapshot,teams.home.league.fixtures.wins.home,270,270,270,int,DB: non usate per addestramento o calibrazione
+2026-2027,prediction,current_snapshot,teams.home.league.fixtures.wins.total,270,270,270,int,DB: non usate per addestramento o calibrazione
+2026-2027,prediction,current_snapshot,teams.home.league.form,270,270,270,str,DB: non usate per addestramento o calibrazione
+2026-2027,prediction,current_snapshot,teams.home.league.goals.against.average.away,270,270,270,str,DB: non usate per addestramento o calibrazione
+2026-2027,prediction,current_snapshot,teams.home.league.goals.against.average.home,270,270,270,str,DB: non usate per addestramento o calibrazione
+2026-2027,prediction,current_snapshot,teams.home.league.goals.against.average.total,270,270,270,str,DB: non usate per addestramento o calibrazione
+2026-2027,prediction,current_snapshot,teams.home.league.goals.against.minute.0-15.percentage,270,242,270,str,DB: non usate per addestramento o calibrazione
+2026-2027,prediction,current_snapshot,teams.home.league.goals.against.minute.0-15.total,270,242,270,int,DB: non usate per addestramento o calibrazione
+2026-2027,prediction,current_snapshot,teams.home.league.goals.against.minute.106-120.percentage,270,0,270,,DB: non usate per addestramento o calibrazione
+2026-2027,prediction,current_snapshot,teams.home.league.goals.against.minute.106-120.total,270,0,270,,DB: non usate per addestramento o calibrazione
+2026-2027,prediction,current_snapshot,teams.home.league.goals.against.minute.16-30.percentage,270,257,270,str,DB: non usate per addestramento o calibrazione
+2026-2027,prediction,current_snapshot,teams.home.league.goals.against.minute.16-30.total,270,257,270,int,DB: non usate per addestramento o calibrazione
+2026-2027,prediction,current_snapshot,teams.home.league.goals.against.minute.31-45.percentage,270,257,270,str,DB: non usate per addestramento o calibrazione
+2026-2027,prediction,current_snapshot,teams.home.league.goals.against.minute.31-45.total,270,257,270,int,DB: non usate per addestramento o calibrazione
+2026-2027,prediction,current_snapshot,teams.home.league.goals.against.minute.46-60.percentage,270,241,270,str,DB: non usate per addestramento o calibrazione
+2026-2027,prediction,current_snapshot,teams.home.league.goals.against.minute.46-60.total,270,241,270,int,DB: non usate per addestramento o calibrazione
+2026-2027,prediction,current_snapshot,teams.home.league.goals.against.minute.61-75.percentage,270,242,270,str,DB: non usate per addestramento o calibrazione
+2026-2027,prediction,current_snapshot,teams.home.league.goals.against.minute.61-75.total,270,242,270,int,DB: non usate per addestramento o calibrazione
+2026-2027,prediction,current_snapshot,teams.home.league.goals.against.minute.76-90.percentage,270,270,270,str,DB: non usate per addestramento o calibrazione
+2026-2027,prediction,current_snapshot,teams.home.league.goals.against.minute.76-90.total,270,270,270,int,DB: non usate per addestramento o calibrazione
+2026-2027,prediction,current_snapshot,teams.home.league.goals.against.minute.91-105.percentage,270,54,270,str,DB: non usate per addestramento o calibrazione
+2026-2027,prediction,current_snapshot,teams.home.league.goals.against.minute.91-105.total,270,54,270,int,DB: non usate per addestramento o calibrazione
+2026-2027,prediction,current_snapshot,teams.home.league.goals.against.total.away,270,270,270,int,DB: non usate per addestramento o calibrazione
+2026-2027,prediction,current_snapshot,teams.home.league.goals.against.total.home,270,270,270,int,DB: non usate per addestramento o calibrazione
+2026-2027,prediction,current_snapshot,teams.home.league.goals.against.total.total,270,270,270,int,DB: non usate per addestramento o calibrazione
+2026-2027,prediction,current_snapshot,teams.home.league.goals.against.under_over.0.5.over,270,270,270,int,DB: non usate per addestramento o calibrazione
+2026-2027,prediction,current_snapshot,teams.home.league.goals.against.under_over.0.5.under,270,270,270,int,DB: non usate per addestramento o calibrazione
+2026-2027,prediction,current_snapshot,teams.home.league.goals.against.under_over.1.5.over,270,270,270,int,DB: non usate per addestramento o calibrazione
+2026-2027,prediction,current_snapshot,teams.home.league.goals.against.under_over.1.5.under,270,270,270,int,DB: non usate per addestramento o calibrazione
+2026-2027,prediction,current_snapshot,teams.home.league.goals.against.under_over.2.5.over,270,270,270,int,DB: non usate per addestramento o calibrazione
+2026-2027,prediction,current_snapshot,teams.home.league.goals.against.under_over.2.5.under,270,270,270,int,DB: non usate per addestramento o calibrazione
+2026-2027,prediction,current_snapshot,teams.home.league.goals.against.under_over.3.5.over,270,270,270,int,DB: non usate per addestramento o calibrazione
+2026-2027,prediction,current_snapshot,teams.home.league.goals.against.under_over.3.5.under,270,270,270,int,DB: non usate per addestramento o calibrazione
+2026-2027,prediction,current_snapshot,teams.home.league.goals.against.under_over.4.5.over,270,270,270,int,DB: non usate per addestramento o calibrazione
+2026-2027,prediction,current_snapshot,teams.home.league.goals.against.under_over.4.5.under,270,270,270,int,DB: non usate per addestramento o calibrazione
+2026-2027,prediction,current_snapshot,teams.home.league.goals.for.average.away,270,270,270,str,DB: non usate per addestramento o calibrazione
+2026-2027,prediction,current_snapshot,teams.home.league.goals.for.average.home,270,270,270,str,DB: non usate per addestramento o calibrazione
+2026-2027,prediction,current_snapshot,teams.home.league.goals.for.average.total,270,270,270,str,DB: non usate per addestramento o calibrazione
+2026-2027,prediction,current_snapshot,teams.home.league.goals.for.minute.0-15.percentage,270,215,270,str,DB: non usate per addestramento o calibrazione
+2026-2027,prediction,current_snapshot,teams.home.league.goals.for.minute.0-15.total,270,215,270,int,DB: non usate per addestramento o calibrazione
+2026-2027,prediction,current_snapshot,teams.home.league.goals.for.minute.106-120.percentage,270,0,270,,DB: non usate per addestramento o calibrazione
+2026-2027,prediction,current_snapshot,teams.home.league.goals.for.minute.106-120.total,270,0,270,,DB: non usate per addestramento o calibrazione
+2026-2027,prediction,current_snapshot,teams.home.league.goals.for.minute.16-30.percentage,270,257,270,str,DB: non usate per addestramento o calibrazione
+2026-2027,prediction,current_snapshot,teams.home.league.goals.for.minute.16-30.total,270,257,270,int,DB: non usate per addestramento o calibrazione
+2026-2027,prediction,current_snapshot,teams.home.league.goals.for.minute.31-45.percentage,270,258,270,str,DB: non usate per addestramento o calibrazione
+2026-2027,prediction,current_snapshot,teams.home.league.goals.for.minute.31-45.total,270,258,270,int,DB: non usate per addestramento o calibrazione
+2026-2027,prediction,current_snapshot,teams.home.league.goals.for.minute.46-60.percentage,270,243,270,str,DB: non usate per addestramento o calibrazione
+2026-2027,prediction,current_snapshot,teams.home.league.goals.for.minute.46-60.total,270,243,270,int,DB: non usate per addestramento o calibrazione
+2026-2027,prediction,current_snapshot,teams.home.league.goals.for.minute.61-75.percentage,270,229,270,str,DB: non usate per addestramento o calibrazione
+2026-2027,prediction,current_snapshot,teams.home.league.goals.for.minute.61-75.total,270,229,270,int,DB: non usate per addestramento o calibrazione
+2026-2027,prediction,current_snapshot,teams.home.league.goals.for.minute.76-90.percentage,270,256,270,str,DB: non usate per addestramento o calibrazione
+2026-2027,prediction,current_snapshot,teams.home.league.goals.for.minute.76-90.total,270,256,270,int,DB: non usate per addestramento o calibrazione
+2026-2027,prediction,current_snapshot,teams.home.league.goals.for.minute.91-105.percentage,270,54,270,str,DB: non usate per addestramento o calibrazione
+2026-2027,prediction,current_snapshot,teams.home.league.goals.for.minute.91-105.total,270,54,270,int,DB: non usate per addestramento o calibrazione
+2026-2027,prediction,current_snapshot,teams.home.league.goals.for.total.away,270,270,270,int,DB: non usate per addestramento o calibrazione
+2026-2027,prediction,current_snapshot,teams.home.league.goals.for.total.home,270,270,270,int,DB: non usate per addestramento o calibrazione
+2026-2027,prediction,current_snapshot,teams.home.league.goals.for.total.total,270,270,270,int,DB: non usate per addestramento o calibrazione
+2026-2027,prediction,current_snapshot,teams.home.league.goals.for.under_over.0.5.over,270,270,270,int,DB: non usate per addestramento o calibrazione
+2026-2027,prediction,current_snapshot,teams.home.league.goals.for.under_over.0.5.under,270,270,270,int,DB: non usate per addestramento o calibrazione
+2026-2027,prediction,current_snapshot,teams.home.league.goals.for.under_over.1.5.over,270,270,270,int,DB: non usate per addestramento o calibrazione
+2026-2027,prediction,current_snapshot,teams.home.league.goals.for.under_over.1.5.under,270,270,270,int,DB: non usate per addestramento o calibrazione
+2026-2027,prediction,current_snapshot,teams.home.league.goals.for.under_over.2.5.over,270,270,270,int,DB: non usate per addestramento o calibrazione
+2026-2027,prediction,current_snapshot,teams.home.league.goals.for.under_over.2.5.under,270,270,270,int,DB: non usate per addestramento o calibrazione
+2026-2027,prediction,current_snapshot,teams.home.league.goals.for.under_over.3.5.over,270,270,270,int,DB: non usate per addestramento o calibrazione
+2026-2027,prediction,current_snapshot,teams.home.league.goals.for.under_over.3.5.under,270,270,270,int,DB: non usate per addestramento o calibrazione
+2026-2027,prediction,current_snapshot,teams.home.league.goals.for.under_over.4.5.over,270,270,270,int,DB: non usate per addestramento o calibrazione
+2026-2027,prediction,current_snapshot,teams.home.league.goals.for.under_over.4.5.under,270,270,270,int,DB: non usate per addestramento o calibrazione
+2026-2027,prediction,current_snapshot,teams.home.league.lineups[].formation,270,270,270,str,DB: non usate per addestramento o calibrazione
+2026-2027,prediction,current_snapshot,teams.home.league.lineups[].played,270,270,270,int,DB: non usate per addestramento o calibrazione
+2026-2027,prediction,current_snapshot,teams.home.league.penalty.missed.percentage,270,270,270,str,DB: non usate per addestramento o calibrazione
+2026-2027,prediction,current_snapshot,teams.home.league.penalty.missed.total,270,270,270,int,DB: non usate per addestramento o calibrazione
+2026-2027,prediction,current_snapshot,teams.home.league.penalty.scored.percentage,270,270,270,str,DB: non usate per addestramento o calibrazione
+2026-2027,prediction,current_snapshot,teams.home.league.penalty.scored.total,270,270,270,int,DB: non usate per addestramento o calibrazione
+2026-2027,prediction,current_snapshot,teams.home.league.penalty.total,270,270,270,int,DB: non usate per addestramento o calibrazione
+2026-2027,prediction,current_snapshot,teams.home.logo,270,270,270,str,DB: non usate per addestramento o calibrazione
+2026-2027,prediction,current_snapshot,teams.home.name,270,270,270,str,DB: non usate per addestramento o calibrazione
+2026-2027,sidelined,career,end,4831,4680,4831,str,DB
+2026-2027,sidelined,career,start,4831,4831,4831,str,DB
+2026-2027,sidelined,career,type,4831,4831,4831,str,DB
+2026-2027,squad,current_snapshot,players[].age,20,20,20,int,Parziale: conferma rosa attiva per ID; dettagli API solo DB
+2026-2027,squad,current_snapshot,players[].id,20,20,20,int,Parziale: conferma rosa attiva per ID; dettagli API solo DB
+2026-2027,squad,current_snapshot,players[].name,20,20,20,str,Parziale: conferma rosa attiva per ID; dettagli API solo DB
+2026-2027,squad,current_snapshot,players[].number,20,20,20,int,Parziale: conferma rosa attiva per ID; dettagli API solo DB
+2026-2027,squad,current_snapshot,players[].photo,20,20,20,str,Parziale: conferma rosa attiva per ID; dettagli API solo DB
+2026-2027,squad,current_snapshot,players[].position,20,20,20,str,Parziale: conferma rosa attiva per ID; dettagli API solo DB
+2026-2027,squad,current_snapshot,team.id,20,20,20,int,Parziale: conferma rosa attiva per ID; dettagli API solo DB
+2026-2027,squad,current_snapshot,team.logo,20,20,20,str,Parziale: conferma rosa attiva per ID; dettagli API solo DB
+2026-2027,squad,current_snapshot,team.name,20,20,20,str,Parziale: conferma rosa attiva per ID; dettagli API solo DB
+2026-2027,standing,season,all.draw,20,20,20,int,DB
+2026-2027,standing,season,all.goals.against,20,20,20,int,DB
+2026-2027,standing,season,all.goals.for,20,20,20,int,DB
+2026-2027,standing,season,all.lose,20,20,20,int,DB
+2026-2027,standing,season,all.played,20,20,20,int,DB
+2026-2027,standing,season,all.win,20,20,20,int,DB
+2026-2027,standing,season,away.draw,20,20,20,int,DB
+2026-2027,standing,season,away.goals.against,20,20,20,int,DB
+2026-2027,standing,season,away.goals.for,20,20,20,int,DB
+2026-2027,standing,season,away.lose,20,20,20,int,DB
+2026-2027,standing,season,away.played,20,20,20,int,DB
+2026-2027,standing,season,away.win,20,20,20,int,DB
+2026-2027,standing,season,description,20,9,20,str,DB
+2026-2027,standing,season,form,20,20,20,str,DB
+2026-2027,standing,season,goalsDiff,20,20,20,int,DB
+2026-2027,standing,season,group,20,20,20,str,DB
+2026-2027,standing,season,home.draw,20,20,20,int,DB
+2026-2027,standing,season,home.goals.against,20,20,20,int,DB
+2026-2027,standing,season,home.goals.for,20,20,20,int,DB
+2026-2027,standing,season,home.lose,20,20,20,int,DB
+2026-2027,standing,season,home.played,20,20,20,int,DB
+2026-2027,standing,season,home.win,20,20,20,int,DB
+2026-2027,standing,season,points,20,20,20,int,DB
+2026-2027,standing,season,rank,20,20,20,int,DB
+2026-2027,standing,season,status,20,20,20,str,DB
+2026-2027,standing,season,team.id,20,20,20,int,DB
+2026-2027,standing,season,team.logo,20,20,20,str,DB
+2026-2027,standing,season,team.name,20,20,20,str,DB
+2026-2027,standing,season,update,20,20,20,str,DB
+2026-2027,team,season,team.code,20,20,20,str,Parziale: identita squadra
+2026-2027,team,season,team.country,20,20,20,str,Parziale: identita squadra
+2026-2027,team,season,team.founded,20,20,20,int,Parziale: identita squadra
+2026-2027,team,season,team.id,20,20,20,int,Parziale: identita squadra
+2026-2027,team,season,team.logo,20,20,20,str,Parziale: identita squadra
+2026-2027,team,season,team.name,20,20,20,str,Parziale: identita squadra
+2026-2027,team,season,team.national,20,20,20,bool,Parziale: identita squadra
+2026-2027,team,season,venue.address,20,20,20,str,Parziale: identita squadra
+2026-2027,team,season,venue.capacity,20,20,20,int,Parziale: identita squadra
+2026-2027,team,season,venue.city,20,20,20,str,Parziale: identita squadra
+2026-2027,team,season,venue.id,20,20,20,int,Parziale: identita squadra
+2026-2027,team,season,venue.image,20,20,20,str,Parziale: identita squadra
+2026-2027,team,season,venue.name,20,20,20,str,Parziale: identita squadra
+2026-2027,team,season,venue.surface,20,20,20,str,Parziale: identita squadra
+2026-2027,team_season,season,biggest.goals.against.away,20,20,20,int,DB: vista SQL disponibile
+2026-2027,team_season,season,biggest.goals.against.home,20,20,20,int,DB: vista SQL disponibile
+2026-2027,team_season,season,biggest.goals.for.away,20,20,20,int,DB: vista SQL disponibile
+2026-2027,team_season,season,biggest.goals.for.home,20,20,20,int,DB: vista SQL disponibile
+2026-2027,team_season,season,biggest.loses.away,20,17,20,str,DB: vista SQL disponibile
+2026-2027,team_season,season,biggest.loses.home,20,16,20,str,DB: vista SQL disponibile
+2026-2027,team_season,season,biggest.streak.draws,20,20,20,int,DB: vista SQL disponibile
+2026-2027,team_season,season,biggest.streak.loses,20,20,20,int,DB: vista SQL disponibile
+2026-2027,team_season,season,biggest.streak.wins,20,20,20,int,DB: vista SQL disponibile
+2026-2027,team_season,season,biggest.wins.away,20,17,20,str,DB: vista SQL disponibile
+2026-2027,team_season,season,biggest.wins.home,20,18,20,str,DB: vista SQL disponibile
+2026-2027,team_season,season,cards.red.0-15.percentage,20,1,20,str,DB: vista SQL disponibile
+2026-2027,team_season,season,cards.red.0-15.total,20,1,20,int,DB: vista SQL disponibile
+2026-2027,team_season,season,cards.red.106-120.percentage,20,0,20,,DB: vista SQL disponibile
+2026-2027,team_season,season,cards.red.106-120.total,20,0,20,,DB: vista SQL disponibile
+2026-2027,team_season,season,cards.red.16-30.percentage,20,0,20,,DB: vista SQL disponibile
+2026-2027,team_season,season,cards.red.16-30.total,20,0,20,,DB: vista SQL disponibile
+2026-2027,team_season,season,cards.red.31-45.percentage,20,2,20,str,DB: vista SQL disponibile
+2026-2027,team_season,season,cards.red.31-45.total,20,2,20,int,DB: vista SQL disponibile
+2026-2027,team_season,season,cards.red.46-60.percentage,20,1,20,str,DB: vista SQL disponibile
+2026-2027,team_season,season,cards.red.46-60.total,20,1,20,int,DB: vista SQL disponibile
+2026-2027,team_season,season,cards.red.61-75.percentage,20,1,20,str,DB: vista SQL disponibile
+2026-2027,team_season,season,cards.red.61-75.total,20,1,20,int,DB: vista SQL disponibile
+2026-2027,team_season,season,cards.red.76-90.percentage,20,3,20,str,DB: vista SQL disponibile
+2026-2027,team_season,season,cards.red.76-90.total,20,3,20,int,DB: vista SQL disponibile
+2026-2027,team_season,season,cards.red.91-105.percentage,20,5,20,str,DB: vista SQL disponibile
+2026-2027,team_season,season,cards.red.91-105.total,20,5,20,int,DB: vista SQL disponibile
+2026-2027,team_season,season,cards.yellow..percentage,2,2,20,str,DB: vista SQL disponibile
+2026-2027,team_season,season,cards.yellow..total,2,2,20,int,DB: vista SQL disponibile
+2026-2027,team_season,season,cards.yellow.0-15.percentage,20,13,20,str,DB: vista SQL disponibile
+2026-2027,team_season,season,cards.yellow.0-15.total,20,13,20,int,DB: vista SQL disponibile
+2026-2027,team_season,season,cards.yellow.106-120.percentage,20,0,20,,DB: vista SQL disponibile
+2026-2027,team_season,season,cards.yellow.106-120.total,20,0,20,,DB: vista SQL disponibile
+2026-2027,team_season,season,cards.yellow.16-30.percentage,20,15,20,str,DB: vista SQL disponibile
+2026-2027,team_season,season,cards.yellow.16-30.total,20,15,20,int,DB: vista SQL disponibile
+2026-2027,team_season,season,cards.yellow.31-45.percentage,20,19,20,str,DB: vista SQL disponibile
+2026-2027,team_season,season,cards.yellow.31-45.total,20,19,20,int,DB: vista SQL disponibile
+2026-2027,team_season,season,cards.yellow.46-60.percentage,20,18,20,str,DB: vista SQL disponibile
+2026-2027,team_season,season,cards.yellow.46-60.total,20,18,20,int,DB: vista SQL disponibile
+2026-2027,team_season,season,cards.yellow.61-75.percentage,20,20,20,str,DB: vista SQL disponibile
+2026-2027,team_season,season,cards.yellow.61-75.total,20,20,20,int,DB: vista SQL disponibile
+2026-2027,team_season,season,cards.yellow.76-90.percentage,20,20,20,str,DB: vista SQL disponibile
+2026-2027,team_season,season,cards.yellow.76-90.total,20,20,20,int,DB: vista SQL disponibile
+2026-2027,team_season,season,cards.yellow.91-105.percentage,20,17,20,str,DB: vista SQL disponibile
+2026-2027,team_season,season,cards.yellow.91-105.total,20,17,20,int,DB: vista SQL disponibile
+2026-2027,team_season,season,clean_sheet.away,20,20,20,int,DB: vista SQL disponibile
+2026-2027,team_season,season,clean_sheet.home,20,20,20,int,DB: vista SQL disponibile
+2026-2027,team_season,season,clean_sheet.total,20,20,20,int,DB: vista SQL disponibile
+2026-2027,team_season,season,failed_to_score.away,20,20,20,int,DB: vista SQL disponibile
+2026-2027,team_season,season,failed_to_score.home,20,20,20,int,DB: vista SQL disponibile
+2026-2027,team_season,season,failed_to_score.total,20,20,20,int,DB: vista SQL disponibile
+2026-2027,team_season,season,fixtures.draws.away,20,20,20,int,DB: vista SQL disponibile
+2026-2027,team_season,season,fixtures.draws.home,20,20,20,int,DB: vista SQL disponibile
+2026-2027,team_season,season,fixtures.draws.total,20,20,20,int,DB: vista SQL disponibile
+2026-2027,team_season,season,fixtures.loses.away,20,20,20,int,DB: vista SQL disponibile
+2026-2027,team_season,season,fixtures.loses.home,20,20,20,int,DB: vista SQL disponibile
+2026-2027,team_season,season,fixtures.loses.total,20,20,20,int,DB: vista SQL disponibile
+2026-2027,team_season,season,fixtures.played.away,20,20,20,int,DB: vista SQL disponibile
+2026-2027,team_season,season,fixtures.played.home,20,20,20,int,DB: vista SQL disponibile
+2026-2027,team_season,season,fixtures.played.total,20,20,20,int,DB: vista SQL disponibile
+2026-2027,team_season,season,fixtures.wins.away,20,20,20,int,DB: vista SQL disponibile
+2026-2027,team_season,season,fixtures.wins.home,20,20,20,int,DB: vista SQL disponibile
+2026-2027,team_season,season,fixtures.wins.total,20,20,20,int,DB: vista SQL disponibile
+2026-2027,team_season,season,form,20,20,20,str,DB: vista SQL disponibile
+2026-2027,team_season,season,goals.against.average.away,20,20,20,str,DB: vista SQL disponibile
+2026-2027,team_season,season,goals.against.average.home,20,20,20,str,DB: vista SQL disponibile
+2026-2027,team_season,season,goals.against.average.total,20,20,20,str,DB: vista SQL disponibile
+2026-2027,team_season,season,goals.against.minute.0-15.percentage,20,18,20,str,DB: vista SQL disponibile
+2026-2027,team_season,season,goals.against.minute.0-15.total,20,18,20,int,DB: vista SQL disponibile
+2026-2027,team_season,season,goals.against.minute.106-120.percentage,20,0,20,,DB: vista SQL disponibile
+2026-2027,team_season,season,goals.against.minute.106-120.total,20,0,20,,DB: vista SQL disponibile
+2026-2027,team_season,season,goals.against.minute.16-30.percentage,20,19,20,str,DB: vista SQL disponibile
+2026-2027,team_season,season,goals.against.minute.16-30.total,20,19,20,int,DB: vista SQL disponibile
+2026-2027,team_season,season,goals.against.minute.31-45.percentage,20,19,20,str,DB: vista SQL disponibile
+2026-2027,team_season,season,goals.against.minute.31-45.total,20,19,20,int,DB: vista SQL disponibile
+2026-2027,team_season,season,goals.against.minute.46-60.percentage,20,18,20,str,DB: vista SQL disponibile
+2026-2027,team_season,season,goals.against.minute.46-60.total,20,18,20,int,DB: vista SQL disponibile
+2026-2027,team_season,season,goals.against.minute.61-75.percentage,20,18,20,str,DB: vista SQL disponibile
+2026-2027,team_season,season,goals.against.minute.61-75.total,20,18,20,int,DB: vista SQL disponibile
+2026-2027,team_season,season,goals.against.minute.76-90.percentage,20,20,20,str,DB: vista SQL disponibile
+2026-2027,team_season,season,goals.against.minute.76-90.total,20,20,20,int,DB: vista SQL disponibile
+2026-2027,team_season,season,goals.against.minute.91-105.percentage,20,4,20,str,DB: vista SQL disponibile
+2026-2027,team_season,season,goals.against.minute.91-105.total,20,4,20,int,DB: vista SQL disponibile
+2026-2027,team_season,season,goals.against.total.away,20,20,20,int,DB: vista SQL disponibile
+2026-2027,team_season,season,goals.against.total.home,20,20,20,int,DB: vista SQL disponibile
+2026-2027,team_season,season,goals.against.total.total,20,20,20,int,DB: vista SQL disponibile
+2026-2027,team_season,season,goals.against.under_over.0.5.over,20,20,20,int,DB: vista SQL disponibile
+2026-2027,team_season,season,goals.against.under_over.0.5.under,20,20,20,int,DB: vista SQL disponibile
+2026-2027,team_season,season,goals.against.under_over.1.5.over,20,20,20,int,DB: vista SQL disponibile
+2026-2027,team_season,season,goals.against.under_over.1.5.under,20,20,20,int,DB: vista SQL disponibile
+2026-2027,team_season,season,goals.against.under_over.2.5.over,20,20,20,int,DB: vista SQL disponibile
+2026-2027,team_season,season,goals.against.under_over.2.5.under,20,20,20,int,DB: vista SQL disponibile
+2026-2027,team_season,season,goals.against.under_over.3.5.over,20,20,20,int,DB: vista SQL disponibile
+2026-2027,team_season,season,goals.against.under_over.3.5.under,20,20,20,int,DB: vista SQL disponibile
+2026-2027,team_season,season,goals.against.under_over.4.5.over,20,20,20,int,DB: vista SQL disponibile
+2026-2027,team_season,season,goals.against.under_over.4.5.under,20,20,20,int,DB: vista SQL disponibile
+2026-2027,team_season,season,goals.for.average.away,20,20,20,str,DB: vista SQL disponibile
+2026-2027,team_season,season,goals.for.average.home,20,20,20,str,DB: vista SQL disponibile
+2026-2027,team_season,season,goals.for.average.total,20,20,20,str,DB: vista SQL disponibile
+2026-2027,team_season,season,goals.for.minute.0-15.percentage,20,16,20,str,DB: vista SQL disponibile
+2026-2027,team_season,season,goals.for.minute.0-15.total,20,16,20,int,DB: vista SQL disponibile
+2026-2027,team_season,season,goals.for.minute.106-120.percentage,20,0,20,,DB: vista SQL disponibile
+2026-2027,team_season,season,goals.for.minute.106-120.total,20,0,20,,DB: vista SQL disponibile
+2026-2027,team_season,season,goals.for.minute.16-30.percentage,20,19,20,str,DB: vista SQL disponibile
+2026-2027,team_season,season,goals.for.minute.16-30.total,20,19,20,int,DB: vista SQL disponibile
+2026-2027,team_season,season,goals.for.minute.31-45.percentage,20,19,20,str,DB: vista SQL disponibile
+2026-2027,team_season,season,goals.for.minute.31-45.total,20,19,20,int,DB: vista SQL disponibile
+2026-2027,team_season,season,goals.for.minute.46-60.percentage,20,18,20,str,DB: vista SQL disponibile
+2026-2027,team_season,season,goals.for.minute.46-60.total,20,18,20,int,DB: vista SQL disponibile
+2026-2027,team_season,season,goals.for.minute.61-75.percentage,20,17,20,str,DB: vista SQL disponibile
+2026-2027,team_season,season,goals.for.minute.61-75.total,20,17,20,int,DB: vista SQL disponibile
+2026-2027,team_season,season,goals.for.minute.76-90.percentage,20,19,20,str,DB: vista SQL disponibile
+2026-2027,team_season,season,goals.for.minute.76-90.total,20,19,20,int,DB: vista SQL disponibile
+2026-2027,team_season,season,goals.for.minute.91-105.percentage,20,4,20,str,DB: vista SQL disponibile
+2026-2027,team_season,season,goals.for.minute.91-105.total,20,4,20,int,DB: vista SQL disponibile
+2026-2027,team_season,season,goals.for.total.away,20,20,20,int,DB: vista SQL disponibile
+2026-2027,team_season,season,goals.for.total.home,20,20,20,int,DB: vista SQL disponibile
+2026-2027,team_season,season,goals.for.total.total,20,20,20,int,DB: vista SQL disponibile
+2026-2027,team_season,season,goals.for.under_over.0.5.over,20,20,20,int,DB: vista SQL disponibile
+2026-2027,team_season,season,goals.for.under_over.0.5.under,20,20,20,int,DB: vista SQL disponibile
+2026-2027,team_season,season,goals.for.under_over.1.5.over,20,20,20,int,DB: vista SQL disponibile
+2026-2027,team_season,season,goals.for.under_over.1.5.under,20,20,20,int,DB: vista SQL disponibile
+2026-2027,team_season,season,goals.for.under_over.2.5.over,20,20,20,int,DB: vista SQL disponibile
+2026-2027,team_season,season,goals.for.under_over.2.5.under,20,20,20,int,DB: vista SQL disponibile
+2026-2027,team_season,season,goals.for.under_over.3.5.over,20,20,20,int,DB: vista SQL disponibile
+2026-2027,team_season,season,goals.for.under_over.3.5.under,20,20,20,int,DB: vista SQL disponibile
+2026-2027,team_season,season,goals.for.under_over.4.5.over,20,20,20,int,DB: vista SQL disponibile
+2026-2027,team_season,season,goals.for.under_over.4.5.under,20,20,20,int,DB: vista SQL disponibile
+2026-2027,team_season,season,league.country,20,20,20,str,DB: vista SQL disponibile
+2026-2027,team_season,season,league.flag,20,20,20,str,DB: vista SQL disponibile
+2026-2027,team_season,season,league.id,20,20,20,int,DB: vista SQL disponibile
+2026-2027,team_season,season,league.logo,20,20,20,str,DB: vista SQL disponibile
+2026-2027,team_season,season,league.name,20,20,20,str,DB: vista SQL disponibile
+2026-2027,team_season,season,league.season,20,20,20,int,DB: vista SQL disponibile
+2026-2027,team_season,season,lineups[].formation,20,20,20,str,DB: vista SQL disponibile
+2026-2027,team_season,season,lineups[].played,20,20,20,int,DB: vista SQL disponibile
+2026-2027,team_season,season,penalty.missed.percentage,20,20,20,str,DB: vista SQL disponibile
+2026-2027,team_season,season,penalty.missed.total,20,20,20,int,DB: vista SQL disponibile
+2026-2027,team_season,season,penalty.scored.percentage,20,20,20,str,DB: vista SQL disponibile
+2026-2027,team_season,season,penalty.scored.total,20,20,20,int,DB: vista SQL disponibile
+2026-2027,team_season,season,penalty.total,20,20,20,int,DB: vista SQL disponibile
+2026-2027,team_season,season,team.id,20,20,20,int,DB: vista SQL disponibile
+2026-2027,team_season,season,team.logo,20,20,20,str,DB: vista SQL disponibile
+2026-2027,team_season,season,team.name,20,20,20,str,DB: vista SQL disponibile
+2026-2027,topassists,season,player.age,20,20,20,int,DB
+2026-2027,topassists,season,player.birth.country,20,20,20,str,DB
+2026-2027,topassists,season,player.birth.date,20,20,20,str,DB
+2026-2027,topassists,season,player.birth.place,20,20,20,str,DB
+2026-2027,topassists,season,player.firstname,20,20,20,str,DB
+2026-2027,topassists,season,player.height,20,20,20,str,DB
+2026-2027,topassists,season,player.id,20,20,20,int,DB
+2026-2027,topassists,season,player.injured,20,20,20,bool,DB
+2026-2027,topassists,season,player.lastname,20,20,20,str,DB
+2026-2027,topassists,season,player.name,20,20,20,str,DB
+2026-2027,topassists,season,player.nationality,20,20,20,str,DB
+2026-2027,topassists,season,player.photo,20,20,20,str,DB
+2026-2027,topassists,season,player.weight,20,19,20,str,DB
+2026-2027,topassists,season,statistics[].cards.red,20,20,20,int,DB
+2026-2027,topassists,season,statistics[].cards.yellow,20,20,20,int,DB
+2026-2027,topassists,season,statistics[].cards.yellowred,20,20,20,int,DB
+2026-2027,topassists,season,statistics[].dribbles.attempts,20,20,20,int,DB
+2026-2027,topassists,season,statistics[].dribbles.past,20,0,20,,DB
+2026-2027,topassists,season,statistics[].dribbles.success,20,20,20,int,DB
+2026-2027,topassists,season,statistics[].duels.total,20,20,20,int,DB
+2026-2027,topassists,season,statistics[].duels.won,20,20,20,int,DB
+2026-2027,topassists,season,statistics[].fouls.committed,20,20,20,int,DB
+2026-2027,topassists,season,statistics[].fouls.drawn,20,20,20,int,DB
+2026-2027,topassists,season,statistics[].games.appearences,20,20,20,int,DB
+2026-2027,topassists,season,statistics[].games.captain,20,20,20,bool,DB
+2026-2027,topassists,season,statistics[].games.lineups,20,20,20,int,DB
+2026-2027,topassists,season,statistics[].games.minutes,20,20,20,int,DB
+2026-2027,topassists,season,statistics[].games.number,20,20,20,int,DB
+2026-2027,topassists,season,statistics[].games.position,20,20,20,str,DB
+2026-2027,topassists,season,statistics[].games.rating,20,20,20,str,DB
+2026-2027,topassists,season,statistics[].goals.assists,20,20,20,int,DB
+2026-2027,topassists,season,statistics[].goals.conceded,20,20,20,int,DB
+2026-2027,topassists,season,statistics[].goals.saves,20,19,20,int,DB
+2026-2027,topassists,season,statistics[].goals.total,20,20,20,int,DB
+2026-2027,topassists,season,statistics[].league.country,20,20,20,str,DB
+2026-2027,topassists,season,statistics[].league.flag,20,20,20,str,DB
+2026-2027,topassists,season,statistics[].league.id,20,20,20,int,DB
+2026-2027,topassists,season,statistics[].league.logo,20,20,20,str,DB
+2026-2027,topassists,season,statistics[].league.name,20,20,20,str,DB
+2026-2027,topassists,season,statistics[].league.season,20,20,20,int,DB
+2026-2027,topassists,season,statistics[].passes.accuracy,20,20,20,int,DB
+2026-2027,topassists,season,statistics[].passes.key,20,20,20,int,DB
+2026-2027,topassists,season,statistics[].passes.total,20,20,20,int,DB
+2026-2027,topassists,season,statistics[].penalty.commited,20,12,20,int,DB
+2026-2027,topassists,season,statistics[].penalty.missed,20,20,20,int,DB
+2026-2027,topassists,season,statistics[].penalty.saved,20,0,20,,DB
+2026-2027,topassists,season,statistics[].penalty.scored,20,20,20,int,DB
+2026-2027,topassists,season,statistics[].penalty.won,20,12,20,int,DB
+2026-2027,topassists,season,statistics[].shots.on,20,20,20,int,DB
+2026-2027,topassists,season,statistics[].shots.total,20,20,20,int,DB
+2026-2027,topassists,season,statistics[].substitutes.bench,20,20,20,int,DB
+2026-2027,topassists,season,statistics[].substitutes.in,20,20,20,int,DB
+2026-2027,topassists,season,statistics[].substitutes.out,20,20,20,int,DB
+2026-2027,topassists,season,statistics[].tackles.blocks,20,20,20,int,DB
+2026-2027,topassists,season,statistics[].tackles.interceptions,20,20,20,int,DB
+2026-2027,topassists,season,statistics[].tackles.total,20,20,20,int,DB
+2026-2027,topassists,season,statistics[].team.id,20,20,20,int,DB
+2026-2027,topassists,season,statistics[].team.logo,20,20,20,str,DB
+2026-2027,topassists,season,statistics[].team.name,20,20,20,str,DB
+2026-2027,topredcards,season,player.age,20,20,20,int,DB
+2026-2027,topredcards,season,player.birth.country,20,20,20,str,DB
+2026-2027,topredcards,season,player.birth.date,20,20,20,str,DB
+2026-2027,topredcards,season,player.birth.place,20,18,20,str,DB
+2026-2027,topredcards,season,player.firstname,20,20,20,str,DB
+2026-2027,topredcards,season,player.height,20,20,20,str,DB
+2026-2027,topredcards,season,player.id,20,20,20,int,DB
+2026-2027,topredcards,season,player.injured,20,20,20,bool,DB
+2026-2027,topredcards,season,player.lastname,20,20,20,str,DB
+2026-2027,topredcards,season,player.name,20,20,20,str,DB
+2026-2027,topredcards,season,player.nationality,20,20,20,str,DB
+2026-2027,topredcards,season,player.photo,20,20,20,str,DB
+2026-2027,topredcards,season,player.weight,20,19,20,str,DB
+2026-2027,topredcards,season,statistics[].cards.red,20,20,20,int,DB
+2026-2027,topredcards,season,statistics[].cards.yellow,20,20,20,int,DB
+2026-2027,topredcards,season,statistics[].cards.yellowred,20,20,20,int,DB
+2026-2027,topredcards,season,statistics[].dribbles.attempts,20,20,20,int,DB
+2026-2027,topredcards,season,statistics[].dribbles.past,20,0,20,,DB
+2026-2027,topredcards,season,statistics[].dribbles.success,20,20,20,int,DB
+2026-2027,topredcards,season,statistics[].duels.total,20,20,20,int,DB
+2026-2027,topredcards,season,statistics[].duels.won,20,20,20,int,DB
+2026-2027,topredcards,season,statistics[].fouls.committed,20,20,20,int,DB
+2026-2027,topredcards,season,statistics[].fouls.drawn,20,20,20,int,DB
+2026-2027,topredcards,season,statistics[].games.appearences,20,20,20,int,DB
+2026-2027,topredcards,season,statistics[].games.captain,20,20,20,bool,DB
+2026-2027,topredcards,season,statistics[].games.lineups,20,20,20,int,DB
+2026-2027,topredcards,season,statistics[].games.minutes,20,20,20,int,DB
+2026-2027,topredcards,season,statistics[].games.number,20,20,20,int,DB
+2026-2027,topredcards,season,statistics[].games.position,20,20,20,str,DB
+2026-2027,topredcards,season,statistics[].games.rating,20,20,20,str,DB
+2026-2027,topredcards,season,statistics[].goals.assists,20,20,20,int,DB
+2026-2027,topredcards,season,statistics[].goals.conceded,20,20,20,int,DB
+2026-2027,topredcards,season,statistics[].goals.saves,20,20,20,int,DB
+2026-2027,topredcards,season,statistics[].goals.total,20,20,20,int,DB
+2026-2027,topredcards,season,statistics[].league.country,20,20,20,str,DB
+2026-2027,topredcards,season,statistics[].league.flag,20,20,20,str,DB
+2026-2027,topredcards,season,statistics[].league.id,20,20,20,int,DB
+2026-2027,topredcards,season,statistics[].league.logo,20,20,20,str,DB
+2026-2027,topredcards,season,statistics[].league.name,20,20,20,str,DB
+2026-2027,topredcards,season,statistics[].league.season,20,20,20,int,DB
+2026-2027,topredcards,season,statistics[].passes.accuracy,20,20,20,int,DB
+2026-2027,topredcards,season,statistics[].passes.key,20,20,20,int,DB
+2026-2027,topredcards,season,statistics[].passes.total,20,20,20,int,DB
+2026-2027,topredcards,season,statistics[].penalty.commited,20,12,20,int,DB
+2026-2027,topredcards,season,statistics[].penalty.missed,20,20,20,int,DB
+2026-2027,topredcards,season,statistics[].penalty.saved,20,0,20,,DB
+2026-2027,topredcards,season,statistics[].penalty.scored,20,20,20,int,DB
+2026-2027,topredcards,season,statistics[].penalty.won,20,12,20,int,DB
+2026-2027,topredcards,season,statistics[].shots.on,20,20,20,int,DB
+2026-2027,topredcards,season,statistics[].shots.total,20,20,20,int,DB
+2026-2027,topredcards,season,statistics[].substitutes.bench,20,20,20,int,DB
+2026-2027,topredcards,season,statistics[].substitutes.in,20,20,20,int,DB
+2026-2027,topredcards,season,statistics[].substitutes.out,20,20,20,int,DB
+2026-2027,topredcards,season,statistics[].tackles.blocks,20,20,20,int,DB
+2026-2027,topredcards,season,statistics[].tackles.interceptions,20,20,20,int,DB
+2026-2027,topredcards,season,statistics[].tackles.total,20,20,20,int,DB
+2026-2027,topredcards,season,statistics[].team.id,20,20,20,int,DB
+2026-2027,topredcards,season,statistics[].team.logo,20,20,20,str,DB
+2026-2027,topredcards,season,statistics[].team.name,20,20,20,str,DB
+2026-2027,topscorers,season,player.age,20,20,20,int,DB
+2026-2027,topscorers,season,player.birth.country,20,20,20,str,DB
+2026-2027,topscorers,season,player.birth.date,20,20,20,str,DB
+2026-2027,topscorers,season,player.birth.place,20,18,20,str,DB
+2026-2027,topscorers,season,player.firstname,20,20,20,str,DB
+2026-2027,topscorers,season,player.height,20,20,20,str,DB
+2026-2027,topscorers,season,player.id,20,20,20,int,DB
+2026-2027,topscorers,season,player.injured,20,20,20,bool,DB
+2026-2027,topscorers,season,player.lastname,20,20,20,str,DB
+2026-2027,topscorers,season,player.name,20,20,20,str,DB
+2026-2027,topscorers,season,player.nationality,20,20,20,str,DB
+2026-2027,topscorers,season,player.photo,20,20,20,str,DB
+2026-2027,topscorers,season,player.weight,20,20,20,str,DB
+2026-2027,topscorers,season,statistics[].cards.red,20,20,20,int,DB
+2026-2027,topscorers,season,statistics[].cards.yellow,20,20,20,int,DB
+2026-2027,topscorers,season,statistics[].cards.yellowred,20,20,20,int,DB
+2026-2027,topscorers,season,statistics[].dribbles.attempts,20,20,20,int,DB
+2026-2027,topscorers,season,statistics[].dribbles.past,20,0,20,,DB
+2026-2027,topscorers,season,statistics[].dribbles.success,20,20,20,int,DB
+2026-2027,topscorers,season,statistics[].duels.total,20,20,20,int,DB
+2026-2027,topscorers,season,statistics[].duels.won,20,20,20,int,DB
+2026-2027,topscorers,season,statistics[].fouls.committed,20,20,20,int,DB
+2026-2027,topscorers,season,statistics[].fouls.drawn,20,20,20,int,DB
+2026-2027,topscorers,season,statistics[].games.appearences,20,20,20,int,DB
+2026-2027,topscorers,season,statistics[].games.captain,20,20,20,bool,DB
+2026-2027,topscorers,season,statistics[].games.lineups,20,20,20,int,DB
+2026-2027,topscorers,season,statistics[].games.minutes,20,20,20,int,DB
+2026-2027,topscorers,season,statistics[].games.number,20,20,20,int,DB
+2026-2027,topscorers,season,statistics[].games.position,20,20,20,str,DB
+2026-2027,topscorers,season,statistics[].games.rating,20,20,20,str,DB
+2026-2027,topscorers,season,statistics[].goals.assists,20,20,20,int,DB
+2026-2027,topscorers,season,statistics[].goals.conceded,20,20,20,int,DB
+2026-2027,topscorers,season,statistics[].goals.saves,20,20,20,int,DB
+2026-2027,topscorers,season,statistics[].goals.total,20,20,20,int,DB
+2026-2027,topscorers,season,statistics[].league.country,20,20,20,str,DB
+2026-2027,topscorers,season,statistics[].league.flag,20,20,20,str,DB
+2026-2027,topscorers,season,statistics[].league.id,20,20,20,int,DB
+2026-2027,topscorers,season,statistics[].league.logo,20,20,20,str,DB
+2026-2027,topscorers,season,statistics[].league.name,20,20,20,str,DB
+2026-2027,topscorers,season,statistics[].league.season,20,20,20,int,DB
+2026-2027,topscorers,season,statistics[].passes.accuracy,20,20,20,int,DB
+2026-2027,topscorers,season,statistics[].passes.key,20,20,20,int,DB
+2026-2027,topscorers,season,statistics[].passes.total,20,20,20,int,DB
+2026-2027,topscorers,season,statistics[].penalty.commited,20,13,20,int,DB
+2026-2027,topscorers,season,statistics[].penalty.missed,20,20,20,int,DB
+2026-2027,topscorers,season,statistics[].penalty.saved,20,0,20,,DB
+2026-2027,topscorers,season,statistics[].penalty.scored,20,20,20,int,DB
+2026-2027,topscorers,season,statistics[].penalty.won,20,13,20,int,DB
+2026-2027,topscorers,season,statistics[].shots.on,20,20,20,int,DB
+2026-2027,topscorers,season,statistics[].shots.total,20,20,20,int,DB
+2026-2027,topscorers,season,statistics[].substitutes.bench,20,20,20,int,DB
+2026-2027,topscorers,season,statistics[].substitutes.in,20,20,20,int,DB
+2026-2027,topscorers,season,statistics[].substitutes.out,20,20,20,int,DB
+2026-2027,topscorers,season,statistics[].tackles.blocks,20,20,20,int,DB
+2026-2027,topscorers,season,statistics[].tackles.interceptions,20,20,20,int,DB
+2026-2027,topscorers,season,statistics[].tackles.total,20,20,20,int,DB
+2026-2027,topscorers,season,statistics[].team.id,20,20,20,int,DB
+2026-2027,topscorers,season,statistics[].team.logo,20,20,20,str,DB
+2026-2027,topscorers,season,statistics[].team.name,20,20,20,str,DB
+2026-2027,topyellowcards,season,player.age,20,20,20,int,DB
+2026-2027,topyellowcards,season,player.birth.country,20,20,20,str,DB
+2026-2027,topyellowcards,season,player.birth.date,20,20,20,str,DB
+2026-2027,topyellowcards,season,player.birth.place,20,16,20,str,DB
+2026-2027,topyellowcards,season,player.firstname,20,20,20,str,DB
+2026-2027,topyellowcards,season,player.height,20,20,20,str,DB
+2026-2027,topyellowcards,season,player.id,20,20,20,int,DB
+2026-2027,topyellowcards,season,player.injured,20,20,20,bool,DB
+2026-2027,topyellowcards,season,player.lastname,20,20,20,str,DB
+2026-2027,topyellowcards,season,player.name,20,20,20,str,DB
+2026-2027,topyellowcards,season,player.nationality,20,20,20,str,DB
+2026-2027,topyellowcards,season,player.photo,20,20,20,str,DB
+2026-2027,topyellowcards,season,player.weight,20,19,20,str,DB
+2026-2027,topyellowcards,season,statistics[].cards.red,20,20,20,int,DB
+2026-2027,topyellowcards,season,statistics[].cards.yellow,20,20,20,int,DB
+2026-2027,topyellowcards,season,statistics[].cards.yellowred,20,20,20,int,DB
+2026-2027,topyellowcards,season,statistics[].dribbles.attempts,20,20,20,int,DB
+2026-2027,topyellowcards,season,statistics[].dribbles.past,20,0,20,,DB
+2026-2027,topyellowcards,season,statistics[].dribbles.success,20,20,20,int,DB
+2026-2027,topyellowcards,season,statistics[].duels.total,20,20,20,int,DB
+2026-2027,topyellowcards,season,statistics[].duels.won,20,20,20,int,DB
+2026-2027,topyellowcards,season,statistics[].fouls.committed,20,20,20,int,DB
+2026-2027,topyellowcards,season,statistics[].fouls.drawn,20,20,20,int,DB
+2026-2027,topyellowcards,season,statistics[].games.appearences,20,20,20,int,DB
+2026-2027,topyellowcards,season,statistics[].games.captain,20,20,20,bool,DB
+2026-2027,topyellowcards,season,statistics[].games.lineups,20,20,20,int,DB
+2026-2027,topyellowcards,season,statistics[].games.minutes,20,20,20,int,DB
+2026-2027,topyellowcards,season,statistics[].games.number,20,20,20,int,DB
+2026-2027,topyellowcards,season,statistics[].games.position,20,20,20,str,DB
+2026-2027,topyellowcards,season,statistics[].games.rating,20,20,20,str,DB
+2026-2027,topyellowcards,season,statistics[].goals.assists,20,20,20,int,DB
+2026-2027,topyellowcards,season,statistics[].goals.conceded,20,20,20,int,DB
+2026-2027,topyellowcards,season,statistics[].goals.saves,20,20,20,int,DB
+2026-2027,topyellowcards,season,statistics[].goals.total,20,20,20,int,DB
+2026-2027,topyellowcards,season,statistics[].league.country,20,20,20,str,DB
+2026-2027,topyellowcards,season,statistics[].league.flag,20,20,20,str,DB
+2026-2027,topyellowcards,season,statistics[].league.id,20,20,20,int,DB
+2026-2027,topyellowcards,season,statistics[].league.logo,20,20,20,str,DB
+2026-2027,topyellowcards,season,statistics[].league.name,20,20,20,str,DB
+2026-2027,topyellowcards,season,statistics[].league.season,20,20,20,int,DB
+2026-2027,topyellowcards,season,statistics[].passes.accuracy,20,20,20,int,DB
+2026-2027,topyellowcards,season,statistics[].passes.key,20,20,20,int,DB
+2026-2027,topyellowcards,season,statistics[].passes.total,20,20,20,int,DB
+2026-2027,topyellowcards,season,statistics[].penalty.commited,20,14,20,int,DB
+2026-2027,topyellowcards,season,statistics[].penalty.missed,20,20,20,int,DB
+2026-2027,topyellowcards,season,statistics[].penalty.saved,20,0,20,,DB
+2026-2027,topyellowcards,season,statistics[].penalty.scored,20,20,20,int,DB
+2026-2027,topyellowcards,season,statistics[].penalty.won,20,14,20,int,DB
+2026-2027,topyellowcards,season,statistics[].shots.on,20,20,20,int,DB
+2026-2027,topyellowcards,season,statistics[].shots.total,20,20,20,int,DB
+2026-2027,topyellowcards,season,statistics[].substitutes.bench,20,20,20,int,DB
+2026-2027,topyellowcards,season,statistics[].substitutes.in,20,20,20,int,DB
+2026-2027,topyellowcards,season,statistics[].substitutes.out,20,20,20,int,DB
+2026-2027,topyellowcards,season,statistics[].tackles.blocks,20,20,20,int,DB
+2026-2027,topyellowcards,season,statistics[].tackles.interceptions,20,20,20,int,DB
+2026-2027,topyellowcards,season,statistics[].tackles.total,20,20,20,int,DB
+2026-2027,topyellowcards,season,statistics[].team.id,20,20,20,int,DB
+2026-2027,topyellowcards,season,statistics[].team.logo,20,20,20,str,DB
+2026-2027,topyellowcards,season,statistics[].team.name,20,20,20,str,DB
+2026-2027,transfers,career,player.id,6930,6930,6930,int,DB: pagina trasferimenti usa le evidenze locali
+2026-2027,transfers,career,player.name,6930,6930,6930,str,DB: pagina trasferimenti usa le evidenze locali
+2026-2027,transfers,career,transfers[].date,6930,6930,6930,str,DB: pagina trasferimenti usa le evidenze locali
+2026-2027,transfers,career,transfers[].teams.in.id,6930,6892,6930,int,DB: pagina trasferimenti usa le evidenze locali
+2026-2027,transfers,career,transfers[].teams.in.logo,6930,6892,6930,str,DB: pagina trasferimenti usa le evidenze locali
+2026-2027,transfers,career,transfers[].teams.in.name,6930,6916,6930,str,DB: pagina trasferimenti usa le evidenze locali
+2026-2027,transfers,career,transfers[].teams.out.id,6930,6923,6930,int,DB: pagina trasferimenti usa le evidenze locali
+2026-2027,transfers,career,transfers[].teams.out.logo,6930,6923,6930,str,DB: pagina trasferimenti usa le evidenze locali
+2026-2027,transfers,career,transfers[].teams.out.name,6930,6924,6930,str,DB: pagina trasferimenti usa le evidenze locali
+2026-2027,transfers,career,transfers[].type,6930,6911,6930,str,DB: pagina trasferimenti usa le evidenze locali
+2026-2027,transfers,career,update,6930,6930,6930,str,DB: pagina trasferimenti usa le evidenze locali
+2026-2027,trophies,career,country,11540,11540,11540,str,DB
+2026-2027,trophies,career,league,11540,11540,11540,str,DB
+2026-2027,trophies,career,place,11540,11540,11540,str,DB
+2026-2027,trophies,career,season,11540,7357,11540,str,DB

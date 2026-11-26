@@ -1,0 +1,35 @@
+{
+  "recent": {
+    "total": 602,
+    "counts": {
+      "rising": 123,
+      "stable": 342,
+      "falling": 131,
+      "insufficient_data": 6
+    },
+    "first": {
+      "player": "Esposito Francesco Pio",
+      "iff": 15.8833,
+      "p_recent": 12.9667,
+      "delta": 6.4167,
+      "form_state": "TOP IN FIRE"
+    }
+  },
+  "top_filter_rows": 33,
+  "window_5": {
+    "total": 602,
+    "first_iff": 13.0168
+  },
+  "window_8": {
+    "total": 602,
+    "first_iff": 12.4569
+  },
+  "season": {
+    "total": 591,
+    "maignan_iff": 7.4484,
+    "maignan_factor": 1
+  },
+  "analysis_boards": 2,
+  "javascript_errors": [],
+  "success": true
+}

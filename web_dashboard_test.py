@@ -34,7 +34,7 @@ assert DashboardService._expected_teams(
 assert (
     Path("app/web/static/index.html").read_text(
         encoding="utf-8"
-    ).find("FantAgent Control Room")
+    ).find("Tattica 90 · Football intelligence")
     >= 0
 )
 try:
@@ -44,7 +44,7 @@ except ValueError:
 else:
     raise AssertionError("Il job non consentito deve fallire.")
 assert "summary" in WebJobService().catalog()
-assert "sofascore-stats" in WebJobService().catalog()
+assert "api-football-stats" in WebJobService().catalog()
 assert isinstance(WebJobService._import_processes(), set)
 assert WebJobService.COMMANDS["resume-league"][-1] == "--resume"
 assert WebJobService.COMMANDS["retry-league"][-2:] == (

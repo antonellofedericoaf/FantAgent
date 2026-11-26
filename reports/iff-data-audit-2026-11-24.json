@@ -1,0 +1,543 @@
+{
+  "model": {
+    "version": "form_v7_iff_fantavoto",
+    "source": "api_football",
+    "score_kind": "fantacalcio_iff",
+    "formula": "P_recent + 0.40 * (P_recent - P_previous) + bonus_streak",
+    "momentum_weight": 0.4,
+    "streak_bonus": 0.35,
+    "absence_tolerance": 1,
+    "bonus_rules": {
+      "goal": 3.0,
+      "penalty_goal": 2.5,
+      "assist": 1.0,
+      "penalty_saved": 3.0,
+      "yellow_card": -0.5,
+      "red_card": -1.0,
+      "penalty_missed": -3.0,
+      "own_goal": -2.0,
+      "goalkeeper_conceded": -1.0
+    },
+    "base_vote": "api_football",
+    "provided_fantavoto_priority": true,
+    "missing_votes_are_not_zero": true
+  },
+  "windows": {
+    "3-all": {
+      "players": 602,
+      "rankable": 602,
+      "states": {
+        "TOP IN FIRE": 33,
+        "IN ASCESA": 98,
+        "STABILE": 334,
+        "IN CALO": 131,
+        "SENZA CONFRONTO": 6
+      },
+      "missing_votes": 0,
+      "partial_counters": 29,
+      "top": [
+        {
+          "player": "Esposito Francesco Pio",
+          "team": "Inter",
+          "iff": 15.8833,
+          "p_recent": 12.9667,
+          "delta": 6.4167,
+          "presences": 3,
+          "state": "TOP IN FIRE"
+        },
+        {
+          "player": "Malen Donyell",
+          "team": "Roma",
+          "iff": 14.1753,
+          "p_recent": 12.7,
+          "delta": 2.8133,
+          "presences": 3,
+          "state": "TOP IN FIRE"
+        },
+        {
+          "player": "Osmajic Milutin",
+          "team": "Genoa",
+          "iff": 12.5047,
+          "p_recent": 10.5,
+          "delta": 4.1367,
+          "presences": 3,
+          "state": "TOP IN FIRE"
+        },
+        {
+          "player": "Woltemade Nick",
+          "team": "Juventus",
+          "iff": 12.2573,
+          "p_recent": 10.33,
+          "delta": 3.9433,
+          "presences": 3,
+          "state": "TOP IN FIRE"
+        },
+        {
+          "player": "Kolo Muani Randal",
+          "team": "Juventus",
+          "iff": 11.7313,
+          "p_recent": 9.9467,
+          "delta": 3.5867,
+          "presences": 3,
+          "state": "TOP IN FIRE"
+        }
+      ]
+    },
+    "season": {
+      "players": 591,
+      "rankable": 587,
+      "states": {
+        "TOP IN FIRE": 27,
+        "IN ASCESA": 133,
+        "STABILE": 246,
+        "SENZA CONFRONTO": 16,
+        "IN CALO": 165,
+        "DA VERIFICARE": 4
+      },
+      "missing_votes": 4,
+      "partial_counters": 28,
+      "top": [
+        {
+          "player": "Malen Donyell",
+          "team": "Roma",
+          "iff": 13.9728,
+          "p_recent": 11.852,
+          "delta": 4.427,
+          "presences": 5,
+          "state": "TOP IN FIRE"
+        },
+        {
+          "player": "Mora Rodrigo",
+          "team": "Roma",
+          "iff": 11.9152,
+          "p_recent": 9.718,
+          "delta": 4.618,
+          "presences": 5,
+          "state": "TOP IN FIRE"
+        },
+        {
+          "player": "Noslin Tijjani",
+          "team": "Lazio",
+          "iff": 11.538,
+          "p_recent": 10.42,
+          "delta": 1.92,
+          "presences": 5,
+          "state": "TOP IN FIRE"
+        },
+        {
+          "player": "McTominay Scott",
+          "team": "Napoli",
+          "iff": 11.5376,
+          "p_recent": 9.234,
+          "delta": 5.759,
+          "presences": 5,
+          "state": "TOP IN FIRE"
+        },
+        {
+          "player": "Cisse Alphadjo",
+          "team": "Milan",
+          "iff": 11.4276,
+          "p_recent": 9.534,
+          "delta": 3.859,
+          "presences": 5,
+          "state": "TOP IN FIRE"
+        }
+      ]
+    },
+    "5-all": {
+      "players": 602,
+      "rankable": 600,
+      "states": {
+        "TOP IN FIRE": 20,
+        "SENZA CONFRONTO": 155,
+        "IN ASCESA": 100,
+        "STABILE": 200,
+        "IN CALO": 125,
+        "DA VERIFICARE": 2
+      },
+      "missing_votes": 2,
+      "partial_counters": 30,
+      "top": [
+        {
+          "player": "Malen Donyell",
+          "team": "Roma",
+          "iff": 13.0168,
+          "p_recent": 11.812,
+          "delta": 2.137,
+          "presences": 5,
+          "state": "TOP IN FIRE"
+        },
+        {
+          "player": "Esposito Francesco Pio",
+          "team": "Inter",
+          "iff": 12.344,
+          "p_recent": 10.41,
+          "delta": 3.96,
+          "presences": 5,
+          "state": "TOP IN FIRE"
+        },
+        {
+          "player": "Mora Rodrigo",
+          "team": "Roma",
+          "iff": 11.9572,
+          "p_recent": 10.198,
+          "delta": 3.523,
+          "presences": 5,
+          "state": "TOP IN FIRE"
+        },
+        {
+          "player": "Njie Alieu",
+          "team": "Fiorentina",
+          "iff": 11.166,
+          "p_recent": 9.676,
+          "delta": 2.85,
+          "presences": 5,
+          "state": "TOP IN FIRE"
+        },
+        {
+          "player": "Noslin Tijjani",
+          "team": "Lazio",
+          "iff": 10.77,
+          "p_recent": 10.42,
+          "delta": null,
+          "presences": 5,
+          "state": "SENZA CONFRONTO"
+        }
+      ]
+    },
+    "8-all": {
+      "players": 602,
+      "rankable": 447,
+      "states": {
+        "TOP IN FIRE": 14,
+        "IN ASCESA": 36,
+        "SENZA CONFRONTO": 307,
+        "IN CALO": 36,
+        "STABILE": 54,
+        "DA VERIFICARE": 155
+      },
+      "missing_votes": 155,
+      "partial_counters": 32,
+      "top": [
+        {
+          "player": "McTominay Scott",
+          "team": "Napoli",
+          "iff": 12.4569,
+          "p_recent": 9.7212,
+          "delta": 5.9641,
+          "presences": 8,
+          "state": "TOP IN FIRE"
+        },
+        {
+          "player": "Paz Nico",
+          "team": "Como",
+          "iff": 12.173,
+          "p_recent": 10.7771,
+          "delta": 2.6146,
+          "presences": 7,
+          "state": "TOP IN FIRE"
+        },
+        {
+          "player": "Malen Donyell",
+          "team": "Roma",
+          "iff": 11.962,
+          "p_recent": 11.28,
+          "delta": 0.83,
+          "presences": 7,
+          "state": "TOP IN FIRE"
+        },
+        {
+          "player": "Douvikas Anastasios",
+          "team": "Como",
+          "iff": 11.053,
+          "p_recent": 10.045,
+          "delta": 1.645,
+          "presences": 8,
+          "state": "TOP IN FIRE"
+        },
+        {
+          "player": "Pulisic Christian",
+          "team": "Milan",
+          "iff": 10.6209,
+          "p_recent": 8.9486,
+          "delta": 3.3057,
+          "presences": 7,
+          "state": "TOP IN FIRE"
+        }
+      ]
+    },
+    "10-all": {
+      "players": 602,
+      "rankable": 445,
+      "states": {
+        "SENZA CONFRONTO": 445,
+        "DA VERIFICARE": 157
+      },
+      "missing_votes": 157,
+      "partial_counters": 32,
+      "top": [
+        {
+          "player": "Malen Donyell",
+          "team": "Roma",
+          "iff": 11.2122,
+          "p_recent": 10.8622,
+          "delta": null,
+          "presences": 9,
+          "state": "SENZA CONFRONTO"
+        },
+        {
+          "player": "Krstovic Nikola",
+          "team": "Atalanta",
+          "iff": 10.4456,
+          "p_recent": 10.0956,
+          "delta": null,
+          "presences": 9,
+          "state": "SENZA CONFRONTO"
+        },
+        {
+          "player": "Douvikas Anastasios",
+          "team": "Como",
+          "iff": 10.056,
+          "p_recent": 9.706,
+          "delta": null,
+          "presences": 10,
+          "state": "SENZA CONFRONTO"
+        },
+        {
+          "player": "Paz Nico",
+          "team": "Como",
+          "iff": 10.0489,
+          "p_recent": 10.0489,
+          "delta": null,
+          "presences": 9,
+          "state": "SENZA CONFRONTO"
+        },
+        {
+          "player": "Cisse Alphadjo",
+          "team": "Milan",
+          "iff": 9.3789,
+          "p_recent": 9.3789,
+          "delta": null,
+          "presences": 9,
+          "state": "SENZA CONFRONTO"
+        }
+      ]
+    },
+    "15-all": {
+      "players": 602,
+      "rankable": 142,
+      "states": {
+        "SENZA CONFRONTO": 142,
+        "DA VERIFICARE": 460
+      },
+      "missing_votes": 460,
+      "partial_counters": 32,
+      "top": [
+        {
+          "player": "Malen Donyell",
+          "team": "Roma",
+          "iff": 10.6043,
+          "p_recent": 10.2543,
+          "delta": null,
+          "presences": 14,
+          "state": "SENZA CONFRONTO"
+        },
+        {
+          "player": "Paz Nico",
+          "team": "Como",
+          "iff": 9.56,
+          "p_recent": 9.56,
+          "delta": null,
+          "presences": 14,
+          "state": "SENZA CONFRONTO"
+        },
+        {
+          "player": "Douvikas Anastasios",
+          "team": "Como",
+          "iff": 9.1973,
+          "p_recent": 9.1973,
+          "delta": null,
+          "presences": 15,
+          "state": "SENZA CONFRONTO"
+        },
+        {
+          "player": "Krstovic Nikola",
+          "team": "Atalanta",
+          "iff": 8.7329,
+          "p_recent": 8.7329,
+          "delta": null,
+          "presences": 14,
+          "state": "SENZA CONFRONTO"
+        },
+        {
+          "player": "Soule Matias",
+          "team": "Roma",
+          "iff": 8.4207,
+          "p_recent": 8.4207,
+          "delta": null,
+          "presences": 15,
+          "state": "SENZA CONFRONTO"
+        }
+      ]
+    },
+    "30-all": {
+      "players": 602,
+      "rankable": 0,
+      "states": {
+        "DA VERIFICARE": 602
+      },
+      "missing_votes": 602,
+      "partial_counters": 32,
+      "top": []
+    },
+    "3-official": {
+      "players": 602,
+      "rankable": 602,
+      "states": {
+        "TOP IN FIRE": 33,
+        "IN ASCESA": 98,
+        "STABILE": 334,
+        "IN CALO": 131,
+        "SENZA CONFRONTO": 6
+      },
+      "missing_votes": 0,
+      "partial_counters": 29,
+      "top": [
+        {
+          "player": "Esposito Francesco Pio",
+          "team": "Inter",
+          "iff": 15.8833,
+          "p_recent": 12.9667,
+          "delta": 6.4167,
+          "presences": 3,
+          "state": "TOP IN FIRE"
+        },
+        {
+          "player": "Malen Donyell",
+          "team": "Roma",
+          "iff": 14.1753,
+          "p_recent": 12.7,
+          "delta": 2.8133,
+          "presences": 3,
+          "state": "TOP IN FIRE"
+        },
+        {
+          "player": "Osmajic Milutin",
+          "team": "Genoa",
+          "iff": 12.5047,
+          "p_recent": 10.5,
+          "delta": 4.1367,
+          "presences": 3,
+          "state": "TOP IN FIRE"
+        },
+        {
+          "player": "Woltemade Nick",
+          "team": "Juventus",
+          "iff": 12.2573,
+          "p_recent": 10.33,
+          "delta": 3.9433,
+          "presences": 3,
+          "state": "TOP IN FIRE"
+        },
+        {
+          "player": "Kolo Muani Randal",
+          "team": "Juventus",
+          "iff": 11.7313,
+          "p_recent": 9.9467,
+          "delta": 3.5867,
+          "presences": 3,
+          "state": "TOP IN FIRE"
+        }
+      ]
+    },
+    "3-serie-a": {
+      "players": 591,
+      "rankable": 591,
+      "states": {
+        "TOP IN FIRE": 31,
+        "IN ASCESA": 102,
+        "IN CALO": 153,
+        "STABILE": 297,
+        "SENZA CONFRONTO": 8
+      },
+      "missing_votes": 0,
+      "partial_counters": 28,
+      "top": [
+        {
+          "player": "Malen Donyell",
+          "team": "Roma",
+          "iff": 15.418,
+          "p_recent": 13.46,
+          "delta": 4.02,
+          "presences": 3,
+          "state": "TOP IN FIRE"
+        },
+        {
+          "player": "Esposito Francesco Pio",
+          "team": "Inter",
+          "iff": 14.3367,
+          "p_recent": 11.7667,
+          "delta": 5.55,
+          "presences": 3,
+          "state": "TOP IN FIRE"
+        },
+        {
+          "player": "Osmajic Milutin",
+          "team": "Genoa",
+          "iff": 12.5047,
+          "p_recent": 10.5,
+          "delta": 4.1367,
+          "presences": 3,
+          "state": "TOP IN FIRE"
+        },
+        {
+          "player": "Pulisic Christian",
+          "team": "Milan",
+          "iff": 12.2207,
+          "p_recent": 10.7267,
+          "delta": 2.86,
+          "presences": 3,
+          "state": "TOP IN FIRE"
+        },
+        {
+          "player": "Mora Rodrigo",
+          "team": "Roma",
+          "iff": 11.892,
+          "p_recent": 10.53,
+          "delta": 2.53,
+          "presences": 3,
+          "state": "TOP IN FIRE"
+        }
+      ]
+    }
+  },
+  "demo": [
+    {
+      "player": "Sorpresa in esplosione",
+      "iff": 9.93,
+      "p_recent": 8.5,
+      "delta": 2.7,
+      "g_recent": 3,
+      "bonus_streak": 0.35,
+      "state": "TOP IN FIRE"
+    },
+    {
+      "player": "Bomber continuo",
+      "iff": 9.63,
+      "p_recent": 9.2,
+      "delta": 0.2,
+      "g_recent": 3,
+      "bonus_streak": 0.35,
+      "state": "TOP IN FIRE"
+    },
+    {
+      "player": "Mediano in leggera ripresa",
+      "iff": 6.62,
+      "p_recent": 6.3,
+      "delta": 0.8,
+      "g_recent": 3,
+      "bonus_streak": 0.0,
+      "state": "IN ASCESA"
+    }
+  ]
+}

@@ -34,15 +34,15 @@ from app.cli.prediction_cycle_history import (
     prediction_cycle_history,
 )
 from app.cli.data_freshness import data_freshness
-from app.cli.collect_sofascore import (
-    collect_sofascore,
-    collect_sofascore_team,
+from app.cli.collect_api_football import (
+    collect_api_football,
+    collect_api_football_team,
 )
-from app.cli.collect_sofascore_league import (
-    collect_sofascore_league,
+from app.cli.collect_api_football_league import (
+    collect_api_football_league,
 )
-from app.cli.sofascore_stats import sofascore_stats
-from app.cli.sofascore_matches import sofascore_matches
+from app.cli.api_football_stats import api_football_stats
+from app.cli.api_football_matches import api_football_matches
 from app.cli.web import web
 from app.cli.other_sources_search import other_sources_search
 
@@ -114,15 +114,15 @@ app.command(name="prediction-cycle-history")(
     prediction_cycle_history
 )
 app.command(name="data-freshness")(data_freshness)
-app.command(name="collect-sofascore")(collect_sofascore)
-app.command(name="collect-sofascore-team")(
-    collect_sofascore_team
+app.command(name="collect-api-football")(collect_api_football)
+app.command(name="collect-api-football-team")(
+    collect_api_football_team
 )
-app.command(name="collect-sofascore-league")(
-    collect_sofascore_league
+app.command(name="collect-api-football-league")(
+    collect_api_football_league
 )
-app.command(name="sofascore-stats")(sofascore_stats)
-app.command(name="sofascore-matches")(sofascore_matches)
+app.command(name="api-football-stats")(api_football_stats)
+app.command(name="api-football-matches")(api_football_matches)
 app.command()(web)
 app.command(name="other-sources-search")(other_sources_search)
 

@@ -11,8 +11,8 @@ from uuid import uuid4
 from app.services.local_retention_service import (
     LocalRetentionService,
 )
-from app.collectors.sofascore.team_resolver import (
-    SofascoreTeamResolver,
+from app.collectors.api_football.team_resolver import (
+    ApiFootballTeamResolver,
 )
 
 
@@ -56,26 +56,26 @@ class WebJobService:
             "--retries",
             "5",
         ),
-        "update-sofascore": (
-            "collect-sofascore-league",
+        "update-api-football": (
+            "collect-api-football-league",
             "Serie-A",
         ),
-        "refresh-sofascore": (
-            "collect-sofascore-league",
+        "refresh-api-football": (
+            "collect-api-football-league",
             "Serie-A",
             "--full",
         ),
-        "full-sofascore": (
-            "collect-sofascore-league",
+        "full-api-football": (
+            "collect-api-football-league",
             "Serie-A",
             "--full",
         ),
     }
     CLI_COMMANDS = {
         "collect", "collect-league", "prune-injuries",
-        "league-status", "collect-sofascore",
-        "collect-sofascore-team", "collect-sofascore-league",
-        "sofascore-matches", "sofascore-stats", "matches",
+        "league-status", "collect-api-football",
+        "collect-api-football-team", "collect-api-football-league",
+        "api-football-matches", "api-football-stats", "matches",
         "summary", "ranking", "injuries", "roster-history",
         "reconcile-players", "tactical-roles", "availability",
         "suspensions", "predict-starters", "depth-chart",
@@ -120,16 +120,16 @@ class WebJobService:
         )
         conflicts = self._import_processes()
         requested_sources = {
-            "update-all": {"diretta", "sofascore"},
-            "update-team": {"diretta", "sofascore"},
+            "update-all": {"api_football"},
+            "update-team": {"api_football"},
             "update-tactical-missing": {"tactical"},
             "update-league": {"diretta"},
             "full-league": {"diretta"},
             "resume-league": {"diretta"},
             "retry-league": {"diretta"},
-            "update-sofascore": {"sofascore"},
-            "refresh-sofascore": {"sofascore"},
-            "full-sofascore": {"sofascore"},
+            "update-api-football": {"api_football"},
+            "refresh-api-football": {"api_football"},
+            "full-api-football": {"api_football"},
         }[kind]
         busy = requested_sources.intersection(conflicts)
         if busy:
@@ -138,6 +138,9 @@ class WebJobService:
                 "Aggiornamento non avviato: è già attivo un "
                 f"processo per {labels}."
             )
+        if "api_football" in requested_sources:
+            from app.collectors.api_football.client import ApiFootballClient
+            ApiFootballClient().require_configured()
         LocalRetentionService().cleanup()
         if kind in {
             "update-team",
@@ -192,7 +195,7 @@ class WebJobService:
                 command += ["--team-delay", str(team_delay)]
 
         if kind in {
-            "update-sofascore", "refresh-sofascore", "full-sofascore"
+            "update-api-football", "refresh-api-football", "full-api-football"
         }:
             if since:
                 command += ["--since", since]
@@ -248,8 +251,8 @@ class WebJobService:
                 continue
             if "collect-league" in command:
                 found.add("diretta")
-            if "collect-sofascore-league" in command:
-                found.add("sofascore")
+            if "collect-api-football-league" in command or "import_api_football_full.py" in command or "app.web.update_all" in command or "app.web.update_team" in command:
+                found.add("api_football")
         return found
 
     @staticmethod
@@ -257,7 +260,7 @@ class WebJobService:
         requested = (team or "").casefold().strip()
         if not requested:
             raise ValueError("Seleziona una squadra da aggiornare.")
-        teams = SofascoreTeamResolver().league(
+        teams = ApiFootballTeamResolver().league(
             "Serie-A", season=season
         )
         for candidate in teams:
@@ -293,7 +296,29 @@ class WebJobService:
     def catalog(self):
         return sorted(self.CLI_COMMANDS)
 
+    def start_vt90_drafts(self,season,round_number=None,force=False):
+        from app.normalization.season import football_season_date_range
+        football_season_date_range(season)
+        if round_number is not None and not 1<=round_number<=38:raise ValueError('Giornata non valida.')
+        command=[sys.executable,'-m','app.web.import_vt90_drafts','--season',season]
+        if round_number is not None:command+=['--round',str(round_number)]
+        if force:command+=['--force']
+        return self._spawn(command,kind='vt90-drafts',season=season)
+
     def _spawn(self, command, kind, season):
+        source_imports={'update-all','update-team','update-league','full-league','resume-league','retry-league',
+            'update-api-football','refresh-api-football','full-api-football','cli:collect','cli:collect-league',
+            'cli:collect-api-football','cli:collect-api-football-team','cli:collect-api-football-league'}
+        if kind in source_imports:
+            if season is None and '--season' in command:
+                index=command.index('--season')
+                if index+1<len(command):season=command[index+1]
+            if season is None:
+                from zoneinfo import ZoneInfo
+                from app.normalization.season import football_season_from_date
+                season=football_season_from_date(datetime.now(ZoneInfo('Europe/Rome')).date())
+            if season:
+                command=[sys.executable,'-m','app.web.import_with_review','--season',season,'--',*command]
         job_id = uuid4().hex[:12]
         self.LOG_DIR.mkdir(parents=True, exist_ok=True)
         log_path = self.LOG_DIR / f"{job_id}.log"
@@ -399,7 +424,7 @@ class WebJobService:
                     )
                     if not any(marker in command for marker in (
                         "collect-league",
-                        "collect-sofascore-league",
+                        "collect-api-football-league",
                         "app.web.update_all",
                     )):
                         continue

@@ -1,0 +1,706 @@
+{
+  "created_at": "2026-11-25T15:58:42.598753+00:00",
+  "mode": "read_only_trial",
+  "client": "curl_cffi chrome",
+  "season_id": 95836,
+  "round": 12,
+  "requests": [
+    {
+      "url": "https://www.sofascore.com/api/v1/unique-tournament/23/season/95836/events/round/12",
+      "status": 200,
+      "content_type": "application/json",
+      "bytes": 41833
+    },
+    {
+      "url": "https://www.sofascore.com/api/v1/event/16285095/lineups",
+      "status": 200,
+      "content_type": "application/json",
+      "bytes": 109857
+    },
+    {
+      "url": "https://www.sofascore.com/api/v1/event/16285095/incidents",
+      "status": 200,
+      "content_type": "application/json",
+      "bytes": 55964
+    },
+    {
+      "url": "https://www.sofascore.com/api/v1/event/16285088/lineups",
+      "status": 200,
+      "content_type": "application/json",
+      "bytes": 113778
+    },
+    {
+      "url": "https://www.sofascore.com/api/v1/event/16285088/incidents",
+      "status": 200,
+      "content_type": "application/json",
+      "bytes": 75619
+    },
+    {
+      "url": "https://www.sofascore.com/api/v1/event/16285089/lineups",
+      "status": 200,
+      "content_type": "application/json",
+      "bytes": 117197
+    },
+    {
+      "url": "https://www.sofascore.com/api/v1/event/16285089/incidents",
+      "status": 200,
+      "content_type": "application/json",
+      "bytes": 39302
+    }
+  ],
+  "matches": [
+    {
+      "id": 16285095,
+      "name": "Parma - AS Roma",
+      "lineups_available": true,
+      "incidents_available": true,
+      "played_players": 32,
+      "critical_fields_seen": {
+        "errorLeadToAGoal": 32,
+        "errorLeadToAShot": 32,
+        "bigChanceMissed": 32,
+        "penaltyConceded": 32,
+        "clearanceOffLine": 32
+      },
+      "positive_critical_values": [
+        {
+          "player": "Mariano Troilo",
+          "field": "errorLeadToAGoal",
+          "value": 1
+        },
+        {
+          "player": "Franco Carboni",
+          "field": "errorLeadToAShot",
+          "value": 1
+        },
+        {
+          "player": "Giovanni Fabbian",
+          "field": "bigChanceMissed",
+          "value": 1
+        },
+        {
+          "player": "Nesta Elphege",
+          "field": "bigChanceMissed",
+          "value": 2
+        },
+        {
+          "player": "Gianluca Mancini",
+          "field": "bigChanceMissed",
+          "value": 1
+        }
+      ],
+      "penalty_incidents": []
+    },
+    {
+      "id": 16285088,
+      "name": "Atalanta - Inter",
+      "lineups_available": true,
+      "incidents_available": true,
+      "played_players": 32,
+      "critical_fields_seen": {
+        "errorLeadToAGoal": 32,
+        "errorLeadToAShot": 32,
+        "bigChanceMissed": 32,
+        "penaltyConceded": 32,
+        "clearanceOffLine": 32
+      },
+      "positive_critical_values": [
+        {
+          "player": "Raoul Bellanova",
+          "field": "errorLeadToAShot",
+          "value": 1
+        },
+        {
+          "player": "Giorgio Scalvini",
+          "field": "errorLeadToAShot",
+          "value": 1
+        },
+        {
+          "player": "Davide Zappacosta",
+          "field": "penaltyConceded",
+          "value": 1
+        },
+        {
+          "player": "Éderson",
+          "field": "errorLeadToAShot",
+          "value": 1
+        },
+        {
+          "player": "Charles De Ketelaere",
+          "field": "bigChanceMissed",
+          "value": 1
+        },
+        {
+          "player": "Alessandro Bastoni",
+          "field": "penaltyConceded",
+          "value": 1
+        },
+        {
+          "player": "Francesco Pio Esposito",
+          "field": "bigChanceMissed",
+          "value": 2
+        },
+        {
+          "player": "Marcus Thuram",
+          "field": "bigChanceMissed",
+          "value": 1
+        }
+      ],
+      "penalty_incidents": [
+        {
+          "from": "penalty",
+          "homeScore": 4,
+          "awayScore": 4,
+          "player": {
+            "name": "Franck Kessié",
+            "slug": "franck-kessie",
+            "shortName": "F. Kessié",
+            "position": "M",
+            "jerseyNumber": "19",
+            "height": 183,
+            "userCount": 52977,
+            "gender": "M",
+            "sofascoreId": "t6d-vx5",
+            "id": 359226,
+            "marketValueCurrency": "EUR",
+            "dateOfBirthTimestamp": 850953600,
+            "proposedMarketValueRaw": {
+              "value": 10800000,
+              "currency": "EUR"
+            },
+            "fieldTranslations": {
+              "nameTranslation": {
+                "ar": "فرانك كيسيه",
+                "bn": "ফ্রাঙ্ক কেসি",
+                "hi": "फ्रैंक केसी",
+                "ru": "Франк Кессье"
+              },
+              "shortNameTranslation": {
+                "ar": "ف. كيسيه",
+                "bn": "এফ. কেসি",
+                "hi": "एफ. केसी",
+                "ru": "Ф. Кессье"
+              }
+            }
+          },
+          "footballPassingNetworkAction": [
+            {
+              "player": {
+                "name": "Franck Kessié",
+                "slug": "franck-kessie",
+                "shortName": "F. Kessié",
+                "position": "M",
+                "jerseyNumber": "19",
+                "height": 183,
+                "userCount": 52977,
+                "gender": "M",
+                "sofascoreId": "t6d-vx5",
+                "id": 359226,
+                "marketValueCurrency": "EUR",
+                "dateOfBirthTimestamp": 850953600,
+                "proposedMarketValueRaw": {
+                  "value": 10800000,
+                  "currency": "EUR"
+                },
+                "fieldTranslations": {
+                  "nameTranslation": {
+                    "ar": "فرانك كيسيه",
+                    "bn": "ফ্রাঙ্ক কেসি",
+                    "hi": "फ्रैंक केसी",
+                    "ru": "Франк Кессье"
+                  },
+                  "shortNameTranslation": {
+                    "ar": "ف. كيسيه",
+                    "bn": "এফ. কেসি",
+                    "hi": "एफ. केसी",
+                    "ru": "Ф. Кессье"
+                  }
+                }
+              },
+              "eventType": "goal",
+              "bodyPart": "right-foot",
+              "time": 90,
+              "playerCoordinates": {
+                "x": 88.5,
+                "y": 50
+              },
+              "gkCoordinates": {
+                "x": 99.9,
+                "y": 50.4
+              },
+              "goalShotCoordinates": {
+                "x": 100,
+                "y": 47.1
+              },
+              "goalMouthCoordinates": {
+                "x": 65.59,
+                "y": 97.83
+              },
+              "goalkeeper": {
+                "name": "Josep Martínez",
+                "firstName": "Josep",
+                "lastName": "Martinez",
+                "slug": "josep-martinez",
+                "shortName": "J. Martínez",
+                "position": "G",
+                "jerseyNumber": "1",
+                "height": 191,
+                "userCount": 8900,
+                "gender": "M",
+                "sofascoreId": "vrp-69s",
+                "id": 845291,
+                "marketValueCurrency": "EUR",
+                "dateOfBirthTimestamp": 896227200,
+                "proposedMarketValueRaw": {
+                  "value": 10500000,
+                  "currency": "EUR"
+                },
+                "fieldTranslations": {
+                  "nameTranslation": {
+                    "ar": "جوزيف مارتينيز",
+                    "bn": "জোসেপ মার্টিনেজ",
+                    "hi": "जोसेफ मार्टिनेज",
+                    "ru": "Жозеп Мартинес"
+                  },
+                  "shortNameTranslation": {
+                    "ar": "ج. مارتينيز",
+                    "bn": "জে. মার্টিনেজ",
+                    "hi": "जे. मार्टिनेज",
+                    "ru": "Ж. Мартинес"
+                  }
+                }
+              },
+              "isHome": true,
+              "goalType": "penalty",
+              "xg": 0.7884,
+              "xgot": 0.78094935417175,
+              "situation": "penalty",
+              "goalMouthLocation": "low-right"
+            }
+          ],
+          "id": 370975743,
+          "time": 90,
+          "addedTime": 1,
+          "isHome": true,
+          "incidentClass": "penalty",
+          "incidentType": "goal",
+          "reversedPeriodTime": 1
+        },
+        {
+          "from": "penalty",
+          "homeScore": 2,
+          "awayScore": 4,
+          "player": {
+            "name": "Petar Sučić",
+            "slug": "petar-sucic",
+            "shortName": "P. Sučić",
+            "position": "M",
+            "jerseyNumber": "8",
+            "height": 184,
+            "userCount": 10595,
+            "gender": "M",
+            "sofascoreId": "6gw-dzv",
+            "id": 1091303,
+            "marketValueCurrency": "EUR",
+            "dateOfBirthTimestamp": 1067040000,
+            "proposedMarketValueRaw": {
+              "value": 49000000,
+              "currency": "EUR"
+            },
+            "fieldTranslations": {
+              "nameTranslation": {
+                "ar": "بيتار سوتشيتش",
+                "bn": "পেটার সুসিক",
+                "hi": "पेटर सुचिच",
+                "ru": "Петар Сучич"
+              },
+              "shortNameTranslation": {
+                "ar": "ب. سوتشيتش",
+                "bn": "পি. সুসিক",
+                "hi": "पी. सुचिच",
+                "ru": "П. Сучич"
+              }
+            }
+          },
+          "footballPassingNetworkAction": [
+            {
+              "player": {
+                "name": "Petar Sučić",
+                "slug": "petar-sucic",
+                "shortName": "P. Sučić",
+                "position": "M",
+                "jerseyNumber": "8",
+                "height": 184,
+                "userCount": 10595,
+                "gender": "M",
+                "sofascoreId": "6gw-dzv",
+                "id": 1091303,
+                "marketValueCurrency": "EUR",
+                "dateOfBirthTimestamp": 1067040000,
+                "proposedMarketValueRaw": {
+                  "value": 49000000,
+                  "currency": "EUR"
+                },
+                "fieldTranslations": {
+                  "nameTranslation": {
+                    "ar": "بيتار سوتشيتش",
+                    "bn": "পেটার সুসিক",
+                    "hi": "पेटर सुचिच",
+                    "ru": "Петар Сучич"
+                  },
+                  "shortNameTranslation": {
+                    "ar": "ب. سوتشيتش",
+                    "bn": "পি. সুসিক",
+                    "hi": "पी. सुचिच",
+                    "ru": "П. Сучич"
+                  }
+                }
+              },
+              "eventType": "goal",
+              "bodyPart": "right-foot",
+              "time": 76,
+              "playerCoordinates": {
+                "x": 11.5,
+                "y": 50
+              },
+              "gkCoordinates": {
+                "x": 0.6,
+                "y": 50.2
+              },
+              "goalShotCoordinates": {
+                "x": 0,
+                "y": 46.8
+              },
+              "goalMouthCoordinates": {
+                "x": 32.8,
+                "y": 97.83
+              },
+              "goalkeeper": {
+                "name": "Marco Sportiello",
+                "firstName": "Marco",
+                "lastName": "Sportiello",
+                "slug": "marco-sportiello",
+                "shortName": "M. Sportiello",
+                "position": "G",
+                "jerseyNumber": "57",
+                "height": 192,
+                "userCount": 1291,
+                "gender": "M",
+                "sofascoreId": "w3e-bsk",
+                "id": 176301,
+                "marketValueCurrency": "EUR",
+                "dateOfBirthTimestamp": 705456000,
+                "proposedMarketValueRaw": {
+                  "value": 730000,
+                  "currency": "EUR"
+                },
+                "fieldTranslations": {
+                  "nameTranslation": {
+                    "ar": "ماركو سبورتيلو",
+                    "bn": "মার্কো স্পোর্টিয়েলো",
+                    "hi": "मार्को स्पोर्टिएलो",
+                    "ru": "Марко Спортиелло"
+                  },
+                  "shortNameTranslation": {
+                    "ar": "م. سبورتيلو",
+                    "bn": "এম. স্পোর্টিয়েলো",
+                    "hi": "एम. स्पोर्टिएलो",
+                    "ru": "М. Спортиелло"
+                  }
+                }
+              },
+              "isHome": false,
+              "goalType": "penalty",
+              "xg": 0.7884,
+              "xgot": 0.84177368879318,
+              "situation": "penalty",
+              "goalMouthLocation": "low-left"
+            }
+          ],
+          "id": 370974518,
+          "time": 76,
+          "isHome": false,
+          "incidentClass": "penalty",
+          "incidentType": "goal",
+          "reversedPeriodTime": 15
+        }
+      ]
+    },
+    {
+      "id": 16285089,
+      "name": "Como - Cagliari",
+      "lineups_available": true,
+      "incidents_available": true,
+      "played_players": 32,
+      "critical_fields_seen": {
+        "errorLeadToAGoal": 32,
+        "errorLeadToAShot": 32,
+        "bigChanceMissed": 32,
+        "penaltyConceded": 32,
+        "clearanceOffLine": 32
+      },
+      "positive_critical_values": [
+        {
+          "player": "Paul Mendy",
+          "field": "bigChanceMissed",
+          "value": 1
+        }
+      ],
+      "penalty_incidents": []
+    }
+  ],
+  "drafts": [
+    {
+      "sofascore_event_id": 16285095,
+      "match_name": "Parma - AS Roma",
+      "sofascore_player_id": 1516324,
+      "nome_giocatore": "Mariano Troilo",
+      "squadra": "Parma",
+      "codice_evento": "ERR_MOVIMENTO_GOL",
+      "gravita": "GRAVE",
+      "dettaglio_grezzo": {
+        "errorLeadToAGoal": 1
+      },
+      "occurrences": 1,
+      "status": "DRAFT",
+      "needs_human_review": true,
+      "id_partita": null,
+      "id_giocatore": null
+    },
+    {
+      "sofascore_event_id": 16285095,
+      "match_name": "Parma - AS Roma",
+      "sofascore_player_id": 1086199,
+      "nome_giocatore": "Franco Carboni",
+      "squadra": "Parma",
+      "codice_evento": "ERR_NON_GOL",
+      "gravita": "GRAVE",
+      "dettaglio_grezzo": {
+        "errorLeadToAShot": 1
+      },
+      "occurrences": 1,
+      "status": "DRAFT",
+      "needs_human_review": true,
+      "id_partita": null,
+      "id_giocatore": null
+    },
+    {
+      "sofascore_event_id": 16285095,
+      "match_name": "Parma - AS Roma",
+      "sofascore_player_id": 1067204,
+      "nome_giocatore": "Giovanni Fabbian",
+      "squadra": "Parma",
+      "codice_evento": "GOL_SBAGLIATO_CLAM",
+      "gravita": "GRAVE",
+      "dettaglio_grezzo": {
+        "bigChanceMissed": 1
+      },
+      "occurrences": 1,
+      "status": "DRAFT",
+      "needs_human_review": true,
+      "id_partita": null,
+      "id_giocatore": null
+    },
+    {
+      "sofascore_event_id": 16285095,
+      "match_name": "Parma - AS Roma",
+      "sofascore_player_id": 1486729,
+      "nome_giocatore": "Nesta Elphege",
+      "squadra": "Parma",
+      "codice_evento": "GOL_SBAGLIATO_CLAM",
+      "gravita": "GRAVE",
+      "dettaglio_grezzo": {
+        "bigChanceMissed": 2
+      },
+      "occurrences": 2,
+      "status": "DRAFT",
+      "needs_human_review": true,
+      "id_partita": null,
+      "id_giocatore": null
+    },
+    {
+      "sofascore_event_id": 16285095,
+      "match_name": "Parma - AS Roma",
+      "sofascore_player_id": 611210,
+      "nome_giocatore": "Gianluca Mancini",
+      "squadra": "AS Roma",
+      "codice_evento": "GOL_SBAGLIATO_CLAM",
+      "gravita": "GRAVE",
+      "dettaglio_grezzo": {
+        "bigChanceMissed": 1
+      },
+      "occurrences": 1,
+      "status": "DRAFT",
+      "needs_human_review": true,
+      "id_partita": null,
+      "id_giocatore": null
+    },
+    {
+      "sofascore_event_id": 16285088,
+      "match_name": "Atalanta - Inter",
+      "sofascore_player_id": 826185,
+      "nome_giocatore": "Raoul Bellanova",
+      "squadra": "Atalanta",
+      "codice_evento": "ERR_NON_GOL",
+      "gravita": "GRAVE",
+      "dettaglio_grezzo": {
+        "errorLeadToAShot": 1
+      },
+      "occurrences": 1,
+      "status": "DRAFT",
+      "needs_human_review": true,
+      "id_partita": null,
+      "id_giocatore": null
+    },
+    {
+      "sofascore_event_id": 16285088,
+      "match_name": "Atalanta - Inter",
+      "sofascore_player_id": 1012176,
+      "nome_giocatore": "Giorgio Scalvini",
+      "squadra": "Atalanta",
+      "codice_evento": "ERR_NON_GOL",
+      "gravita": "GRAVE",
+      "dettaglio_grezzo": {
+        "errorLeadToAShot": 1
+      },
+      "occurrences": 1,
+      "status": "DRAFT",
+      "needs_human_review": true,
+      "id_partita": null,
+      "id_giocatore": null
+    },
+    {
+      "sofascore_event_id": 16285088,
+      "match_name": "Atalanta - Inter",
+      "sofascore_player_id": 132318,
+      "nome_giocatore": "Davide Zappacosta",
+      "squadra": "Atalanta",
+      "codice_evento": null,
+      "gravita": "GRAVE",
+      "dettaglio_grezzo": {
+        "penaltyConceded": 1
+      },
+      "occurrences": 1,
+      "status": "DRAFT",
+      "needs_human_review": true,
+      "id_partita": null,
+      "id_giocatore": null,
+      "codici_da_verificare": [
+        "RIGORE_CAUSATO_GOL",
+        "RIGORE_CAUSATO_NO_GOL"
+      ],
+      "motivo": "Collegare il singolo rigore al responsabile e al suo esito; nessuna deduzione dal solo risultato della partita."
+    },
+    {
+      "sofascore_event_id": 16285088,
+      "match_name": "Atalanta - Inter",
+      "sofascore_player_id": 946888,
+      "nome_giocatore": "Éderson",
+      "squadra": "Atalanta",
+      "codice_evento": "ERR_NON_GOL",
+      "gravita": "GRAVE",
+      "dettaglio_grezzo": {
+        "errorLeadToAShot": 1
+      },
+      "occurrences": 1,
+      "status": "DRAFT",
+      "needs_human_review": true,
+      "id_partita": null,
+      "id_giocatore": null
+    },
+    {
+      "sofascore_event_id": 16285088,
+      "match_name": "Atalanta - Inter",
+      "sofascore_player_id": 960441,
+      "nome_giocatore": "Charles De Ketelaere",
+      "squadra": "Atalanta",
+      "codice_evento": "GOL_SBAGLIATO_CLAM",
+      "gravita": "GRAVE",
+      "dettaglio_grezzo": {
+        "bigChanceMissed": 1
+      },
+      "occurrences": 1,
+      "status": "DRAFT",
+      "needs_human_review": true,
+      "id_partita": null,
+      "id_giocatore": null
+    },
+    {
+      "sofascore_event_id": 16285088,
+      "match_name": "Atalanta - Inter",
+      "sofascore_player_id": 826188,
+      "nome_giocatore": "Alessandro Bastoni",
+      "squadra": "Inter",
+      "codice_evento": null,
+      "gravita": "GRAVE",
+      "dettaglio_grezzo": {
+        "penaltyConceded": 1
+      },
+      "occurrences": 1,
+      "status": "DRAFT",
+      "needs_human_review": true,
+      "id_partita": null,
+      "id_giocatore": null,
+      "codici_da_verificare": [
+        "RIGORE_CAUSATO_GOL",
+        "RIGORE_CAUSATO_NO_GOL"
+      ],
+      "motivo": "Collegare il singolo rigore al responsabile e al suo esito; nessuna deduzione dal solo risultato della partita."
+    },
+    {
+      "sofascore_event_id": 16285088,
+      "match_name": "Atalanta - Inter",
+      "sofascore_player_id": 1156616,
+      "nome_giocatore": "Francesco Pio Esposito",
+      "squadra": "Inter",
+      "codice_evento": "GOL_SBAGLIATO_CLAM",
+      "gravita": "GRAVE",
+      "dettaglio_grezzo": {
+        "bigChanceMissed": 2
+      },
+      "occurrences": 2,
+      "status": "DRAFT",
+      "needs_human_review": true,
+      "id_partita": null,
+      "id_giocatore": null
+    },
+    {
+      "sofascore_event_id": 16285088,
+      "match_name": "Atalanta - Inter",
+      "sofascore_player_id": 791702,
+      "nome_giocatore": "Marcus Thuram",
+      "squadra": "Inter",
+      "codice_evento": "GOL_SBAGLIATO_CLAM",
+      "gravita": "GRAVE",
+      "dettaglio_grezzo": {
+        "bigChanceMissed": 1
+      },
+      "occurrences": 1,
+      "status": "DRAFT",
+      "needs_human_review": true,
+      "id_partita": null,
+      "id_giocatore": null
+    },
+    {
+      "sofascore_event_id": 16285089,
+      "match_name": "Como - Cagliari",
+      "sofascore_player_id": 2049928,
+      "nome_giocatore": "Paul Mendy",
+      "squadra": "Cagliari",
+      "codice_evento": "GOL_SBAGLIATO_CLAM",
+      "gravita": "GRAVE",
+      "dettaglio_grezzo": {
+        "bigChanceMissed": 1
+      },
+      "occurrences": 1,
+      "status": "DRAFT",
+      "needs_human_review": true,
+      "id_partita": null,
+      "id_giocatore": null
+    }
+  ],
+  "database_writes": 0,
+  "round_events": 10,
+  "finished_events": 10,
+  "success": true
+}

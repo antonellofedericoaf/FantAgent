@@ -1,0 +1,42 @@
+{
+  "2026-2027": {
+    "serie_a": {
+      "appearances": 11,
+      "starts": 11,
+      "minutes": 990,
+      "goals": 0,
+      "assists": 0,
+      "rating": 7.09,
+      "rating_samples": 11,
+      "minutes_samples": 11
+    },
+    "competitions": [
+      "Amichevoli per Club",
+      "Serie A"
+    ]
+  },
+  "2025-2026": {
+    "serie_a": {
+      "appearances": 27,
+      "starts": 17,
+      "minutes": 1608,
+      "goals": 1,
+      "assists": 0,
+      "rating": 6.74,
+      "rating_samples": 26,
+      "minutes_samples": 27
+    },
+    "competitions": [
+      "Coppa Italia",
+      "Europa League",
+      "Serie A"
+    ]
+  },
+  "rapid_switch": "passed",
+  "close_during_load": "passed",
+  "pagination_40": "passed",
+  "escaped_provider_values": "passed",
+  "mobile_overflow": false,
+  "javascript_errors": [],
+  "access_and_disjoint_pages": "passed"
+}

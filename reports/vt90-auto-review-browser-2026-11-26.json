@@ -1,0 +1,25 @@
+{
+  "existing_applied_episode_opens_as_edit": true,
+  "success": true,
+  "default_all": true,
+  "quick_actions": [
+    {
+      "action": "severity",
+      "body": {
+        "revision": 2,
+        "gravita": "GRAVISSIMO"
+      }
+    },
+    {
+      "action": "remove",
+      "body": {
+        "revision": 3
+      }
+    }
+  ],
+  "unknown_visible": true,
+  "import_ignores_view_round": true,
+  "mobile_no_overflow": true,
+  "javascript_errors": [],
+  "correction_transport_mocked": true
+}

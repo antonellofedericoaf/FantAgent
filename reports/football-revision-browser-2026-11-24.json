@@ -1,0 +1,18 @@
+{
+  "atalanta_unique": true,
+  "aligned_statistics_tabs": true,
+  "yellow_card_color": "rgb(255, 223, 50)",
+  "recent_counts": {
+    "rising": 202,
+    "falling": 248,
+    "stable": 152
+  },
+  "recent_players": 602,
+  "maignan_evaluated": true,
+  "analysis_roster": 33,
+  "analysis_starters": 11,
+  "mobile_overflow": false,
+  "javascript_errors": [],
+  "http_errors": [],
+  "success": true
+}

@@ -1,0 +1,63 @@
+{
+  "date": "2026-11-23",
+  "mode": "test",
+  "live_payments_enabled": false,
+  "payment_lifecycle": {
+    "monthly": {
+      "checkout_paid": true,
+      "renewal_paid": true,
+      "price_cents": 299,
+      "cancel_at_period_end_retains_premium": true,
+      "period_end_revokes_premium": true
+    },
+    "semiannual": {
+      "checkout_paid": true,
+      "renewal_paid": true,
+      "price_cents": 1256,
+      "immediate_cancellation_revokes_premium": true
+    },
+    "annual": {
+      "checkout_paid": true,
+      "renewal_paid": true,
+      "price_cents": 1435,
+      "renewal_failure_revokes_premium": true,
+      "recovered_payment_restores_premium": true,
+      "immediate_cancellation_revokes_premium": true
+    }
+  },
+  "http_checks": {
+    "anonymous_denied_and_invalid_webhook_rejected": true,
+    "basic_premium_admin_suspended_verified": true,
+    "resubscribe_after_cancellation": true,
+    "duration_change_expires_old_checkout": true,
+    "server_ignores_client_price": true,
+    "concurrent_requests_reuse_session": true
+  },
+  "browser_checks": {
+    "desktop_and_mobile_no_overflow": true,
+    "duration_prices_update": true,
+    "javascript_errors": 0
+  },
+  "offline_tests": {
+    "passed": 124,
+    "command": ".venv/bin/python -m pytest -q billing_regression_test.py billing_offers_test.py plan_access_test.py main_plan_integration_test.py saas_regression_test.py"
+  },
+  "cleanup": {
+    "qa_accounts_deleted": 11,
+    "test_clocks_deleted": 3,
+    "remaining_qa_accounts": 0,
+    "remaining_billing_customers": 0
+  },
+  "screenshots": [
+    "billing-plans-1365-2026-11-23.png",
+    "billing-plans-390-2026-11-23.png",
+    "billing-paid-monthly-2026-11-23.png",
+    "billing-paid-semiannual-2026-11-23.png",
+    "billing-paid-annual-2026-11-23.png"
+  ],
+  "references": [
+    "https://docs.stripe.com/testing",
+    "https://docs.stripe.com/billing/testing",
+    "https://docs.stripe.com/webhooks"
+  ]
+}

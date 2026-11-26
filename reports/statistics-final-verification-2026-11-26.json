@@ -1,0 +1,90 @@
+{
+  "authentication": "isolated header identities; production middleware and local services",
+  "http": {
+    "anonymous": [
+      401,
+      401,
+      401,
+      401,
+      401
+    ],
+    "basic": [
+      200,
+      200,
+      200,
+      200,
+      200
+    ],
+    "premium": [
+      200,
+      200,
+      200,
+      200,
+      200
+    ],
+    "admin": [
+      200,
+      200,
+      200,
+      200,
+      200
+    ],
+    "suspended": [
+      403,
+      403,
+      403,
+      403,
+      403
+    ],
+    "basic_preview": {
+      "status": 200,
+      "probable": false,
+      "teams": 2
+    },
+    "premium_preview": {
+      "status": 200,
+      "probable": false,
+      "teams": 2
+    },
+    "admin_preview": {
+      "status": 200,
+      "probable": false,
+      "teams": 2
+    },
+    "basic_hidden_fixture_has_no_lineups": true,
+    "match_total": 168
+  },
+  "browser": {
+    "advanced_matches_loaded": 30,
+    "played_fixtures": 15,
+    "probable_players": 22,
+    "mobile_table_scrolls": true,
+    "team_first_card_loaded": true,
+    "errors": [],
+    "external_requests": []
+  },
+  "status": "passed",
+  "automated": {
+    "passed": 809,
+    "subtests": 30,
+    "modules": 44,
+    "javascript_syntax": "passed",
+    "frontend_contracts": 3,
+    "python_compilation": "passed with temporary pycache prefix",
+    "dependencies": "passed",
+    "migrations": "all applied through 054"
+  },
+  "calendar_audit": {
+    "upcoming": 297,
+    "duplicate_serie_a_pairings": 0,
+    "retired_unlinked_fixtures": 0
+  },
+  "main_server": {
+    "pid": 5035,
+    "health": 200,
+    "anonymous_statistics": [
+      401,
+      401
+    ]
+  }
+}

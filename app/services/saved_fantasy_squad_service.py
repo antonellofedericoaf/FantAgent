@@ -9,6 +9,10 @@ from app.services.fantacalcio_squad_service_v13 import (
 )
 
 
+class SquadConflictError(ValueError):
+    """A saved roster changed after the client loaded it."""
+
+
 class SavedFantasySquadService:
 
     def __init__(self, squad_service=None):
@@ -16,7 +20,7 @@ class SavedFantasySquadService:
             squad_service or FantacalcioStrategicSquadService()
         )
 
-    def list(self, season=None):
+    def list(self, season=None, owner_user_id=None):
         db = SessionLocal()
         try:
             rows = db.execute(text("""
@@ -29,17 +33,18 @@ class SavedFantasySquadService:
                 LEFT JOIN fantasy_saved_squad_members m
                   ON m.squad_id = s.id
                 WHERE (:season IS NULL OR s.season = :season)
+                  AND (:owner_user_id IS NULL OR s.owner_user_id = :owner_user_id)
                 GROUP BY s.id
                 ORDER BY s.league_name, s.team_name
-            """), {"season": season}).mappings().all()
+            """), {"season": season, "owner_user_id": owner_user_id}).mappings().all()
             return [self._serialize(dict(row)) for row in rows]
         finally:
             db.close()
 
-    def get(self, squad_id):
+    def get(self, squad_id, owner_user_id=None):
         db = SessionLocal()
         try:
-            squad = self._squad_row(db, squad_id)
+            squad = self._squad_row(db, squad_id, owner_user_id)
             members = db.execute(text("""
                 SELECT external_player_id, player_name, classic_role,
                        acquisition_price, added_at
@@ -96,7 +101,7 @@ class SavedFantasySquadService:
 
     def create(
         self, league_name, team_name, season, initial_budget,
-        external_player_ids,
+        external_player_ids, owner_user_id=None,
     ):
         league_name = self._required(league_name, "Nome lega")
         team_name = self._required(team_name, "Nome squadra")
@@ -112,8 +117,8 @@ class SavedFantasySquadService:
             squad_id = db.execute(text("""
                 INSERT INTO fantasy_saved_squads
                     (league_name, team_name, season, initial_budget,
-                     cash_credits)
-                VALUES (:league_name, :team_name, :season, :budget, :cash)
+                     cash_credits, owner_user_id)
+                VALUES (:league_name, :team_name, :season, :budget, :cash, :owner_user_id)
                 RETURNING id
             """), {
                 "league_name": league_name,
@@ -121,6 +126,7 @@ class SavedFantasySquadService:
                 "season": season,
                 "budget": budget,
                 "cash": budget - acquisition_cost,
+                "owner_user_id": owner_user_id,
             }).scalar_one()
             self._insert_members(db, squad_id, selected, now=datetime.now(timezone.utc))
             db.commit()
@@ -129,13 +135,14 @@ class SavedFantasySquadService:
             raise
         finally:
             db.close()
-        return self.get(squad_id)
+        return self.get(squad_id, owner_user_id)
 
     def update(
         self, squad_id, external_player_ids,
-        league_name=None, team_name=None,
+        league_name=None, team_name=None, owner_user_id=None,
+        expected_updated_at=None,
     ):
-        squad = self.get(squad_id)
+        squad = self.get(squad_id, owner_user_id)
         selected = self._validate_roster(
             squad["season"], external_player_ids,
             squad["market_budget"],
@@ -143,12 +150,14 @@ class SavedFantasySquadService:
         selected_cost = sum(
             row["classic_current"] for row in selected
         )
-        new_cash_credits = squad["market_budget"] - selected_cost
+        pool = {row["external_player_id"]: row for row in self.squad_service.pool(squad["season"])}
         selected_by_id = {
             row["external_player_id"]: row for row in selected
         }
         db = SessionLocal()
         try:
+            locked = self._squad_row(db, squad_id, owner_user_id, for_update=True)
+            self._check_version(locked["updated_at"], expected_updated_at or squad["updated_at"])
             old_rows = db.execute(text("""
                 SELECT id, external_player_id, player_name, classic_role,
                        acquisition_price
@@ -158,6 +167,13 @@ class SavedFantasySquadService:
             old_by_id = {
                 row["external_player_id"]: dict(row) for row in old_rows
             }
+            market_budget = locked["cash_credits"] + sum(
+                pool.get(row["external_player_id"], {}).get("classic_current", 0)
+                for row in old_rows
+            )
+            if selected_cost > market_budget:
+                raise ValueError(f"La rosa costa {selected_cost}, oltre i {market_budget} crediti disponibili.")
+            new_cash_credits = market_budget - selected_cost
             removed = [
                 row for player_id, row in old_by_id.items()
                 if player_id not in selected_by_id
@@ -209,15 +225,48 @@ class SavedFantasySquadService:
             raise
         finally:
             db.close()
-        return self.get(squad_id)
+        return self.get(squad_id, owner_user_id)
 
-    def delete(self, squad_id):
+    def apply_changes(self, squad_id, outgoing_ids, incoming_ids,
+                      expected_updated_at, owner_user_id=None):
+        squad = self.get(squad_id, owner_user_id)
+        self._check_version(squad["updated_at"], expected_updated_at)
+        current = set(squad["external_player_ids"])
+        outgoing = [int(value) for value in outgoing_ids]
+        incoming = [int(value) for value in incoming_ids]
+        if (not 1 <= len(outgoing) <= 4 or len(incoming) != len(outgoing)
+                or len(set(outgoing)) != len(outgoing) or len(set(incoming)) != len(incoming)):
+            raise ValueError("Seleziona da uno a quattro cambi con calciatori diversi.")
+        if not set(outgoing) <= current or set(incoming) & current:
+            raise SquadConflictError("La proposta non corrisponde alla rosa attuale. Ricalcola le proposte.")
+        final_ids = sorted((current - set(outgoing)) | set(incoming))
+        # The normal update recalculates all prices, enforces ownership and
+        # validates roles/budget, then locks and checks the version atomically.
+        return self.update(squad_id, final_ids, owner_user_id=owner_user_id,
+                           expected_updated_at=expected_updated_at)
+
+    @staticmethod
+    def _check_version(current, expected):
+        def timestamp(value):
+            if isinstance(value, datetime):
+                return value
+            return datetime.fromisoformat(str(value).replace("Z", "+00:00"))
+        try:
+            matches = timestamp(current) == timestamp(expected)
+        except (TypeError, ValueError) as error:
+            raise ValueError("Versione della rosa non valida.") from error
+        if not matches:
+            raise SquadConflictError("La rosa è stata modificata. Ricaricala prima di salvare altri cambi.")
+
+    def delete(self, squad_id, owner_user_id=None):
         db = SessionLocal()
         try:
             deleted = db.execute(text("""
                 DELETE FROM fantasy_saved_squads
-                WHERE id = :squad_id RETURNING id
-            """), {"squad_id": squad_id}).scalar()
+                WHERE id = :squad_id
+                  AND (:owner_user_id IS NULL OR owner_user_id = :owner_user_id)
+                RETURNING id
+            """), {"squad_id": squad_id, "owner_user_id": owner_user_id}).scalar()
             if deleted is None:
                 raise ValueError("Rosa salvata non trovata.")
             db.commit()
@@ -225,16 +274,16 @@ class SavedFantasySquadService:
         finally:
             db.close()
 
-    def evaluate(self, squad_id):
-        squad = self.get(squad_id)
+    def evaluate(self, squad_id, owner_user_id=None):
+        squad = self.get(squad_id, owner_user_id)
         result = self.squad_service.evaluate(
             squad["season"], squad["external_player_ids"],
             squad["market_budget"],
         )
         return {"saved_squad": squad, **result}
 
-    def target_suggestions(self, squad_id, target_player_ids):
-        squad = self.get(squad_id)
+    def target_suggestions(self, squad_id, target_player_ids, owner_user_id=None):
+        squad = self.get(squad_id, owner_user_id)
         result = self.squad_service.target_suggestions(
             squad["season"], squad["external_player_ids"],
             squad["market_budget"], target_player_ids,
@@ -252,6 +301,9 @@ class SavedFantasySquadService:
                 + ", ".join(map(str, unknown))
             )
         selected = [by_id[value] for value in ids]
+        excluded = [row["player_name"] for row in selected if not row.get("serie_a_eligible", True)]
+        if excluded:
+            raise ValueError("Sostituisci i calciatori fuori dalle rose Serie A: " + ", ".join(excluded))
         limits = self.squad_service.ROLE_LIMITS
         counts = Counter(row["classic_role"] for row in selected)
         if len(selected) != sum(limits.values()) or any(
@@ -266,7 +318,7 @@ class SavedFantasySquadService:
         cost = sum(row["classic_current"] for row in selected)
         if cost > budget:
             raise ValueError(
-                f"La rosa costa {cost}, oltre il budget iniziale di {budget}."
+                f"La rosa costa {cost}, oltre i {budget} crediti disponibili."
             )
         return selected
 
@@ -325,12 +377,14 @@ class SavedFantasySquadService:
                 })
 
     @staticmethod
-    def _squad_row(db, squad_id):
+    def _squad_row(db, squad_id, owner_user_id=None, *, for_update=False):
         row = db.execute(text("""
             SELECT id, league_name, team_name, season, initial_budget,
                    cash_credits, created_at, updated_at
-            FROM fantasy_saved_squads WHERE id = :squad_id
-        """), {"squad_id": squad_id}).mappings().first()
+            FROM fantasy_saved_squads
+            WHERE id = :squad_id
+              AND (:owner_user_id IS NULL OR owner_user_id = :owner_user_id)
+        """ + (" FOR UPDATE" if for_update else "")), {"squad_id": squad_id, "owner_user_id": owner_user_id}).mappings().first()
         if row is None:
             raise ValueError("Rosa salvata non trovata.")
         return dict(row)

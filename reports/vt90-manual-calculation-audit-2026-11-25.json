@@ -1,0 +1,516 @@
+{
+  "model": "vt90_v3.1",
+  "seasons": {
+    "2026-2027": {
+      "rows": 11932,
+      "rated": 4812
+    },
+    "2025-2026": {
+      "rows": 17776,
+      "rated": 10657
+    }
+  },
+  "rules": {
+    "sterility": 2608,
+    "dynamic_calibration": 157,
+    "hard_ceiling": 2770,
+    "soft_threshold": 9098,
+    "on_pitch_known": 14976,
+    "attacking_midfield": 682,
+    "keeper_missing_conceded": 3,
+    "keeper_missing_penalty_saves": 23
+  },
+  "troilo": {
+    "old": {
+      "appearance_id": 100860,
+      "model_version": "vt90_v1.0.1",
+      "vt90": 8.1,
+      "vt90_calibrated": 7.8,
+      "fvt90": 9.1,
+      "fvt90_calibrated": 8.8,
+      "coverage": 0.7854889589905362,
+      "context": {
+        "team": "Parma",
+        "round": "Regular Season - 12",
+        "team_id": 523,
+        "league_id": 135,
+        "player_id": 477,
+        "api_player_id": 428237,
+        "api_fixture_id": "1550205",
+        "clutch_complete": true
+      },
+      "season": "2026-2027"
+    },
+    "new": {
+      "vt90": 7.5,
+      "vt90_calibrated": 7.0,
+      "fvt90": 8.5,
+      "fvt90_calibrated": 8.0,
+      "input_data": {
+        "ruolo": "DIFENSORE",
+        "parate": 0,
+        "autogol": 0,
+        "lista_gol": [],
+        "fuorigioco": 0,
+        "gol_subiti": null,
+        "gol_totali": 0,
+        "intercetti": 1,
+        "ammonizioni": 0,
+        "tiri_totali": 1,
+        "duelli_persi": 3,
+        "duelli_vinti": 4,
+        "falli_subiti": 0,
+        "lista_assist": [
+          {
+            "su_rigore": false,
+            "gol_fatti_prima": 0,
+            "gol_subiti_prima": 1
+          }
+        ],
+        "voto_diretta": 6.4,
+        "assist_totali": 1,
+        "duelli_totali": 7,
+        "gol_su_rigore": 0,
+        "rigori_parati": null,
+        "ruolo_tattico": null,
+        "tiri_in_porta": 1,
+        "tiri_respinti": 0,
+        "eventi_manuali": [],
+        "falli_commessi": 0,
+        "minuti_giocati": 90,
+        "rigori_causati": null,
+        "passaggi_chiave": 1,
+        "passaggi_errati": 8,
+        "passaggi_totali": 38,
+        "dribbling_subiti": null,
+        "passaggi_precisi": 30,
+        "rigori_procurati": 0,
+        "rigori_sbagliati": 0,
+        "dribbling_tentati": 2,
+        "espulsioni_totali": 0,
+        "perc_duelli_vinti": 57.1,
+        "respinte_spazzate": null,
+        "voto_api_football": 6.25,
+        "dribbling_riusciti": 1,
+        "espulsioni_dirette": 0,
+        "gol_subiti_in_campo": 5,
+        "interventi_difensivi": 2,
+        "perc_precisione_passaggi": 78.9,
+        "gol_subiti_ravvicinati_o_rigore": null
+      },
+      "breakdown": {
+        "base": 6.0,
+        "k_min": 1.0,
+        "ruolo": "DIFENSORE",
+        "avvisi": [],
+        "eventi": {
+          "gol": {
+            "dettagli": [],
+            "conteggio": 0
+          },
+          "assist": {
+            "dettagli": [
+              {
+                "clutch": 1.0,
+                "peso_base": 0.7,
+                "su_rigore": false,
+                "contributo": 0.7,
+                "gol_fatti_prima": 0,
+                "gol_subiti_prima": 1,
+                "contesto_disponibile": true
+              }
+            ],
+            "conteggio": 1
+          },
+          "autogol": {
+            "peso": -1.0,
+            "conteggio": 0,
+            "contributo": 0.0
+          },
+          "ammonizioni": {
+            "peso": -0.2,
+            "conteggio": 0,
+            "contributo": 0.0
+          },
+          "rigori_parati": {
+            "peso": 1.5,
+            "conteggio": null,
+            "contributo": null
+          },
+          "rigori_causati": {
+            "peso": -0.5,
+            "conteggio": null,
+            "contributo": null
+          },
+          "rigori_procurati": {
+            "peso": 0.5,
+            "conteggio": 0,
+            "contributo": 0.0
+          },
+          "rigori_sbagliati": {
+            "peso": -1.2,
+            "conteggio": 0,
+            "contributo": 0.0
+          },
+          "espulsioni_dirette": {
+            "peso": -0.75,
+            "conteggio": 0,
+            "contributo": 0.0
+          }
+        },
+        "limiti": {
+          "dopo": 7.54421052631579,
+          "tipo": null,
+          "prima": 7.54421052631579,
+          "motivo": null,
+          "soglia": null,
+          "riduzione": 0.0,
+          "limite_finale": null
+        },
+        "minuti": 90,
+        "portiere": {},
+        "versione": "vt90_v3.1",
+        "livello_2": 0.7,
+        "sterilita": {
+          "negativi": -0.14578947368421055,
+          "applicabile": false,
+          "positivi_dopo": 0.99,
+          "positivi_prima": 0.99,
+          "riduzione_positivi": 1.0,
+          "rigori_procurati_noti": true
+        },
+        "statistiche": {
+          "fuorigioco": {
+            "peso": -0.08,
+            "valore": 0.0,
+            "contributo": 0.0,
+            "contributo_ridistribuito": 0.0
+          },
+          "intercetti": {
+            "peso": 0.12,
+            "valore": 1.0,
+            "contributo": 0.12,
+            "contributo_ridistribuito": 0.12
+          },
+          "falli_subiti": {
+            "peso": 0.08,
+            "valore": 0.0,
+            "contributo": 0.0,
+            "contributo_ridistribuito": 0.0
+          },
+          "saldo_duelli": {
+            "peso": 0.08,
+            "valore": 1.0,
+            "contributo": 0.08,
+            "contributo_ridistribuito": 0.08
+          },
+          "tiri_respinti": {
+            "peso": 0.12,
+            "valore": 0.0,
+            "contributo": 0.0,
+            "contributo_ridistribuito": 0.0
+          },
+          "falli_commessi": {
+            "peso": -0.06,
+            "valore": 0.0,
+            "contributo": 0.0,
+            "contributo_ridistribuito": 0.0
+          },
+          "passaggi_chiave": {
+            "peso": 0.25,
+            "valore": 1.0,
+            "contributo": 0.25,
+            "contributo_ridistribuito": 0.25
+          },
+          "dribbling_subiti": {
+            "peso": -0.22,
+            "valore": null,
+            "contributo": null,
+            "contributo_ridistribuito": null
+          },
+          "dribbling_falliti": {
+            "peso": -0.04,
+            "valore": 1.0,
+            "contributo": -0.04,
+            "contributo_ridistribuito": -0.04
+          },
+          "respinte_spazzate": {
+            "peso": 0.12,
+            "valore": null,
+            "contributo": null,
+            "contributo_ridistribuito": null
+          },
+          "dribbling_riusciti": {
+            "peso": 0.15,
+            "valore": 1.0,
+            "contributo": 0.15,
+            "contributo_ridistribuito": 0.15
+          },
+          "interventi_difensivi": {
+            "peso": 0.12,
+            "valore": 2.0,
+            "contributo": 0.24,
+            "contributo_ridistribuito": 0.24
+          },
+          "tiri_in_porta_non_gol": {
+            "peso": 0.15,
+            "valore": 1.0,
+            "contributo": 0.15,
+            "contributo_ridistribuito": 0.15
+          },
+          "tiri_non_nello_specchio": {
+            "peso": 0.02,
+            "valore": 0.0,
+            "contributo": 0.0,
+            "contributo_ridistribuito": 0.0
+          },
+          "scarto_precisione_passaggi": {
+            "peso": 0.015,
+            "valore": -7.05263157894737,
+            "contributo": -0.10578947368421054,
+            "contributo_ridistribuito": -0.10578947368421054
+          }
+        },
+        "calibrazione": {
+          "pesi": {
+            "diretta": 0.18000000000000002,
+            "algoritmo": 0.55,
+            "api_football": 0.27
+          },
+          "scarto": 1.2342105263157892,
+          "dinamica": true,
+          "riferimento": 6.3100000000000005,
+          "voto_diretta": 6.4,
+          "prima_del_limite": 6.988815789473684,
+          "voto_api_football": 6.25,
+          "peso_massimo_esterno": 0.45,
+          "voto_non_arrotondato": 6.988815789473684
+        },
+        "delta_manuale": 0.0,
+        "ruolo_tattico": null,
+        "dettaglio_voto": [],
+        "eventi_manuali": [],
+        "voto_algoritmo": 7.54421052631579,
+        "livello_3_grezzo": 0.8442105263157895,
+        "presenza_in_campo": {
+          "exit": [
+            90,
+            10000
+          ],
+          "entry": [
+            0,
+            0
+          ],
+          "reason": "formazione_e_cronologia",
+          "goals_conceded": 5
+        },
+        "copertura_metriche": 0.7907692307692307,
+        "livello_3_limitato": 0.8442105263157894,
+        "voto_prima_manuale": 7.54421052631579,
+        "gol_subiti_in_campo": 5.0,
+        "livello_3_applicato": 0.8442105263157894,
+        "politica_dati_mancanti": "solo_metriche_osservate_senza_amplificazione",
+        "rigori_procurati_fonte": "nessun_rigore_assegnato_alla_squadra_nel_tabellino_completo",
+        "fattore_ridistribuzione": 1.0,
+        "livello_3_ridistribuito": 0.8442105263157894
+      }
+    }
+  },
+  "serie_a_roles": {
+    "CENTROCAMPISTA": {
+      "n": 1332,
+      "old_mean": 7.227,
+      "new_mean": 6.596,
+      "calibrated_mean": 6.636,
+      "old_eight_plus": 300,
+      "new_eight_plus": 59
+    },
+    "DIFENSORE": {
+      "n": 1057,
+      "old_mean": 7.231,
+      "new_mean": 6.415,
+      "calibrated_mean": 6.478,
+      "old_eight_plus": 262,
+      "new_eight_plus": 21
+    },
+    "ATTACCANTE": {
+      "n": 801,
+      "old_mean": 7.066,
+      "new_mean": 6.492,
+      "calibrated_mean": 6.557,
+      "old_eight_plus": 147,
+      "new_eight_plus": 41
+    },
+    "PORTIERE": {
+      "n": 240,
+      "old_mean": 7.282,
+      "new_mean": 6.369,
+      "calibrated_mean": 6.482,
+      "old_eight_plus": 75,
+      "new_eight_plus": 2
+    }
+  },
+  "largest_changes": [
+    {
+      "player": "Martinez Josep",
+      "match_id": 4521,
+      "old": 8.7,
+      "new": 5.9,
+      "calibrated": 6.1,
+      "difference": -2.8
+    },
+    {
+      "player": "Jimenez Alejandro",
+      "match_id": 1130,
+      "old": 8.8,
+      "new": 6.1,
+      "calibrated": 6.1,
+      "difference": -2.7
+    },
+    {
+      "player": "Caprile Elia",
+      "match_id": 721,
+      "old": 7.5,
+      "new": 4.9,
+      "calibrated": 5.1,
+      "difference": -2.6
+    },
+    {
+      "player": "Gallo Antonino",
+      "match_id": 2713,
+      "old": 8.8,
+      "new": 6.2,
+      "calibrated": 6.3,
+      "difference": -2.6
+    },
+    {
+      "player": "Daffara Giovanni",
+      "match_id": 4430,
+      "old": 7.4,
+      "new": 4.8,
+      "calibrated": 5.1,
+      "difference": -2.6
+    },
+    {
+      "player": "Bisseck Yann",
+      "match_id": 469,
+      "old": 8.8,
+      "new": 6.2,
+      "calibrated": 6.3,
+      "difference": -2.6
+    },
+    {
+      "player": "Spinazzola Leonardo",
+      "match_id": 71,
+      "old": 8.7,
+      "new": 6.1,
+      "calibrated": 6.0,
+      "difference": -2.6
+    },
+    {
+      "player": "Lucumi Jhon",
+      "match_id": 2341,
+      "old": 8.8,
+      "new": 6.2,
+      "calibrated": 6.2,
+      "difference": -2.6
+    },
+    {
+      "player": "Odenthal Cas",
+      "match_id": 1588,
+      "old": 8.8,
+      "new": 6.3,
+      "calibrated": 6.4,
+      "difference": -2.5
+    },
+    {
+      "player": "Okoye Maduka",
+      "match_id": 4230,
+      "old": 7.4,
+      "new": 4.9,
+      "calibrated": 5.1,
+      "difference": -2.5
+    },
+    {
+      "player": "Cittadini Giorgio",
+      "match_id": 74,
+      "old": 8.8,
+      "new": 6.3,
+      "calibrated": 6.4,
+      "difference": -2.5
+    },
+    {
+      "player": "Gaspar Kialonda",
+      "match_id": 2713,
+      "old": 8.8,
+      "new": 6.3,
+      "calibrated": 6.3,
+      "difference": -2.5
+    },
+    {
+      "player": "Calvani Gabriele",
+      "match_id": 74,
+      "old": 8.7,
+      "new": 6.2,
+      "calibrated": 6.3,
+      "difference": -2.5
+    },
+    {
+      "player": "Kouadio Eddy",
+      "match_id": 2459,
+      "old": 8.8,
+      "new": 6.3,
+      "calibrated": 6.4,
+      "difference": -2.5
+    },
+    {
+      "player": "Palmisani Lorenzo",
+      "match_id": 4501,
+      "old": 7.5,
+      "new": 5.0,
+      "calibrated": 5.2,
+      "difference": -2.5
+    },
+    {
+      "player": "Stankovic Filip",
+      "match_id": 4527,
+      "old": 7.6,
+      "new": 5.1,
+      "calibrated": 5.2,
+      "difference": -2.5
+    },
+    {
+      "player": "Carboni Andrea",
+      "match_id": 2712,
+      "old": 8.8,
+      "new": 6.3,
+      "calibrated": 6.5,
+      "difference": -2.5
+    },
+    {
+      "player": "Kalulu Pierre",
+      "match_id": 2341,
+      "old": 8.8,
+      "new": 6.3,
+      "calibrated": 6.4,
+      "difference": -2.5
+    },
+    {
+      "player": "Caleta-Car Duje",
+      "match_id": 1588,
+      "old": 8.8,
+      "new": 6.3,
+      "calibrated": 6.3,
+      "difference": -2.5
+    },
+    {
+      "player": "Celik Zeki",
+      "match_id": 2340,
+      "old": 8.8,
+      "new": 6.3,
+      "calibrated": 6.3,
+      "difference": -2.5
+    }
+  ],
+  "success": true
+}

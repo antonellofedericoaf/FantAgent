@@ -1,0 +1,14 @@
+{
+  "python_tests": 138,
+  "unittest_subtests": 20,
+  "all_teams_audited": 20,
+  "scipy": "1.18.1",
+  "numpy": "2.5.5",
+  "cache_model": "algorithms_v6_1_calendar_presence_scipy_rosters",
+  "pass_convention": "API-Football accuracy treated as completed pass count by explicit user instruction",
+  "schema_migrations": 0,
+  "provider_imports": 0,
+  "browser": "football-revision-browser-2026-11-24.json",
+  "database_audit": "football-revision-data-2026-11-24.json",
+  "snapshots": "football-revision-snapshots-2026-11-24.json"
+}

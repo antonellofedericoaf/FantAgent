@@ -29,6 +29,54 @@ class TransferService:
         },
     )
 
+    def _api_transfers(self, limit):
+        from app.services.api_football_dataset_store import ApiFootballDatasetStore
+        from app.normalization.season import football_season_from_date
+        from app.normalization.team_names import canonical_team_name
+        season=football_season_from_date(date.today())
+        db=SessionLocal()
+        try:
+            raw=db.execute(text("SELECT payload,local_player_id FROM api_football_datasets WHERE kind='transfers' AND season=:season"),{'season':season}).mappings().all()
+            if not raw:return None
+            clubs={canonical_team_name(row[0]['team']['name']) for row in db.execute(text("SELECT payload FROM api_football_datasets WHERE kind='squad' AND league_id=135 AND season=:season"),{'season':season})}
+            flags={r['player_id']:r['eligible'] for r in db.execute(text('SELECT player_id,eligible FROM player_serie_a_status WHERE season=:season'),{'season':season}).mappings()}
+            names=dict(db.execute(text('SELECT id,name FROM players')).all())
+        finally:db.close()
+        unique={}
+        for row in raw:
+            player=row['payload'].get('player') or {}
+            for move in row['payload'].get('transfers') or []:
+                when=move.get('date') or ''
+                if not f"{season[:4]}-07-01" <= when <= date.today().isoformat():continue
+                origin=(move.get('teams') or {}).get('out') or {}
+                destination=(move.get('teams') or {}).get('in') or {}
+                if not ({canonical_team_name(origin.get('name')),canonical_team_name(destination.get('name'))}&clubs):continue
+                # Free-agent records sometimes put the player's name into teams.in.
+                names_for_player=[player.get('name'),names.get(row['local_player_id'])]
+                origin=self._clean_side(origin,names_for_player,move.get('type'),False)
+                destination=self._clean_side(destination,names_for_player,move.get('type'),True)
+                if origin.get('id') is not None and origin.get('id')==destination.get('id'):continue
+                key=(player.get('id'),when,origin.get('id') or origin.get('name'),destination.get('id') or destination.get('name'))
+                eligible=flags.get(row['local_player_id'])
+                unique[key]={'date':when,'player':names.get(row['local_player_id'],player.get('name')),
+                    'player_id':row['local_player_id'],'from_team':origin.get('name'),'to_team':destination.get('name'),
+                    'source':'API-Football','type':move.get('type') or 'Trasferimento','active':eligible is True,
+                    'serie_a_eligible':eligible,'from_season':f"{int(season[:4])-1}-{season[:4]}",'to_season':season}
+        return sorted(unique.values(),key=lambda row:row['date'],reverse=True)[:limit]
+
+    @classmethod
+    def _clean_side(cls,side,player_names,move_type,destination):
+        side=dict(side)
+        if side.get('id') is not None:return side
+        if 'free agent' in str(move_type).casefold():
+            side['name']='Svincolato'
+            return side
+        identity=cls._identity(side.get('name'))
+        player_identity=any(identity and identity==cls._identity(name) for name in player_names if name)
+        if player_identity or not side.get('name'):
+            side['name']='Svincolato' if destination and 'free agent' in str(move_type).casefold() else 'Squadra non indicata'
+        return side
+
     @staticmethod
     def _identity(name):
         normalized = unicodedata.normalize(
@@ -49,6 +97,9 @@ class TransferService:
         )
 
     def list(self, limit=500):
+        provider = self._api_transfers(limit)
+        if provider is not None:
+            return provider
         db = SessionLocal()
         try:
             previous_rows = db.execute(text(
@@ -71,6 +122,7 @@ class TransferService:
                 WHERE es.season = :season
                   AND es.appearances >= 2
                   AND es.verification_status = 'verified'
+                  AND es.source = 'api_football'
                 """
             ), {"season": self.PREVIOUS_SEASON}).mappings().all()
             appearance_rows = db.execute(text(

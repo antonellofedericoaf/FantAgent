@@ -1,3 +1,4 @@
+from app.core.data_sources import ADVANCED_SOURCES, source_priority
 from datetime import date
 from app.normalization.team_names import (
     canonical_team_name,
@@ -52,7 +53,7 @@ class MatchQueryService:
             appearance_ids = [row[3].id for row in rows]
             advanced_rows = db.query(AppearanceAdvancedStat).filter(
                 AppearanceAdvancedStat.appearance_id.in_(appearance_ids),
-                AppearanceAdvancedStat.source == 'sofascore',
+                AppearanceAdvancedStat.source.in_(ADVANCED_SOURCES),
             ).all()
             penalty_by_appearance = {
                 row.appearance_id: (row.raw_stats or {}).get(
@@ -187,6 +188,8 @@ class MatchQueryService:
                 seen[key] = row
                 fallback_seen[fallback_key] = row
                 deduplicated.append(row)
+            from app.services.vt90_service import Vt90Service
+            Vt90Service(db.get_bind()).enrich(deduplicated,season)
             return deduplicated
         finally:
             db.close()
@@ -252,6 +255,7 @@ class MatchQueryService:
                 MatchTeamLineup,
                 MatchTeamLineup.match_id == Match.id,
             )
+            .filter(MatchTeamLineup.source != "sofascore")
         )
         if season:
             query = query.filter(
@@ -281,6 +285,7 @@ class MatchQueryService:
                     "name": name,
                     "team": lineup.team_name,
                     "lineup_order": index,
+                    "source": lineup.source,
                     "lineup_position": (
                         item.get("position")
                         or source_player.get("position")
@@ -312,7 +317,7 @@ class MatchQueryService:
                 row["on_bench"] = False
             else:
                 row["on_bench"] = True
-            row["lineup_source"] = "sofascore"
+            row["lineup_source"] = lineup_player["source"]
             row["lineup_order"] = lineup_player[
                 "lineup_order"
             ]

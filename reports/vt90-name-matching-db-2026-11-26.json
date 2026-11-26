@@ -1,0 +1,53 @@
+{
+  "confirmed_link_reused_immediately": true,
+  "related_applied": 1,
+  "new_name_resolutions": [
+    {
+      "id": 408,
+      "name": "Kieron Bowie",
+      "player_id": 1682,
+      "mapping": "confirmed_identity"
+    },
+    {
+      "id": 493,
+      "name": "Álex Jiménez",
+      "player_id": 186,
+      "mapping": "alias_candidate"
+    },
+    {
+      "id": 567,
+      "name": "Zé Pedro",
+      "player_id": 120,
+      "mapping": "confirmed_identity"
+    },
+    {
+      "id": 691,
+      "name": "Pedro Gonçalves",
+      "player_id": 1513,
+      "mapping": "alias_candidate"
+    },
+    {
+      "id": 692,
+      "name": "Pedro Gonçalves",
+      "player_id": 1513,
+      "mapping": "alias_candidate"
+    },
+    {
+      "id": 720,
+      "name": "Manga Foe Ondoa",
+      "player_id": 1744,
+      "mapping": "confirmed_identity"
+    },
+    {
+      "id": 746,
+      "name": "Álex Jiménez",
+      "player_id": 186,
+      "mapping": "alias_candidate"
+    }
+  ],
+  "applied": 7,
+  "sugamele_reason": "Sugamele Alessandro: minuti giocati API-Football non disponibili per questa partita. Episodio non applicato.",
+  "remaining": 5,
+  "success": true,
+  "rollback_verified": true
+}

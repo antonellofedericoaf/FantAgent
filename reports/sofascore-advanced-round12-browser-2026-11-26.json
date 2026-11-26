@@ -1,0 +1,13 @@
+{
+  "success": true,
+  "new_fixture": {
+    "player_id": 399,
+    "match_id": 4501,
+    "source_player_name": "Mike Maignan",
+    "home_team": "Milan",
+    "away_team": "Frosinone"
+  },
+  "advanced_visible": true,
+  "javascript_errors": [],
+  "provider_requests": []
+}

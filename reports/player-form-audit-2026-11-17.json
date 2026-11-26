@@ -1,0 +1,3177 @@
+{
+  "as_of": "2026-11-17 13:57:01.150661+01:00",
+  "players": [
+    {
+      "id": 423,
+      "name": "Saelemaekers Alexis",
+      "status": "ACTIVE",
+      "position": "midfielder",
+      "team": "Milan",
+      "external_id": "1417"
+    },
+    {
+      "id": 70,
+      "name": "Samardzic Lazar",
+      "status": "ACTIVE",
+      "position": "midfielder",
+      "team": "Atalanta",
+      "external_id": "178749"
+    }
+  ],
+  "player_injuries": [
+    {
+      "id": 1466,
+      "player_id": 423,
+      "source": "diretta",
+      "start_date": "2026-02-01",
+      "end_date": "2026-02-16",
+      "injury_type": "Infortunio muscolare",
+      "collected_at": "2026-07-29 18:40:30.109103"
+    },
+    {
+      "id": 1467,
+      "player_id": 423,
+      "source": "diretta",
+      "start_date": "2026-01-19",
+      "end_date": "2026-01-23",
+      "injury_type": "Infortunio all'inguine",
+      "collected_at": "2026-07-29 18:40:30.112364"
+    },
+    {
+      "id": 1468,
+      "player_id": 423,
+      "source": "diretta",
+      "start_date": "2025-10-13",
+      "end_date": "2025-10-18",
+      "injury_type": "Infortunio alla coscia",
+      "collected_at": "2026-07-29 18:40:30.115057"
+    },
+    {
+      "id": 1967,
+      "player_id": 423,
+      "source": "diretta",
+      "start_date": "2026-09-21",
+      "end_date": null,
+      "injury_type": "Infortunio alla caviglia",
+      "collected_at": "2026-10-13 08:04:19.574197"
+    }
+  ],
+  "player_availability_events": [],
+  "player_suspensions": [],
+  "provider_availability": [
+    {
+      "kind": "injury",
+      "season": "2026-2027",
+      "temporal_scope": "season",
+      "imported_at": "2026-11-17 09:20:08.060828+01:00",
+      "payload": {
+        "team": {
+          "id": 489,
+          "logo": "https://media.api-sports.io/football/teams/489.png",
+          "name": "AC Milan"
+        },
+        "league": {
+          "id": 135,
+          "flag": "https://media.api-sports.io/flags/it.svg",
+          "logo": "https://media.api-sports.io/football/leagues/135.png",
+          "name": "Serie A",
+          "season": 2026,
+          "country": "Italy"
+        },
+        "player": {
+          "id": 1417,
+          "name": "A. Saelemaekers",
+          "type": "Missing Fixture",
+          "photo": "https://media.api-sports.io/football/players/1417.png",
+          "reason": "Ankle Injury"
+        },
+        "fixture": {
+          "id": 1550147,
+          "date": "2026-10-18T16:00:00+00:00",
+          "timezone": "UTC",
+          "timestamp": 1792339200
+        }
+      }
+    },
+    {
+      "kind": "injury",
+      "season": "2026-2027",
+      "temporal_scope": "season",
+      "imported_at": "2026-11-17 09:20:08.060828+01:00",
+      "payload": {
+        "team": {
+          "id": 489,
+          "logo": "https://media.api-sports.io/football/teams/489.png",
+          "name": "AC Milan"
+        },
+        "league": {
+          "id": 135,
+          "flag": "https://media.api-sports.io/flags/it.svg",
+          "logo": "https://media.api-sports.io/football/leagues/135.png",
+          "name": "Serie A",
+          "season": 2026,
+          "country": "Italy"
+        },
+        "player": {
+          "id": 1417,
+          "name": "A. Saelemaekers",
+          "type": "Missing Fixture",
+          "photo": "https://media.api-sports.io/football/players/1417.png",
+          "reason": "Ankle Injury"
+        },
+        "fixture": {
+          "id": 1550145,
+          "date": "2026-10-11T16:00:00+00:00",
+          "timezone": "UTC",
+          "timestamp": 1791734400
+        }
+      }
+    },
+    {
+      "kind": "injury",
+      "season": "2026-2027",
+      "temporal_scope": "season",
+      "imported_at": "2026-11-17 09:20:08.060828+01:00",
+      "payload": {
+        "team": {
+          "id": 489,
+          "logo": "https://media.api-sports.io/football/teams/489.png",
+          "name": "AC Milan"
+        },
+        "league": {
+          "id": 135,
+          "flag": "https://media.api-sports.io/flags/it.svg",
+          "logo": "https://media.api-sports.io/football/leagues/135.png",
+          "name": "Serie A",
+          "season": 2026,
+          "country": "Italy"
+        },
+        "player": {
+          "id": 1417,
+          "name": "A. Saelemaekers",
+          "type": "Missing Fixture",
+          "photo": "https://media.api-sports.io/football/players/1417.png",
+          "reason": "Ankle Injury"
+        },
+        "fixture": {
+          "id": 1550167,
+          "date": "2026-10-28T17:30:00+00:00",
+          "timezone": "UTC",
+          "timestamp": 1793208600
+        }
+      }
+    },
+    {
+      "kind": "injury",
+      "season": "2026-2027",
+      "temporal_scope": "season",
+      "imported_at": "2026-11-17 09:20:08.060828+01:00",
+      "payload": {
+        "team": {
+          "id": 489,
+          "logo": "https://media.api-sports.io/football/teams/489.png",
+          "name": "AC Milan"
+        },
+        "league": {
+          "id": 135,
+          "flag": "https://media.api-sports.io/flags/it.svg",
+          "logo": "https://media.api-sports.io/football/leagues/135.png",
+          "name": "Serie A",
+          "season": 2026,
+          "country": "Italy"
+        },
+        "player": {
+          "id": 1417,
+          "name": "A. Saelemaekers",
+          "type": "Missing Fixture",
+          "photo": "https://media.api-sports.io/football/players/1417.png",
+          "reason": "Ankle Injury"
+        },
+        "fixture": {
+          "id": 1550177,
+          "date": "2026-10-31T19:45:00+00:00",
+          "timezone": "UTC",
+          "timestamp": 1793475900
+        }
+      }
+    },
+    {
+      "kind": "injury",
+      "season": "2026-2027",
+      "temporal_scope": "season",
+      "imported_at": "2026-11-17 09:20:08.060828+01:00",
+      "payload": {
+        "team": {
+          "id": 489,
+          "logo": "https://media.api-sports.io/football/teams/489.png",
+          "name": "AC Milan"
+        },
+        "league": {
+          "id": 135,
+          "flag": "https://media.api-sports.io/flags/it.svg",
+          "logo": "https://media.api-sports.io/football/leagues/135.png",
+          "name": "Serie A",
+          "season": 2026,
+          "country": "Italy"
+        },
+        "player": {
+          "id": 1417,
+          "name": "A. Saelemaekers",
+          "type": "Missing Fixture",
+          "photo": "https://media.api-sports.io/football/players/1417.png",
+          "reason": "Ankle Injury"
+        },
+        "fixture": {
+          "id": 1550167,
+          "date": "2026-10-28T17:30:00+00:00",
+          "timezone": "UTC",
+          "timestamp": 1793208600
+        }
+      }
+    },
+    {
+      "kind": "injury",
+      "season": "2026-2027",
+      "temporal_scope": "season",
+      "imported_at": "2026-11-17 09:20:08.060828+01:00",
+      "payload": {
+        "team": {
+          "id": 489,
+          "logo": "https://media.api-sports.io/football/teams/489.png",
+          "name": "AC Milan"
+        },
+        "league": {
+          "id": 135,
+          "flag": "https://media.api-sports.io/flags/it.svg",
+          "logo": "https://media.api-sports.io/football/leagues/135.png",
+          "name": "Serie A",
+          "season": 2026,
+          "country": "Italy"
+        },
+        "player": {
+          "id": 1417,
+          "name": "A. Saelemaekers",
+          "type": "Missing Fixture",
+          "photo": "https://media.api-sports.io/football/players/1417.png",
+          "reason": "Ankle Injury"
+        },
+        "fixture": {
+          "id": 1550177,
+          "date": "2026-10-31T19:45:00+00:00",
+          "timezone": "UTC",
+          "timestamp": 1793475900
+        }
+      }
+    },
+    {
+      "kind": "injury",
+      "season": "2026-2027",
+      "temporal_scope": "season",
+      "imported_at": "2026-11-17 09:20:08.060828+01:00",
+      "payload": {
+        "team": {
+          "id": 489,
+          "logo": "https://media.api-sports.io/football/teams/489.png",
+          "name": "AC Milan"
+        },
+        "league": {
+          "id": 135,
+          "flag": "https://media.api-sports.io/flags/it.svg",
+          "logo": "https://media.api-sports.io/football/leagues/135.png",
+          "name": "Serie A",
+          "season": 2026,
+          "country": "Italy"
+        },
+        "player": {
+          "id": 1417,
+          "name": "A. Saelemaekers",
+          "type": "Missing Fixture",
+          "photo": "https://media.api-sports.io/football/players/1417.png",
+          "reason": "Ankle Injury"
+        },
+        "fixture": {
+          "id": 1550166,
+          "date": "2026-10-25T19:45:00+00:00",
+          "timezone": "UTC",
+          "timestamp": 1792957500
+        }
+      }
+    },
+    {
+      "kind": "injury",
+      "season": "2025-2026",
+      "temporal_scope": "season",
+      "imported_at": "2026-11-17 09:33:27.097651+01:00",
+      "payload": {
+        "team": {
+          "id": 489,
+          "logo": "https://media.api-sports.io/football/teams/489.png",
+          "name": "AC Milan"
+        },
+        "league": {
+          "id": 135,
+          "flag": "https://media.api-sports.io/flags/it.svg",
+          "logo": "https://media.api-sports.io/football/leagues/135.png",
+          "name": "Serie A",
+          "season": 2025,
+          "country": "Italy"
+        },
+        "player": {
+          "id": 1417,
+          "name": "A. Saelemaekers",
+          "type": "Missing Fixture",
+          "photo": "https://media.api-sports.io/football/players/1417.png",
+          "reason": "Muscle Injury"
+        },
+        "fixture": {
+          "id": 1378084,
+          "date": "2026-02-03T19:45:00+00:00",
+          "timezone": "UTC",
+          "timestamp": 1770147900
+        }
+      }
+    },
+    {
+      "kind": "injury",
+      "season": "2025-2026",
+      "temporal_scope": "season",
+      "imported_at": "2026-11-17 09:33:27.097651+01:00",
+      "payload": {
+        "team": {
+          "id": 489,
+          "logo": "https://media.api-sports.io/football/teams/489.png",
+          "name": "AC Milan"
+        },
+        "league": {
+          "id": 135,
+          "flag": "https://media.api-sports.io/flags/it.svg",
+          "logo": "https://media.api-sports.io/football/leagues/135.png",
+          "name": "Serie A",
+          "season": 2025,
+          "country": "Italy"
+        },
+        "player": {
+          "id": 1417,
+          "name": "A. Saelemaekers",
+          "type": "Missing Fixture",
+          "photo": "https://media.api-sports.io/football/players/1417.png",
+          "reason": "Muscle Injury"
+        },
+        "fixture": {
+          "id": 1378111,
+          "date": "2026-02-13T19:45:00+00:00",
+          "timezone": "UTC",
+          "timestamp": 1771011900
+        }
+      }
+    },
+    {
+      "kind": "injury",
+      "season": "2025-2026",
+      "temporal_scope": "season",
+      "imported_at": "2026-11-17 09:33:27.097651+01:00",
+      "payload": {
+        "team": {
+          "id": 489,
+          "logo": "https://media.api-sports.io/football/teams/489.png",
+          "name": "AC Milan"
+        },
+        "league": {
+          "id": 135,
+          "flag": "https://media.api-sports.io/flags/it.svg",
+          "logo": "https://media.api-sports.io/football/leagues/135.png",
+          "name": "Serie A",
+          "season": 2025,
+          "country": "Italy"
+        },
+        "player": {
+          "id": 1417,
+          "name": "A. Saelemaekers",
+          "type": "Missing Fixture",
+          "photo": "https://media.api-sports.io/football/players/1417.png",
+          "reason": "Yellow Cards"
+        },
+        "fixture": {
+          "id": 1378227,
+          "date": "2026-05-17T10:00:00+00:00",
+          "timezone": "UTC",
+          "timestamp": 1779012000
+        }
+      }
+    },
+    {
+      "kind": "injury",
+      "season": "2025-2026",
+      "temporal_scope": "season",
+      "imported_at": "2026-11-17 09:33:27.097651+01:00",
+      "payload": {
+        "team": {
+          "id": 489,
+          "logo": "https://media.api-sports.io/football/teams/489.png",
+          "name": "AC Milan"
+        },
+        "league": {
+          "id": 135,
+          "flag": "https://media.api-sports.io/flags/it.svg",
+          "logo": "https://media.api-sports.io/football/leagues/135.png",
+          "name": "Serie A",
+          "season": 2025,
+          "country": "Italy"
+        },
+        "player": {
+          "id": 1417,
+          "name": "A. Saelemaekers",
+          "type": "Missing Fixture",
+          "photo": "https://media.api-sports.io/football/players/1417.png",
+          "reason": "Yellow Cards"
+        },
+        "fixture": {
+          "id": 1378227,
+          "date": "2026-05-17T10:00:00+00:00",
+          "timezone": "UTC",
+          "timestamp": 1779012000
+        }
+      }
+    },
+    {
+      "kind": "player_profile",
+      "season": "2026-2027",
+      "temporal_scope": "current_snapshot",
+      "imported_at": "2026-11-17 09:20:02.998377+01:00",
+      "payload": {
+        "id": 1417,
+        "age": 26,
+        "name": "A. Saelemaekers",
+        "birth": {
+          "date": "1999-06-27",
+          "place": "Berchem-Sainte-Agathe",
+          "country": "Belgium"
+        },
+        "photo": "https://media.api-sports.io/football/players/1417.png",
+        "height": "180",
+        "weight": "72",
+        "injured": false,
+        "lastname": "Saelemaekers",
+        "firstname": "Alexis Jesse",
+        "nationality": "Belgium"
+      }
+    },
+    {
+      "kind": "player_profile",
+      "season": "2026-2027",
+      "temporal_scope": "current_snapshot",
+      "imported_at": "2026-11-17 09:20:02.998377+01:00",
+      "payload": {
+        "id": 178749,
+        "age": 23,
+        "name": "L. Samardžić",
+        "birth": {
+          "date": "2002-02-24",
+          "place": "Berlin",
+          "country": "Germany"
+        },
+        "photo": "https://media.api-sports.io/football/players/178749.png",
+        "height": "184",
+        "weight": "70",
+        "injured": false,
+        "lastname": "Samardžić",
+        "firstname": "Lazar Vujadin",
+        "nationality": "Serbia"
+      }
+    },
+    {
+      "kind": "player_profile",
+      "season": "2025-2026",
+      "temporal_scope": "current_snapshot",
+      "imported_at": "2026-11-17 09:33:16.604610+01:00",
+      "payload": {
+        "id": 178749,
+        "age": 23,
+        "name": "L. Samardžić",
+        "birth": {
+          "date": "2002-02-24",
+          "place": "Berlin",
+          "country": "Germany"
+        },
+        "photo": "https://media.api-sports.io/football/players/178749.png",
+        "height": "184",
+        "weight": "70",
+        "injured": false,
+        "lastname": "Samardžić",
+        "firstname": "Lazar Vujadin",
+        "nationality": "Serbia"
+      }
+    },
+    {
+      "kind": "player_profile",
+      "season": "2025-2026",
+      "temporal_scope": "current_snapshot",
+      "imported_at": "2026-11-17 09:33:16.604610+01:00",
+      "payload": {
+        "id": 1417,
+        "age": 26,
+        "name": "A. Saelemaekers",
+        "birth": {
+          "date": "1999-06-27",
+          "place": "Berchem-Sainte-Agathe",
+          "country": "Belgium"
+        },
+        "photo": "https://media.api-sports.io/football/players/1417.png",
+        "height": "180",
+        "weight": "72",
+        "injured": false,
+        "lastname": "Saelemaekers",
+        "firstname": "Alexis Jesse",
+        "nationality": "Belgium"
+      }
+    },
+    {
+      "kind": "sidelined",
+      "season": "2026-2027",
+      "temporal_scope": "career",
+      "imported_at": "2026-11-17 09:24:46.538658+01:00",
+      "payload": {
+        "end": "2020-07-30",
+        "type": "Tonsillitis",
+        "start": "2020-06-20"
+      }
+    },
+    {
+      "kind": "sidelined",
+      "season": "2026-2027",
+      "temporal_scope": "career",
+      "imported_at": "2026-11-17 09:24:46.538658+01:00",
+      "payload": {
+        "end": "2020-12-22",
+        "type": "Virus",
+        "start": "2020-12-07"
+      }
+    },
+    {
+      "kind": "sidelined",
+      "season": "2026-2027",
+      "temporal_scope": "career",
+      "imported_at": "2026-11-17 09:24:46.538658+01:00",
+      "payload": {
+        "end": "2021-08-04",
+        "type": "Knee Injury",
+        "start": "2021-05-05"
+      }
+    },
+    {
+      "kind": "sidelined",
+      "season": "2026-2027",
+      "temporal_scope": "career",
+      "imported_at": "2026-11-17 09:20:19.395102+01:00",
+      "payload": {
+        "end": "2024-11-27",
+        "type": "Ankle Injury",
+        "start": "2024-09-16"
+      }
+    },
+    {
+      "kind": "sidelined",
+      "season": "2026-2027",
+      "temporal_scope": "career",
+      "imported_at": "2026-11-17 09:20:19.395102+01:00",
+      "payload": {
+        "end": "2024-01-24",
+        "type": "Thigh Injury",
+        "start": "2024-01-10"
+      }
+    },
+    {
+      "kind": "sidelined",
+      "season": "2025-2026",
+      "temporal_scope": "career",
+      "imported_at": "2026-11-17 09:37:54.122052+01:00",
+      "payload": {
+        "end": "2020-07-30",
+        "type": "Tonsillitis",
+        "start": "2020-06-20"
+      }
+    },
+    {
+      "kind": "sidelined",
+      "season": "2025-2026",
+      "temporal_scope": "career",
+      "imported_at": "2026-11-17 09:37:54.122052+01:00",
+      "payload": {
+        "end": "2020-12-22",
+        "type": "Virus",
+        "start": "2020-12-07"
+      }
+    },
+    {
+      "kind": "sidelined",
+      "season": "2025-2026",
+      "temporal_scope": "career",
+      "imported_at": "2026-11-17 09:37:54.122052+01:00",
+      "payload": {
+        "end": "2021-08-04",
+        "type": "Knee Injury",
+        "start": "2021-05-05"
+      }
+    },
+    {
+      "kind": "sidelined",
+      "season": "2025-2026",
+      "temporal_scope": "career",
+      "imported_at": "2026-11-17 09:35:19.317865+01:00",
+      "payload": {
+        "end": "2024-01-24",
+        "type": "Thigh Injury",
+        "start": "2024-01-10"
+      }
+    },
+    {
+      "kind": "sidelined",
+      "season": "2025-2026",
+      "temporal_scope": "career",
+      "imported_at": "2026-11-17 09:35:19.317865+01:00",
+      "payload": {
+        "end": "2024-11-27",
+        "type": "Ankle Injury",
+        "start": "2024-09-16"
+      }
+    }
+  ],
+  "competition_counts": [
+    {
+      "competition": "Serie A",
+      "fixtures": 54
+    },
+    {
+      "competition": "Serie A (Italia)",
+      "fixtures": 56
+    }
+  ],
+  "cache": [
+    {
+      "valid_on": "2026-11-17",
+      "data_version": "926bf3c2a07c761a1eb88f07e48f3145",
+      "created_at": "2026-11-17 13:46:51.406201+01:00",
+      "type": "array",
+      "rows": 219
+    },
+    {
+      "valid_on": "2026-11-17",
+      "data_version": "926bf3c2a07c761a1eb88f07e48f3145",
+      "created_at": "2026-11-17 12:56:24.976567+01:00",
+      "type": "array",
+      "rows": 640
+    },
+    {
+      "valid_on": "2026-11-17",
+      "data_version": "926bf3c2a07c761a1eb88f07e48f3145",
+      "created_at": "2026-11-17 12:36:41.687354+01:00",
+      "type": "array",
+      "rows": 1021
+    },
+    {
+      "valid_on": "2026-11-17",
+      "data_version": "926bf3c2a07c761a1eb88f07e48f3145",
+      "created_at": "2026-11-17 12:35:32.301567+01:00",
+      "type": "object",
+      "rows": null
+    },
+    {
+      "valid_on": "2026-11-17",
+      "data_version": "926bf3c2a07c761a1eb88f07e48f3145",
+      "created_at": "2026-11-17 11:45:40.104713+01:00",
+      "type": "object",
+      "rows": null
+    },
+    {
+      "valid_on": "2026-11-17",
+      "data_version": "926bf3c2a07c761a1eb88f07e48f3145",
+      "created_at": "2026-11-17 11:45:32.651251+01:00",
+      "type": "object",
+      "rows": null
+    },
+    {
+      "valid_on": "2026-11-17",
+      "data_version": "926bf3c2a07c761a1eb88f07e48f3145",
+      "created_at": "2026-11-17 11:45:30.352434+01:00",
+      "type": "array",
+      "rows": 395
+    },
+    {
+      "valid_on": "2026-11-17",
+      "data_version": "926bf3c2a07c761a1eb88f07e48f3145",
+      "created_at": "2026-11-17 11:45:27.788955+01:00",
+      "type": "array",
+      "rows": 218
+    },
+    {
+      "valid_on": "2026-11-17",
+      "data_version": "926bf3c2a07c761a1eb88f07e48f3145",
+      "created_at": "2026-11-17 11:43:44.305084+01:00",
+      "type": "object",
+      "rows": null
+    },
+    {
+      "valid_on": "2026-11-17",
+      "data_version": "926bf3c2a07c761a1eb88f07e48f3145",
+      "created_at": "2026-11-17 11:28:44.062887+01:00",
+      "type": "object",
+      "rows": null
+    },
+    {
+      "valid_on": "2026-11-17",
+      "data_version": "926bf3c2a07c761a1eb88f07e48f3145",
+      "created_at": "2026-11-17 11:28:35.289348+01:00",
+      "type": "object",
+      "rows": null
+    },
+    {
+      "valid_on": "2026-11-17",
+      "data_version": "926bf3c2a07c761a1eb88f07e48f3145",
+      "created_at": "2026-11-17 11:28:32.772836+01:00",
+      "type": "array",
+      "rows": 395
+    },
+    {
+      "valid_on": "2026-11-17",
+      "data_version": "926bf3c2a07c761a1eb88f07e48f3145",
+      "created_at": "2026-11-17 11:28:30.201253+01:00",
+      "type": "array",
+      "rows": 218
+    },
+    {
+      "valid_on": "2026-11-17",
+      "data_version": "926bf3c2a07c761a1eb88f07e48f3145",
+      "created_at": "2026-11-17 11:28:00.891935+01:00",
+      "type": "array",
+      "rows": 1021
+    },
+    {
+      "valid_on": "2026-11-17",
+      "data_version": "daf51402f090a0ec72b93e710f44a41a",
+      "created_at": "2026-11-17 11:21:51.474049+01:00",
+      "type": "array",
+      "rows": 640
+    },
+    {
+      "valid_on": "2026-11-17",
+      "data_version": "daf51402f090a0ec72b93e710f44a41a",
+      "created_at": "2026-11-17 11:21:23.763153+01:00",
+      "type": "array",
+      "rows": 5226
+    },
+    {
+      "valid_on": "2026-11-17",
+      "data_version": "daf51402f090a0ec72b93e710f44a41a",
+      "created_at": "2026-11-17 10:09:14.228098+01:00",
+      "type": "object",
+      "rows": null
+    },
+    {
+      "valid_on": "2026-11-17",
+      "data_version": "daf51402f090a0ec72b93e710f44a41a",
+      "created_at": "2026-11-17 10:09:08.782859+01:00",
+      "type": "array",
+      "rows": 17770
+    },
+    {
+      "valid_on": "2026-11-17",
+      "data_version": "daf51402f090a0ec72b93e710f44a41a",
+      "created_at": "2026-11-17 10:09:00.818350+01:00",
+      "type": "array",
+      "rows": 5226
+    },
+    {
+      "valid_on": "2026-11-17",
+      "data_version": "daf51402f090a0ec72b93e710f44a41a",
+      "created_at": "2026-11-17 10:08:00.987441+01:00",
+      "type": "object",
+      "rows": null
+    },
+    {
+      "valid_on": "2026-11-17",
+      "data_version": "daf51402f090a0ec72b93e710f44a41a",
+      "created_at": "2026-11-17 10:07:53.261083+01:00",
+      "type": "object",
+      "rows": null
+    },
+    {
+      "valid_on": "2026-11-17",
+      "data_version": "daf51402f090a0ec72b93e710f44a41a",
+      "created_at": "2026-11-17 10:07:21.638672+01:00",
+      "type": "array",
+      "rows": 18
+    },
+    {
+      "valid_on": "2026-11-17",
+      "data_version": "daf51402f090a0ec72b93e710f44a41a",
+      "created_at": "2026-11-17 10:07:13.875029+01:00",
+      "type": "array",
+      "rows": 12
+    }
+  ],
+  "triggers": [
+    {
+      "event_object_table": "api_football_datasets",
+      "action_statement": "EXECUTE FUNCTION mark_derived_data_changed()"
+    },
+    {
+      "event_object_table": "api_football_datasets",
+      "action_statement": "EXECUTE FUNCTION mark_derived_data_changed()"
+    },
+    {
+      "event_object_table": "api_football_datasets",
+      "action_statement": "EXECUTE FUNCTION mark_derived_data_changed()"
+    },
+    {
+      "event_object_table": "appearance_advanced_stats",
+      "action_statement": "EXECUTE FUNCTION mark_derived_data_changed()"
+    },
+    {
+      "event_object_table": "appearance_advanced_stats",
+      "action_statement": "EXECUTE FUNCTION mark_derived_data_changed()"
+    },
+    {
+      "event_object_table": "appearance_advanced_stats",
+      "action_statement": "EXECUTE FUNCTION mark_derived_data_changed()"
+    },
+    {
+      "event_object_table": "appearances",
+      "action_statement": "EXECUTE FUNCTION mark_derived_data_changed()"
+    },
+    {
+      "event_object_table": "appearances",
+      "action_statement": "EXECUTE FUNCTION mark_derived_data_changed()"
+    },
+    {
+      "event_object_table": "appearances",
+      "action_statement": "EXECUTE FUNCTION mark_derived_data_changed()"
+    },
+    {
+      "event_object_table": "fantacalcio_import_runs",
+      "action_statement": "EXECUTE FUNCTION mark_derived_data_changed()"
+    },
+    {
+      "event_object_table": "fantacalcio_import_runs",
+      "action_statement": "EXECUTE FUNCTION mark_derived_data_changed()"
+    },
+    {
+      "event_object_table": "fantacalcio_import_runs",
+      "action_statement": "EXECUTE FUNCTION mark_derived_data_changed()"
+    },
+    {
+      "event_object_table": "fantacalcio_quotation_snapshots",
+      "action_statement": "EXECUTE FUNCTION mark_derived_data_changed()"
+    },
+    {
+      "event_object_table": "fantacalcio_quotation_snapshots",
+      "action_statement": "EXECUTE FUNCTION mark_derived_data_changed()"
+    },
+    {
+      "event_object_table": "fantacalcio_quotation_snapshots",
+      "action_statement": "EXECUTE FUNCTION mark_derived_data_changed()"
+    },
+    {
+      "event_object_table": "fantacalcio_stat_snapshots",
+      "action_statement": "EXECUTE FUNCTION mark_derived_data_changed()"
+    },
+    {
+      "event_object_table": "fantacalcio_stat_snapshots",
+      "action_statement": "EXECUTE FUNCTION mark_derived_data_changed()"
+    },
+    {
+      "event_object_table": "fantacalcio_stat_snapshots",
+      "action_statement": "EXECUTE FUNCTION mark_derived_data_changed()"
+    },
+    {
+      "event_object_table": "match_team_lineups",
+      "action_statement": "EXECUTE FUNCTION mark_derived_data_changed()"
+    },
+    {
+      "event_object_table": "match_team_lineups",
+      "action_statement": "EXECUTE FUNCTION mark_derived_data_changed()"
+    },
+    {
+      "event_object_table": "match_team_lineups",
+      "action_statement": "EXECUTE FUNCTION mark_derived_data_changed()"
+    },
+    {
+      "event_object_table": "matches",
+      "action_statement": "EXECUTE FUNCTION mark_derived_data_changed()"
+    },
+    {
+      "event_object_table": "matches",
+      "action_statement": "EXECUTE FUNCTION mark_derived_data_changed()"
+    },
+    {
+      "event_object_table": "matches",
+      "action_statement": "EXECUTE FUNCTION mark_derived_data_changed()"
+    },
+    {
+      "event_object_table": "other_match_sources",
+      "action_statement": "EXECUTE FUNCTION mark_derived_data_changed()"
+    },
+    {
+      "event_object_table": "other_match_sources",
+      "action_statement": "EXECUTE FUNCTION mark_derived_data_changed()"
+    },
+    {
+      "event_object_table": "other_match_sources",
+      "action_statement": "EXECUTE FUNCTION mark_derived_data_changed()"
+    },
+    {
+      "event_object_table": "player_availability_events",
+      "action_statement": "EXECUTE FUNCTION mark_derived_data_changed()"
+    },
+    {
+      "event_object_table": "player_availability_events",
+      "action_statement": "EXECUTE FUNCTION mark_derived_data_changed()"
+    },
+    {
+      "event_object_table": "player_availability_events",
+      "action_statement": "EXECUTE FUNCTION mark_derived_data_changed()"
+    },
+    {
+      "event_object_table": "player_external_identities",
+      "action_statement": "EXECUTE FUNCTION mark_derived_data_changed()"
+    },
+    {
+      "event_object_table": "player_external_identities",
+      "action_statement": "EXECUTE FUNCTION mark_derived_data_changed()"
+    },
+    {
+      "event_object_table": "player_external_identities",
+      "action_statement": "EXECUTE FUNCTION mark_derived_data_changed()"
+    },
+    {
+      "event_object_table": "player_injuries",
+      "action_statement": "EXECUTE FUNCTION mark_derived_data_changed()"
+    },
+    {
+      "event_object_table": "player_injuries",
+      "action_statement": "EXECUTE FUNCTION mark_derived_data_changed()"
+    },
+    {
+      "event_object_table": "player_injuries",
+      "action_statement": "EXECUTE FUNCTION mark_derived_data_changed()"
+    },
+    {
+      "event_object_table": "player_stats",
+      "action_statement": "EXECUTE FUNCTION mark_derived_data_changed()"
+    },
+    {
+      "event_object_table": "player_stats",
+      "action_statement": "EXECUTE FUNCTION mark_derived_data_changed()"
+    },
+    {
+      "event_object_table": "player_stats",
+      "action_statement": "EXECUTE FUNCTION mark_derived_data_changed()"
+    },
+    {
+      "event_object_table": "player_suspensions",
+      "action_statement": "EXECUTE FUNCTION mark_derived_data_changed()"
+    },
+    {
+      "event_object_table": "player_suspensions",
+      "action_statement": "EXECUTE FUNCTION mark_derived_data_changed()"
+    },
+    {
+      "event_object_table": "player_suspensions",
+      "action_statement": "EXECUTE FUNCTION mark_derived_data_changed()"
+    },
+    {
+      "event_object_table": "player_tactical_profiles",
+      "action_statement": "EXECUTE FUNCTION mark_derived_data_changed()"
+    },
+    {
+      "event_object_table": "player_tactical_profiles",
+      "action_statement": "EXECUTE FUNCTION mark_derived_data_changed()"
+    },
+    {
+      "event_object_table": "player_tactical_profiles",
+      "action_statement": "EXECUTE FUNCTION mark_derived_data_changed()"
+    },
+    {
+      "event_object_table": "player_team_memberships",
+      "action_statement": "EXECUTE FUNCTION mark_derived_data_changed()"
+    },
+    {
+      "event_object_table": "player_team_memberships",
+      "action_statement": "EXECUTE FUNCTION mark_derived_data_changed()"
+    },
+    {
+      "event_object_table": "player_team_memberships",
+      "action_statement": "EXECUTE FUNCTION mark_derived_data_changed()"
+    },
+    {
+      "event_object_table": "player_team_seasons",
+      "action_statement": "EXECUTE FUNCTION mark_derived_data_changed()"
+    },
+    {
+      "event_object_table": "player_team_seasons",
+      "action_statement": "EXECUTE FUNCTION mark_derived_data_changed()"
+    },
+    {
+      "event_object_table": "player_team_seasons",
+      "action_statement": "EXECUTE FUNCTION mark_derived_data_changed()"
+    },
+    {
+      "event_object_table": "players",
+      "action_statement": "EXECUTE FUNCTION mark_derived_data_changed()"
+    },
+    {
+      "event_object_table": "players",
+      "action_statement": "EXECUTE FUNCTION mark_derived_data_changed()"
+    },
+    {
+      "event_object_table": "players",
+      "action_statement": "EXECUTE FUNCTION mark_derived_data_changed()"
+    },
+    {
+      "event_object_table": "teams",
+      "action_statement": "EXECUTE FUNCTION mark_derived_data_changed()"
+    },
+    {
+      "event_object_table": "teams",
+      "action_statement": "EXECUTE FUNCTION mark_derived_data_changed()"
+    },
+    {
+      "event_object_table": "teams",
+      "action_statement": "EXECUTE FUNCTION mark_derived_data_changed()"
+    }
+  ],
+  "serie_a": {
+    "total": 395,
+    "seconds": 3.131,
+    "players": [
+      {
+        "model_version": "serie_a_incremental_v2_api_coverage",
+        "source": "api_football",
+        "player_id": 423,
+        "player": "Saelemaekers Alexis",
+        "team": "Milan",
+        "position": "midfielder",
+        "role": "midfielder",
+        "role_label": "Centrocampisti",
+        "matches": 2,
+        "team_matches": 3,
+        "minutes": 55,
+        "minutes_per_game": 18.3,
+        "starts": 0,
+        "starter_percentage": 0.0,
+        "starter_coverage": 66.7,
+        "playing_probability": null,
+        "playing_probability_kind": "empirical_frequency_not_calibrated",
+        "observed_playing_percentage": 66.7,
+        "expected_bonus": null,
+        "playing_coverage": 66.7,
+        "average_rating": 7.1,
+        "rating_sample_size": 2,
+        "goals": null,
+        "penalty_goals": 0,
+        "assists": 1,
+        "goals_per90": null,
+        "assists_per90": 1.6364,
+        "contributions_per90": null,
+        "saves_per90": null,
+        "tackles_per90": 4.9091,
+        "interceptions_per90": 3.2727,
+        "duels_per90": 6.5455,
+        "defensive_actions_per90": 8.1818,
+        "key_passes_per90": 8.7097,
+        "shots_on_target_per90": null,
+        "pass_accuracy": null,
+        "metric_minutes": {
+          "average_rating": 55,
+          "pass_accuracy": 0,
+          "goals_per90": 0,
+          "assists_per90": 55,
+          "contributions_per90": 0,
+          "saves_per90": 0,
+          "tackles_per90": 55,
+          "interceptions_per90": 55,
+          "duels_per90": 55,
+          "defensive_actions_per90": 55,
+          "key_passes_per90": 31,
+          "shots_on_target_per90": 0
+        },
+        "last_observed_at": "2026-08-28T18:45:00+00:00",
+        "latest_team_fixture_at": "2026-10-11T16:00:00+00:00",
+        "normalization": "role_midrank_percentile_with_exposure_shrinkage",
+        "recency_method": "team_fixture_window",
+        "form_score": 87.5,
+        "confidence": 2.8,
+        "confidence_kind": "metric_coverage_and_minimum_exposure",
+        "components": {
+          "average_rating": 73.8,
+          "key_passes_per90": 95.5,
+          "pass_accuracy": null,
+          "defensive_actions_per90": 94.0,
+          "assists_per90": 98.8,
+          "goals_per90": null
+        },
+        "serie_a_score": 87.5,
+        "last_match_score": null,
+        "previous_score": 87.3,
+        "trend_current_score": 87.3,
+        "previous_confidence": 4.3,
+        "trend_delta": 0.0,
+        "trend": "stable",
+        "fantacalcio_appearances": 4,
+        "fantacalcio_rating": 6.25,
+        "fantasy_average": 6.5,
+        "qa_initial": 10,
+        "qa_current": 10,
+        "qa_change": 0,
+        "qa_simulation_model": "qa_scenarios_v1.3_heuristic",
+        "qa_scenarios": {
+          "rating_55": {
+            "label": "5,5",
+            "base_rating": 5.5,
+            "fantasy_vote": 5.5,
+            "expected_fantasy_vote": 5.25,
+            "price_resistance": 3.28,
+            "step_1": 0.08,
+            "step_2": 0.09,
+            "negative_sensitivity": 1.0,
+            "raw_qa": 10.17,
+            "projected_qa": 10,
+            "change": 0,
+            "simulated_fantasy_average": 6.3
+          },
+          "rating_60": {
+            "label": "6",
+            "base_rating": 6.0,
+            "fantasy_vote": 6.0,
+            "expected_fantasy_vote": 5.25,
+            "price_resistance": 3.28,
+            "step_1": 0.23,
+            "step_2": 0.1,
+            "negative_sensitivity": 1.0,
+            "raw_qa": 10.33,
+            "projected_qa": 10,
+            "change": 0,
+            "simulated_fantasy_average": 6.4
+          },
+          "rating_65": {
+            "label": "6,5",
+            "base_rating": 6.5,
+            "fantasy_vote": 6.5,
+            "expected_fantasy_vote": 5.25,
+            "price_resistance": 3.28,
+            "step_1": 0.38,
+            "step_2": 0.11,
+            "negative_sensitivity": 1.0,
+            "raw_qa": 10.49,
+            "projected_qa": 10,
+            "change": 0,
+            "simulated_fantasy_average": 6.5
+          },
+          "rating_70": {
+            "label": "7",
+            "base_rating": 7.0,
+            "fantasy_vote": 7.0,
+            "expected_fantasy_vote": 5.25,
+            "price_resistance": 3.28,
+            "step_1": 0.53,
+            "step_2": 0.12,
+            "negative_sensitivity": 1.0,
+            "raw_qa": 10.65,
+            "projected_qa": 11,
+            "change": 1,
+            "simulated_fantasy_average": 6.6
+          },
+          "assist_70": {
+            "label": "6 + assist",
+            "base_rating": 6.0,
+            "fantasy_vote": 7.0,
+            "expected_fantasy_vote": 5.25,
+            "price_resistance": 3.28,
+            "step_1": 0.53,
+            "step_2": 0.12,
+            "negative_sensitivity": 1.0,
+            "raw_qa": 10.65,
+            "projected_qa": 11,
+            "change": 1,
+            "simulated_fantasy_average": 6.6
+          },
+          "assist_75": {
+            "label": "6,5 + assist",
+            "base_rating": 6.5,
+            "fantasy_vote": 7.5,
+            "expected_fantasy_vote": 5.25,
+            "price_resistance": 3.28,
+            "step_1": 0.68,
+            "step_2": 0.13,
+            "negative_sensitivity": 1.0,
+            "raw_qa": 10.81,
+            "projected_qa": 11,
+            "change": 1,
+            "simulated_fantasy_average": 6.7
+          },
+          "goal_95": {
+            "label": "6,5 + gol",
+            "base_rating": 6.5,
+            "fantasy_vote": 9.5,
+            "expected_fantasy_vote": 5.25,
+            "price_resistance": 3.28,
+            "step_1": 1.29,
+            "step_2": 0.17,
+            "negative_sensitivity": 1.0,
+            "raw_qa": 11.46,
+            "projected_qa": 11,
+            "change": 1,
+            "simulated_fantasy_average": 7.1
+          },
+          "goal_100": {
+            "label": "7 + gol",
+            "base_rating": 7.0,
+            "fantasy_vote": 10.0,
+            "expected_fantasy_vote": 5.25,
+            "price_resistance": 3.28,
+            "step_1": 1.45,
+            "step_2": 0.18,
+            "negative_sensitivity": 1.0,
+            "raw_qa": 11.62,
+            "projected_qa": 12,
+            "change": 2,
+            "simulated_fantasy_average": 7.2
+          },
+          "goal_assist_110": {
+            "label": "7 + gol + assist",
+            "base_rating": 7.0,
+            "fantasy_vote": 11.0,
+            "expected_fantasy_vote": 5.25,
+            "price_resistance": 3.28,
+            "step_1": 1.75,
+            "step_2": 0.19,
+            "negative_sensitivity": 1.0,
+            "raw_qa": 11.94,
+            "projected_qa": 12,
+            "change": 2,
+            "simulated_fantasy_average": 7.4
+          }
+        },
+        "qa_scenarios_kind": "heuristic_scenarios_not_form_or_probability"
+      },
+      {
+        "model_version": "serie_a_incremental_v2_api_coverage",
+        "source": "api_football",
+        "player_id": 70,
+        "player": "Samardzic Lazar",
+        "team": "Atalanta",
+        "position": "midfielder",
+        "role": "midfielder",
+        "role_label": "Centrocampisti",
+        "matches": 3,
+        "team_matches": 3,
+        "minutes": 82,
+        "minutes_per_game": 27.3,
+        "starts": 0,
+        "starter_percentage": 0.0,
+        "starter_coverage": 100.0,
+        "playing_probability": 100.0,
+        "playing_probability_kind": "empirical_frequency_not_calibrated",
+        "observed_playing_percentage": 100.0,
+        "expected_bonus": null,
+        "playing_coverage": 100.0,
+        "average_rating": 7.2,
+        "rating_sample_size": 3,
+        "goals": 1,
+        "penalty_goals": 0,
+        "assists": 0,
+        "goals_per90": 4.0909,
+        "assists_per90": 0.0,
+        "contributions_per90": 4.0909,
+        "saves_per90": null,
+        "tackles_per90": 6.0,
+        "interceptions_per90": 4.0909,
+        "duels_per90": 7.5,
+        "defensive_actions_per90": null,
+        "key_passes_per90": 7.5,
+        "shots_on_target_per90": 4.0909,
+        "pass_accuracy": null,
+        "metric_minutes": {
+          "average_rating": 82,
+          "pass_accuracy": 0,
+          "goals_per90": 22,
+          "assists_per90": 82,
+          "contributions_per90": 22,
+          "saves_per90": 0,
+          "tackles_per90": 60,
+          "interceptions_per90": 22,
+          "duels_per90": 60,
+          "defensive_actions_per90": 0,
+          "key_passes_per90": 60,
+          "shots_on_target_per90": 22
+        },
+        "last_observed_at": "2026-10-12T16:30:00+00:00",
+        "latest_team_fixture_at": "2026-10-12T16:30:00+00:00",
+        "normalization": "role_midrank_percentile_with_exposure_shrinkage",
+        "recency_method": "team_fixture_window",
+        "form_score": 86.9,
+        "confidence": 5.7,
+        "confidence_kind": "metric_coverage_and_minimum_exposure",
+        "components": {
+          "average_rating": 84.6,
+          "key_passes_per90": 98.0,
+          "pass_accuracy": null,
+          "defensive_actions_per90": null,
+          "assists_per90": 61.9,
+          "goals_per90": 95.2
+        },
+        "serie_a_score": 86.9,
+        "last_match_score": 77.1,
+        "previous_score": 85.2,
+        "trend_current_score": 85.7,
+        "previous_confidence": 3.2,
+        "trend_delta": 0.5,
+        "trend": "rising",
+        "fantacalcio_appearances": 8,
+        "fantacalcio_rating": 5.88,
+        "fantasy_average": 6.25,
+        "qa_initial": 12,
+        "qa_current": 12,
+        "qa_change": 0,
+        "qa_simulation_model": "qa_scenarios_v1.3_heuristic",
+        "qa_scenarios": {
+          "rating_55": {
+            "label": "5,5",
+            "base_rating": 5.5,
+            "fantasy_vote": 5.5,
+            "expected_fantasy_vote": 5.44,
+            "price_resistance": 3.44,
+            "step_1": 0.02,
+            "step_2": 0.12,
+            "negative_sensitivity": 1.0,
+            "raw_qa": 12.13,
+            "projected_qa": 12,
+            "change": 0,
+            "simulated_fantasy_average": 6.17
+          },
+          "rating_60": {
+            "label": "6",
+            "base_rating": 6.0,
+            "fantasy_vote": 6.0,
+            "expected_fantasy_vote": 5.44,
+            "price_resistance": 3.44,
+            "step_1": 0.16,
+            "step_2": 0.13,
+            "negative_sensitivity": 1.0,
+            "raw_qa": 12.29,
+            "projected_qa": 12,
+            "change": 0,
+            "simulated_fantasy_average": 6.22
+          },
+          "rating_65": {
+            "label": "6,5",
+            "base_rating": 6.5,
+            "fantasy_vote": 6.5,
+            "expected_fantasy_vote": 5.44,
+            "price_resistance": 3.44,
+            "step_1": 0.31,
+            "step_2": 0.14,
+            "negative_sensitivity": 1.0,
+            "raw_qa": 12.44,
+            "projected_qa": 12,
+            "change": 0,
+            "simulated_fantasy_average": 6.28
+          },
+          "rating_70": {
+            "label": "7",
+            "base_rating": 7.0,
+            "fantasy_vote": 7.0,
+            "expected_fantasy_vote": 5.44,
+            "price_resistance": 3.44,
+            "step_1": 0.45,
+            "step_2": 0.14,
+            "negative_sensitivity": 1.0,
+            "raw_qa": 12.6,
+            "projected_qa": 13,
+            "change": 1,
+            "simulated_fantasy_average": 6.33
+          },
+          "assist_70": {
+            "label": "6 + assist",
+            "base_rating": 6.0,
+            "fantasy_vote": 7.0,
+            "expected_fantasy_vote": 5.44,
+            "price_resistance": 3.44,
+            "step_1": 0.45,
+            "step_2": 0.14,
+            "negative_sensitivity": 1.0,
+            "raw_qa": 12.6,
+            "projected_qa": 13,
+            "change": 1,
+            "simulated_fantasy_average": 6.33
+          },
+          "assist_75": {
+            "label": "6,5 + assist",
+            "base_rating": 6.5,
+            "fantasy_vote": 7.5,
+            "expected_fantasy_vote": 5.44,
+            "price_resistance": 3.44,
+            "step_1": 0.6,
+            "step_2": 0.15,
+            "negative_sensitivity": 1.0,
+            "raw_qa": 12.75,
+            "projected_qa": 13,
+            "change": 1,
+            "simulated_fantasy_average": 6.39
+          },
+          "goal_95": {
+            "label": "6,5 + gol",
+            "base_rating": 6.5,
+            "fantasy_vote": 9.5,
+            "expected_fantasy_vote": 5.44,
+            "price_resistance": 3.44,
+            "step_1": 1.18,
+            "step_2": 0.19,
+            "negative_sensitivity": 1.0,
+            "raw_qa": 13.37,
+            "projected_qa": 13,
+            "change": 1,
+            "simulated_fantasy_average": 6.61
+          },
+          "goal_100": {
+            "label": "7 + gol",
+            "base_rating": 7.0,
+            "fantasy_vote": 10.0,
+            "expected_fantasy_vote": 5.44,
+            "price_resistance": 3.44,
+            "step_1": 1.33,
+            "step_2": 0.2,
+            "negative_sensitivity": 1.0,
+            "raw_qa": 13.52,
+            "projected_qa": 14,
+            "change": 2,
+            "simulated_fantasy_average": 6.67
+          },
+          "goal_assist_110": {
+            "label": "7 + gol + assist",
+            "base_rating": 7.0,
+            "fantasy_vote": 11.0,
+            "expected_fantasy_vote": 5.44,
+            "price_resistance": 3.44,
+            "step_1": 1.62,
+            "step_2": 0.22,
+            "negative_sensitivity": 1.0,
+            "raw_qa": 13.83,
+            "projected_qa": 14,
+            "change": 2,
+            "simulated_fantasy_average": 6.78
+          }
+        },
+        "qa_scenarios_kind": "heuristic_scenarios_not_form_or_probability"
+      }
+    ]
+  },
+  "standard5": {
+    "total": 218,
+    "seconds": 1.746,
+    "players": []
+  },
+  "serie_a_up": {
+    "total": 78,
+    "seconds": 1.955,
+    "players": [
+      {
+        "model_version": "serie_a_incremental_v2_api_coverage",
+        "source": "api_football",
+        "player_id": 70,
+        "player": "Samardzic Lazar",
+        "team": "Atalanta",
+        "position": "midfielder",
+        "role": "midfielder",
+        "role_label": "Centrocampisti",
+        "matches": 3,
+        "team_matches": 3,
+        "minutes": 82,
+        "minutes_per_game": 27.3,
+        "starts": 0,
+        "starter_percentage": 0.0,
+        "starter_coverage": 100.0,
+        "playing_probability": 100.0,
+        "playing_probability_kind": "empirical_frequency_not_calibrated",
+        "observed_playing_percentage": 100.0,
+        "expected_bonus": null,
+        "playing_coverage": 100.0,
+        "average_rating": 7.2,
+        "rating_sample_size": 3,
+        "goals": 1,
+        "penalty_goals": 0,
+        "assists": 0,
+        "goals_per90": 4.0909,
+        "assists_per90": 0.0,
+        "contributions_per90": 4.0909,
+        "saves_per90": null,
+        "tackles_per90": 6.0,
+        "interceptions_per90": 4.0909,
+        "duels_per90": 7.5,
+        "defensive_actions_per90": null,
+        "key_passes_per90": 7.5,
+        "shots_on_target_per90": 4.0909,
+        "pass_accuracy": null,
+        "metric_minutes": {
+          "average_rating": 82,
+          "pass_accuracy": 0,
+          "goals_per90": 22,
+          "assists_per90": 82,
+          "contributions_per90": 22,
+          "saves_per90": 0,
+          "tackles_per90": 60,
+          "interceptions_per90": 22,
+          "duels_per90": 60,
+          "defensive_actions_per90": 0,
+          "key_passes_per90": 60,
+          "shots_on_target_per90": 22
+        },
+        "last_observed_at": "2026-10-12T16:30:00+00:00",
+        "latest_team_fixture_at": "2026-10-12T16:30:00+00:00",
+        "normalization": "role_midrank_percentile_with_exposure_shrinkage",
+        "recency_method": "team_fixture_window",
+        "form_score": 86.9,
+        "confidence": 5.7,
+        "confidence_kind": "metric_coverage_and_minimum_exposure",
+        "components": {
+          "average_rating": 84.6,
+          "key_passes_per90": 98.0,
+          "pass_accuracy": null,
+          "defensive_actions_per90": null,
+          "assists_per90": 61.9,
+          "goals_per90": 95.2
+        },
+        "serie_a_score": 86.9,
+        "last_match_score": 77.1,
+        "previous_score": 85.2,
+        "trend_current_score": 85.7,
+        "previous_confidence": 3.2,
+        "trend_delta": 0.5,
+        "trend": "rising",
+        "fantacalcio_appearances": 8,
+        "fantacalcio_rating": 5.88,
+        "fantasy_average": 6.25,
+        "qa_initial": 12,
+        "qa_current": 12,
+        "qa_change": 0,
+        "qa_simulation_model": "qa_scenarios_v1.3_heuristic",
+        "qa_scenarios": {
+          "rating_55": {
+            "label": "5,5",
+            "base_rating": 5.5,
+            "fantasy_vote": 5.5,
+            "expected_fantasy_vote": 5.44,
+            "price_resistance": 3.44,
+            "step_1": 0.02,
+            "step_2": 0.12,
+            "negative_sensitivity": 1.0,
+            "raw_qa": 12.13,
+            "projected_qa": 12,
+            "change": 0,
+            "simulated_fantasy_average": 6.17
+          },
+          "rating_60": {
+            "label": "6",
+            "base_rating": 6.0,
+            "fantasy_vote": 6.0,
+            "expected_fantasy_vote": 5.44,
+            "price_resistance": 3.44,
+            "step_1": 0.16,
+            "step_2": 0.13,
+            "negative_sensitivity": 1.0,
+            "raw_qa": 12.29,
+            "projected_qa": 12,
+            "change": 0,
+            "simulated_fantasy_average": 6.22
+          },
+          "rating_65": {
+            "label": "6,5",
+            "base_rating": 6.5,
+            "fantasy_vote": 6.5,
+            "expected_fantasy_vote": 5.44,
+            "price_resistance": 3.44,
+            "step_1": 0.31,
+            "step_2": 0.14,
+            "negative_sensitivity": 1.0,
+            "raw_qa": 12.44,
+            "projected_qa": 12,
+            "change": 0,
+            "simulated_fantasy_average": 6.28
+          },
+          "rating_70": {
+            "label": "7",
+            "base_rating": 7.0,
+            "fantasy_vote": 7.0,
+            "expected_fantasy_vote": 5.44,
+            "price_resistance": 3.44,
+            "step_1": 0.45,
+            "step_2": 0.14,
+            "negative_sensitivity": 1.0,
+            "raw_qa": 12.6,
+            "projected_qa": 13,
+            "change": 1,
+            "simulated_fantasy_average": 6.33
+          },
+          "assist_70": {
+            "label": "6 + assist",
+            "base_rating": 6.0,
+            "fantasy_vote": 7.0,
+            "expected_fantasy_vote": 5.44,
+            "price_resistance": 3.44,
+            "step_1": 0.45,
+            "step_2": 0.14,
+            "negative_sensitivity": 1.0,
+            "raw_qa": 12.6,
+            "projected_qa": 13,
+            "change": 1,
+            "simulated_fantasy_average": 6.33
+          },
+          "assist_75": {
+            "label": "6,5 + assist",
+            "base_rating": 6.5,
+            "fantasy_vote": 7.5,
+            "expected_fantasy_vote": 5.44,
+            "price_resistance": 3.44,
+            "step_1": 0.6,
+            "step_2": 0.15,
+            "negative_sensitivity": 1.0,
+            "raw_qa": 12.75,
+            "projected_qa": 13,
+            "change": 1,
+            "simulated_fantasy_average": 6.39
+          },
+          "goal_95": {
+            "label": "6,5 + gol",
+            "base_rating": 6.5,
+            "fantasy_vote": 9.5,
+            "expected_fantasy_vote": 5.44,
+            "price_resistance": 3.44,
+            "step_1": 1.18,
+            "step_2": 0.19,
+            "negative_sensitivity": 1.0,
+            "raw_qa": 13.37,
+            "projected_qa": 13,
+            "change": 1,
+            "simulated_fantasy_average": 6.61
+          },
+          "goal_100": {
+            "label": "7 + gol",
+            "base_rating": 7.0,
+            "fantasy_vote": 10.0,
+            "expected_fantasy_vote": 5.44,
+            "price_resistance": 3.44,
+            "step_1": 1.33,
+            "step_2": 0.2,
+            "negative_sensitivity": 1.0,
+            "raw_qa": 13.52,
+            "projected_qa": 14,
+            "change": 2,
+            "simulated_fantasy_average": 6.67
+          },
+          "goal_assist_110": {
+            "label": "7 + gol + assist",
+            "base_rating": 7.0,
+            "fantasy_vote": 11.0,
+            "expected_fantasy_vote": 5.44,
+            "price_resistance": 3.44,
+            "step_1": 1.62,
+            "step_2": 0.22,
+            "negative_sensitivity": 1.0,
+            "raw_qa": 13.83,
+            "projected_qa": 14,
+            "change": 2,
+            "simulated_fantasy_average": 6.78
+          }
+        },
+        "qa_scenarios_kind": "heuristic_scenarios_not_form_or_probability"
+      }
+    ]
+  },
+  "serie_a_down": {
+    "total": 198,
+    "seconds": 2.04,
+    "players": []
+  },
+  "filtered_matches": [
+    {
+      "player": [
+        70,
+        "Samardzic Lazar",
+        "Atalanta"
+      ],
+      "matches": [
+        {
+          "match_id": 456,
+          "date": "12.10.26",
+          "kickoff_at": "2026-10-12T16:30:00+00:00",
+          "competition": "Serie A",
+          "team": "Atalanta",
+          "minutes": 30,
+          "starter": false,
+          "played": true,
+          "rating": 7.0,
+          "goals": null,
+          "assists": 0,
+          "passes_attempted": 12,
+          "passes_completed": null,
+          "key_passes": 3,
+          "shots_on_target": null,
+          "tackles": 1,
+          "interceptions": null,
+          "duels_won": 1,
+          "saves": null,
+          "position": "midfielder",
+          "_team_match_index": 0,
+          "_team_match_count": 3,
+          "_team_latest_date": "2026-10-12T16:30:00+00:00"
+        },
+        {
+          "match_id": 452,
+          "date": "31.08.26",
+          "kickoff_at": "2026-08-31T18:45:00+00:00",
+          "competition": "Serie A",
+          "team": "Atalanta",
+          "minutes": 22,
+          "starter": false,
+          "played": true,
+          "rating": 7.7,
+          "goals": 1,
+          "assists": 0,
+          "passes_attempted": 13,
+          "passes_completed": null,
+          "key_passes": null,
+          "shots_on_target": 1,
+          "tackles": null,
+          "interceptions": 1,
+          "duels_won": null,
+          "saves": null,
+          "position": "midfielder",
+          "_team_match_index": 1,
+          "_team_match_count": 3,
+          "_team_latest_date": "2026-10-12T16:30:00+00:00"
+        },
+        {
+          "match_id": 451,
+          "date": "23.08.26",
+          "kickoff_at": "2026-08-23T18:45:00+00:00",
+          "competition": "Serie A",
+          "team": "Atalanta",
+          "minutes": 30,
+          "starter": false,
+          "played": true,
+          "rating": 6.9,
+          "goals": null,
+          "assists": 0,
+          "passes_attempted": 14,
+          "passes_completed": null,
+          "key_passes": 2,
+          "shots_on_target": null,
+          "tackles": 3,
+          "interceptions": null,
+          "duels_won": 4,
+          "saves": null,
+          "position": "midfielder",
+          "_team_match_index": 2,
+          "_team_match_count": 3,
+          "_team_latest_date": "2026-10-12T16:30:00+00:00"
+        }
+      ]
+    },
+    {
+      "player": [
+        423,
+        "Saelemaekers Alexis",
+        "Milan"
+      ],
+      "matches": [
+        {
+          "match_id": 2829,
+          "date": "28.08.26",
+          "kickoff_at": "2026-08-28T18:45:00+00:00",
+          "competition": "Serie A",
+          "team": "Milan",
+          "minutes": 31,
+          "starter": false,
+          "played": true,
+          "rating": 7.5,
+          "goals": null,
+          "assists": 1,
+          "passes_attempted": 26,
+          "passes_completed": null,
+          "key_passes": 3,
+          "shots_on_target": null,
+          "tackles": 1,
+          "interceptions": 1,
+          "duels_won": 1,
+          "saves": null,
+          "position": "midfielder",
+          "_team_match_index": 1,
+          "_team_match_count": 3,
+          "_team_latest_date": "2026-10-11T16:00:00+00:00"
+        },
+        {
+          "match_id": 2828,
+          "date": "23.08.26",
+          "kickoff_at": "2026-08-23T18:45:00+00:00",
+          "competition": "Serie A",
+          "team": "Milan",
+          "minutes": 24,
+          "starter": false,
+          "played": true,
+          "rating": 6.7,
+          "goals": null,
+          "assists": 0,
+          "passes_attempted": 12,
+          "passes_completed": null,
+          "key_passes": null,
+          "shots_on_target": null,
+          "tackles": 2,
+          "interceptions": 1,
+          "duels_won": 3,
+          "saves": null,
+          "position": "midfielder",
+          "_team_match_index": 2,
+          "_team_match_count": 3,
+          "_team_latest_date": "2026-10-11T16:00:00+00:00"
+        }
+      ]
+    }
+  ],
+  "all_matches": [
+    {
+      "player_id": 70,
+      "match_id": 4066,
+      "source": "api_football",
+      "played": false,
+      "minutes": 0,
+      "starter": false,
+      "rating": 0.0,
+      "date": "08.11.26",
+      "kickoff_at": "2026-11-08T14:00:00+00:00",
+      "competition": "Serie A (Italia)"
+    },
+    {
+      "player_id": 70,
+      "match_id": 4066,
+      "source": "diretta",
+      "played": false,
+      "minutes": null,
+      "starter": null,
+      "rating": null,
+      "date": "08.11.26",
+      "kickoff_at": "2026-11-08T14:00:00+00:00",
+      "competition": "Serie A (Italia)"
+    },
+    {
+      "player_id": 423,
+      "match_id": 4225,
+      "source": "diretta",
+      "played": false,
+      "minutes": null,
+      "starter": null,
+      "rating": null,
+      "date": "08.11.26",
+      "kickoff_at": "2026-11-08T14:00:00+00:00",
+      "competition": "Serie A (Italia)"
+    },
+    {
+      "player_id": 70,
+      "match_id": 4635,
+      "source": "diretta",
+      "played": true,
+      "minutes": 58,
+      "starter": true,
+      "rating": 5.8,
+      "date": "05.11.26",
+      "kickoff_at": "2026-11-05T18:45:00+01:00",
+      "competition": "Conference League (Europa)"
+    },
+    {
+      "player_id": 423,
+      "match_id": 4720,
+      "source": "diretta",
+      "played": false,
+      "minutes": null,
+      "starter": null,
+      "rating": null,
+      "date": "05.11.26",
+      "kickoff_at": "2026-11-05T18:45:00+01:00",
+      "competition": "Europa League (Europa)"
+    },
+    {
+      "player_id": 70,
+      "match_id": 460,
+      "source": "diretta",
+      "played": true,
+      "minutes": 14,
+      "starter": false,
+      "rating": 7.0,
+      "date": "02.11.26",
+      "kickoff_at": "2026-11-02T19:45:00+00:00",
+      "competition": "Serie A (Italia)"
+    },
+    {
+      "player_id": 70,
+      "match_id": 460,
+      "source": "api_football",
+      "played": true,
+      "minutes": 14,
+      "starter": false,
+      "rating": 5.98,
+      "date": "02.11.26",
+      "kickoff_at": "2026-11-02T19:45:00+00:00",
+      "competition": "Serie A (Italia)"
+    },
+    {
+      "player_id": 423,
+      "match_id": 2177,
+      "source": "diretta",
+      "played": false,
+      "minutes": 0,
+      "starter": false,
+      "rating": null,
+      "date": "31.10.26",
+      "kickoff_at": "2026-10-31T19:45:00+00:00",
+      "competition": "Serie A (Italia)"
+    },
+    {
+      "player_id": 70,
+      "match_id": 459,
+      "source": "api_football",
+      "played": false,
+      "minutes": 0,
+      "starter": false,
+      "rating": 0.0,
+      "date": "29.10.26",
+      "kickoff_at": "2026-10-29T19:45:00+00:00",
+      "competition": "Serie A (Italia)"
+    },
+    {
+      "player_id": 70,
+      "match_id": 459,
+      "source": "diretta",
+      "played": false,
+      "minutes": 0,
+      "starter": false,
+      "rating": null,
+      "date": "29.10.26",
+      "kickoff_at": "2026-10-29T19:45:00+00:00",
+      "competition": "Serie A (Italia)"
+    },
+    {
+      "player_id": 423,
+      "match_id": 471,
+      "source": "diretta",
+      "played": false,
+      "minutes": 0,
+      "starter": false,
+      "rating": null,
+      "date": "28.10.26",
+      "kickoff_at": "2026-10-28T17:30:00+00:00",
+      "competition": "Serie A (Italia)"
+    },
+    {
+      "player_id": 423,
+      "match_id": 2831,
+      "source": "diretta",
+      "played": false,
+      "minutes": 0,
+      "starter": false,
+      "rating": null,
+      "date": "25.10.26",
+      "kickoff_at": "2026-10-25T19:45:00+00:00",
+      "competition": "Serie A (Italia)"
+    },
+    {
+      "player_id": 70,
+      "match_id": 458,
+      "source": "api_football",
+      "played": true,
+      "minutes": 13,
+      "starter": false,
+      "rating": 6.5,
+      "date": "25.10.26",
+      "kickoff_at": "2026-10-25T14:00:00+00:00",
+      "competition": "Serie A (Italia)"
+    },
+    {
+      "player_id": 70,
+      "match_id": 458,
+      "source": "diretta",
+      "played": true,
+      "minutes": 13,
+      "starter": false,
+      "rating": 6.5,
+      "date": "25.10.26",
+      "kickoff_at": "2026-10-25T14:00:00+00:00",
+      "competition": "Serie A (Italia)"
+    },
+    {
+      "player_id": 70,
+      "match_id": 4634,
+      "source": "diretta",
+      "played": true,
+      "minutes": 28,
+      "starter": false,
+      "rating": 6.5,
+      "date": "22.10.26",
+      "kickoff_at": "2026-10-22T21:00:00+02:00",
+      "competition": "Conference League (Europa)"
+    },
+    {
+      "player_id": 423,
+      "match_id": 4719,
+      "source": "diretta",
+      "played": false,
+      "minutes": 0,
+      "starter": false,
+      "rating": null,
+      "date": "22.10.26",
+      "kickoff_at": "2026-10-22T21:00:00+02:00",
+      "competition": "Europa League (Europa)"
+    },
+    {
+      "player_id": 423,
+      "match_id": 457,
+      "source": "diretta",
+      "played": false,
+      "minutes": null,
+      "starter": null,
+      "rating": null,
+      "date": "18.10.26",
+      "kickoff_at": "2026-10-18T16:00:00+00:00",
+      "competition": "Serie A (Italia)"
+    },
+    {
+      "player_id": 70,
+      "match_id": 457,
+      "source": "api_football",
+      "played": true,
+      "minutes": 75,
+      "starter": true,
+      "rating": 6.7,
+      "date": "18.10.26",
+      "kickoff_at": "2026-10-18T16:00:00+00:00",
+      "competition": "Serie A (Italia)"
+    },
+    {
+      "player_id": 70,
+      "match_id": 457,
+      "source": "diretta",
+      "played": true,
+      "minutes": 75,
+      "starter": true,
+      "rating": 6.3,
+      "date": "18.10.26",
+      "kickoff_at": "2026-10-18T16:00:00+00:00",
+      "competition": "Serie A (Italia)"
+    },
+    {
+      "player_id": 70,
+      "match_id": 4633,
+      "source": "diretta",
+      "played": true,
+      "minutes": 23,
+      "starter": false,
+      "rating": 7.0,
+      "date": "15.10.26",
+      "kickoff_at": "2026-10-15T21:00:00+02:00",
+      "competition": "Conference League (Europa)"
+    },
+    {
+      "player_id": 423,
+      "match_id": 4718,
+      "source": "diretta",
+      "played": false,
+      "minutes": null,
+      "starter": null,
+      "rating": null,
+      "date": "15.10.26",
+      "kickoff_at": "2026-10-15T18:45:00+02:00",
+      "competition": "Europa League (Europa)"
+    },
+    {
+      "player_id": 70,
+      "match_id": 456,
+      "source": "diretta",
+      "played": true,
+      "minutes": 30,
+      "starter": false,
+      "rating": 7.0,
+      "date": "12.10.26",
+      "kickoff_at": "2026-10-12T16:30:00+00:00",
+      "competition": "Serie A"
+    },
+    {
+      "player_id": 70,
+      "match_id": 456,
+      "source": "api_football",
+      "played": true,
+      "minutes": 30,
+      "starter": false,
+      "rating": 7.0,
+      "date": "12.10.26",
+      "kickoff_at": "2026-10-12T16:30:00+00:00",
+      "competition": "Serie A"
+    },
+    {
+      "player_id": 423,
+      "match_id": 2830,
+      "source": "diretta",
+      "played": false,
+      "minutes": null,
+      "starter": null,
+      "rating": null,
+      "date": "11.10.26",
+      "kickoff_at": "2026-10-11T16:00:00+00:00",
+      "competition": "Serie A"
+    },
+    {
+      "player_id": 423,
+      "match_id": 2713,
+      "source": "api_football",
+      "played": true,
+      "minutes": 69,
+      "starter": true,
+      "rating": 7.7,
+      "date": "20.09.26",
+      "kickoff_at": "2026-09-20T18:45:00+00:00",
+      "competition": "Serie A (Italia)"
+    },
+    {
+      "player_id": 423,
+      "match_id": 2713,
+      "source": "diretta",
+      "played": true,
+      "minutes": 70,
+      "starter": true,
+      "rating": 7.1,
+      "date": "20.09.26",
+      "kickoff_at": "2026-09-20T18:45:00+00:00",
+      "competition": "Serie A (Italia)"
+    },
+    {
+      "player_id": 70,
+      "match_id": 455,
+      "source": "api_football",
+      "played": true,
+      "minutes": 63,
+      "starter": true,
+      "rating": 6.7,
+      "date": "20.09.26",
+      "kickoff_at": "2026-09-20T16:00:00+00:00",
+      "competition": "Serie A (Italia)"
+    },
+    {
+      "player_id": 70,
+      "match_id": 455,
+      "source": "diretta",
+      "played": true,
+      "minutes": 63,
+      "starter": true,
+      "rating": 6.7,
+      "date": "20.09.26",
+      "kickoff_at": "2026-09-20T16:00:00+00:00",
+      "competition": "Serie A (Italia)"
+    },
+    {
+      "player_id": 423,
+      "match_id": 4717,
+      "source": "diretta",
+      "played": true,
+      "minutes": 33,
+      "starter": false,
+      "rating": 7.0,
+      "date": "16.09.26",
+      "kickoff_at": "2026-09-16T21:00:00+02:00",
+      "competition": "Europa League (Europa)"
+    },
+    {
+      "player_id": 70,
+      "match_id": 454,
+      "source": "diretta",
+      "played": true,
+      "minutes": 77,
+      "starter": true,
+      "rating": 7.5,
+      "date": "12.09.26",
+      "kickoff_at": "2026-09-12T18:45:00+00:00",
+      "competition": "Serie A (Italia)"
+    },
+    {
+      "player_id": 70,
+      "match_id": 454,
+      "source": "api_football",
+      "played": true,
+      "minutes": 76,
+      "starter": true,
+      "rating": 7.0,
+      "date": "12.09.26",
+      "kickoff_at": "2026-09-12T18:45:00+00:00",
+      "competition": "Serie A (Italia)"
+    },
+    {
+      "player_id": 423,
+      "match_id": 2457,
+      "source": "diretta",
+      "played": false,
+      "minutes": null,
+      "starter": null,
+      "rating": null,
+      "date": "12.09.26",
+      "kickoff_at": "2026-09-12T16:00:00+00:00",
+      "competition": "Serie A (Italia)"
+    },
+    {
+      "player_id": 423,
+      "match_id": 2457,
+      "source": "api_football",
+      "played": false,
+      "minutes": null,
+      "starter": false,
+      "rating": null,
+      "date": "12.09.26",
+      "kickoff_at": "2026-09-12T16:00:00+00:00",
+      "competition": "Serie A (Italia)"
+    },
+    {
+      "player_id": 423,
+      "match_id": 2339,
+      "source": "api_football",
+      "played": true,
+      "minutes": 61,
+      "starter": true,
+      "rating": 6.5,
+      "date": "06.09.26",
+      "kickoff_at": "2026-09-06T18:45:00+00:00",
+      "competition": "Serie A (Italia)"
+    },
+    {
+      "player_id": 423,
+      "match_id": 2339,
+      "source": "diretta",
+      "played": true,
+      "minutes": 61,
+      "starter": true,
+      "rating": 6.1,
+      "date": "06.09.26",
+      "kickoff_at": "2026-09-06T18:45:00+00:00",
+      "competition": "Serie A (Italia)"
+    },
+    {
+      "player_id": 70,
+      "match_id": 453,
+      "source": "api_football",
+      "played": true,
+      "minutes": 66,
+      "starter": true,
+      "rating": 6.5,
+      "date": "05.09.26",
+      "kickoff_at": "2026-09-05T18:45:00+00:00",
+      "competition": "Serie A (Italia)"
+    },
+    {
+      "player_id": 70,
+      "match_id": 453,
+      "source": "diretta",
+      "played": true,
+      "minutes": 66,
+      "starter": true,
+      "rating": 5.5,
+      "date": "05.09.26",
+      "kickoff_at": "2026-09-05T18:45:00+00:00",
+      "competition": "Serie A (Italia)"
+    },
+    {
+      "player_id": 70,
+      "match_id": 452,
+      "source": "diretta",
+      "played": true,
+      "minutes": 22,
+      "starter": false,
+      "rating": 7.6,
+      "date": "31.08.26",
+      "kickoff_at": "2026-08-31T18:45:00+00:00",
+      "competition": "Serie A"
+    },
+    {
+      "player_id": 70,
+      "match_id": 452,
+      "source": "api_football",
+      "played": true,
+      "minutes": 22,
+      "starter": false,
+      "rating": 7.7,
+      "date": "31.08.26",
+      "kickoff_at": "2026-08-31T18:45:00+00:00",
+      "competition": "Serie A"
+    },
+    {
+      "player_id": 423,
+      "match_id": 2829,
+      "source": "api_football",
+      "played": true,
+      "minutes": 31,
+      "starter": false,
+      "rating": 7.5,
+      "date": "28.08.26",
+      "kickoff_at": "2026-08-28T18:45:00+00:00",
+      "competition": "Serie A"
+    },
+    {
+      "player_id": 423,
+      "match_id": 2829,
+      "source": "diretta",
+      "played": true,
+      "minutes": 31,
+      "starter": false,
+      "rating": 8.1,
+      "date": "28.08.26",
+      "kickoff_at": "2026-08-28T18:45:00+00:00",
+      "competition": "Serie A"
+    },
+    {
+      "player_id": 70,
+      "match_id": 4486,
+      "source": "diretta",
+      "played": true,
+      "minutes": 60,
+      "starter": true,
+      "rating": 7.5,
+      "date": "27.08.26",
+      "kickoff_at": "2026-08-27T20:00:00+02:00",
+      "competition": "Conference League (Europa)"
+    },
+    {
+      "player_id": 423,
+      "match_id": 2828,
+      "source": "api_football",
+      "played": true,
+      "minutes": 24,
+      "starter": false,
+      "rating": 6.7,
+      "date": "23.08.26",
+      "kickoff_at": "2026-08-23T18:45:00+00:00",
+      "competition": "Serie A"
+    },
+    {
+      "player_id": 423,
+      "match_id": 2828,
+      "source": "diretta",
+      "played": true,
+      "minutes": 24,
+      "starter": false,
+      "rating": 7.0,
+      "date": "23.08.26",
+      "kickoff_at": "2026-08-23T18:45:00+00:00",
+      "competition": "Serie A"
+    },
+    {
+      "player_id": 70,
+      "match_id": 451,
+      "source": "diretta",
+      "played": true,
+      "minutes": 30,
+      "starter": false,
+      "rating": 6.8,
+      "date": "23.08.26",
+      "kickoff_at": "2026-08-23T18:45:00+00:00",
+      "competition": "Serie A"
+    },
+    {
+      "player_id": 70,
+      "match_id": 451,
+      "source": "api_football",
+      "played": true,
+      "minutes": 30,
+      "starter": false,
+      "rating": 6.9,
+      "date": "23.08.26",
+      "kickoff_at": "2026-08-23T18:45:00+00:00",
+      "competition": "Serie A"
+    },
+    {
+      "player_id": 70,
+      "match_id": 4485,
+      "source": "diretta",
+      "played": true,
+      "minutes": 78,
+      "starter": true,
+      "rating": 7.0,
+      "date": "20.08.26",
+      "kickoff_at": "2026-08-20T20:30:00+02:00",
+      "competition": "Conference League (Europa)"
+    },
+    {
+      "player_id": 423,
+      "match_id": 2827,
+      "source": "diretta",
+      "played": true,
+      "minutes": 30,
+      "starter": false,
+      "rating": 6.6,
+      "date": "15.08.26",
+      "kickoff_at": "2026-08-15T16:45:00+02:00",
+      "competition": "Amichevoli per Club (Mondo)"
+    },
+    {
+      "player_id": 70,
+      "match_id": 450,
+      "source": "diretta",
+      "played": true,
+      "minutes": 60,
+      "starter": true,
+      "rating": null,
+      "date": "14.08.26",
+      "kickoff_at": "2026-08-14T20:45:00+02:00",
+      "competition": "Amichevoli per Club (Mondo)"
+    },
+    {
+      "player_id": 70,
+      "match_id": 449,
+      "source": "diretta",
+      "played": true,
+      "minutes": 46,
+      "starter": true,
+      "rating": null,
+      "date": "08.08.26",
+      "kickoff_at": "2026-08-08T17:00:00+02:00",
+      "competition": "Amichevoli per Club (Mondo)"
+    },
+    {
+      "player_id": 423,
+      "match_id": 2826,
+      "source": "diretta",
+      "played": true,
+      "minutes": 44,
+      "starter": false,
+      "rating": 6.2,
+      "date": "08.08.26",
+      "kickoff_at": "2026-08-08T14:00:00+02:00",
+      "competition": "Amichevoli per Club (Mondo)"
+    },
+    {
+      "player_id": 423,
+      "match_id": 2170,
+      "source": "diretta",
+      "played": true,
+      "minutes": 27,
+      "starter": false,
+      "rating": 6.3,
+      "date": "05.08.26",
+      "kickoff_at": "2026-08-05T13:00:00+02:00",
+      "competition": "Amichevoli per Club (Mondo)"
+    },
+    {
+      "player_id": 70,
+      "match_id": 448,
+      "source": "diretta",
+      "played": true,
+      "minutes": 72,
+      "starter": true,
+      "rating": 5.9,
+      "date": "02.08.26",
+      "kickoff_at": "2026-08-02T15:00:00+02:00",
+      "competition": "Amichevoli per Club (Mondo)"
+    },
+    {
+      "player_id": 70,
+      "match_id": 461,
+      "source": "diretta",
+      "played": true,
+      "minutes": 63,
+      "starter": true,
+      "rating": null,
+      "date": "26.07.26",
+      "kickoff_at": "2026-07-26T20:00:00+02:00",
+      "competition": "Amichevoli per Club (Mondo)"
+    },
+    {
+      "player_id": 423,
+      "match_id": 3028,
+      "source": "diretta",
+      "played": false,
+      "minutes": null,
+      "starter": null,
+      "rating": null,
+      "date": "25.07.26",
+      "kickoff_at": "2026-07-25T16:00:00+02:00",
+      "competition": "Amichevoli per Club (Mondo)"
+    }
+  ],
+  "normalization_only_simulation": {
+    "total": 449,
+    "players": [
+      {
+        "player": "Saelemaekers Alexis",
+        "team": "Milan",
+        "player_id": 423,
+        "matches": 4,
+        "team_matches": 11,
+        "minutes": 185,
+        "starts": 2,
+        "starter_percentage": 18.2,
+        "serie_a_score": 87.7,
+        "confidence": 7.1,
+        "last_observed_at": "2026-09-20T18:45:00+00:00",
+        "latest_team_fixture_at": "2026-11-08T14:00:00+00:00",
+        "trend_delta": 0.0,
+        "previous_score": 87.5,
+        "trend_current_score": 87.5
+      },
+      {
+        "player": "Samardzic Lazar",
+        "team": "Atalanta",
+        "player_id": 70,
+        "matches": 9,
+        "team_matches": 11,
+        "minutes": 389,
+        "starts": 4,
+        "starter_percentage": 36.4,
+        "serie_a_score": 69.3,
+        "confidence": 25.9,
+        "last_observed_at": "2026-11-02T19:45:00+00:00",
+        "latest_team_fixture_at": "2026-11-08T14:00:00+00:00",
+        "trend_delta": 0.0,
+        "previous_score": 69.0,
+        "trend_current_score": 69.0
+      }
+    ]
+  },
+  "last_five_full_calendar": [
+    {
+      "player": "Samardzic Lazar",
+      "observed_rows": 5,
+      "minutes": 102,
+      "starts": 1,
+      "team_matches": 11
+    },
+    {
+      "player": "Saelemaekers Alexis",
+      "observed_rows": 0,
+      "minutes": 0,
+      "starts": 0,
+      "team_matches": 11
+    }
+  ],
+  "weights": {
+    "goalkeeper": {
+      "average_rating": 0.4666666666666666,
+      "saves_per90": 0.5333333333333333
+    },
+    "defender": {
+      "average_rating": 0.2777777777777778,
+      "tackles_per90": 0.22222222222222224,
+      "interceptions_per90": 0.22222222222222224,
+      "duels_per90": 0.16666666666666666,
+      "contributions_per90": 0.11111111111111112
+    },
+    "midfielder": {
+      "average_rating": 0.2777777777777778,
+      "key_passes_per90": 0.22222222222222224,
+      "pass_accuracy": 0.16666666666666666,
+      "defensive_actions_per90": 0.11111111111111112,
+      "assists_per90": 0.11111111111111112,
+      "goals_per90": 0.11111111111111112
+    },
+    "forward": {
+      "average_rating": 0.2777777777777778,
+      "goals_per90": 0.2777777777777778,
+      "assists_per90": 0.16666666666666666,
+      "shots_on_target_per90": 0.16666666666666666,
+      "key_passes_per90": 0.11111111111111112
+    }
+  },
+  "warmup_teams": [
+    "Napoli"
+  ],
+  "calendar_teams": [
+    "Atalanta",
+    "Bologna",
+    "Cagliari",
+    "Como",
+    "Fiorentina",
+    "Frosinone",
+    "Genoa",
+    "Inter",
+    "Juventus",
+    "Lazio",
+    "Lecce",
+    "Milan",
+    "Monza",
+    "Napoli",
+    "Parma",
+    "Roma",
+    "Sassuolo",
+    "Torino",
+    "Udinese",
+    "Venezia"
+  ],
+  "cache_status": [
+    {
+      "namespace": "analysis",
+      "parameters": {
+        "team": "Atalanta",
+        "season": "2026-2027",
+        "competition": null
+      },
+      "exists": true,
+      "current_version": true,
+      "valid_on": "2026-11-17",
+      "created_at": "2026-11-17 12:35:32.301567+01:00"
+    },
+    {
+      "namespace": "analysis",
+      "parameters": {
+        "team": "Bologna",
+        "season": "2026-2027",
+        "competition": null
+      },
+      "exists": false,
+      "current_version": false,
+      "valid_on": null,
+      "created_at": null
+    },
+    {
+      "namespace": "analysis",
+      "parameters": {
+        "team": "Cagliari",
+        "season": "2026-2027",
+        "competition": null
+      },
+      "exists": false,
+      "current_version": false,
+      "valid_on": null,
+      "created_at": null
+    },
+    {
+      "namespace": "analysis",
+      "parameters": {
+        "team": "Como",
+        "season": "2026-2027",
+        "competition": null
+      },
+      "exists": false,
+      "current_version": false,
+      "valid_on": null,
+      "created_at": null
+    },
+    {
+      "namespace": "analysis",
+      "parameters": {
+        "team": "Fiorentina",
+        "season": "2026-2027",
+        "competition": null
+      },
+      "exists": false,
+      "current_version": false,
+      "valid_on": null,
+      "created_at": null
+    },
+    {
+      "namespace": "analysis",
+      "parameters": {
+        "team": "Frosinone",
+        "season": "2026-2027",
+        "competition": null
+      },
+      "exists": false,
+      "current_version": false,
+      "valid_on": null,
+      "created_at": null
+    },
+    {
+      "namespace": "analysis",
+      "parameters": {
+        "team": "Genoa",
+        "season": "2026-2027",
+        "competition": null
+      },
+      "exists": false,
+      "current_version": false,
+      "valid_on": null,
+      "created_at": null
+    },
+    {
+      "namespace": "analysis",
+      "parameters": {
+        "team": "Inter",
+        "season": "2026-2027",
+        "competition": null
+      },
+      "exists": false,
+      "current_version": false,
+      "valid_on": null,
+      "created_at": null
+    },
+    {
+      "namespace": "analysis",
+      "parameters": {
+        "team": "Juventus",
+        "season": "2026-2027",
+        "competition": null
+      },
+      "exists": false,
+      "current_version": false,
+      "valid_on": null,
+      "created_at": null
+    },
+    {
+      "namespace": "analysis",
+      "parameters": {
+        "team": "Lazio",
+        "season": "2026-2027",
+        "competition": null
+      },
+      "exists": false,
+      "current_version": false,
+      "valid_on": null,
+      "created_at": null
+    },
+    {
+      "namespace": "analysis",
+      "parameters": {
+        "team": "Lecce",
+        "season": "2026-2027",
+        "competition": null
+      },
+      "exists": false,
+      "current_version": false,
+      "valid_on": null,
+      "created_at": null
+    },
+    {
+      "namespace": "analysis",
+      "parameters": {
+        "team": "Milan",
+        "season": "2026-2027",
+        "competition": null
+      },
+      "exists": false,
+      "current_version": false,
+      "valid_on": null,
+      "created_at": null
+    },
+    {
+      "namespace": "analysis",
+      "parameters": {
+        "team": "Monza",
+        "season": "2026-2027",
+        "competition": null
+      },
+      "exists": false,
+      "current_version": false,
+      "valid_on": null,
+      "created_at": null
+    },
+    {
+      "namespace": "analysis",
+      "parameters": {
+        "team": "Napoli",
+        "season": "2026-2027",
+        "competition": null
+      },
+      "exists": true,
+      "current_version": true,
+      "valid_on": "2026-11-17",
+      "created_at": "2026-11-17 11:45:40.104713+01:00"
+    },
+    {
+      "namespace": "analysis",
+      "parameters": {
+        "team": "Parma",
+        "season": "2026-2027",
+        "competition": null
+      },
+      "exists": false,
+      "current_version": false,
+      "valid_on": null,
+      "created_at": null
+    },
+    {
+      "namespace": "analysis",
+      "parameters": {
+        "team": "Roma",
+        "season": "2026-2027",
+        "competition": null
+      },
+      "exists": false,
+      "current_version": false,
+      "valid_on": null,
+      "created_at": null
+    },
+    {
+      "namespace": "analysis",
+      "parameters": {
+        "team": "Sassuolo",
+        "season": "2026-2027",
+        "competition": null
+      },
+      "exists": false,
+      "current_version": false,
+      "valid_on": null,
+      "created_at": null
+    },
+    {
+      "namespace": "analysis",
+      "parameters": {
+        "team": "Torino",
+        "season": "2026-2027",
+        "competition": null
+      },
+      "exists": false,
+      "current_version": false,
+      "valid_on": null,
+      "created_at": null
+    },
+    {
+      "namespace": "analysis",
+      "parameters": {
+        "team": "Udinese",
+        "season": "2026-2027",
+        "competition": null
+      },
+      "exists": false,
+      "current_version": false,
+      "valid_on": null,
+      "created_at": null
+    },
+    {
+      "namespace": "analysis",
+      "parameters": {
+        "team": "Venezia",
+        "season": "2026-2027",
+        "competition": null
+      },
+      "exists": false,
+      "current_version": false,
+      "valid_on": null,
+      "created_at": null
+    },
+    {
+      "namespace": "player-form-v2-sources",
+      "parameters": {
+        "season": "2026-2027",
+        "role": null,
+        "window": 3,
+        "trend": null
+      },
+      "exists": true,
+      "current_version": true,
+      "valid_on": "2026-11-17",
+      "created_at": "2026-11-17 13:46:51.406201+01:00"
+    },
+    {
+      "namespace": "player-form-v2-sources",
+      "parameters": {
+        "season": "2026-2027",
+        "role": null,
+        "window": 3,
+        "trend": "rising"
+      },
+      "exists": false,
+      "current_version": false,
+      "valid_on": null,
+      "created_at": null
+    },
+    {
+      "namespace": "player-form-v2-sources",
+      "parameters": {
+        "season": "2026-2027",
+        "role": null,
+        "window": 3,
+        "trend": "falling"
+      },
+      "exists": false,
+      "current_version": false,
+      "valid_on": null,
+      "created_at": null
+    },
+    {
+      "namespace": "player-form-v2-sources",
+      "parameters": {
+        "season": "2026-2027",
+        "role": null,
+        "window": 5,
+        "trend": null
+      },
+      "exists": true,
+      "current_version": true,
+      "valid_on": "2026-11-17",
+      "created_at": "2026-11-17 11:45:27.788955+01:00"
+    },
+    {
+      "namespace": "player-form-v2-sources",
+      "parameters": {
+        "season": "2026-2027",
+        "role": null,
+        "window": 5,
+        "trend": "rising"
+      },
+      "exists": false,
+      "current_version": false,
+      "valid_on": null,
+      "created_at": null
+    },
+    {
+      "namespace": "player-form-v2-sources",
+      "parameters": {
+        "season": "2026-2027",
+        "role": null,
+        "window": 5,
+        "trend": "falling"
+      },
+      "exists": false,
+      "current_version": false,
+      "valid_on": null,
+      "created_at": null
+    },
+    {
+      "namespace": "player-form-v2-sources",
+      "parameters": {
+        "season": "2026-2027",
+        "role": null,
+        "window": 8,
+        "trend": null
+      },
+      "exists": false,
+      "current_version": false,
+      "valid_on": null,
+      "created_at": null
+    },
+    {
+      "namespace": "player-form-v2-sources",
+      "parameters": {
+        "season": "2026-2027",
+        "role": null,
+        "window": 8,
+        "trend": "rising"
+      },
+      "exists": false,
+      "current_version": false,
+      "valid_on": null,
+      "created_at": null
+    },
+    {
+      "namespace": "player-form-v2-sources",
+      "parameters": {
+        "season": "2026-2027",
+        "role": null,
+        "window": 8,
+        "trend": "falling"
+      },
+      "exists": false,
+      "current_version": false,
+      "valid_on": null,
+      "created_at": null
+    },
+    {
+      "namespace": "player-form-v2-sources",
+      "parameters": {
+        "season": "2026-2027",
+        "role": null,
+        "window": 10,
+        "trend": null
+      },
+      "exists": false,
+      "current_version": false,
+      "valid_on": null,
+      "created_at": null
+    },
+    {
+      "namespace": "player-form-v2-sources",
+      "parameters": {
+        "season": "2026-2027",
+        "role": null,
+        "window": 10,
+        "trend": "rising"
+      },
+      "exists": false,
+      "current_version": false,
+      "valid_on": null,
+      "created_at": null
+    },
+    {
+      "namespace": "player-form-v2-sources",
+      "parameters": {
+        "season": "2026-2027",
+        "role": null,
+        "window": 10,
+        "trend": "falling"
+      },
+      "exists": false,
+      "current_version": false,
+      "valid_on": null,
+      "created_at": null
+    },
+    {
+      "namespace": "player-form-v2-sources",
+      "parameters": {
+        "season": "2026-2027",
+        "role": null,
+        "window": 15,
+        "trend": null
+      },
+      "exists": false,
+      "current_version": false,
+      "valid_on": null,
+      "created_at": null
+    },
+    {
+      "namespace": "player-form-v2-sources",
+      "parameters": {
+        "season": "2026-2027",
+        "role": null,
+        "window": 15,
+        "trend": "rising"
+      },
+      "exists": false,
+      "current_version": false,
+      "valid_on": null,
+      "created_at": null
+    },
+    {
+      "namespace": "player-form-v2-sources",
+      "parameters": {
+        "season": "2026-2027",
+        "role": null,
+        "window": 15,
+        "trend": "falling"
+      },
+      "exists": false,
+      "current_version": false,
+      "valid_on": null,
+      "created_at": null
+    },
+    {
+      "namespace": "player-form-v2-sources",
+      "parameters": {
+        "season": "2026-2027",
+        "role": null,
+        "window": 30,
+        "trend": null
+      },
+      "exists": false,
+      "current_version": false,
+      "valid_on": null,
+      "created_at": null
+    },
+    {
+      "namespace": "player-form-v2-sources",
+      "parameters": {
+        "season": "2026-2027",
+        "role": null,
+        "window": 30,
+        "trend": "rising"
+      },
+      "exists": false,
+      "current_version": false,
+      "valid_on": null,
+      "created_at": null
+    },
+    {
+      "namespace": "player-form-v2-sources",
+      "parameters": {
+        "season": "2026-2027",
+        "role": null,
+        "window": 30,
+        "trend": "falling"
+      },
+      "exists": false,
+      "current_version": false,
+      "valid_on": null,
+      "created_at": null
+    },
+    {
+      "namespace": "serie-a-form",
+      "parameters": {
+        "season": "2026-2027",
+        "role": null,
+        "direction": null
+      },
+      "exists": true,
+      "current_version": true,
+      "valid_on": "2026-11-17",
+      "created_at": "2026-11-17 11:45:30.352434+01:00"
+    },
+    {
+      "namespace": "serie-a-form",
+      "parameters": {
+        "season": "2026-2027",
+        "role": null,
+        "direction": "rising"
+      },
+      "exists": true,
+      "current_version": true,
+      "valid_on": "2026-11-17",
+      "created_at": "2026-11-17 14:01:36.836418+01:00"
+    },
+    {
+      "namespace": "serie-a-form",
+      "parameters": {
+        "season": "2026-2027",
+        "role": null,
+        "direction": "falling"
+      },
+      "exists": false,
+      "current_version": false,
+      "valid_on": null,
+      "created_at": null
+    },
+    {
+      "namespace": "deals-v2",
+      "parameters": {
+        "season": "2026-2027"
+      },
+      "exists": true,
+      "current_version": true,
+      "valid_on": "2026-11-17",
+      "created_at": "2026-11-17 11:45:32.651251+01:00"
+    }
+  ],
+  "metric_coverage": {
+    "appearances": 3489,
+    "completed_pass_samples": 0,
+    "total_pass_samples": 3466,
+    "key_pass_samples": 2094
+  },
+  "scope": "Read-only audit; normalization simulation ran in memory. Production scores, models, cache policy and source tables unchanged.",
+  "external_sources": [
+    {
+      "title": "Comunicato ufficiale AC Milan, 13 ottobre 2026",
+      "url": "https://www.acmilan.com/it/news/articoli/media/2026-10-13/comunicato-ufficiale-alexis-saelemaekers"
+    },
+    {
+      "title": "API-Football: Injuries",
+      "url": "https://www.api-football.com/documentation_v3#tag/Injuries"
+    }
+  ],
+  "verification": {
+    "tests_passed": 70,
+    "warnings": 2,
+    "command": ".venv/bin/python -m pytest -q --disable-warnings --tb=short form_algorithm_corrections_test.py performance_cache_test.py derived_result_warmup_test.py"
+  },
+  "published_cache_confirmation": {
+    "players": [
+      {
+        "player_id": 423,
+        "player": "Saelemaekers Alexis",
+        "serie_a_score": 87.5,
+        "minutes": 55,
+        "confidence": 2.8,
+        "starts": 0,
+        "team_matches": 3
+      },
+      {
+        "player_id": 70,
+        "player": "Samardzic Lazar",
+        "serie_a_score": 86.9,
+        "minutes": 82,
+        "confidence": 5.7,
+        "starts": 0,
+        "team_matches": 3
+      }
+    ],
+    "created_at": "2026-11-17 11:45:30.352434+01:00",
+    "current_version": true
+  }
+}

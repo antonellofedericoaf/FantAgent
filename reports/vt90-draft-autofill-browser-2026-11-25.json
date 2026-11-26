@@ -1,0 +1,22 @@
+{
+  "success": true,
+  "from_empty_fields": [
+    {
+      "draft": 28,
+      "name": "Alexsandro Amorim",
+      "selected": "255"
+    },
+    {
+      "draft": 29,
+      "name": "Mikael Ellertsson",
+      "selected": "257"
+    },
+    {
+      "draft": 1,
+      "name": "Paul Mendy",
+      "selected": "144"
+    }
+  ],
+  "rapid_last_selection": true,
+  "javascript_errors": []
+}

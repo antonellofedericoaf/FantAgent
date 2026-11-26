@@ -1,0 +1,107 @@
+{
+  "counts": {
+    "appearances": 13986,
+    "ratings": 4610
+  },
+  "recent_fixtures": [
+    {
+      "id": 4430,
+      "date": "21.11.26",
+      "home_team": "Parma",
+      "away_team": "Roma",
+      "appearances": 0,
+      "ratings": 0,
+      "played_ratings": 0
+    },
+    {
+      "id": 2716,
+      "date": "21.11.26",
+      "home_team": "Lazio",
+      "away_team": "Lecce",
+      "appearances": 0,
+      "ratings": 0,
+      "played_ratings": 0
+    },
+    {
+      "id": 4527,
+      "date": "22.11.26",
+      "home_team": "Juventus",
+      "away_team": "Venezia",
+      "appearances": 0,
+      "ratings": 0,
+      "played_ratings": 0
+    },
+    {
+      "id": 4487,
+      "date": "22.11.26",
+      "home_team": "Bologna",
+      "away_team": "Udinese",
+      "appearances": 0,
+      "ratings": 0,
+      "played_ratings": 0
+    },
+    {
+      "id": 4478,
+      "date": "22.11.26",
+      "home_team": "Sassuolo",
+      "away_team": "Genoa",
+      "appearances": 0,
+      "ratings": 0,
+      "played_ratings": 0
+    },
+    {
+      "id": 4501,
+      "date": "22.11.26",
+      "home_team": "Milan",
+      "away_team": "Frosinone",
+      "appearances": 0,
+      "ratings": 0,
+      "played_ratings": 0
+    },
+    {
+      "id": 4521,
+      "date": "22.11.26",
+      "home_team": "Atalanta",
+      "away_team": "Inter",
+      "appearances": 0,
+      "ratings": 0,
+      "played_ratings": 0
+    },
+    {
+      "id": 4420,
+      "date": "21.11.26",
+      "home_team": "Como",
+      "away_team": "Cagliari",
+      "appearances": 32,
+      "ratings": 16,
+      "played_ratings": 16
+    },
+    {
+      "id": 4222,
+      "date": "23.11.26",
+      "home_team": "Monza",
+      "away_team": "Fiorentina",
+      "appearances": 0,
+      "ratings": 0,
+      "played_ratings": 0
+    },
+    {
+      "id": 5312,
+      "date": "24.11.26",
+      "home_team": "Manchester City U19",
+      "away_team": "Napoli U19",
+      "appearances": 6,
+      "ratings": 0,
+      "played_ratings": 0
+    },
+    {
+      "id": 4534,
+      "date": "21.11.26",
+      "home_team": "Napoli",
+      "away_team": "Torino",
+      "appearances": 32,
+      "ratings": 14,
+      "played_ratings": 14
+    }
+  ]
+}

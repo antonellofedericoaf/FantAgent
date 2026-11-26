@@ -1,0 +1,12 @@
+{
+  "profile_audit_base_only": true,
+  "sofa-aggregate_headers": [
+    "GiocatoreVoto API-FootballVoto DirettaVT90 puroVT90 calibratoRuoloPGMinutiGolAssistPassaggi precisi / totaliPassaggi errati% precisione passaggiPassaggi chiaveTiri in porta / totali% tiri nello specchioDribbling riusciti / tentati% dribblingDuelli vinti / totaliDuelli persi% duelli vintiInterventi difensiviIntercettiTiri respintiDribbling subitiFalli commessi / subitiFuorigiocoParateGol subitiAmmonizioniEspulsioni"
+  ],
+  "sofa-details_headers": [
+    "GiocatoreVoto API-FootballVoto DirettaVT90 puroVT90 calibratoRuoloPGMinutiGolAssistPassaggi precisi / totaliPassaggi errati% precisione passaggiPassaggi chiaveTiri in porta / totali% tiri nello specchioDribbling riusciti / tentati% dribblingDuelli vinti / totaliDuelli persi% duelli vintiInterventi difensiviIntercettiTiri respintiDribbling subitiFalli commessi / subitiFuorigiocoParateGol subitiAmmonizioniEspulsioni"
+  ],
+  "success": true,
+  "sofa-aggregate_columns": true,
+  "sofa-details_columns": true
+}

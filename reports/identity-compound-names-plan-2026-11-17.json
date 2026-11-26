@@ -1,0 +1,1446 @@
+{
+  "clusters": [
+    {
+      "canonical_id": 1497,
+      "canonical_name": "Balerdi Leonardo",
+      "api_id": "6",
+      "source_ids": [
+        1875
+      ],
+      "reason": "api_profile_full_name_and_unique_context",
+      "strength": 1
+    },
+    {
+      "canonical_id": 1495,
+      "canonical_name": "Badiashile Benoit",
+      "api_id": "95",
+      "source_ids": [
+        2128
+      ],
+      "reason": "api_profile_full_name_and_unique_context",
+      "strength": 1
+    },
+    {
+      "canonical_id": 328,
+      "canonical_name": "Thuram Khephren",
+      "api_id": "116",
+      "source_ids": [
+        1229,
+        2182
+      ],
+      "reason": "api_profile_full_name_and_unique_context",
+      "strength": 1
+    },
+    {
+      "canonical_id": 421,
+      "canonical_name": "Rabiot Adrien",
+      "api_id": "272",
+      "source_ids": [
+        943,
+        1778
+      ],
+      "reason": "api_profile_full_name_and_unique_context",
+      "strength": 1
+    },
+    {
+      "canonical_id": 599,
+      "canonical_name": "Solet Oumar",
+      "api_id": "656",
+      "source_ids": [
+        1801
+      ],
+      "reason": "api_profile_full_name_and_unique_context",
+      "strength": 1
+    },
+    {
+      "canonical_id": 1538,
+      "canonical_name": "Rodriguez Ricardo",
+      "api_id": "1631",
+      "source_ids": [
+        2153
+      ],
+      "reason": "api_profile_full_name_and_unique_context",
+      "strength": 1
+    },
+    {
+      "canonical_id": 349,
+      "canonical_name": "Pedraza Alfonso",
+      "api_id": "1702",
+      "source_ids": [
+        1629
+      ],
+      "reason": "api_profile_full_name_and_unique_context",
+      "strength": 1
+    },
+    {
+      "canonical_id": 93,
+      "canonical_name": "Lucumi Jhon",
+      "api_id": "1929",
+      "source_ids": [
+        1708
+      ],
+      "reason": "api_profile_full_name_and_unique_context",
+      "strength": 1
+    },
+    {
+      "canonical_id": 118,
+      "canonical_name": "Mina Yerry",
+      "api_id": "2484",
+      "source_ids": [
+        688,
+        1650
+      ],
+      "reason": "api_profile_full_name_and_unique_context",
+      "strength": 1
+    },
+    {
+      "canonical_id": 586,
+      "canonical_name": "Zapata Duvan",
+      "api_id": "2495",
+      "source_ids": [
+        1987
+      ],
+      "reason": "api_profile_full_name_and_unique_context",
+      "strength": 1
+    },
+    {
+      "canonical_id": 501,
+      "canonical_name": "Hermoso Mario",
+      "api_id": "2669",
+      "source_ids": [
+        893,
+        1873
+      ],
+      "reason": "api_profile_full_name_and_unique_context",
+      "strength": 1
+    },
+    {
+      "canonical_id": 1425,
+      "canonical_name": "Molina Nahuel",
+      "api_id": "6503",
+      "source_ids": [
+        1878
+      ],
+      "reason": "api_profile_full_name_and_unique_context",
+      "strength": 1
+    },
+    {
+      "canonical_id": 303,
+      "canonical_name": "Thuram Marcus",
+      "api_id": "21509",
+      "source_ids": [
+        1001,
+        2028
+      ],
+      "reason": "api_profile_full_name_and_unique_context",
+      "strength": 1
+    },
+    {
+      "canonical_id": 649,
+      "canonical_name": "Yeboah John",
+      "api_id": "25414",
+      "source_ids": [
+        1345,
+        1759
+      ],
+      "reason": "api_profile_full_name_and_unique_context",
+      "strength": 1
+    },
+    {
+      "canonical_id": 585,
+      "canonical_name": "Simeone Giovanni",
+      "api_id": "30414",
+      "source_ids": [
+        1975
+      ],
+      "reason": "api_profile_full_name_and_unique_context",
+      "strength": 1
+    },
+    {
+      "canonical_id": 439,
+      "canonical_name": "Thiam Demba",
+      "api_id": "31191",
+      "source_ids": [
+        1737
+      ],
+      "reason": "api_profile_full_name_and_unique_context",
+      "strength": 1
+    },
+    {
+      "canonical_id": 11,
+      "canonical_name": "Contini Nikita",
+      "api_id": "32172",
+      "source_ids": [
+        1607
+      ],
+      "reason": "api_profile_full_name_and_unique_context",
+      "strength": 1
+    },
+    {
+      "canonical_id": 120,
+      "canonical_name": "Pedro Jose",
+      "api_id": "41964",
+      "source_ids": [
+        687
+      ],
+      "reason": "api_profile_full_name_and_unique_context",
+      "strength": 1
+    },
+    {
+      "canonical_id": 407,
+      "canonical_name": "Estupinan Pervis",
+      "api_id": "46731",
+      "source_ids": [
+        956,
+        1777
+      ],
+      "reason": "api_profile_full_name_and_unique_context",
+      "strength": 1
+    },
+    {
+      "canonical_id": 24,
+      "canonical_name": "Olivera Mathias",
+      "api_id": "47254",
+      "source_ids": [
+        1597
+      ],
+      "reason": "api_profile_full_name_and_unique_context",
+      "strength": 1
+    },
+    {
+      "canonical_id": 933,
+      "canonical_name": "Devis Vásquez",
+      "api_id": "81012",
+      "source_ids": [
+        1872
+      ],
+      "reason": "api_profile_full_name_and_unique_context",
+      "strength": 1
+    },
+    {
+      "canonical_id": 310,
+      "canonical_name": "Cabal Juan",
+      "api_id": "125674",
+      "source_ids": [
+        1240,
+        1720
+      ],
+      "reason": "api_profile_full_name_and_unique_context",
+      "strength": 1
+    },
+    {
+      "canonical_id": 316,
+      "canonical_name": "Kalulu Pierre",
+      "api_id": "162188",
+      "source_ids": [
+        1224,
+        1709
+      ],
+      "reason": "api_profile_full_name_and_unique_context",
+      "strength": 1
+    },
+    {
+      "canonical_id": 1485,
+      "canonical_name": "Tchato Enzo",
+      "api_id": "179399",
+      "source_ids": [
+        1943
+      ],
+      "reason": "api_profile_full_name_and_unique_context",
+      "strength": 1
+    },
+    {
+      "canonical_id": 1483,
+      "canonical_name": "Kambwala Willy",
+      "api_id": "288112",
+      "source_ids": [
+        1907
+      ],
+      "reason": "api_profile_full_name_and_unique_context",
+      "strength": 1
+    },
+    {
+      "canonical_id": 521,
+      "canonical_name": "Soule Matias",
+      "api_id": "323936",
+      "source_ids": [
+        898,
+        1879
+      ],
+      "reason": "api_profile_full_name_and_unique_context",
+      "strength": 1
+    },
+    {
+      "canonical_id": 186,
+      "canonical_name": "Jimenez Alejandro",
+      "api_id": "330437",
+      "source_ids": [
+        964
+      ],
+      "reason": "api_profile_full_name_and_unique_context",
+      "strength": 1
+    },
+    {
+      "canonical_id": 345,
+      "canonical_name": "Floriani Romano",
+      "api_id": "342651",
+      "source_ids": [
+        1614
+      ],
+      "reason": "api_profile_full_name_and_unique_context",
+      "strength": 1
+    },
+    {
+      "canonical_id": 509,
+      "canonical_name": "Wesley Franca",
+      "api_id": "349001",
+      "source_ids": [
+        912
+      ],
+      "reason": "api_profile_full_name_and_unique_context",
+      "strength": 1
+    },
+    {
+      "canonical_id": 351,
+      "canonical_name": "Provstgaard Oliver",
+      "api_id": "350857",
+      "source_ids": [
+        1612
+      ],
+      "reason": "api_profile_full_name_and_unique_context",
+      "strength": 1
+    },
+    {
+      "canonical_id": 72,
+      "canonical_name": "Sulemana Ibrahim",
+      "api_id": "353609",
+      "source_ids": [
+        1679
+      ],
+      "reason": "api_profile_full_name_and_unique_context",
+      "strength": 1
+    },
+    {
+      "canonical_id": 629,
+      "canonical_name": "Sagrado Richie",
+      "api_id": "375321",
+      "source_ids": [
+        1343,
+        1763
+      ],
+      "reason": "api_profile_full_name_and_unique_context",
+      "strength": 1
+    },
+    {
+      "canonical_id": 154,
+      "canonical_name": "Ramon Jacobo",
+      "api_id": "386305",
+      "source_ids": [
+        1064,
+        1921
+      ],
+      "reason": "api_profile_full_name_and_unique_context",
+      "strength": 1
+    },
+    {
+      "canonical_id": 603,
+      "canonical_name": "Arizala Juan",
+      "api_id": "411171",
+      "source_ids": [
+        2046
+      ],
+      "reason": "api_profile_full_name_and_unique_context",
+      "strength": 1
+    },
+    {
+      "canonical_id": 121,
+      "canonical_name": "Rodriguez Juan",
+      "api_id": "415155",
+      "source_ids": [
+        694,
+        1638
+      ],
+      "reason": "api_profile_full_name_and_unique_context",
+      "strength": 1
+    },
+    {
+      "canonical_id": 332,
+      "canonical_name": "Ekhator Jeff",
+      "api_id": "451504",
+      "source_ids": [
+        2122
+      ],
+      "reason": "api_profile_full_name_and_unique_context",
+      "strength": 1
+    },
+    {
+      "canonical_id": 1440,
+      "canonical_name": "De Martis Thomas",
+      "api_id": "472572",
+      "source_ids": [
+        1703
+      ],
+      "reason": "api_profile_full_name_and_unique_context",
+      "strength": 1
+    },
+    {
+      "canonical_id": 677,
+      "canonical_name": "Valdepenas Victor",
+      "api_id": "490779",
+      "source_ids": [
+        1898
+      ],
+      "reason": "api_profile_full_name_and_unique_context",
+      "strength": 1
+    },
+    {
+      "canonical_id": 1280,
+      "canonical_name": "Matías Vecino",
+      "api_id": "211",
+      "source_ids": [
+        2437
+      ],
+      "reason": "api_profile_full_name_and_unique_context",
+      "strength": 1
+    },
+    {
+      "canonical_id": 43,
+      "canonical_name": "Lukaku Romelu",
+      "api_id": "907",
+      "source_ids": [
+        2497
+      ],
+      "reason": "api_profile_full_name_and_unique_context",
+      "strength": 1
+    },
+    {
+      "canonical_id": 903,
+      "canonical_name": "Leon Bailey",
+      "api_id": "983",
+      "source_ids": [
+        2442
+      ],
+      "reason": "api_profile_full_name_and_unique_context",
+      "strength": 1
+    },
+    {
+      "canonical_id": 1286,
+      "canonical_name": "Mattéo Guendouzi",
+      "api_id": "1454",
+      "source_ids": [
+        2250
+      ],
+      "reason": "api_profile_full_name_and_unique_context",
+      "strength": 1
+    },
+    {
+      "canonical_id": 1185,
+      "canonical_name": "Christian Kouamé",
+      "api_id": "30789",
+      "source_ids": [
+        2457
+      ],
+      "reason": "api_profile_full_name_and_unique_context",
+      "strength": 1
+    },
+    {
+      "canonical_id": 122,
+      "canonical_name": "Wieteska Mateusz",
+      "api_id": "40392",
+      "source_ids": [
+        729,
+        2592
+      ],
+      "reason": "api_profile_full_name_and_unique_context",
+      "strength": 3
+    },
+    {
+      "canonical_id": 1221,
+      "canonical_name": "Jean Onana",
+      "api_id": "41748",
+      "source_ids": [
+        2435
+      ],
+      "reason": "api_profile_full_name_and_unique_context",
+      "strength": 1
+    },
+    {
+      "canonical_id": 928,
+      "canonical_name": "Saud Abdulhamid",
+      "api_id": "44594",
+      "source_ids": [
+        4639
+      ],
+      "reason": "api_profile_full_name_and_unique_context",
+      "strength": 2
+    },
+    {
+      "canonical_id": 1287,
+      "canonical_name": "Valentín Castellanos",
+      "api_id": "50856",
+      "source_ids": [
+        2251
+      ],
+      "reason": "api_profile_full_name_and_unique_context",
+      "strength": 1
+    },
+    {
+      "canonical_id": 559,
+      "canonical_name": "Israel Franco",
+      "api_id": "56266",
+      "source_ids": [
+        2277
+      ],
+      "reason": "api_profile_full_name_and_unique_context",
+      "strength": 1
+    },
+    {
+      "canonical_id": 546,
+      "canonical_name": "Paz Yeferson",
+      "api_id": "59513",
+      "source_ids": [
+        2378
+      ],
+      "reason": "api_profile_full_name_and_unique_context",
+      "strength": 1
+    },
+    {
+      "canonical_id": 549,
+      "canonical_name": "Alvarez Agustin",
+      "api_id": "278190",
+      "source_ids": [
+        2342
+      ],
+      "reason": "api_profile_full_name_and_unique_context",
+      "strength": 1
+    },
+    {
+      "canonical_id": 675,
+      "canonical_name": "Cherubini Luigi",
+      "api_id": "342042",
+      "source_ids": [
+        926,
+        3326
+      ],
+      "reason": "api_profile_full_name_and_unique_context",
+      "strength": 3
+    },
+    {
+      "canonical_id": 92,
+      "canonical_name": "Ilic Mihajlo",
+      "api_id": "346923",
+      "source_ids": [
+        772,
+        2594
+      ],
+      "reason": "api_profile_full_name_and_unique_context",
+      "strength": 3
+    },
+    {
+      "canonical_id": 256,
+      "canonical_name": "Cuenca Martinez Hugo Francisco",
+      "api_id": "382947",
+      "source_ids": [
+        1204
+      ],
+      "reason": "api_profile_full_name_and_unique_context",
+      "strength": 1
+    },
+    {
+      "canonical_id": 126,
+      "canonical_name": "Albarracin Agustin",
+      "api_id": "404523",
+      "source_ids": [
+        706,
+        2498
+      ],
+      "reason": "api_profile_full_name_and_unique_context",
+      "strength": 1
+    },
+    {
+      "canonical_id": 382,
+      "canonical_name": "Perez Matias",
+      "api_id": "458543",
+      "source_ids": [
+        1309,
+        2267
+      ],
+      "reason": "api_profile_full_name_and_unique_context",
+      "strength": 1
+    },
+    {
+      "canonical_id": 1319,
+      "canonical_name": "Christ-Owen Kouassi",
+      "api_id": "482309",
+      "source_ids": [
+        2268
+      ],
+      "reason": "api_profile_full_name_and_unique_context",
+      "strength": 1
+    },
+    {
+      "canonical_id": 644,
+      "canonical_name": "Lella Nunzio",
+      "api_id": "30551",
+      "source_ids": [
+        1354,
+        3066
+      ],
+      "reason": "api_profile_full_name_and_unique_context",
+      "strength": 3
+    },
+    {
+      "canonical_id": 653,
+      "canonical_name": "Compagnon Mattia",
+      "api_id": "266185",
+      "source_ids": [
+        1346,
+        4211
+      ],
+      "reason": "api_profile_full_name_and_unique_context",
+      "strength": 3
+    },
+    {
+      "canonical_id": 314,
+      "canonical_name": "Gil Javier",
+      "api_id": "436925",
+      "source_ids": [
+        1250,
+        2581
+      ],
+      "reason": "api_profile_full_name_and_unique_context",
+      "strength": 1
+    },
+    {
+      "canonical_id": 1261,
+      "canonical_name": "Victor Osimhen",
+      "api_id": "2780",
+      "source_ids": [
+        2714
+      ],
+      "reason": "api_profile_full_name_and_unique_context",
+      "strength": 2
+    }
+  ],
+  "unresolved": [
+    {
+      "api_id": "441134",
+      "reason": "multiple_diretta_identities",
+      "candidate_ids": [
+        240,
+        241
+      ]
+    }
+  ],
+  "unlinked_profiles": [
+    {
+      "external_id": "437092",
+      "profile": {
+        "id": 437092,
+        "age": 19,
+        "name": "Matteo Giuseppe Plaia",
+        "birth": {
+          "date": "2006-03-29",
+          "place": "Brussel",
+          "country": "Italy"
+        },
+        "photo": "https://media.api-sports.io/football/players/437092.png",
+        "height": "193 cm",
+        "weight": null,
+        "injured": false,
+        "lastname": "Plaia",
+        "firstname": "Matteo Giuseppe",
+        "nationality": "Italy"
+      }
+    },
+    {
+      "external_id": "1138",
+      "profile": {
+        "id": 1138,
+        "age": 25,
+        "name": "T. Weah",
+        "birth": {
+          "date": "2000-02-22",
+          "place": "New York",
+          "country": "USA"
+        },
+        "photo": "https://media.api-sports.io/football/players/1138.png",
+        "height": "183",
+        "weight": "66",
+        "injured": false,
+        "lastname": "Tarpeh Weah",
+        "firstname": "Timothy",
+        "nationality": "USA"
+      }
+    },
+    {
+      "external_id": "1652",
+      "profile": {
+        "id": 1652,
+        "age": 26,
+        "name": "F. Tsadjout",
+        "birth": {
+          "date": "1999-07-28",
+          "place": "Perugia",
+          "country": "Italy"
+        },
+        "photo": "https://media.api-sports.io/football/players/1652.png",
+        "height": "190",
+        "weight": "75",
+        "injured": false,
+        "lastname": "Tsadjout",
+        "firstname": "Frank Cédric",
+        "nationality": "Italy"
+      }
+    },
+    {
+      "external_id": "6010",
+      "profile": {
+        "id": 6010,
+        "age": 24,
+        "name": "L. Beltrán",
+        "birth": {
+          "date": "2001-03-29",
+          "place": "Córdoba",
+          "country": "Argentina"
+        },
+        "photo": "https://media.api-sports.io/football/players/6010.png",
+        "height": "174",
+        "weight": "75",
+        "injured": false,
+        "lastname": "Beltrán",
+        "firstname": "Lucas",
+        "nationality": "Argentina"
+      }
+    },
+    {
+      "external_id": "9975",
+      "profile": {
+        "id": 9975,
+        "age": 25,
+        "name": "Brenner",
+        "birth": {
+          "date": "2000-01-16",
+          "place": "Cuiabá",
+          "country": "Brazil"
+        },
+        "photo": "https://media.api-sports.io/football/players/9975.png",
+        "height": "175",
+        "weight": "70",
+        "injured": false,
+        "lastname": "Souza da Silva",
+        "firstname": "Brenner",
+        "nationality": "Brazil"
+      }
+    },
+    {
+      "external_id": "30755",
+      "profile": {
+        "id": 30755,
+        "age": 25,
+        "name": "E. Vignato",
+        "birth": {
+          "date": "2000-08-24",
+          "place": "Negrar",
+          "country": "Italy"
+        },
+        "photo": "https://media.api-sports.io/football/players/30755.png",
+        "height": "175",
+        "weight": "70",
+        "injured": false,
+        "lastname": "Vignato",
+        "firstname": "Emanuel",
+        "nationality": "Italy"
+      }
+    },
+    {
+      "external_id": "30766",
+      "profile": {
+        "id": 30766,
+        "age": 24,
+        "name": "A. Russo",
+        "birth": {
+          "date": "2001-03-31",
+          "place": "Reggio Calabria",
+          "country": "Italy"
+        },
+        "photo": "https://media.api-sports.io/football/players/30766.png",
+        "height": "196",
+        "weight": null,
+        "injured": false,
+        "lastname": "Russo",
+        "firstname": "Alessandro",
+        "nationality": "Italy"
+      }
+    },
+    {
+      "external_id": "30924",
+      "profile": {
+        "id": 30924,
+        "age": 25,
+        "name": "M. Kumbulla",
+        "birth": {
+          "date": "2000-02-08",
+          "place": "Peschiera del Garda",
+          "country": "Italy"
+        },
+        "photo": "https://media.api-sports.io/football/players/30924.png",
+        "height": "191",
+        "weight": "78",
+        "injured": false,
+        "lastname": "Kumbulla",
+        "firstname": "Marash",
+        "nationality": "Albania"
+      }
+    },
+    {
+      "external_id": "31038",
+      "profile": {
+        "id": 31038,
+        "age": 25,
+        "name": "G. Saro",
+        "birth": {
+          "date": "2000-06-25",
+          "place": null,
+          "country": "Italy"
+        },
+        "photo": "https://media.api-sports.io/football/players/31038.png",
+        "height": "180",
+        "weight": null,
+        "injured": false,
+        "lastname": "Saro",
+        "firstname": "Gianluca",
+        "nationality": "Italy"
+      }
+    },
+    {
+      "external_id": "39286",
+      "profile": {
+        "id": 39286,
+        "age": 26,
+        "name": "E. Bohinen",
+        "birth": {
+          "date": "1999-03-12",
+          "place": "Derby",
+          "country": "England"
+        },
+        "photo": "https://media.api-sports.io/football/players/39286.png",
+        "height": "189",
+        "weight": "75",
+        "injured": false,
+        "lastname": "Bohinen",
+        "firstname": "Emil",
+        "nationality": "Norway"
+      }
+    },
+    {
+      "external_id": "42315",
+      "profile": {
+        "id": 42315,
+        "age": 34,
+        "name": "M. Taremi",
+        "birth": {
+          "date": "1992-07-18",
+          "place": "Bushehr",
+          "country": "Iran"
+        },
+        "photo": "https://media.api-sports.io/football/players/42315.png",
+        "height": "185",
+        "weight": "82",
+        "injured": false,
+        "lastname": "Taremi",
+        "firstname": "Mehdi",
+        "nationality": "Iran"
+      }
+    },
+    {
+      "external_id": "48555",
+      "profile": {
+        "id": 48555,
+        "age": 29,
+        "name": "C. Pickel",
+        "birth": {
+          "date": "1997-05-15",
+          "place": "Solothurn",
+          "country": "Switzerland"
+        },
+        "photo": "https://media.api-sports.io/football/players/48555.png",
+        "height": "187",
+        "weight": "76",
+        "injured": false,
+        "lastname": "Monginda Pickel",
+        "firstname": "Charles",
+        "nationality": "Switzerland"
+      }
+    },
+    {
+      "external_id": "57899",
+      "profile": {
+        "id": 57899,
+        "age": 34,
+        "name": "Yeferson David Paz Paz",
+        "birth": {
+          "date": "1990-10-10",
+          "place": "Mara",
+          "country": "Venezuela"
+        },
+        "photo": "https://media.api-sports.io/football/players/57899.png",
+        "height": "174 cm",
+        "weight": "62 kg",
+        "injured": false,
+        "lastname": "Paz Paz",
+        "firstname": "Yeferson David",
+        "nationality": "Venezuela"
+      }
+    },
+    {
+      "external_id": "91457",
+      "profile": {
+        "id": 91457,
+        "age": 27,
+        "name": "J. Mlakar",
+        "birth": {
+          "date": "1998-10-23",
+          "place": "Ljubljana",
+          "country": "Slovenia"
+        },
+        "photo": "https://media.api-sports.io/football/players/91457.png",
+        "height": "183",
+        "weight": "78",
+        "injured": false,
+        "lastname": "Mlakar",
+        "firstname": "Jan",
+        "nationality": "Slovenia"
+      }
+    },
+    {
+      "external_id": "162181",
+      "profile": {
+        "id": 162181,
+        "age": 23,
+        "name": "N. Bonfanti",
+        "birth": {
+          "date": "2002-03-28",
+          "place": null,
+          "country": "Italy"
+        },
+        "photo": "https://media.api-sports.io/football/players/162181.png",
+        "height": "178",
+        "weight": "68",
+        "injured": false,
+        "lastname": "Bonfanti",
+        "firstname": "Nicholas",
+        "nationality": "Italy"
+      }
+    },
+    {
+      "external_id": "162451",
+      "profile": {
+        "id": 162451,
+        "age": 24,
+        "name": "A. Salah-Eddine",
+        "birth": {
+          "date": "2002-01-18",
+          "place": "Amsterdam",
+          "country": "Netherlands"
+        },
+        "photo": "https://media.api-sports.io/football/players/162451.png",
+        "height": "180",
+        "weight": "66",
+        "injured": false,
+        "lastname": "Salah-Eddine",
+        "firstname": "Anass",
+        "nationality": "Morocco"
+      }
+    },
+    {
+      "external_id": "178709",
+      "profile": {
+        "id": 178709,
+        "age": 24,
+        "name": "Y. Engelhardt",
+        "birth": {
+          "date": "2001-02-07",
+          "place": null,
+          "country": "Germany"
+        },
+        "photo": "https://media.api-sports.io/football/players/178709.png",
+        "height": "184",
+        "weight": "74",
+        "injured": false,
+        "lastname": "Engelhardt",
+        "firstname": "Yannik",
+        "nationality": "Germany"
+      }
+    },
+    {
+      "external_id": "179502",
+      "profile": {
+        "id": 179502,
+        "age": 24,
+        "name": "M. Ballarini",
+        "birth": {
+          "date": "2001-03-28",
+          "place": "Gorizia",
+          "country": "Italy"
+        },
+        "photo": "https://media.api-sports.io/football/players/179502.png",
+        "height": "186",
+        "weight": null,
+        "injured": false,
+        "lastname": "Ballarini",
+        "firstname": "Marco",
+        "nationality": "Italy"
+      }
+    },
+    {
+      "external_id": "180982",
+      "profile": {
+        "id": 180982,
+        "age": 23,
+        "name": "A. Lind",
+        "birth": {
+          "date": "2002-06-26",
+          "place": "Hørning",
+          "country": "Denmark"
+        },
+        "photo": "https://media.api-sports.io/football/players/180982.png",
+        "height": "185",
+        "weight": "85",
+        "injured": false,
+        "lastname": "Lind Rasmussen",
+        "firstname": "Alexander Lucas",
+        "nationality": "Denmark"
+      }
+    },
+    {
+      "external_id": "181806",
+      "profile": {
+        "id": 181806,
+        "age": 22,
+        "name": "N. Savona",
+        "birth": {
+          "date": "2003-03-19",
+          "place": "Aosta",
+          "country": "Italy"
+        },
+        "photo": "https://media.api-sports.io/football/players/181806.png",
+        "height": "192",
+        "weight": "80",
+        "injured": false,
+        "lastname": "Savona",
+        "firstname": "Nicolò",
+        "nationality": "Italy"
+      }
+    },
+    {
+      "external_id": "195508",
+      "profile": {
+        "id": 195508,
+        "age": 23,
+        "name": "J. Sosa",
+        "birth": {
+          "date": "2002-01-10",
+          "place": "Fray Bentos",
+          "country": "Uruguay"
+        },
+        "photo": "https://media.api-sports.io/football/players/195508.png",
+        "height": "189",
+        "weight": "82",
+        "injured": false,
+        "lastname": "Sosa Romañuk",
+        "firstname": "Enzo Joaquín",
+        "nationality": "Uruguay"
+      }
+    },
+    {
+      "external_id": "204054",
+      "profile": {
+        "id": 204054,
+        "age": 24,
+        "name": "N. Prelec",
+        "birth": {
+          "date": "2001-06-10",
+          "place": "Maribor",
+          "country": "Slovenia"
+        },
+        "photo": "https://media.api-sports.io/football/players/204054.png",
+        "height": "186",
+        "weight": "80",
+        "injured": false,
+        "lastname": "Prelec",
+        "firstname": "Nik",
+        "nationality": "Slovenia"
+      }
+    },
+    {
+      "external_id": "237266",
+      "profile": {
+        "id": 237266,
+        "age": 23,
+        "name": "L. Moretti",
+        "birth": {
+          "date": "2002-02-26",
+          "place": "Magenta",
+          "country": "Italy"
+        },
+        "photo": "https://media.api-sports.io/football/players/237266.png",
+        "height": "187",
+        "weight": "75",
+        "injured": false,
+        "lastname": "Moretti",
+        "firstname": "Lorenzo",
+        "nationality": "Italy"
+      }
+    },
+    {
+      "external_id": "286595",
+      "profile": {
+        "id": 286595,
+        "age": 22,
+        "name": "Facundo González",
+        "birth": {
+          "date": "2003-07-06",
+          "place": "Montevideo",
+          "country": "Uruguay"
+        },
+        "photo": "https://media.api-sports.io/football/players/286595.png",
+        "height": "193",
+        "weight": "78",
+        "injured": false,
+        "lastname": "González Molino",
+        "firstname": "Facundo",
+        "nationality": "Uruguay"
+      }
+    },
+    {
+      "external_id": "310109",
+      "profile": {
+        "id": 310109,
+        "age": 23,
+        "name": "D. Ankeye",
+        "birth": {
+          "date": "2002-05-22",
+          "place": null,
+          "country": "Nigeria"
+        },
+        "photo": "https://media.api-sports.io/football/players/310109.png",
+        "height": "191",
+        "weight": "84",
+        "injured": false,
+        "lastname": "Akpan Ankeye",
+        "firstname": "David",
+        "nationality": "Nigeria"
+      }
+    },
+    {
+      "external_id": "335043",
+      "profile": {
+        "id": 335043,
+        "age": 22,
+        "name": "Ž. Jevšenak",
+        "birth": {
+          "date": "2003-05-15",
+          "place": "Maribor",
+          "country": "Slovenia"
+        },
+        "photo": "https://media.api-sports.io/football/players/335043.png",
+        "height": "191",
+        "weight": "80",
+        "injured": false,
+        "lastname": "Jevšenak",
+        "firstname": "Žan",
+        "nationality": "Slovenia"
+      }
+    },
+    {
+      "external_id": "343538",
+      "profile": {
+        "id": 343538,
+        "age": 20,
+        "name": "A. Ciammaglichella",
+        "birth": {
+          "date": "2005-01-26",
+          "place": "Torino",
+          "country": "Italy"
+        },
+        "photo": "https://media.api-sports.io/football/players/343538.png",
+        "height": "180",
+        "weight": "70",
+        "injured": false,
+        "lastname": "Ciammaglichella",
+        "firstname": "Aaron",
+        "nationality": "Italy"
+      }
+    },
+    {
+      "external_id": "344165",
+      "profile": {
+        "id": 344165,
+        "age": 20,
+        "name": "D. Pizarro",
+        "birth": {
+          "date": "2005-03-28",
+          "place": "Santiago de Chile",
+          "country": "Chile"
+        },
+        "photo": "https://media.api-sports.io/football/players/344165.png",
+        "height": "187",
+        "weight": "85",
+        "injured": false,
+        "lastname": "Pizarro Huenuqueo",
+        "firstname": "Damián Nicolás",
+        "nationality": "Chile"
+      }
+    },
+    {
+      "external_id": "368163",
+      "profile": {
+        "id": 368163,
+        "age": 20,
+        "name": "V. Addo",
+        "birth": {
+          "date": "2005-05-24",
+          "place": "Amsterdam",
+          "country": "Netherlands"
+        },
+        "photo": "https://media.api-sports.io/football/players/368163.png",
+        "height": "188",
+        "weight": "80",
+        "injured": false,
+        "lastname": "Addo",
+        "firstname": "Vernon",
+        "nationality": "Netherlands"
+      }
+    },
+    {
+      "external_id": "526861",
+      "profile": {
+        "id": 526861,
+        "age": 18,
+        "name": "M. Casarosa",
+        "birth": {
+          "date": "2007-08-27",
+          "place": null,
+          "country": "Italy"
+        },
+        "photo": "https://media.api-sports.io/football/players/526861.png",
+        "height": null,
+        "weight": null,
+        "injured": false,
+        "lastname": "Emilio Casarosa",
+        "firstname": "Matias",
+        "nationality": "Italy"
+      }
+    },
+    {
+      "external_id": "530000",
+      "profile": {
+        "id": 530000,
+        "age": 19,
+        "name": "C. Balentien",
+        "birth": {
+          "date": "2006-12-18",
+          "place": null,
+          "country": "Netherlands"
+        },
+        "photo": "https://media.api-sports.io/football/players/530000.png",
+        "height": "189",
+        "weight": null,
+        "injured": false,
+        "lastname": "Balentien",
+        "firstname": "Cheveyo",
+        "nationality": "Netherlands"
+      }
+    },
+    {
+      "external_id": "599203",
+      "profile": {
+        "id": 599203,
+        "age": 18,
+        "name": "Lorenzo Nyarko",
+        "birth": {
+          "date": null,
+          "place": null,
+          "country": null
+        },
+        "photo": "https://media.api-sports.io/football/players/599203.png",
+        "height": null,
+        "weight": null,
+        "injured": false,
+        "lastname": null,
+        "firstname": null,
+        "nationality": null
+      }
+    },
+    {
+      "external_id": "635925",
+      "profile": {
+        "id": 635925,
+        "age": 18,
+        "name": "T. Vigilati",
+        "birth": {
+          "date": null,
+          "place": null,
+          "country": null
+        },
+        "photo": "https://media.api-sports.io/football/players/635925.png",
+        "height": null,
+        "weight": null,
+        "injured": false,
+        "lastname": null,
+        "firstname": null,
+        "nationality": null
+      }
+    },
+    {
+      "external_id": "595794",
+      "profile": {
+        "id": 595794,
+        "age": 17,
+        "name": "Nikita Melnyk",
+        "birth": {
+          "date": null,
+          "place": null,
+          "country": null
+        },
+        "photo": "https://media.api-sports.io/football/players/595794.png",
+        "height": null,
+        "number": 28,
+        "weight": null,
+        "lastname": null,
+        "position": "Defender",
+        "firstname": null,
+        "nationality": null
+      }
+    },
+    {
+      "external_id": "626770",
+      "profile": {
+        "id": 626770,
+        "age": 17,
+        "name": "M. Prettenhoffer",
+        "birth": {
+          "date": null,
+          "place": null,
+          "country": null
+        },
+        "photo": "https://media.api-sports.io/football/players/626770.png",
+        "height": null,
+        "number": 15,
+        "weight": null,
+        "lastname": null,
+        "position": "Defender",
+        "firstname": null,
+        "nationality": null
+      }
+    },
+    {
+      "external_id": "638259",
+      "profile": {
+        "id": 638259,
+        "age": 16,
+        "name": "Z. Kennedy",
+        "birth": {
+          "date": null,
+          "place": null,
+          "country": null
+        },
+        "photo": "https://media.api-sports.io/football/players/638259.png",
+        "height": null,
+        "number": 21,
+        "weight": null,
+        "lastname": null,
+        "position": "Attacker",
+        "firstname": null,
+        "nationality": null
+      }
+    },
+    {
+      "external_id": "686983",
+      "profile": {
+        "id": 686983,
+        "age": 17,
+        "name": "Marco Pirro",
+        "birth": {
+          "date": null,
+          "place": null,
+          "country": null
+        },
+        "photo": "https://media.api-sports.io/football/players/686983.png",
+        "height": null,
+        "number": null,
+        "weight": null,
+        "lastname": null,
+        "position": "Goalkeeper",
+        "firstname": null,
+        "nationality": null
+      }
+    },
+    {
+      "external_id": "30921",
+      "profile": {
+        "id": 30921,
+        "age": 31,
+        "name": "P. Dawidowicz",
+        "birth": {
+          "date": "1995-05-20",
+          "place": "Olsztyn",
+          "country": "Poland"
+        },
+        "photo": "https://media.api-sports.io/football/players/30921.png",
+        "height": "189",
+        "number": 27,
+        "weight": "80",
+        "lastname": "Dawidowicz",
+        "position": "Defender",
+        "firstname": "Paweł Marek",
+        "nationality": "Poland"
+      }
+    },
+    {
+      "external_id": "546576",
+      "profile": {
+        "id": 546576,
+        "age": 22,
+        "name": "L. Bega",
+        "birth": {
+          "date": null,
+          "place": null,
+          "country": null
+        },
+        "photo": "https://media.api-sports.io/football/players/546576.png",
+        "height": null,
+        "number": 18,
+        "weight": null,
+        "lastname": null,
+        "position": "Midfielder",
+        "firstname": null,
+        "nationality": null
+      }
+    },
+    {
+      "external_id": "580829",
+      "profile": {
+        "id": 580829,
+        "age": 18,
+        "name": "R. Akale",
+        "birth": {
+          "date": null,
+          "place": null,
+          "country": null
+        },
+        "photo": "https://media.api-sports.io/football/players/580829.png",
+        "height": null,
+        "number": 38,
+        "weight": null,
+        "lastname": null,
+        "position": "Midfielder",
+        "firstname": null,
+        "nationality": null
+      }
+    }
+  ],
+  "cluster_count": 60,
+  "duplicate_count": 81
+}

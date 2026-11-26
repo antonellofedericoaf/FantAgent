@@ -1,0 +1,19 @@
+{
+  "python": {
+    "passed": 42,
+    "command": ".venv/bin/python -m pytest -q football_display_test.py football_profile_test.py player_participation_test.py basic_policy_metrics_test.py -k 'not inline_checkout'",
+    "excluded_existing_failure": "Stale billing test mock does not implement Stripe account-scope check; unrelated billing implementation unchanged."
+  },
+  "frontend_contract": "node football_display_frontend_test.cjs passed",
+  "syntax": "Python compilation and five node --check passed",
+  "migrations": "Checked; no new migration required",
+  "browser_report": "football-display-browser-2026-11-24.json",
+  "legacy_match_detail": "Preserved collapsed until user reviews preview",
+  "provider_calls": 0,
+  "schema_changes": 0,
+  "new_read_endpoints": [
+    "/api/football/teams",
+    "/api/football/teams/{team_id}/profile",
+    "/api/football/season"
+  ]
+}

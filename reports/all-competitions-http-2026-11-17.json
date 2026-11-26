@@ -1,0 +1,679 @@
+{
+  "teams": [
+    {
+      "id": 3,
+      "name": "Atalanta",
+      "league": "Serie A",
+      "is_serie_a": true,
+      "country": null,
+      "players": 39,
+      "active_injuries": 13,
+      "matches": 63
+    },
+    {
+      "id": 4,
+      "name": "Bologna",
+      "league": "Serie A",
+      "is_serie_a": true,
+      "country": null,
+      "players": 34,
+      "active_injuries": 15,
+      "matches": 55
+    },
+    {
+      "id": 5,
+      "name": "Cagliari",
+      "league": "Serie A",
+      "is_serie_a": true,
+      "country": null,
+      "players": 38,
+      "active_injuries": 11,
+      "matches": 55
+    },
+    {
+      "id": 6,
+      "name": "Como",
+      "league": "Serie A",
+      "is_serie_a": true,
+      "country": null,
+      "players": 35,
+      "active_injuries": 5,
+      "matches": 70
+    },
+    {
+      "id": 7,
+      "name": "Fiorentina",
+      "league": "Serie A",
+      "is_serie_a": true,
+      "country": null,
+      "players": 38,
+      "active_injuries": 7,
+      "matches": 58
+    },
+    {
+      "id": 8,
+      "name": "Frosinone",
+      "league": "Serie A",
+      "is_serie_a": true,
+      "country": null,
+      "players": 33,
+      "active_injuries": 4,
+      "matches": 46
+    },
+    {
+      "id": 9,
+      "name": "Genoa",
+      "league": "Serie A",
+      "is_serie_a": true,
+      "country": null,
+      "players": 44,
+      "active_injuries": 9,
+      "matches": 56
+    },
+    {
+      "id": 10,
+      "name": "Inter",
+      "league": "Serie A",
+      "is_serie_a": true,
+      "country": null,
+      "players": 32,
+      "active_injuries": 12,
+      "matches": 64
+    },
+    {
+      "id": 11,
+      "name": "Juventus",
+      "league": "Serie A",
+      "is_serie_a": true,
+      "country": null,
+      "players": 51,
+      "active_injuries": 17,
+      "matches": 69
+    },
+    {
+      "id": 12,
+      "name": "Lazio",
+      "league": "Serie A",
+      "is_serie_a": true,
+      "country": null,
+      "players": 37,
+      "active_injuries": 18,
+      "matches": 55
+    },
+    {
+      "id": 13,
+      "name": "Lecce",
+      "league": "Serie A",
+      "is_serie_a": true,
+      "country": null,
+      "players": 36,
+      "active_injuries": 11,
+      "matches": 57
+    },
+    {
+      "id": 14,
+      "name": "Milan",
+      "league": "Serie A",
+      "is_serie_a": true,
+      "country": null,
+      "players": 43,
+      "active_injuries": 12,
+      "matches": 34
+    },
+    {
+      "id": 15,
+      "name": "Monza",
+      "league": "Serie A",
+      "is_serie_a": true,
+      "country": null,
+      "players": 39,
+      "active_injuries": 10,
+      "matches": 48
+    },
+    {
+      "id": 1,
+      "name": "Napoli",
+      "league": "Serie A",
+      "is_serie_a": true,
+      "country": "Italy",
+      "players": 43,
+      "active_injuries": 16,
+      "matches": 53
+    },
+    {
+      "id": 16,
+      "name": "Parma",
+      "league": "Serie A",
+      "is_serie_a": true,
+      "country": null,
+      "players": 40,
+      "active_injuries": 9,
+      "matches": 54
+    },
+    {
+      "id": 17,
+      "name": "Roma",
+      "league": "Serie A",
+      "is_serie_a": true,
+      "country": null,
+      "players": 42,
+      "active_injuries": 13,
+      "matches": 37
+    },
+    {
+      "id": 18,
+      "name": "Sassuolo",
+      "league": "Serie A",
+      "is_serie_a": true,
+      "country": null,
+      "players": 39,
+      "active_injuries": 7,
+      "matches": 56
+    },
+    {
+      "id": 19,
+      "name": "Torino",
+      "league": "Serie A",
+      "is_serie_a": true,
+      "country": null,
+      "players": 37,
+      "active_injuries": 8,
+      "matches": 53
+    },
+    {
+      "id": 20,
+      "name": "Udinese",
+      "league": "Serie A",
+      "is_serie_a": true,
+      "country": null,
+      "players": 31,
+      "active_injuries": 14,
+      "matches": 62
+    },
+    {
+      "id": 21,
+      "name": "Venezia",
+      "league": "Serie A",
+      "is_serie_a": true,
+      "country": null,
+      "players": 39,
+      "active_injuries": 7,
+      "matches": 48
+    }
+  ],
+  "catalog": [
+    {
+      "competition": "Como Cup",
+      "fixtures": 3,
+      "finished": 3
+    },
+    {
+      "competition": "Coppa Italia",
+      "fixtures": 27,
+      "finished": 19
+    },
+    {
+      "competition": "Friendlies Clubs",
+      "fixtures": 105,
+      "finished": 104
+    },
+    {
+      "competition": "Serie A",
+      "fixtures": 380,
+      "finished": 110
+    },
+    {
+      "competition": "Super Cup",
+      "fixtures": 1,
+      "finished": 0
+    },
+    {
+      "competition": "UEFA Champions League",
+      "fixtures": 32,
+      "finished": 16
+    },
+    {
+      "competition": "UEFA Europa Conference League",
+      "fixtures": 8,
+      "finished": 5
+    },
+    {
+      "competition": "UEFA Europa League",
+      "fixtures": 16,
+      "finished": 8
+    }
+  ],
+  "profiles": [
+    {
+      "id": 12,
+      "player": "Alex Meret",
+      "seconds": 0.072,
+      "summary": {
+        "absence_summary": {
+          "missed": 6,
+          "injury": 2,
+          "suspended": 0,
+          "bench": 4,
+          "not_in_squad": 0,
+          "unknown": 0
+        },
+        "appearances": 14,
+        "starts": 14,
+        "minutes": 855,
+        "goals": 0,
+        "assists": 0,
+        "rating": 7.0,
+        "rating_samples": 10,
+        "minutes_samples": 10
+      },
+      "competitions": [
+        "Amichevoli",
+        "Champions League",
+        "Serie A"
+      ],
+      "matches": 20,
+      "missed_games": [
+        {
+          "date": "08.11.26",
+          "status": "Scelta tecnica",
+          "reason": "Panchina: non entrato"
+        },
+        {
+          "date": "28.10.26",
+          "status": "Scelta tecnica",
+          "reason": "Panchina: non entrato"
+        },
+        {
+          "date": "13.10.26",
+          "status": "Scelta tecnica",
+          "reason": "Panchina: non entrato"
+        }
+      ],
+      "bonus_games": [
+        {
+          "date": "04.11.26",
+          "bonuses": {
+            "goals": 0,
+            "assists": 0,
+            "penalty_goals": 0,
+            "penalties_saved": 0,
+            "own_goals": null,
+            "goals_conceded": 4
+          },
+          "match_id": 4726
+        },
+        {
+          "date": "20.10.26",
+          "bonuses": {
+            "goals": null,
+            "assists": 0,
+            "penalty_goals": 0,
+            "penalties_saved": 0,
+            "own_goals": null,
+            "goals_conceded": 3
+          },
+          "match_id": 4725
+        },
+        {
+          "date": "17.10.26",
+          "bonuses": {
+            "goals": null,
+            "assists": 0,
+            "penalty_goals": 0,
+            "penalties_saved": 0,
+            "own_goals": null,
+            "goals_conceded": 1
+          },
+          "match_id": 75
+        }
+      ]
+    },
+    {
+      "id": 350,
+      "player": "Luca Pellegrini",
+      "seconds": 0.075,
+      "summary": {
+        "absence_summary": {
+          "missed": 16,
+          "injury": 2,
+          "suspended": 0,
+          "bench": 8,
+          "not_in_squad": 6,
+          "unknown": 1
+        },
+        "appearances": 1,
+        "starts": 0,
+        "minutes": 26,
+        "goals": null,
+        "assists": 0,
+        "rating": 6.5,
+        "rating_samples": 1,
+        "minutes_samples": 1
+      },
+      "competitions": [
+        "Amichevoli",
+        "Coppa Italia",
+        "Serie A"
+      ],
+      "matches": 18,
+      "missed_games": [
+        {
+          "date": "08.11.26",
+          "status": "Scelta tecnica",
+          "reason": "Panchina: non entrato"
+        },
+        {
+          "date": "01.11.26",
+          "status": "Scelta tecnica",
+          "reason": "Panchina: non entrato"
+        },
+        {
+          "date": "27.10.26",
+          "status": "Scelta tecnica",
+          "reason": "Panchina: non entrato"
+        }
+      ],
+      "bonus_games": []
+    },
+    {
+      "id": 496,
+      "player": "Mile Svilar",
+      "seconds": 0.072,
+      "summary": {
+        "absence_summary": {
+          "missed": 9,
+          "injury": 9,
+          "suspended": 0,
+          "bench": 0,
+          "not_in_squad": 0,
+          "unknown": 0
+        },
+        "appearances": 11,
+        "starts": 11,
+        "minutes": 540,
+        "goals": 0,
+        "assists": 0,
+        "rating": 7.27,
+        "rating_samples": 6,
+        "minutes_samples": 6
+      },
+      "competitions": [
+        "Amichevoli",
+        "Champions League",
+        "Serie A"
+      ],
+      "matches": 20,
+      "missed_games": [
+        {
+          "date": "07.11.26",
+          "status": "Infortunio",
+          "reason": "Infortunio a un dito del piede"
+        },
+        {
+          "date": "03.11.26",
+          "status": "Infortunio",
+          "reason": "Infortunio a un dito del piede"
+        },
+        {
+          "date": "31.10.26",
+          "status": "Infortunio",
+          "reason": "Toe Injury"
+        }
+      ],
+      "bonus_games": [
+        {
+          "date": "19.09.26",
+          "bonuses": {
+            "goals": null,
+            "assists": 0,
+            "penalty_goals": 0,
+            "penalties_saved": 0,
+            "own_goals": null,
+            "goals_conceded": 2
+          },
+          "match_id": 2174
+        },
+        {
+          "date": "10.09.26",
+          "bonuses": {
+            "goals": 0,
+            "assists": 0,
+            "penalty_goals": 0,
+            "penalties_saved": 0,
+            "own_goals": null,
+            "goals_conceded": 1
+          },
+          "match_id": 4738
+        },
+        {
+          "date": "05.09.26",
+          "bonuses": {
+            "goals": null,
+            "assists": 0,
+            "penalty_goals": 0,
+            "penalties_saved": 0,
+            "own_goals": null,
+            "goals_conceded": 1
+          },
+          "match_id": 453
+        }
+      ]
+    },
+    {
+      "id": 518,
+      "player": "Artem Dovbyk",
+      "seconds": 0.071,
+      "summary": {
+        "absence_summary": {
+          "missed": 9,
+          "injury": 2,
+          "suspended": 0,
+          "bench": 6,
+          "not_in_squad": 1,
+          "unknown": 0
+        },
+        "appearances": 6,
+        "starts": 1,
+        "minutes": 105,
+        "goals": 1,
+        "assists": 0,
+        "rating": 6.46,
+        "rating_samples": 5,
+        "minutes_samples": 5
+      },
+      "competitions": [
+        "Amichevoli",
+        "Serie A"
+      ],
+      "matches": 15,
+      "missed_games": [
+        {
+          "date": "07.11.26",
+          "status": "Scelta tecnica",
+          "reason": "Panchina: non entrato"
+        },
+        {
+          "date": "28.10.26",
+          "status": "Scelta tecnica",
+          "reason": "Panchina: non entrato"
+        },
+        {
+          "date": "24.10.26",
+          "status": "Scelta tecnica",
+          "reason": "Panchina: non entrato"
+        }
+      ],
+      "bonus_games": [
+        {
+          "date": "06.09.26",
+          "bonuses": {
+            "goals": 1,
+            "assists": 0,
+            "penalty_goals": 0,
+            "penalties_saved": null,
+            "own_goals": null,
+            "goals_conceded": null
+          },
+          "match_id": 466
+        }
+      ]
+    },
+    {
+      "id": 1404,
+      "player": "Lorenzo Pellegrini",
+      "seconds": 0.071,
+      "summary": {
+        "absence_summary": {
+          "missed": 2,
+          "injury": 0,
+          "suspended": 0,
+          "bench": 2,
+          "not_in_squad": 0,
+          "unknown": 0
+        },
+        "appearances": 4,
+        "starts": 2,
+        "minutes": 150,
+        "goals": 0,
+        "assists": 0,
+        "rating": 6.75,
+        "rating_samples": 4,
+        "minutes_samples": 4
+      },
+      "competitions": [
+        "Champions League",
+        "Serie A"
+      ],
+      "matches": 6,
+      "missed_games": [
+        {
+          "date": "19.09.26",
+          "status": null,
+          "reason": null
+        },
+        {
+          "date": "14.09.26",
+          "status": null,
+          "reason": null
+        }
+      ],
+      "bonus_games": []
+    },
+    {
+      "id": 423,
+      "player": "Alexis Jesse Saelemaekers",
+      "seconds": 0.071,
+      "summary": {
+        "absence_summary": {
+          "missed": 14,
+          "injury": 9,
+          "suspended": 0,
+          "bench": 4,
+          "not_in_squad": 1,
+          "unknown": 0
+        },
+        "appearances": 5,
+        "starts": 2,
+        "minutes": 218,
+        "goals": 0,
+        "assists": 1,
+        "rating": 7.06,
+        "rating_samples": 5,
+        "minutes_samples": 5
+      },
+      "competitions": [
+        "Amichevoli",
+        "Europa League",
+        "Serie A"
+      ],
+      "matches": 19,
+      "missed_games": [
+        {
+          "date": "08.11.26",
+          "status": "Infortunio",
+          "reason": "Infortunio alla caviglia"
+        },
+        {
+          "date": "05.11.26",
+          "status": "Infortunio",
+          "reason": "Infortunio alla caviglia"
+        },
+        {
+          "date": "31.10.26",
+          "status": "Infortunio",
+          "reason": "Ankle Injury"
+        }
+      ],
+      "bonus_games": [
+        {
+          "date": "28.08.26",
+          "bonuses": {
+            "goals": null,
+            "assists": 1,
+            "penalty_goals": 0,
+            "penalties_saved": null,
+            "own_goals": null,
+            "goals_conceded": null
+          },
+          "match_id": 2829
+        }
+      ]
+    }
+  ],
+  "form_scopes": [
+    {
+      "scope": "all",
+      "calculation": {
+        "status": "ready",
+        "generated_at": "2026-11-17 19:28:26.319251+01:00"
+      },
+      "rows": [
+        {
+          "player": "Ghedjemis Fares",
+          "team": "Frosinone",
+          "minutes": 250,
+          "form_score": 68.7,
+          "competitions": "all",
+          "comparison_recent_games": 3,
+          "comparison_previous_games": 3
+        }
+      ]
+    },
+    {
+      "scope": "official",
+      "calculation": {
+        "status": "ready",
+        "generated_at": "2026-11-17 19:28:47.603999+01:00"
+      },
+      "rows": [
+        {
+          "player": "Ghedjemis Fares",
+          "team": "Frosinone",
+          "minutes": 250,
+          "form_score": 68.7,
+          "competitions": "official",
+          "comparison_recent_games": 3,
+          "comparison_previous_games": 3
+        }
+      ]
+    },
+    {
+      "scope": "serie-a",
+      "calculation": {
+        "status": "ready",
+        "generated_at": "2026-11-17 19:28:50.954513+01:00"
+      },
+      "rows": [
+        {
+          "player": "Ghedjemis Fares",
+          "team": "Frosinone",
+          "minutes": 250,
+          "form_score": 69.9,
+          "competitions": "serie-a",
+          "comparison_recent_games": 3,
+          "comparison_previous_games": 3
+        }
+      ]
+    }
+  ]
+}

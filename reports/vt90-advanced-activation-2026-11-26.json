@@ -1,0 +1,40 @@
+{
+  "http_calls_sofascore": 0,
+  "model": "vt90_v4.0",
+  "seasons": [
+    {
+      "season": "2025-2026",
+      "model_version": "vt90_v4.0",
+      "appearances": 17776,
+      "rated": 10657,
+      "sv": 7119,
+      "data_version": "b826afc0efd2b63bebb1ec9dfe21096e",
+      "generated_at": "2026-11-26T11:31:07.872026+00:00"
+    },
+    {
+      "season": "2026-2027",
+      "model_version": "vt90_v4.0",
+      "appearances": 11932,
+      "rated": 4824,
+      "sv": 7108,
+      "data_version": "b826afc0efd2b63bebb1ec9dfe21096e",
+      "generated_at": "2026-11-26T11:31:17.259424+00:00"
+    }
+  ],
+  "manual_decisions_unchanged": true,
+  "modes": [
+    [
+      "ADVANCED",
+      262
+    ],
+    [
+      "BASE_FALLBACK",
+      29446
+    ]
+  ],
+  "base_rows_identical": 29446,
+  "advanced_rows_changed": 200,
+  "rated_rows": 29708,
+  "status": "complete",
+  "server_pid": 79357
+}

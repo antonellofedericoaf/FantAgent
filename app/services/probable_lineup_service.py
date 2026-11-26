@@ -1,6 +1,3 @@
-from app.services.depth_chart_service import (
-    DepthChartService,
-)
 from app.models.availability import UNAVAILABLE_STATUSES
 from app.services.formation_history_service import (
     FormationHistoryService,
@@ -203,198 +200,199 @@ class ProbableLineupService:
         ),
     }
 
+    # Common multi-line shapes use the same positional depth constraints.
+    for _shape in ("4-4-1-1", "4-1-4-1", "4-3-2-1", "4-1-3-2", "3-4-1-2", "3-3-3-1", "5-3-2", "5-4-1"):
+        _lines = [int(value) for value in _shape.split("-")]
+        FORMATIONS.setdefault(_shape, {"goalkeeper":1,"defender":_lines[0],"midfielder":sum(_lines[1:-1]),"forward":_lines[-1]})
+        _slots = [("GK", {"goalkeeper"}, "goalkeeper")]
+        for _index in range(_lines[0]):
+            _slots.append(("DEF", {"centre_back", "left_back", "right_back", "left_wing_back", "right_wing_back"}, "defender"))
+        for _index in range(sum(_lines[1:-1])):
+            _slots.append(("MID", {"central_midfield", "defensive_midfield", "attacking_midfield", "left_midfield", "right_midfield"}, "midfielder"))
+        for _index in range(_lines[-1]):
+            _slots.append(("ATT", {"centre_forward", "striker", "left_winger", "right_winger", "second_striker"}, "forward"))
+        TACTICAL_SLOTS.setdefault(_shape, tuple(_slots))
+
     def select(
-        self,
-        team_name,
-        season=None,
-        formation="auto",
-        official_only=False,
-        friendlies_only=False,
-        competition_scope="club",
-        competition=None,
+        self, team_name, season=None, formation="auto", official_only=False,
+        friendlies_only=False, competition_scope="club", competition=None,
         target_external_match_id=None,
     ):
-        formation_analysis = None
-        if formation in {None, "auto"}:
-            formation_analysis = FormationHistoryService().predict(
-                team_name,
-                season=season,
-                supported=self.FORMATIONS,
-            )
-            formation = (
-                formation_analysis["formation"]
-                or "4-3-3"
-            )
-
-        depth_chart = DepthChartService().build(
-            team_name=team_name,
-            season=season,
-            official_only=official_only,
+        filters = dict(
+            season=season, competition_scope=competition_scope,
+            competition=competition, official_only=official_only,
             friendlies_only=friendlies_only,
-            competition_scope=competition_scope,
-            competition=competition,
             target_external_match_id=target_external_match_id,
         )
-        starters = []
-        selected_ids = set()
-        shortages = {}
-
-        pending_slots = list(enumerate(self.TACTICAL_SLOTS[formation]))
-        selected_rows = []
-        while pending_slots:
-            def available_for(item):
-                _, (_, compatible, broad_position) = item
-                return [
-                    player
-                    for player in depth_chart
-                    if (
-                        player["player_id"] not in selected_ids
-                        and player.get("sample_size", 1) > 0
-                        and player.get("minutes_10", 20) >= 20
-                        and player["current_status"] not in UNAVAILABLE_STATUSES
-                        and self._role_score(
-                            player, compatible, broad_position,
-                        ) > 0
-                    )
-                ]
-
-            def slot_priority(item):
-                available = available_for(item)
-                scores = sorted(
-                    (self._selection_probability(player) for player in available),
-                    reverse=True,
-                )
-                best = scores[0] if scores else 0
-                alternative = scores[1] if len(scores) > 1 else 0
-                return (-(best - alternative), len(available), item[0])
-
-            pending_slots.sort(
-                key=slot_priority
+        analysis = None
+        if formation in {None, "auto"}:
+            analysis = FormationHistoryService().predict(
+                team_name, supported=self.FORMATIONS, **filters,
             )
-            slot_index, (slot, compatible, broad_position) = (
-                pending_slots.pop(0)
-            )
-            candidates = [
-                player
-                for player in depth_chart
-                if (
-                    player["player_id"] not in selected_ids
-                    and player.get("sample_size", 1) > 0
-                    and player.get("minutes_10", 20) >= 20
-                    and player["current_status"]
-                    not in UNAVAILABLE_STATUSES
-                    and self._role_score(
-                        player,
-                        compatible,
-                        broad_position,
-                    ) > 0
-                )
-            ]
-            candidates.sort(
-                key=lambda player: (
-                    self._selection_probability(player),
-                    player["starter_probability"],
-                    self._role_score(
-                        player, compatible, broad_position,
-                    ),
-                    player["confidence"],
-                ),
-                reverse=True,
-            )
-            role_fallback = False
-            if not candidates:
-                candidates = [
-                    player
-                    for player in depth_chart
-                    if (
-                        player["player_id"] not in selected_ids
-                        and player.get("sample_size", 1) > 0
-                        and player.get("minutes_10", 20) >= 20
-                        and player.get("starter_probability", 0) >= 35
-                        and player["current_status"]
-                        not in UNAVAILABLE_STATUSES
-                        and self._alternative_role_score(
-                            player, compatible,
-                        ) > 0
-                    )
-                ]
-                candidates.sort(
-                    key=lambda player: (
-                        self._alternative_role_score(player, compatible),
-                        self._selection_probability(player),
-                        player["starter_probability"],
-                    ),
-                    reverse=True,
-                )
-                role_fallback = bool(candidates)
-                if not candidates:
-                    candidates = [
-                        player
-                        for player in depth_chart
-                        if (
-                            player["player_id"] not in selected_ids
-                            and player.get("sample_size", 1) > 0
-                            and player.get("minutes_10", 20) >= 20
-                            and player["current_status"]
-                            not in UNAVAILABLE_STATUSES
-                            and player.get("position") == broad_position
-                        )
-                    ]
-                    candidates.sort(
-                        key=lambda player: (
-                            self._selection_probability(player),
-                            player["starter_probability"],
-                            player["confidence"],
-                        ),
-                        reverse=True,
-                    )
-                    role_fallback = bool(candidates)
-                    if not candidates:
-                        shortages[slot] = shortages.get(slot, 0) + 1
-                        continue
-
-            selected = {
-                **candidates[0],
-                "lineup_slot": slot,
-                "role_fallback": role_fallback,
-            }
-            selected_rows.append((slot_index, selected))
-            selected_ids.add(selected["player_id"])
-
-        starters = [
-            player
-            for _, player in sorted(selected_rows, key=lambda row: row[0])
-        ]
-
-        reserves = [
-            player
-            for player in depth_chart
-            if (
-                player["player_id"] not in selected_ids
-                and player.get("sample_size", 1) > 0
-                and player.get("minutes_10", 20) >= 20
-                and player["current_status"]
-                not in UNAVAILABLE_STATUSES
-            )
-        ]
-
+            formation = analysis["formation"] or "4-3-3"
+        candidates = self._prediction_candidates(team_name, **filters)
+        result = self._select_candidates(candidates, formation, "minutes_10")
         return {
-            "team": team_name,
-            "formation": formation,
-            "formation_analysis": formation_analysis,
+            "team": team_name, "formation": formation,
+            "formation_analysis": analysis,
+            **self._formation_metadata(analysis),
+            "formation_selection_reason": (
+                analysis["selection_reason"] if analysis and analysis.get("formation")
+                else "fallback_no_formation_history" if analysis
+                else "requested_formation"
+            ),
+            **result,
+        }
+
+    @staticmethod
+    def _formation_metadata(analysis):
+        if analysis is None:
+            return {
+                "formation_status": "requested_formation",
+                "formation_source": "requested",
+                "formation_is_fallback": False,
+                "formation_forecast_confidence": None,
+            }
+        supported = bool(analysis.get("formation"))
+        return {
+            "formation_status": "historical_evidence" if supported else "insufficient_data",
+            "formation_source": "observed_history" if supported else "fallback_without_history",
+            "formation_is_fallback": not supported,
+            # Historical agreement is not a calibrated forecast probability.
+            "formation_forecast_confidence": None if supported else 0.0,
+        }
+
+    @classmethod
+    def _prediction_candidates(cls, team_name, engine=None, **filters):
+        from app.services.starter_prediction_service import StarterPredictionService
+        from app.services.tactical_role_service import TacticalRoleService
+        from app.services.recent_tactical_role_service import RecentTacticalRoleService
+
+        predictions = StarterPredictionService().predict(
+            team_name, include_no_data=True, engine=engine, **filters,
+        )
+        from app.services.serie_a_eligibility_service import SerieAEligibilityService
+        from app.normalization.season import football_season_from_date
+        from datetime import date
+        current_season = football_season_from_date(date.today())
+        flags = SerieAEligibilityService.statuses(current_season) if filters.get("season", current_season) == current_season else {}
+        predictions = [row for row in predictions if flags.get(row["player_id"], {}).get("eligible") is not False]
+        tactical = {
+            row["player_id"]: row
+            for row in TacticalRoleService().find_for_players(
+                [row["player_id"] for row in predictions]
+            )
+        }
+        recent = FormationHistoryService().recent_roles(team_name, **filters)
+        from app.database.connection import engine as identity_engine
+        from sqlalchemy import text
+        with identity_engine.connect() as connection:
+            aliases = dict(connection.execute(text('SELECT source_player_id,target_player_id FROM player_merges')).all())
+        def canonical(identifier):
+            seen = set()
+            while identifier in aliases and identifier not in seen:
+                seen.add(identifier); identifier = aliases[identifier]
+            return identifier
+        rows = []
+        for prediction in predictions:
+            profile = tactical.get(prediction["player_id"], {})
+            observed = recent.get(
+                RecentTacticalRoleService.normalize_name(prediction["player"]), {},
+            )
+            rows.append({
+                **prediction, **observed, "canonical_player_id":canonical(prediction["player_id"]),
+                "tactical_position": profile.get("primary_position"),
+                "tactical_positions": profile.get("positions", []),
+                "tactical_source": profile.get("source"),
+            })
+        return rows
+
+    @classmethod
+    def _role_fit(cls, player, compatible, broad_position):
+        score = cls._role_score(player, compatible, broad_position)
+        if score >= 4:
+            return 3, "observed_or_primary_role"
+        if cls._alternative_role_score(player, compatible):
+            return 2, "declared_secondary_role"
+        if player.get("position") == broad_position:
+            return 1, (
+                "adapted_broad_role" if player.get("tactical_position")
+                else "unverified_tactical_role"
+            )
+        return 0, "incompatible_role"
+
+    @classmethod
+    def _select_candidates(cls, candidates, formation, minutes_field):
+        if formation not in cls.TACTICAL_SLOTS:
+            raise ValueError(f"Modulo non supportato: {formation}")
+        # A small appearance does not override the minimum minutes requirement.
+        # In particular, previous-team appearances cannot activate a fallback.
+        eligible = [
+            row for row in candidates
+            if row.get("sample_size", 0) > 0
+            and row.get("current_team_sample_size", 0) > 0
+            and row.get(minutes_field, 0) >= 20
+            and row["current_status"] not in UNAVAILABLE_STATUSES
+        ]
+        selected_ids = set()
+        selected = []
+        shortages = {}
+        pending = list(enumerate(cls.TACTICAL_SLOTS[formation]))
+        while pending:
+            def available(item):
+                _, (_, compatible, broad) = item
+                return [
+                    row for row in eligible
+                    if row.get("canonical_player_id", row["player_id"]) not in selected_ids
+                    and cls._role_fit(row, compatible, broad)[0] > 0
+                ]
+
+            def priority(item):
+                _, (_, compatible, broad) = item
+                rows = available(item)
+                # Fill scarce natural roles before versatile players are consumed.
+                natural = sum(
+                    cls._role_fit(row, compatible, broad)[0] == 3 for row in rows
+                )
+                best_fit = max(
+                    (cls._role_fit(row, compatible, broad)[0] for row in rows),
+                    default=0,
+                )
+                return (-best_fit, natural, len(rows), item[0])
+
+            pending.sort(key=priority)
+            index, (slot, compatible, broad) = item = pending.pop(0)
+            rows = available(item)
+            if not rows:
+                shortages[slot] = shortages.get(slot, 0) + 1
+                continue
+            rows.sort(key=lambda row: (
+                cls._role_fit(row, compatible, broad)[0],
+                cls._selection_probability(row),
+                row["starter_probability"], row["confidence"],
+            ), reverse=True)
+            player = rows[0]
+            tier, reason = cls._role_fit(player, compatible, broad)
+            selected.append((index, {
+                **player, "lineup_slot": slot, "lineup_slot_index":index,
+                "role_fallback": tier < 3,
+                "role_fit": reason,
+                "role_selection_priority": tier,
+            }))
+            selected_ids.add(player.get("canonical_player_id", player["player_id"]))
+        starters = [row for _, row in sorted(selected, key=lambda item: item[0])]
+        return {
             "starters": starters,
-            "reserves": reserves,
+            "reserves": [row for row in eligible if row.get("canonical_player_id", row["player_id"]) not in selected_ids],
             "shortages": shortages,
             "average_probability": (
-                round(
-                    sum(
-                        row["starter_probability"]
-                        for row in starters
-                    ) / len(starters),
-                    1,
-                )
-                if starters
-                else 0
+                round(sum(row["starter_probability"] for row in starters) / len(starters), 1)
+                if starters else 0
+            ),
+            "role_selection_policy": "primary_then_declared_secondary_then_broad_role",
+            "evidence_explanation": (
+                "Ruoli naturali prima degli adattamenti; richiesti campione della squadra "
+                "e almeno il 20% dei minuti ponderati nella finestra. Carenze lasciate visibili."
             ),
         }
 

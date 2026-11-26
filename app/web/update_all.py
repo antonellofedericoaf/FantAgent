@@ -15,6 +15,8 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--season", required=True)
     args = parser.parse_args()
+    from app.collectors.api_football.client import ApiFootballClient
+    ApiFootballClient().require_configured()
     retention = LocalRetentionService().cleanup()
     print(
         "Retention locale: "
@@ -24,28 +26,18 @@ def main():
     )
     commands = (
         (
-            "Diretta",
+            "API-Football",
             [
                 sys.executable,
-                "fantagent.py",
-                "collect-league",
-                "Serie A",
+                "import_api_football_full.py",
+                "--incremental",
                 "--season",
                 args.season,
-                "--full",
-                "--incremental",
             ],
         ),
         (
-            "SofaScore",
-            [
-                sys.executable,
-                "fantagent.py",
-                "collect-sofascore-league",
-                "Serie-A",
-                "--season",
-                args.season,
-            ],
+            "API-Football: coppe e amichevoli",
+            [sys.executable,"import_api_football_full.py","--incremental","--all-competitions","--season",args.season],
         ),
     )
     for label, command in commands:

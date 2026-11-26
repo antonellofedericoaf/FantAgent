@@ -1,0 +1,17 @@
+{
+  "auto_applied": 1,
+  "system_actor_nullable": true,
+  "no_false_human_identity_links": true,
+  "upgrade_persists": true,
+  "removal_persists": true,
+  "stale_revision_rejected": true,
+  "unknown_visible_pending": true,
+  "removed_votes": {
+    "vt90": 7.2,
+    "vt90_calibrated": 7.2,
+    "fvt90": 8.2,
+    "fvt90_calibrated": 8.2
+  },
+  "success": true,
+  "rollback_verified": true
+}

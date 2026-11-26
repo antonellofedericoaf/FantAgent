@@ -1,0 +1,20 @@
+{
+  "apply_evaluation": {
+    "players": 25,
+    "cash": 27,
+    "moves": 4
+  },
+  "apply_target": {
+    "players": 25,
+    "cash": 19,
+    "moves": 5
+  },
+  "manual_edit": {
+    "saved": true,
+    "cancel_restored": true,
+    "count": 25,
+    "cash": 55
+  },
+  "stars": 3.5,
+  "page_errors": []
+}

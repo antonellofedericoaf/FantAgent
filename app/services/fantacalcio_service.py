@@ -1,24 +1,25 @@
 import json
-import math
 import re
 import unicodedata
 from collections import defaultdict
-from datetime import datetime
+from datetime import datetime, timezone
 
 import requests
 from bs4 import BeautifulSoup
 from sqlalchemy import text
 
 from app.database.connection import SessionLocal
-from app.database.models import Match, Player, Team
-from app.normalization.team_names import same_team
+from app.database.models import Player, Team
+from app.normalization.team_names import same_team, canonical_team_name
+from app.services.quotation_forecast_service import QuotationForecastService
 
 
 class FantacalcioService:
 
     QUOTATIONS_URL = "https://www.fantacalcio.it/quotazioni-fantacalcio"
     STATS_URL = "https://www.fantacalcio.it/statistiche-serie-a"
-    MODEL_VERSION = "fantacalcio_value_v1.0"
+    MODEL_VERSION = "fantacalcio_value_v1.1"
+    APPEARANCE_SOURCE_PRIORITY = {"api_football": 0, "diretta": 1, "manual": 2}
     USER_AGENT = (
         "Mozilla/5.0 (compatible; FantAgent/0.3; "
         "+local-personal-analysis)"
@@ -107,7 +108,7 @@ class FantacalcioService:
         finally:
             db.close()
 
-    def latest(self, data_type, season=None):
+    def latest(self, data_type, season=None, as_of=None):
         table_name = self._table_name(data_type)
         db = SessionLocal()
         try:
@@ -117,11 +118,13 @@ class FantacalcioService:
                 FROM fantacalcio_import_runs
                 WHERE data_type = :data_type
                   AND (:season IS NULL OR season = :season)
+                  AND (:as_of IS NULL OR captured_at <= :as_of)
                 ORDER BY captured_at DESC, id DESC
                 LIMIT 1
             """), {
                 "data_type": data_type,
                 "season": season,
+                "as_of": as_of,
             }).mappings().first()
             if not run:
                 return {"run": None, "rows": []}
@@ -131,10 +134,14 @@ class FantacalcioService:
                 WHERE run_id = :run_id
                 ORDER BY player_name
             """), {"run_id": run["id"]}).mappings().all()
-            return {
-                "run": self._serialize(dict(run)),
-                "rows": [self._serialize(dict(row)) for row in rows],
-            }
+            from app.services.vt90_service import Vt90Service
+            vt90=Vt90Service(db.get_bind());lookup=vt90.load(season) if season else {}
+            output=[]
+            for row in rows:
+                item=self._serialize(dict(row))
+                item.update(vt90.season_averages(lookup,item.get('player_id'),135))
+                output.append(item)
+            return {"run": self._serialize(dict(run)), "rows": output}
         finally:
             db.close()
 
@@ -177,8 +184,11 @@ class FantacalcioService:
             db.close()
 
     def deals(self, season, limit=100):
-        quotes = self.latest("quotations", season)["rows"]
-        stats = self.latest("statistics", season)["rows"]
+        quotation_result = self.latest("quotations", season)
+        quotes = quotation_result["rows"]
+        as_of = (quotation_result["run"] or {}).get("captured_at")
+        statistics_result = self.latest("statistics", season, as_of=as_of)
+        stats = statistics_result["rows"]
         stats_by_external = {
             row["external_player_id"]: row for row in stats
         }
@@ -191,15 +201,30 @@ class FantacalcioService:
             current_teams = dict(
                 db.query(Player.id, Team.name)
                 .join(Team, Team.id == Player.team_id)
-                .filter(Player.id.in_(player_ids))
+                .filter(Player.id.in_(player_ids), Player.status == "ACTIVE")
                 .all()
             )
+            identity_rows = db.execute(text("""
+                SELECT external_id, player_id
+                FROM player_external_identities
+                WHERE source = 'fantacalcio'
+                  AND external_id = ANY(:external_ids)
+            """), {
+                "external_ids": [str(q["external_player_id"]) for q in quotes],
+            }).all()
+            identities = {str(row[0]): row[1] for row in identity_rows}
         finally:
             db.close()
         internal = self._internal_metrics(
-            list(player_ids),
+            list(current_teams),
             season,
+            as_of=as_of,
         )
+        runs, snapshots = self._quotation_dataset(season)
+        transitions = QuotationForecastService.transitions(runs, snapshots)
+        transitions_by_player = defaultdict(list)
+        for transition in transitions:
+            transitions_by_player[transition["external_player_id"]].append(transition)
         ranked = []
         for quote in quotes:
             qa = quote.get("classic_current")
@@ -214,18 +239,34 @@ class FantacalcioService:
                 or not player_id
                 or not current_team
                 or not self._team_matches(quote, current_team)
+                or identities.get(str(quote["external_player_id"]), player_id) != player_id
             ):
                 continue
             fc_stat = stats_by_external.get(
                 quote["external_player_id"], {}
             )
-            metrics = internal.get(quote.get("player_id"), {})
+            if fc_stat and (
+                fc_stat.get("player_id") != player_id
+                or not self._team_matches(fc_stat, current_team)
+            ):
+                fc_stat = {}
+            metrics = internal.get(player_id, {})
             assessment = self._assessment(quote, fc_stat, metrics)
             ranked.append({
                 **quote,
                 "fantacalcio_stats": fc_stat,
                 "system_metrics": metrics,
                 **assessment,
+                "quotation_history_metadata": QuotationForecastService.coverage(
+                    transitions_by_player[quote["external_player_id"]]
+                ),
+                "identity_evidence": (
+                    "external_identity_and_current_senior_team"
+                    if str(quote["external_player_id"]) in identities
+                    else "snapshot_identity_and_current_senior_team"
+                ),
+                "evidence_as_of": as_of,
+                "statistics_run": statistics_result["run"],
             })
         ranked.sort(
             key=lambda row: (
@@ -238,14 +279,17 @@ class FantacalcioService:
             "season": season,
             "model_version": self.MODEL_VERSION,
             "disclaimer": (
-                "Stima orientativa basata sui dati disponibili; "
-                "l'algoritmo ufficiale completo non è pubblico."
+                "Punteggio e percentuali euristici non calibrati; "
+                "non sono probabilità validate di variazione della QA."
             ),
+            "quotation_history_metadata": QuotationForecastService.coverage(transitions),
+            "forecast_kind": "heuristic",
+            "calibrated": False,
             "rows": ranked[:limit],
         }
 
-    def forecast(self, season, external_player_id):
-        rows = self.deals(season, limit=10_000)["rows"]
+    def forecast(self, season, external_player_id, canonical=None):
+        rows = (canonical if canonical is not None else self.deals(season, limit=10_000))["rows"]
         selected = next(
             (
                 row for row in rows
@@ -255,14 +299,18 @@ class FantacalcioService:
         )
         if selected is None:
             raise ValueError("Calciatore non trovato nelle ultime quotazioni.")
-        selected["quotation_history"] = self._quotation_history(
-            external_player_id, season
-        )
+        runs, snapshots = self._quotation_dataset(season, external_player_id)
+        selected["quotation_history"] = [self._serialize(row) for row in snapshots]
+        transitions = QuotationForecastService.transitions(runs, snapshots)
+        selected["quotation_transitions"] = [
+            self._serialize(row) for row in transitions
+        ]
+        selected["quotation_backtest"] = QuotationForecastService.backtest(transitions)
         return selected
 
     def _assessment(self, quote, fc_stat, metrics):
         qa = float(quote.get("classic_current") or 1)
-        starts = self._clamp(metrics.get("recent_starter_rate", 0))
+        starts = self._clamp(metrics.get("recent_starter_rate") or 0)
         system_rating = metrics.get("average_rating")
         fc_rating = fc_stat.get("average_rating")
         fantasy_average = fc_stat.get("fantasy_average")
@@ -270,7 +318,7 @@ class FantacalcioService:
             metrics.get("appearances", 0),
             fc_stat.get("appearances", 0) or 0,
         )
-        rating = system_rating if system_rating else fc_rating
+        rating = fc_rating if fc_rating is not None else system_rating
         rating_score = self._clamp(
             ((rating or 5.5) - 5.5) / 1.8
         )
@@ -299,21 +347,27 @@ class FantacalcioService:
         )
         expected_price = max(1, performance * role_ceiling)
         gap = (expected_price - qa) / max(qa, 1)
-        played_last = bool(metrics.get("played_last_match"))
+        played_last = (
+            metrics.get("played_last_match")
+            if metrics.get("last_match_observed", True) else None
+        )
         trend_signal = (
             gap * 0.48
             + (starts - 0.5) * 0.22
             + (fantasy_score - 0.35) * 0.20
             + (rating_score - 0.35) * 0.10
         )
-        increase_probability = round(
-            self._clamp(0.5 + trend_signal) * 100, 1
-        )
-        decrease_probability = round(
-            self._clamp(0.5 - trend_signal) * 100, 1
-        )
-        if not played_last:
+        # Keep the existing value signal explicitly heuristic. Stability has
+        # its own mass; no utility score is presented as a calibrated QA model.
+        up = self._clamp(0.5 + trend_signal)
+        down = self._clamp(0.5 - trend_signal)
+        stable = 1 - max(up, down)
+        total = up + down + stable
+        increase_probability = round(up / total * 100, 1)
+        decrease_probability = round(down / total * 100, 1)
+        if played_last is False:
             increase_probability = min(increase_probability, 35.0)
+        stable_probability = round(100 - increase_probability - decrease_probability, 1)
 
         if increase_probability >= 62:
             forecast = "probabile_aumento"
@@ -323,15 +377,19 @@ class FantacalcioService:
             forecast = "stabile"
 
         reasons = []
+        starter_observed = metrics.get(
+            "starter_rate_observed", metrics.get("recent_starter_rate") is not None
+        )
         reasons.append(
             f"Titolarità recente {round(starts * 100)}%"
+            if starter_observed else "Titolarità recente non disponibile"
         )
         if fantasy_average is not None:
             reasons.append(f"Fantamedia {fantasy_average:.2f}")
         if rating is not None:
             reasons.append(f"Voto medio {rating:.2f}")
         reasons.append(f"QA attuale {int(qa)}")
-        if not played_last:
+        if played_last is False:
             reasons.append(
                 "Non risulta impiegato nell'ultima partita: "
                 "l'aumento viene limitato"
@@ -346,14 +404,28 @@ class FantacalcioService:
             )
 
         confidence = round(
-            self._clamp(appearances / 10) * 100, 1
+            self._clamp(appearances / 10)
+            * float(metrics.get("recent_evidence_coverage") or 0) * 100, 1
         )
         return {
             "deal_score": deal_score,
             "performance_score": round(performance * 100, 1),
+            "value_score_kind": "heuristic_fantasy_utility",
+            "forecast_kind": "heuristic",
+            "calibrated": False,
+            "calibration_status": "no_validated_calibration",
+            "expected_qa_change": None,
+            "forecast_horizon": "next_distinct_observed_update",
+            "probability_interpretation": "uncalibrated_heuristic_weights",
+            "confidence_kind": "evidence_coverage",
+            "rating_source": (
+                "fantacalcio" if fc_rating is not None
+                else metrics.get("rating_source")
+            ),
             "forecast": forecast,
             "increase_probability": increase_probability,
             "decrease_probability": decrease_probability,
+            "stable_probability": stable_probability,
             "confidence": confidence,
             "reasons": reasons,
             "recommendation": self._recommendation(
@@ -371,7 +443,7 @@ class FantacalcioService:
             return "Prezzo a rischio rispetto al rendimento osservato."
         return "Valore da monitorare: margine non ancora netto."
 
-    def _internal_metrics(self, player_ids, season):
+    def _internal_metrics(self, player_ids, season, as_of=None):
         if not player_ids:
             return {}
         db = SessionLocal()
@@ -379,111 +451,211 @@ class FantacalcioService:
             player_teams = dict(
                 db.query(Player.id, Team.name)
                 .join(Team, Team.id == Player.team_id)
-                .filter(Player.id.in_(set(player_ids)))
+                .filter(Player.id.in_(set(player_ids)), Player.status == "ACTIVE")
                 .all()
             )
             rows = db.execute(text("""
-                SELECT a.player_id, a.match_id, a.played, a.starter,
-                       a.minutes, a.goals, a.assists, a.rating,
-                       m.kickoff_at
+                SELECT a.id, a.player_id, a.match_id, a.source,
+                       a.played, a.starter, a.minutes, a.goals, a.assists,
+                       COALESCE(adv.rating, a.rating) AS rating,
+                       CASE WHEN adv.rating IS NOT NULL THEN 'api_football'
+                            ELSE a.source END AS rating_source
                 FROM appearances a
                 JOIN matches m ON m.id = a.match_id
+                LEFT JOIN appearance_advanced_stats adv
+                  ON adv.appearance_id = a.id AND adv.source = 'api_football'
                 WHERE a.player_id = ANY(:player_ids)
+                  AND a.source = ANY(:sources)
                   AND m.football_season = :season
-                ORDER BY a.player_id, m.kickoff_at DESC NULLS LAST,
-                         a.id DESC
+                  AND m.competition_scope = 'club'
+                  AND m.is_friendly IS FALSE
+                  AND m.status IN ('completed', 'finished')
             """), {
-                "player_ids": list(set(player_ids)),
+                "player_ids": list(player_teams),
+                "sources": list(self.APPEARANCE_SOURCE_PRIORITY),
                 "season": season,
             }).mappings().all()
-            matches = (
-                db.query(Match)
-                .filter(
-                    Match.football_season == season,
-                    Match.status.in_(("completed", "finished")),
-                )
-                .all()
-            )
+            # Include only fixtures with trusted basic evidence. Legacy-only
+            # fixtures must not become denominator matches or implied absences.
+            matches = db.execute(text("""
+                SELECT m.*
+                FROM matches m
+                WHERE m.football_season = :season
+                  AND m.competition_scope = 'club'
+                  AND m.is_friendly IS FALSE
+                  AND m.status IN ('completed', 'finished')
+                  AND EXISTS (
+                    SELECT 1 FROM appearances a
+                    WHERE a.match_id = m.id AND a.source = ANY(:sources)
+                  )
+            """), {
+                "season": season, "sources": list(self.APPEARANCE_SOURCE_PRIORITY),
+            }).mappings().all()
+            output=self._evidence_metrics(rows, matches, player_teams, season, as_of=as_of)
+            if as_of is None and season:
+                from app.services.vt90_service import Vt90Service
+                store=Vt90Service(db.get_bind());index=store.summary_index(store.load(season))
+                for pid,metrics in output.items():metrics.update(index.get(pid,{}))
+            return output
         finally:
             db.close()
+
+    @classmethod
+    def _senior_name(cls, value):
+        normalized = cls._normal(value)
+        return bool(normalized) and not re.search(
+            r"\b(?:u\s*\d{2}|under\s*\d{2}|primavera|youth|junior\w*|"
+            r"reserve\w*|femminile|women|b|ii|next gen)\b", normalized
+        )
+
+    @classmethod
+    def _fixture_time(cls, match):
+        parsed = QuotationForecastService.timestamp(match.get("kickoff_at"))
+        if parsed:
+            return parsed
+        for pattern in ("%d.%m.%y", "%Y-%m-%d"):
+            try:
+                return datetime.strptime(match.get("date") or "", pattern).replace(
+                    tzinfo=timezone.utc
+                )
+            except (ValueError, TypeError):
+                pass
+        return None
+
+    @classmethod
+    def _evidence_metrics(cls, rows, matches, player_teams, season, as_of=None):
+        from functools import cache
+        same_club = cache(same_team)
+        senior_name = cache(cls._senior_name)
+        cutoff = QuotationForecastService.timestamp(as_of) or datetime.now(timezone.utc)
+        eligible = {}
+        fixture_keys = {}
+        for match in matches:
+            kickoff = cls._fixture_time(match)
+            if (
+                match.get("football_season") != season
+                or match.get("competition_scope") != "club"
+                or match.get("is_friendly") is not False
+                or match.get("status") not in {"completed", "finished"}
+                or not senior_name(match.get("home_team"))
+                or not senior_name(match.get("away_team"))
+                or not senior_name(match.get("competition"))
+                or cls._normal(match.get("competition_type")) in {"youth", "national", "friendly"}
+                or kickoff is None or kickoff > cutoff
+                or (not match.get("kickoff_at") and kickoff.date() >= cutoff.date())
+            ):
+                continue
+            # Collapse provider copies of the same senior fixture before
+            # choosing evidence; IDs and row insertion order are not precedence.
+            key = (
+                kickoff.date().isoformat(),
+                tuple(sorted((canonical_team_name(match["home_team"]),
+                              canonical_team_name(match["away_team"])))),
+            )
+            eligible[match["id"]] = dict(match, _time=kickoff, _key=key)
+            fixture_keys.setdefault(key, eligible[match["id"]])
 
         grouped = defaultdict(dict)
         for row in rows:
-            grouped[row["player_id"]].setdefault(
-                row["match_id"], dict(row)
-            )
+            player_id = row["player_id"]
+            team = player_teams.get(player_id)
+            match = eligible.get(row["match_id"])
+            if (
+                not team or not senior_name(team) or not match
+                or row.get("source") not in cls.APPEARANCE_SOURCE_PRIORITY
+                or not (same_club(team, match["home_team"]) or same_club(team, match["away_team"]))
+            ):
+                continue
+            key = match["_key"]
+            existing = grouped[player_id].get(key)
+            priority = (cls.APPEARANCE_SOURCE_PRIORITY[row["source"]], -row.get("id", 0))
+            if existing is None or priority < existing[0]:
+                grouped[player_id][key] = (priority, dict(row))
+
         result = {}
-        for player_id, by_match in grouped.items():
-            appearances = list(by_match.values())
-            played = [row for row in appearances if row["played"]]
-            team_name = player_teams.get(player_id)
-            team_matches = [
-                match for match in matches
-                if team_name and (
-                    same_team(match.home_team, team_name)
-                    or same_team(match.away_team, team_name)
-                )
-            ]
-            team_matches.sort(
-                key=lambda match: match.kickoff_at or "",
-                reverse=True,
-            )
-            recent_matches = team_matches[:5]
-            if recent_matches:
-                recent = [
-                    by_match.get(
-                        match.id,
-                        {
-                            "played": False,
-                            "starter": False,
-                        },
-                    )
-                    for match in recent_matches
-                ]
-            else:
-                # Keep compatibility for players without a resolvable
-                # current team in the local roster.
-                recent = appearances[:5]
-            ratings = [
-                row["rating"] for row in played
-                if row["rating"] is not None
-            ]
+        for player_id, team in player_teams.items():
+            if not senior_name(team):
+                continue
+            team_matches = sorted((
+                match for match in fixture_keys.values()
+                if same_club(team, match["home_team"]) or same_club(team, match["away_team"])
+            ), key=lambda m: m["_time"], reverse=True)
+            by_match = {key: value[1] for key, value in grouped[player_id].items()}
+            played = [row for row in by_match.values() if row.get("played")]
+            recent = [by_match.get(match["_key"]) for match in team_matches[:5]]
+            known = [row for row in recent if row is not None]
+            ratings = [r["rating"] for r in played if r.get("rating") is not None]
             result[player_id] = {
                 "appearances": len(played),
+                # Missing records are unknown. Keep the actual fixture
+                # denominator and expose coverage rather than inventing starts.
                 "recent_starter_rate": (
-                    sum(bool(row["starter"]) for row in recent)
-                    / max(len(recent), 1)
+                    sum(bool(r.get("starter")) for r in known) / len(recent)
+                    if recent and known else 0.0
                 ),
-                "played_last_match": bool(
-                    recent and recent[0]["played"]
+                "starter_rate_observed": bool(known),
+                "played_last_match": (
+                    bool(recent[0].get("played"))
+                    if recent and recent[0] is not None else False
                 ),
-                "average_rating": (
-                    round(sum(ratings) / len(ratings), 2)
-                    if ratings else None
+                "last_match_observed": bool(
+                    recent and recent[0] is not None and recent[0].get("played") is not None
                 ),
-                "minutes": sum(row["minutes"] or 0 for row in played),
-                "goals": sum(row["goals"] or 0 for row in played),
-                "assists": sum(row["assists"] or 0 for row in played),
+                "recent_team_matches": len(recent),
+                "starter_rate_kind": "observed_starts_per_team_fixture",
+                "recent_observed_matches": len(known),
+                "recent_evidence_coverage": len(known) / len(recent) if recent else 0,
+                "average_rating": round(sum(ratings) / len(ratings), 2) if ratings else None,
+                "rating_source": "+".join(sorted({
+                    r.get("rating_source") or r["source"] for r in played
+                    if r.get("rating") is not None
+                })) or None,
+                "minutes": sum(r.get("minutes") or 0 for r in played),
+                "goals": sum(r.get("goals") or 0 for r in played),
+                "assists": sum(r.get("assists") or 0 for r in played),
+                "sources": sorted({r["source"] for r in by_match.values()}),
+                "source_precedence": list(cls.APPEARANCE_SOURCE_PRIORITY),
+                "advanced_source": "api_football",
+                "scope": "current_senior_club_official",
+                "cutoff_kind": "fixture_time_not_observation_availability",
+                "as_of": cutoff.isoformat(),
             }
         return result
 
-    def _quotation_history(self, external_player_id, season):
+    def _quotation_dataset(self, season, external_player_id=None):
         db = SessionLocal()
         try:
-            rows = db.execute(text("""
-                SELECT q.classic_current, q.classic_fvm, q.captured_at
+            runs = db.execute(text("""
+                SELECT r.*, to_jsonb(r) AS import_metadata
+                FROM fantacalcio_import_runs r
+                WHERE r.data_type = 'quotations' AND r.season = :season
+                ORDER BY r.captured_at, r.id
+            """), {"season": season}).mappings().all()
+            snapshots = db.execute(text("""
+                SELECT q.*, r.season, r.captured_at AS import_captured_at,
+                       to_jsonb(r) AS import_metadata
                 FROM fantacalcio_quotation_snapshots q
                 JOIN fantacalcio_import_runs r ON r.id = q.run_id
-                WHERE q.external_player_id = :external_player_id
-                  AND r.season = :season
-                ORDER BY q.captured_at
+                WHERE r.data_type = 'quotations' AND r.season = :season
+                  AND (:external_player_id IS NULL
+                       OR q.external_player_id = :external_player_id)
+                ORDER BY r.captured_at, r.id, q.id
             """), {
-                "external_player_id": external_player_id,
-                "season": season,
+                "season": season, "external_player_id": external_player_id,
             }).mappings().all()
-            return [self._serialize(dict(row)) for row in rows]
+            return [dict(r) for r in runs], [dict(r) for r in snapshots]
         finally:
             db.close()
+
+    def _quotation_history(self, external_player_id, season):
+        _, snapshots = self._quotation_dataset(season, external_player_id)
+        return [self._serialize(row) for row in snapshots]
+
+    def quotation_backtest(self, season):
+        runs, snapshots = self._quotation_dataset(season)
+        return QuotationForecastService.backtest(
+            QuotationForecastService.transitions(runs, snapshots)
+        )
 
     @classmethod
     def parse_quotations(cls, html):
@@ -589,20 +761,21 @@ class FantacalcioService:
     def _match_players(cls, db, rows):
         external_ids = [str(row["external_player_id"]) for row in rows]
         known_identities = db.execute(text("""
-            SELECT pei.external_id, pei.player_id, t.name
+            SELECT pei.external_id, pei.player_id, t.name, p.name
             FROM player_external_identities pei
             JOIN players p ON p.id = pei.player_id
             JOIN teams t ON t.id = p.team_id
             WHERE pei.source = 'fantacalcio'
+              AND p.status = 'ACTIVE'
               AND pei.external_id = ANY(:external_ids)
         """), {"external_ids": external_ids}).all()
         rows_by_external_id = {
             int(row["external_player_id"]): row for row in rows
         }
         matches = {}
-        for external_id, player_id, team_name in known_identities:
+        for external_id, player_id, team_name, player_name in known_identities:
             source_row = rows_by_external_id.get(int(external_id))
-            if source_row and cls._team_matches(source_row, team_name):
+            if source_row and cls._team_matches(source_row, team_name) and cls._initials_match(source_row["player_name"], player_name):
                 matches[int(external_id)] = player_id
         players = (
             db.query(Player, Team)
@@ -619,7 +792,7 @@ class FantacalcioService:
             for player, team in players:
                 player_tokens = cls._tokens(player.name)
                 player_compact = cls._normal(player.name).replace(" ", "")
-                if not external_tokens:
+                if not external_tokens or not cls._initials_match(row["player_name"], player.name):
                     continue
                 team_match = cls._team_matches(row, team.name)
                 shared_tokens = external_tokens & player_tokens
@@ -656,6 +829,14 @@ class FantacalcioService:
         return matches
 
     @classmethod
+    def _initials_match(cls, quoted, full_name):
+        tokens = cls._normal(quoted).split()
+        initials = [token for token in tokens if len(token) == 1]
+        surname = {token for token in tokens if len(token) > 1}
+        given = [token for token in cls._normal(full_name).split() if token not in surname]
+        return not initials or all(any(token.startswith(initial) for token in given) for initial in initials)
+
+    @classmethod
     def _tokens(cls, value):
         return {
             token for token in cls._normal(value).split()
@@ -664,19 +845,11 @@ class FantacalcioService:
 
     @classmethod
     def _team_matches(cls, row, team_name):
-        team_slug = cls._normal(row.get("team_slug") or "")
-        normalized_team = cls._normal(team_name)
-        return bool(
-            team_slug
-            and (
-                team_slug in normalized_team
-                or normalized_team in team_slug
-                or (
-                    team_slug == "inter"
-                    and normalized_team == "internazionale"
-                )
-                or (team_slug == "verona" and "verona" in normalized_team)
-            )
+        team_slug = row.get("team_slug") or ""
+        return (
+            cls._senior_name(team_slug)
+            and cls._senior_name(team_name)
+            and same_team(team_slug, team_name)
         )
 
     @staticmethod

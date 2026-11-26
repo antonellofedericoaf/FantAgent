@@ -1,3 +1,4 @@
+from app.core.data_sources import ADVANCED_SOURCES
 from datetime import datetime
 from sqlalchemy import text
 
@@ -33,7 +34,7 @@ class SeasonRosterService:
                 .join(Match, Match.id == MatchTeamLineup.match_id)
                 .filter(
                     Match.football_season == season,
-                    MatchTeamLineup.source == "sofascore",
+                    MatchTeamLineup.source.in_(ADVANCED_SOURCES),
                 )
                 .all()
             )
@@ -44,6 +45,7 @@ class SeasonRosterService:
             observed = {}
             created = 0
             for lineup, match in rows:
+                source = lineup.source
                 for item in ((lineup.raw_data or {}).get("players") or []):
                     raw_player = item.get("player") or {}
                     external_id = raw_player.get("id")
@@ -52,7 +54,7 @@ class SeasonRosterService:
                         continue
                     external_id = str(external_id)
                     identity = db.query(PlayerExternalIdentity).filter(
-                        PlayerExternalIdentity.source == "sofascore",
+                        PlayerExternalIdentity.source == source,
                         PlayerExternalIdentity.external_id == external_id,
                     ).first()
                     player = (
@@ -61,7 +63,7 @@ class SeasonRosterService:
                     )
                     if player is None:
                         player = db.query(Player).filter(
-                            Player.external_source == "sofascore",
+                            Player.external_source == source,
                             Player.external_id == external_id,
                         ).first()
                     if player is None:
@@ -73,7 +75,7 @@ class SeasonRosterService:
                             ),
                             team_id=team.id,
                             status="INACTIVE",
-                            external_source="sofascore",
+                            external_source=source,
                             external_id=external_id,
                         )
                         db.add(player)
@@ -82,7 +84,7 @@ class SeasonRosterService:
                     if identity is None:
                         db.add(PlayerExternalIdentity(
                             player_id=player.id,
-                            source="sofascore",
+                            source=source,
                             external_id=external_id,
                         ))
 
@@ -93,13 +95,13 @@ class SeasonRosterService:
                     appearance = db.query(Appearance).filter(
                         Appearance.match_id == match.id,
                         Appearance.player_id == player.id,
-                        Appearance.source == "sofascore",
+                        Appearance.source == source,
                     ).first()
                     if appearance is None:
                         appearance = Appearance(
                             match_id=match.id,
                             player_id=player.id,
-                            source="sofascore",
+                            source=source,
                         )
                         db.add(appearance)
                     appearance.starter = starter
@@ -128,7 +130,7 @@ class SeasonRosterService:
                         first_seen_on, last_seen_on,
                         appearances, starts, confidence, updated_at
                     ) VALUES (
-                        :player_id, :team_id, :season, 'sofascore',
+                        :player_id, :team_id, :season, :source,
                         :first_seen, :last_seen,
                         :appearances, :starts, 'observed', CURRENT_TIMESTAMP
                     )
@@ -145,6 +147,7 @@ class SeasonRosterService:
                     "player_id": player_id,
                     "team_id": team.id,
                     "season": season,
+                    "source": "mixed_advanced",
                     "first_seen": min(dates) if dates else None,
                     "last_seen": max(dates) if dates else None,
                     "appearances": values["appearances"],

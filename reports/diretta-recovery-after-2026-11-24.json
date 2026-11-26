@@ -1,0 +1,143 @@
+{
+  "counts": {
+    "appearances": 15013,
+    "ratings": 5059
+  },
+  "recent_fixtures": [
+    {
+      "id": 4430,
+      "date": "21.11.26",
+      "home_team": "Parma",
+      "away_team": "Roma",
+      "appearances": 62,
+      "ratings": 29,
+      "played_ratings": 29
+    },
+    {
+      "id": 5316,
+      "date": "24.11.26",
+      "home_team": "Como U19",
+      "away_team": "AEK U19",
+      "appearances": 3,
+      "ratings": 0,
+      "played_ratings": 0
+    },
+    {
+      "id": 5317,
+      "date": "21.11.26",
+      "home_team": "Inter U23",
+      "away_team": "Potenza",
+      "appearances": 5,
+      "ratings": 2,
+      "played_ratings": 2
+    },
+    {
+      "id": 2716,
+      "date": "21.11.26",
+      "home_team": "Lazio",
+      "away_team": "Lecce",
+      "appearances": 65,
+      "ratings": 27,
+      "played_ratings": 27
+    },
+    {
+      "id": 4527,
+      "date": "22.11.26",
+      "home_team": "Juventus",
+      "away_team": "Venezia",
+      "appearances": 73,
+      "ratings": 28,
+      "played_ratings": 28
+    },
+    {
+      "id": 4487,
+      "date": "22.11.26",
+      "home_team": "Bologna",
+      "away_team": "Udinese",
+      "appearances": 59,
+      "ratings": 28,
+      "played_ratings": 28
+    },
+    {
+      "id": 4478,
+      "date": "22.11.26",
+      "home_team": "Sassuolo",
+      "away_team": "Genoa",
+      "appearances": 68,
+      "ratings": 29,
+      "played_ratings": 29
+    },
+    {
+      "id": 4501,
+      "date": "22.11.26",
+      "home_team": "Milan",
+      "away_team": "Frosinone",
+      "appearances": 63,
+      "ratings": 31,
+      "played_ratings": 31
+    },
+    {
+      "id": 4521,
+      "date": "22.11.26",
+      "home_team": "Atalanta",
+      "away_team": "Inter",
+      "appearances": 61,
+      "ratings": 30,
+      "played_ratings": 30
+    },
+    {
+      "id": 4420,
+      "date": "21.11.26",
+      "home_team": "Como",
+      "away_team": "Cagliari",
+      "appearances": 65,
+      "ratings": 31,
+      "played_ratings": 31
+    },
+    {
+      "id": 4222,
+      "date": "23.11.26",
+      "home_team": "Monza",
+      "away_team": "Fiorentina",
+      "appearances": 61,
+      "ratings": 29,
+      "played_ratings": 29
+    },
+    {
+      "id": 5312,
+      "date": "24.11.26",
+      "home_team": "Manchester City U19",
+      "away_team": "Napoli U19",
+      "appearances": 6,
+      "ratings": 0,
+      "played_ratings": 0
+    },
+    {
+      "id": 5315,
+      "date": "21.11.26",
+      "home_team": "Ostiamare",
+      "away_team": "Atalanta U23",
+      "appearances": 7,
+      "ratings": 5,
+      "played_ratings": 5
+    },
+    {
+      "id": 5318,
+      "date": "21.11.26",
+      "home_team": "Giana Erminio",
+      "away_team": "Juventus U23",
+      "appearances": 11,
+      "ratings": 5,
+      "played_ratings": 5
+    },
+    {
+      "id": 4534,
+      "date": "21.11.26",
+      "home_team": "Napoli",
+      "away_team": "Torino",
+      "appearances": 63,
+      "ratings": 30,
+      "played_ratings": 30
+    }
+  ]
+}

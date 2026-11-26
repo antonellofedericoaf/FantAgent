@@ -148,6 +148,9 @@ def _progress(index, total, row):
     inserted = row.get("match_rows_inserted", 0)
     updated = row.get("match_rows_updated", 0)
     fixtures = row.get("fixture_rows_updated", 0)
+    missing_ratings = row.get("matches_missing_ratings", 0)
+    if missing_ratings:
+        console.print(f"  Recupero voti Diretta: {missing_ratings} risultati già nel calendario ma privi di voti della squadra.")
     if new_matches:
         console.print(
             f"  Trovate {new_matches} nuove partite concluse; "
@@ -156,9 +159,9 @@ def _progress(index, total, row):
     elif inserted or updated or fixtures:
         console.print(
             "  Nessuna nuova partita conclusa; aggiornati "
-            f"{updated} tabellini e {fixtures} fixture."
+            f"{inserted} righe inserite, {updated} aggiornate e {fixtures} fixture ricontrollate."
         )
-    else:
+    elif not missing_ratings:
         console.print(
             "  Controllo completato: nessuna novita trovata."
         )

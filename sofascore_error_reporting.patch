@@ -1,0 +1,511 @@
+diff --git a/app/cli/collect_sofascore_league.py b/app/cli/collect_sofascore_league.py
+index bb13ce4..52bdf54 100644
+--- a/app/cli/collect_sofascore_league.py
++++ b/app/cli/collect_sofascore_league.py
+@@ -66,7 +66,10 @@ def collect_sofascore_league(
+             ),
+         )
+     except ValueError as error:
+-        raise typer.BadParameter(str(error)) from erro
++        raise typer.BadParameter(str(error)) from error
++    except RuntimeError as error:
++        console.print(f"Errore raccolta SofaScore: {error}", markup=False)
++        raise typer.Exit(1) from error
+ 
+     if json_output:
+         console.print_json(json.dumps(
+@@ -74,6 +77,7 @@ def collect_sofascore_league(
+             ensure_ascii=False,
+             default=str,
+         ))
++        _exit_if_failed(result)
+         return
+ 
+     table = Table(title="Import SofaScore campionato")
+@@ -91,6 +95,18 @@ def collect_sofascore_league(
+     )
+     console.print(table)
+     console.print(f'Checkpoint: {result["checkpoint"]}')
++    _exit_if_failed(result)
++
++
++def _exit_if_failed(result):
++    rows = result.get("results") or []
++    if (
++        result.get("failed", 0)
++        or result.get("status") in {"failed", "partial"}
++        or any(row.get("failed", 0) or row.get("error")
++               or row.get("status") in {"failed", "partial"} for row in rows)
++    ):
++        raise typer.Exit(1)
+ 
+ 
+ def _progress(index, total, row):
+@@ -101,6 +117,16 @@ def _progress(index, total, row):
+         f'{row.get("imported", 0)} importate'
+     )
+     selected = row.get("events") or []
++    if row.get("error"):
++        console.print(f'  Errore raccolta: {row["error"]}', markup=False)
++    failed = bool(
++        row.get("failed", 0) or row.get("error")
++        or row.get("status") in {"failed", "partial"}
++    )
++    if not row.get("selected", 0) and failed:
++        if not row.get("error"):
++            console.print("  Raccolta non riuscita: controlla gli errori della squadra.")
++        return
+     if not row.get("selected", 0):
+         console.print(
+             f'  Controllati {row.get("events_found", 0)} eventi: '
+diff --git a/app/collectors/sofascore/collector.py b/app/collectors/sofascore/collector.py
+index c30c9dd..242b1ff 100644
+--- a/app/collectors/sofascore/collector.py
++++ b/app/collectors/sofascore/collector.py
+@@ -3,6 +3,20 @@ import re
+ from app.core.browser import BrowserManager
+ 
+ 
++class SofascoreHTTPError(RuntimeError):
++    """An upstream refusal must not be mistaken for an empty event list."""
++
++    def __init__(self, status, resource):
++        self.status_code = status
++        if status in {401, 403}:
++            reason = "accesso negato"
++        elif status == 429:
++            reason = "limite richieste raggiunto"
++        else:
++            reason = "richiesta non riuscita"
++        super().__init__(f"SofaScore HTTP {status}: {reason} ({resource}).")
++
++
+ class SofascoreCollector:
+ 
+     API_PATTERN = re.compile(
+@@ -12,21 +26,44 @@ class SofascoreCollector:
+     def __init__(self, browser=None):
+         self.browser = browser or BrowserManager()
+ 
++    @staticmethod
++    def _page_url(url):
++        return str(url).split("#", 1)[0].split("?", 1)[0].rstrip("/")
++
++    @staticmethod
++    def _require_response(response, resource):
++        if response is None:
++            raise RuntimeError(f"SofaScore non ha restituito una risposta ({resource}).")
++        if not response.ok:
++            raise SofascoreHTTPError(response.status, resource)
++
+     def collect_event(self, event_url):
+         page = self.browser.start()
+         payloads = {}
++        failures = {}
+         expected = re.search(r'#id:([0-9]+)', event_url)
+         expected_event_id = expected.group(1) if expected else None
+ 
+         def capture(response):
++            if self._page_url(response.url) == self._page_url(event_url):
++                if response.ok:
++                    failures.pop("page", None)
++                else:
++                    failures["page"] = SofascoreHTTPError(response.status, "pagina partita")
++                return
+             match = self.API_PATTERN.search(response.url)
+-            if (
+-                not match
+-                or not response.ok
+-                or (expected_event_id and match.group(1) != expected_event_id)
++            if not match or (
++                expected_event_id and match.group(1) != expected_event_id
+             ):
+                 return
+             key = match.group(2) or "event"
++            if not response.ok:
++                # Optional data can legitimately be unpublished (e.g. a 404
++                # lineup). Access/rate-limit refusals must always be reported.
++                if key == "event" or response.status in {401, 403, 429}:
++                    failures[key] = SofascoreHTTPError(response.status, f"dati partita: {key}")
++                return
++            failures.pop(key, None)
+             try:
+                 payloads[key] = response.json()
+             except Exception:
+@@ -36,6 +73,8 @@ class SofascoreCollector:
+         try:
+             self.browser.goto(event_url)
+             page.wait_for_timeout(5000)
++            if failures:
++                raise next(iter(failures.values()))
+             if "event" not in payloads:
+                 raise RuntimeError(
+                     "SofaScore non ha restituito i dati partita."
+@@ -56,13 +95,24 @@ class SofascoreCollector:
+     def discover_team_events(self, team_id, team_url):
+         page = self.browser.start()
+         payload = {}
++        failures = {}
+         pattern = re.compile(
+             rf"/api/v1/team/{team_id}/events/last/\d+$"
+         )
+ 
+         def capture(response):
+-            if not pattern.search(response.url) or not response.ok:
++            if self._page_url(response.url) == self._page_url(team_url):
++                if response.ok:
++                    failures.pop("page", None)
++                else:
++                    failures["page"] = SofascoreHTTPError(response.status, "pagina squadra")
++                return
++            if not pattern.search(response.url):
+                 return
++            if not response.ok:
++                failures[response.url] = SofascoreHTTPError(response.status, "eventi squadra")
++                return
++            failures.pop(response.url, None)
+             try:
+                 payload.update(response.json())
+             except Exception:
+@@ -72,6 +122,8 @@ class SofascoreCollector:
+         try:
+             self.browser.goto(team_url)
+             page.wait_for_timeout(5000)
++            if failures:
++                raise next(iter(failures.values()))
+             events_by_id = {
+                 str(event.get('id')): event
+                 for event in payload.get('events', [])
+@@ -84,8 +136,7 @@ class SofascoreCollector:
+                     f'{team_id}/events/last/{page_number}',
+                     wait_until='domcontentloaded',
+                 )
+-                if not response.ok:
+-                    break
++                self._require_response(response, f"eventi squadra, pagina {page_number}")
+                 page_events = response.json().get('events', [])
+                 if not page_events:
+                     break
+diff --git a/sofascore_error_reporting_test.py b/sofascore_error_reporting_test.py
+new file mode 100644
+--- /dev/null
++++ b/sofascore_error_reporting_test.py
+@@ -0,0 +1,318 @@
++"""Offline regression tests for SofaScore HTTP failures and CLI exit status.
++
++No Playwright browser, database, application startup or data import is used.
++Only the collector and CLI files under test are loaded; their external
++dependencies are replaced before loading.
++"""
++from contextlib import contextmanager
++from importlib.util import module_from_spec, spec_from_file_location
++from io import StringIO
++import json
++from pathlib import Path
++from types import ModuleType, SimpleNamespace
++import unittest
++from unittest.mock import patch
++
++from rich.console import Console
++import typer
++from typer.testing import CliRunner
++
++
++ROOT = Path(__file__).resolve().parent
++
++
++def load_file(name, path):
++    spec = spec_from_file_location(name, ROOT / path)
++    module = module_from_spec(spec)
++    spec.loader.exec_module(module)
++    return module
++
++
++browser_module = ModuleType("app.core.browser")
++browser_module.BrowserManager = lambda: (_ for _ in ()).throw(
++    AssertionError("A real browser must never start in this suite.")
++)
++service_module = ModuleType("app.services.sofascore_league_import_service")
++service_module.SofascoreLeagueImportService = lambda: (_ for _ in ()).throw(
++    AssertionError("A real importer must never start in this suite.")
++)
++with patch.dict("sys.modules", {
++    "app.core.browser": browser_module,
++    "app.services.sofascore_league_import_service": service_module,
++}):
++    collector_module = load_file("_sofascore_http_collector", "app/collectors/sofascore/collector.py")
++    cli_module = load_file("_sofascore_http_cli", "app/cli/collect_sofascore_league.py")
++
++
++class Response:
++    def __init__(self, status=200, payload=None, url=""):
++        self.status = status
++        self.ok = 200 <= status < 300
++        self.payload = {"events": []} if payload is None else payload
++        self.url = url
++
++    def json(self):
++        return self.payload
++
++
++class Page:
++    def __init__(self, responses):
++        self.responses = iter(responses)
++        self.listeners = []
++        self.calls = []
++
++    def on(self, event, callback):
++        self.listeners.append(callback)
++
++    def emit(self, response):
++        for callback in self.listeners:
++            callback(response)
++
++    def wait_for_timeout(self, duration):
++        pass
++
++    def goto(self, url, **kwargs):
++        self.calls.append(url)
++        response = next(self.responses)
++        if response is not None:
++            response.url = url
++            self.emit(response)
++        return response
++
++
++class Browser:
++    def __init__(self, responses=(), initial=()):
++        self.page = Page(responses)
++        self.initial = initial
++        self.closes = 0
++
++    def start(self):
++        return self.page
++
++    def goto(self, url):
++        for response in self.initial:
++            self.page.emit(response)
++
++    def close(self):
++        self.closes += 1
++
++
++class CollectorTests(unittest.TestCase):
++    def discover(self, browser):
++        return collector_module.SofascoreCollector(browser).discover_team_events(
++            2714, "https://www.sofascore.com/football/team/napoli/2714"
++        )
++
++    def test_http_failures_are_explicit_and_not_retried(self):
++        for status in (401, 403, 404, 429, 500, 503):
++            with self.subTest(status=status):
++                browser = Browser([Response(status)])
++                with self.assertRaises(collector_module.SofascoreHTTPError) as caught:
++                    self.discover(browser)
++                self.assertEqual(caught.exception.status_code, status)
++                self.assertIn(f"HTTP {status}", str(caught.exception))
++                self.assertEqual(len(browser.page.calls), 1)
++                self.assertEqual(browser.closes, 1)
++
++    def test_later_http_refusal_does_not_return_partial_success(self):
++        browser = Browser([Response(payload={"events": [{"id": 1}]}), Response(403)])
++        with self.assertRaisesRegex(RuntimeError, "HTTP 403"):
++            self.discover(browser)
++        self.assertEqual(len(browser.page.calls), 2)
++        self.assertEqual(browser.closes, 1)
++
++    def test_missing_response_is_explicit(self):
++        browser = Browser([None])
++        with self.assertRaisesRegex(RuntimeError, "non ha restituito una risposta"):
++            self.discover(browser)
++        self.assertEqual(browser.closes, 1)
++
++    def test_valid_empty_response_remains_empty(self):
++        browser = Browser([Response(payload={"events": []})])
++        self.assertEqual(self.discover(browser), [])
++        self.assertEqual(len(browser.page.calls), 1)
++        self.assertTrue(browser.page.calls[0].endswith("/0"))
++        self.assertEqual(browser.closes, 1)
++
++    def test_pagination_and_deduplication_are_preserved(self):
++        browser = Browser([
++            Response(payload={"events": [{"id": 1}, {"id": 2}]}),
++            Response(payload={"events": [{"id": 2, "updated": True}, {"id": 3}]}),
++            Response(),
++        ])
++        self.assertEqual(self.discover(browser), [
++            {"id": 1}, {"id": 2, "updated": True}, {"id": 3},
++        ])
++        self.assertEqual(len(browser.page.calls), 3)
++        self.assertEqual(browser.closes, 1)
++
++    def test_initial_access_denial_stops_before_pagination(self):
++        for url in (
++            "https://www.sofascore.com/football/team/napoli/2714",
++            "https://www.sofascore.com/api/v1/team/2714/events/last/0",
++        ):
++            with self.subTest(url=url):
++                browser = Browser(initial=[Response(403, url=url)])
++                with self.assertRaisesRegex(RuntimeError, "HTTP 403"):
++                    self.discover(browser)
++                self.assertEqual(browser.page.calls, [])
++                self.assertEqual(browser.closes, 1)
++
++    def test_successful_page_zero_replaces_initial_empty_payload(self):
++        browser = Browser(
++            [Response(payload={"events": [{"id": 9}]}), Response()],
++            initial=[Response(payload={"events": []},
++                              url="https://www.sofascore.com/api/v1/team/2714/events/last/0")],
++        )
++        self.assertEqual(self.discover(browser), [{"id": 9}])
++
++    def test_unrelated_team_refusal_is_ignored(self):
++        browser = Browser(
++            [Response()],
++            initial=[Response(403, url="https://www.sofascore.com/api/v1/team/99/events/last/0")],
++        )
++        self.assertEqual(self.discover(browser), [])
++
++    def collect(self, initial):
++        browser = Browser(initial=initial)
++        try:
++            return collector_module.SofascoreCollector(browser).collect_event(
++                "https://www.sofascore.com/football/match/a-b/custom#id:42"
++            )
++        finally:
++            self.assertEqual(browser.closes, 1)
++
++    def test_event_access_denied_reports_http_status(self):
++        with self.assertRaisesRegex(RuntimeError, "HTTP 403"):
++            self.collect([Response(403, url="https://www.sofascore.com/api/v1/event/42")])
++
++    def test_event_page_access_denied_reports_http_status(self):
++        with self.assertRaisesRegex(RuntimeError, "HTTP 403"):
++            self.collect([Response(403, url="https://www.sofascore.com/football/match/a-b/custom")])
++
++    def test_optional_unpublished_lineups_do_not_fail_success(self):
++        result = self.collect([
++            Response(payload={"event": {"id": 42}}, url="https://www.sofascore.com/api/v1/event/42"),
++            Response(404, url="https://www.sofascore.com/api/v1/event/42/lineups"),
++        ])
++        self.assertEqual(result["event"], {"id": 42})
++        self.assertIsNone(result["lineups"])
++
++    def test_optional_access_refusal_is_reported(self):
++        with self.assertRaisesRegex(RuntimeError, "HTTP 429"):
++            self.collect([
++                Response(payload={"event": {"id": 42}}, url="https://www.sofascore.com/api/v1/event/42"),
++                Response(429, url="https://www.sofascore.com/api/v1/event/42/lineups"),
++            ])
++
++    def test_unrelated_event_refusal_is_ignored(self):
++        result = self.collect([
++            Response(403, url="https://www.sofascore.com/api/v1/event/99"),
++            Response(payload={"event": {"id": 42}}, url="https://www.sofascore.com/api/v1/event/42"),
++        ])
++        self.assertEqual(result["event"]["id"], 42)
++
++    def test_successful_retry_response_does_not_leave_stale_error(self):
++        # These responses are emitted by a stub; the collector adds no retries.
++        result = self.collect([
++            Response(503, url="https://www.sofascore.com/api/v1/event/42"),
++            Response(payload={"event": {"id": 42}}, url="https://www.sofascore.com/api/v1/event/42"),
++        ])
++        self.assertEqual(result["event"]["id"], 42)
++
++
++class CliTests(unittest.TestCase):
++    def invoke(self, result=None, error=None, json_output=False, progress_row=None):
++        def collect(**kwargs):
++            if error:
++                raise error
++            if progress_row is not None and kwargs["progress"]:
++                kwargs["progress"](1, 1, progress_row)
++            return result
++        app = typer.Typer()
++        app.command()(cli_module.collect_sofascore_league)
++        with patch.object(cli_module, "SofascoreLeagueImportService",
++                          return_value=SimpleNamespace(collect=collect)):
++            return CliRunner().invoke(app, ["Serie-A", "--season", "2026-2027"] + (["--json"] if json_output else []))
++
++    @staticmethod
++    def result(failed=0, rows=None):
++        return {"mode": "delta", "teams": 1, "selected": 0, "imported": 0,
++                "failed": failed, "checkpoint": "data/sofascore_checkpoints/test.json",
++                "results": rows or []}
++
++    def test_failed_result_exits_nonzero_in_table_and_json_modes(self):
++        for as_json in (False, True):
++            with self.subTest(json=as_json):
++                result = self.invoke(self.result(failed=1), json_output=as_json)
++                self.assertEqual(result.exit_code, 1, result.output)
++                if as_json:
++                    self.assertEqual(json.loads(result.output)["failed"], 1)
++
++    def test_partial_team_exits_nonzero_even_if_total_is_zero(self):
++        result = self.invoke(self.result(rows=[{"status": "partial", "failed": 0}]))
++        self.assertEqual(result.exit_code, 1, result.output)
++
++    def test_success_and_real_no_news_stay_successful(self):
++        for status in ("completed", "skipped", "preview"):
++            row = {"team": "Napoli", "status": status, "selected": 0, "failed": 0, "events_found": 0}
++            result = self.invoke(self.result(rows=[row]), progress_row=row)
++            self.assertEqual(result.exit_code, 0, result.output)
++            self.assertIn("nessuna novita", result.output)
++
++    def test_successful_json_stays_valid(self):
++        result = self.invoke(self.result(), json_output=True)
++        self.assertEqual(result.exit_code, 0, result.output)
++        self.assertEqual(json.loads(result.output)["failed"], 0)
++
++    def test_top_level_access_failure_exits_nonzero(self):
++        result = self.invoke(error=collector_module.SofascoreHTTPError(403, "eventi squadra"))
++        self.assertEqual(result.exit_code, 1, result.output)
++        self.assertIn("HTTP 403", result.output)
++        self.assertNotIn("nessuna novita", result.output)
++
++    def test_validation_errors_keep_bad_parameter_behavior(self):
++        result = self.invoke(error=ValueError("Stagione non valida."))
++        self.assertEqual(result.exit_code, 2, result.output)
++        self.assertIn("Stagione non valida", result.output)
++        self.assertNotIn("NameError", result.output)
++
++    def test_collector_failure_through_aggregated_team_is_visible(self):
++        browser = Browser([Response(403)])
++        try:
++            collector_module.SofascoreCollector(browser).discover_team_events(2714, "https://example.invalid/team")
++        except RuntimeError as error:
++            row = {"team": "Napoli", "status": "failed", "selected": 0, "imported": 0,
++                   "failed": 1, "error": str(error)}
++        else:
++            self.fail("Collector must raise an access failure.")
++        result = self.invoke(self.result(failed=1, rows=[row]), progress_row=row)
++        self.assertEqual(result.exit_code, 1, result.output)
++        self.assertIn("HTTP 403", result.output)
++        self.assertNotIn("nessuna novita", result.output)
++
++    def test_failed_progress_without_detail_is_not_no_news(self):
++        row = {"team": "Napoli", "status": "failed", "selected": 0, "failed": 1}
++        result = self.invoke(self.result(failed=1), progress_row=row)
++        self.assertIn("Raccolta non riuscita", result.output)
++        self.assertNotIn("nessuna novita", result.output)
++
++    def test_event_failure_details_are_preserved(self):
++        row = {"team": "Napoli", "status": "partial", "selected": 1, "failed": 1,
++               "events": [{"event_id": "42", "error": "SofaScore HTTP 403: accesso negato."}]}
++        result = self.invoke(self.result(failed=1), progress_row=row)
++        self.assertEqual(result.exit_code, 1, result.output)
++        self.assertIn("Errore evento 42", result.output)
++        self.assertIn("HTTP 403", result.output)
++
++    def test_successful_import_output_and_exit_are_preserved(self):
++        row = {"team": "Napoli", "status": "completed", "selected": 1, "failed": 0,
++               "imported": 1, "events": [{"event_id": "42", "match": "Napoli - Inter"}]}
++        result = self.invoke(self.result(), progress_row=row)
++        self.assertEqual(result.exit_code, 0, result.output)
++        self.assertIn("Aggiornata Napoli - Inter", result.output)
++
++
++if __name__ == "__main__":
++    with patch("socket.socket.connect", side_effect=AssertionError("Network disabled in regression tests")):
++        unittest.main()

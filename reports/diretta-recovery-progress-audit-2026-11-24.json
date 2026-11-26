@@ -1,0 +1,1499 @@
+{
+  "season": "2026-2027",
+  "teams": {
+    "Atalanta": {
+      "played_api_appearances": 16,
+      "matched_diretta_votes": 13,
+      "without_direct_vote": [
+        {
+          "player": "Éderson",
+          "minutes": 68,
+          "date": "22.11.26"
+        },
+        {
+          "player": "Scamacca Gianluca",
+          "minutes": 2,
+          "date": "22.11.26"
+        },
+        {
+          "player": "Bernasconi Lorenzo",
+          "minutes": 2,
+          "date": "22.11.26"
+        }
+      ]
+    },
+    "Bologna": {
+      "played_api_appearances": 16,
+      "matched_diretta_votes": 6,
+      "without_direct_vote": [
+        {
+          "player": "Bernardeschi Federico",
+          "minutes": 79,
+          "date": "22.11.26"
+        },
+        {
+          "player": "Odgaard Jens",
+          "minutes": 90,
+          "date": "22.11.26"
+        },
+        {
+          "player": "Ferguson Lewis",
+          "minutes": 90,
+          "date": "22.11.26"
+        },
+        {
+          "player": "Łukasz Skorupski",
+          "minutes": 90,
+          "date": "22.11.26"
+        },
+        {
+          "player": "Cambiaghi Nicolo",
+          "minutes": 85,
+          "date": "22.11.26"
+        },
+        {
+          "player": "Mbangula Samuel",
+          "minutes": 11,
+          "date": "22.11.26"
+        },
+        {
+          "player": "Piccoli Roberto",
+          "minutes": 5,
+          "date": "22.11.26"
+        },
+        {
+          "player": "Amondarain Mikel",
+          "minutes": 5,
+          "date": "22.11.26"
+        },
+        {
+          "player": "Orsolini Riccardo",
+          "minutes": 45,
+          "date": "22.11.26"
+        },
+        {
+          "player": "Pobega Tommaso",
+          "minutes": 90,
+          "date": "22.11.26"
+        }
+      ]
+    },
+    "Cagliari": {
+      "played_api_appearances": 16,
+      "matched_diretta_votes": 15,
+      "without_direct_vote": [
+        {
+          "player": "Y. Trepy",
+          "minutes": 25,
+          "date": "21.11.26"
+        }
+      ]
+    },
+    "Como": {
+      "played_api_appearances": 16,
+      "matched_diretta_votes": 0,
+      "without_direct_vote": [
+        {
+          "player": "Couto Yan",
+          "minutes": 90,
+          "date": "21.11.26"
+        },
+        {
+          "player": "Ramon Jacobo",
+          "minutes": 90,
+          "date": "21.11.26"
+        },
+        {
+          "player": "Da Cunha Lucas",
+          "minutes": 73,
+          "date": "21.11.26"
+        },
+        {
+          "player": "Lahdo Adrian",
+          "minutes": 17,
+          "date": "21.11.26"
+        },
+        {
+          "player": "Perrone Maximo",
+          "minutes": 33,
+          "date": "21.11.26"
+        },
+        {
+          "player": "Liberali Mattia",
+          "minutes": 57,
+          "date": "21.11.26"
+        },
+        {
+          "player": "Kaiki",
+          "minutes": 90,
+          "date": "21.11.26"
+        },
+        {
+          "player": "Ricci Samuele",
+          "minutes": 73,
+          "date": "21.11.26"
+        },
+        {
+          "player": "Butez Jean",
+          "minutes": 90,
+          "date": "21.11.26"
+        },
+        {
+          "player": "Paz Nico",
+          "minutes": 33,
+          "date": "21.11.26"
+        },
+        {
+          "player": "Milla Luis",
+          "minutes": 57,
+          "date": "21.11.26"
+        },
+        {
+          "player": "Valle Alex",
+          "minutes": 2,
+          "date": "21.11.26"
+        },
+        {
+          "player": "Kempf Marc Oliver",
+          "minutes": 90,
+          "date": "21.11.26"
+        },
+        {
+          "player": "Smolcic Ivan",
+          "minutes": 17,
+          "date": "21.11.26"
+        },
+        {
+          "player": "Baturina Martin",
+          "minutes": 88,
+          "date": "21.11.26"
+        },
+        {
+          "player": "Douvikas Anastasios",
+          "minutes": 90,
+          "date": "21.11.26"
+        }
+      ]
+    },
+    "Fiorentina": {
+      "played_api_appearances": 15,
+      "matched_diretta_votes": 0,
+      "without_direct_vote": [
+        {
+          "player": "Jimenez Alejandro",
+          "minutes": 90,
+          "date": "23.11.26"
+        },
+        {
+          "player": "Njie Alieu",
+          "minutes": 45,
+          "date": "23.11.26"
+        },
+        {
+          "player": "Ndour Cher",
+          "minutes": 90,
+          "date": "23.11.26"
+        },
+        {
+          "player": "Joao Mario",
+          "minutes": 90,
+          "date": "23.11.26"
+        },
+        {
+          "player": "Inao Oulai Christ",
+          "minutes": 90,
+          "date": "23.11.26"
+        },
+        {
+          "player": "Ranieri Luca",
+          "minutes": 63,
+          "date": "23.11.26"
+        },
+        {
+          "player": "Gnonto Wilfried",
+          "minutes": 66,
+          "date": "23.11.26"
+        },
+        {
+          "player": "Beto",
+          "minutes": 23,
+          "date": "23.11.26"
+        },
+        {
+          "player": "Dragusin Radu",
+          "minutes": 90,
+          "date": "23.11.26"
+        },
+        {
+          "player": "Pellegrino Mateo",
+          "minutes": 90,
+          "date": "23.11.26"
+        },
+        {
+          "player": "Pote",
+          "minutes": 45,
+          "date": "23.11.26"
+        },
+        {
+          "player": "Viery",
+          "minutes": 27,
+          "date": "23.11.26"
+        },
+        {
+          "player": "Mastantuono Franco",
+          "minutes": 67,
+          "date": "23.11.26"
+        },
+        {
+          "player": "Valdepenas Victor",
+          "minutes": 24,
+          "date": "23.11.26"
+        },
+        {
+          "player": "de Gea David",
+          "minutes": 90,
+          "date": "23.11.26"
+        }
+      ]
+    },
+    "Frosinone": {
+      "played_api_appearances": 16,
+      "matched_diretta_votes": 0,
+      "without_direct_vote": [
+        {
+          "player": "Masini Patrizio",
+          "minutes": 90,
+          "date": "22.11.26"
+        },
+        {
+          "player": "Ghedjemis Fares",
+          "minutes": 90,
+          "date": "22.11.26"
+        },
+        {
+          "player": "Kvernadze Giorgi",
+          "minutes": 62,
+          "date": "22.11.26"
+        },
+        {
+          "player": "Zerbin Alessio",
+          "minutes": 16,
+          "date": "22.11.26"
+        },
+        {
+          "player": "Birligea Daniel",
+          "minutes": 28,
+          "date": "22.11.26"
+        },
+        {
+          "player": "Monterisi Ilario",
+          "minutes": 90,
+          "date": "22.11.26"
+        },
+        {
+          "player": "Palmisani Lorenzo",
+          "minutes": 90,
+          "date": "22.11.26"
+        },
+        {
+          "player": "Amey Wisdom",
+          "minutes": 45,
+          "date": "22.11.26"
+        },
+        {
+          "player": "Tchato Enzo",
+          "minutes": 62,
+          "date": "22.11.26"
+        },
+        {
+          "player": "El Azzouzi Anouar",
+          "minutes": 14,
+          "date": "22.11.26"
+        },
+        {
+          "player": "Terzic Aleksa",
+          "minutes": 28,
+          "date": "22.11.26"
+        },
+        {
+          "player": "Schmid Romano",
+          "minutes": 74,
+          "date": "22.11.26"
+        },
+        {
+          "player": "Oyono Anthony",
+          "minutes": 90,
+          "date": "22.11.26"
+        },
+        {
+          "player": "Calo Giacomo",
+          "minutes": 76,
+          "date": "22.11.26"
+        },
+        {
+          "player": "Cittadini Giorgio",
+          "minutes": 45,
+          "date": "22.11.26"
+        },
+        {
+          "player": "Calvani Gabriele",
+          "minutes": 90,
+          "date": "22.11.26"
+        }
+      ]
+    },
+    "Genoa": {
+      "played_api_appearances": 16,
+      "matched_diretta_votes": 0,
+      "without_direct_vote": [
+        {
+          "player": "Osmajic Milutin",
+          "minutes": 83,
+          "date": "22.11.26"
+        },
+        {
+          "player": "Bijlow Justin",
+          "minutes": 90,
+          "date": "22.11.26"
+        },
+        {
+          "player": "Traore Hamed Junior",
+          "minutes": 83,
+          "date": "22.11.26"
+        },
+        {
+          "player": "Vitinha",
+          "minutes": 27,
+          "date": "22.11.26"
+        },
+        {
+          "player": "Leo Østigård",
+          "minutes": 90,
+          "date": "22.11.26"
+        },
+        {
+          "player": "Marcandalli Alessandro",
+          "minutes": 90,
+          "date": "22.11.26"
+        },
+        {
+          "player": "Baldanzi Tommaso",
+          "minutes": 63,
+          "date": "22.11.26"
+        },
+        {
+          "player": "Junior Messias",
+          "minutes": 74,
+          "date": "22.11.26"
+        },
+        {
+          "player": "Colombo Lorenzo",
+          "minutes": 5,
+          "date": "22.11.26"
+        },
+        {
+          "player": "J. Vasquez",
+          "minutes": 90,
+          "date": "22.11.26"
+        },
+        {
+          "player": "Meichtry Franz-Ethan",
+          "minutes": 16,
+          "date": "22.11.26"
+        },
+        {
+          "player": "Amorim",
+          "minutes": 63,
+          "date": "22.11.26"
+        },
+        {
+          "player": "Ehizibue Kingsley",
+          "minutes": 90,
+          "date": "22.11.26"
+        },
+        {
+          "player": "Frendrup Morten",
+          "minutes": 27,
+          "date": "22.11.26"
+        },
+        {
+          "player": "S. Wiafe",
+          "minutes": 7,
+          "date": "22.11.26"
+        },
+        {
+          "player": "Ellertsson Mikael Egill",
+          "minutes": 90,
+          "date": "22.11.26"
+        }
+      ]
+    },
+    "Inter": {
+      "played_api_appearances": 16,
+      "matched_diretta_votes": 0,
+      "without_direct_vote": [
+        {
+          "player": "Esposito Francesco Pio",
+          "minutes": 77,
+          "date": "22.11.26"
+        },
+        {
+          "player": "Dimarco Federico",
+          "minutes": 64,
+          "date": "22.11.26"
+        },
+        {
+          "player": "Sucic Petar",
+          "minutes": 57,
+          "date": "22.11.26"
+        },
+        {
+          "player": "Thuram Marcus",
+          "minutes": 90,
+          "date": "22.11.26"
+        },
+        {
+          "player": "Martinez Josep",
+          "minutes": 90,
+          "date": "22.11.26"
+        },
+        {
+          "player": "Mkhitaryan Henrikh",
+          "minutes": 77,
+          "date": "22.11.26"
+        },
+        {
+          "player": "Spence Djed",
+          "minutes": 90,
+          "date": "22.11.26"
+        },
+        {
+          "player": "Martinez Lautaro",
+          "minutes": 13,
+          "date": "22.11.26"
+        },
+        {
+          "player": "Pavard Benjamin",
+          "minutes": 90,
+          "date": "22.11.26"
+        },
+        {
+          "player": "Calhanoglu Hakan",
+          "minutes": 33,
+          "date": "22.11.26"
+        },
+        {
+          "player": "Bastoni Alessandro",
+          "minutes": 90,
+          "date": "22.11.26"
+        },
+        {
+          "player": "Carlos Augusto",
+          "minutes": 90,
+          "date": "22.11.26"
+        },
+        {
+          "player": "Barella Nicolo",
+          "minutes": 64,
+          "date": "22.11.26"
+        },
+        {
+          "player": "Akanji Manuel",
+          "minutes": 26,
+          "date": "22.11.26"
+        },
+        {
+          "player": "Jones Curtis",
+          "minutes": 26,
+          "date": "22.11.26"
+        },
+        {
+          "player": "Stankovic Aleksandar",
+          "minutes": 13,
+          "date": "22.11.26"
+        }
+      ]
+    },
+    "Juventus": {
+      "played_api_appearances": 16,
+      "matched_diretta_votes": 0,
+      "without_direct_vote": [
+        {
+          "player": "Koopmeiners Teun",
+          "minutes": 90,
+          "date": "22.11.26"
+        },
+        {
+          "player": "Woltemade Nick",
+          "minutes": 45,
+          "date": "22.11.26"
+        },
+        {
+          "player": "Cabal Juan",
+          "minutes": 74,
+          "date": "22.11.26"
+        },
+        {
+          "player": "Zhegrova Edon",
+          "minutes": 90,
+          "date": "22.11.26"
+        },
+        {
+          "player": "Bremer",
+          "minutes": 90,
+          "date": "22.11.26"
+        },
+        {
+          "player": "Kelly Lloyd",
+          "minutes": 90,
+          "date": "22.11.26"
+        },
+        {
+          "player": "Sarr Pape Matar",
+          "minutes": 45,
+          "date": "22.11.26"
+        },
+        {
+          "player": "Celik Zeki",
+          "minutes": 68,
+          "date": "22.11.26"
+        },
+        {
+          "player": "Kolo Muani Randal",
+          "minutes": 84,
+          "date": "22.11.26"
+        },
+        {
+          "player": "Douglas Luiz",
+          "minutes": 45,
+          "date": "22.11.26"
+        },
+        {
+          "player": "Alajbegovic Kerim",
+          "minutes": 45,
+          "date": "22.11.26"
+        },
+        {
+          "player": "Vicario Guglielmo",
+          "minutes": 90,
+          "date": "22.11.26"
+        },
+        {
+          "player": "Gatti Federico",
+          "minutes": 22,
+          "date": "22.11.26"
+        },
+        {
+          "player": "Boga Jeremie",
+          "minutes": 6,
+          "date": "22.11.26"
+        },
+        {
+          "player": "McKennie Weston",
+          "minutes": 90,
+          "date": "22.11.26"
+        },
+        {
+          "player": "Cambiaso Andrea",
+          "minutes": 16,
+          "date": "22.11.26"
+        }
+      ]
+    },
+    "Lazio": {
+      "played_api_appearances": 16,
+      "matched_diretta_votes": 0,
+      "without_direct_vote": [
+        {
+          "player": "Noslin Tijjani",
+          "minutes": 83,
+          "date": "21.11.26"
+        },
+        {
+          "player": "Frattesi Davide",
+          "minutes": 90,
+          "date": "21.11.26"
+        },
+        {
+          "player": "Mandas Christos",
+          "minutes": 90,
+          "date": "21.11.26"
+        },
+        {
+          "player": "Taylor Kenneth",
+          "minutes": 90,
+          "date": "21.11.26"
+        },
+        {
+          "player": "Belahyane Reda",
+          "minutes": 83,
+          "date": "21.11.26"
+        },
+        {
+          "player": "Pedraza Alfonso",
+          "minutes": 78,
+          "date": "21.11.26"
+        },
+        {
+          "player": "Cancellieri Matteo",
+          "minutes": 12,
+          "date": "21.11.26"
+        },
+        {
+          "player": "Doekhi Danilho",
+          "minutes": 90,
+          "date": "21.11.26"
+        },
+        {
+          "player": "Leite Diogo",
+          "minutes": 90,
+          "date": "21.11.26"
+        },
+        {
+          "player": "Isaksen Gustav",
+          "minutes": 78,
+          "date": "21.11.26"
+        },
+        {
+          "player": "Floriani Romano",
+          "minutes": 90,
+          "date": "21.11.26"
+        },
+        {
+          "player": "Rovella Nicolo",
+          "minutes": 7,
+          "date": "21.11.26"
+        },
+        {
+          "player": "Albert Guðmundsson",
+          "minutes": 2,
+          "date": "21.11.26"
+        },
+        {
+          "player": "Dele-Bashiru Fisayo",
+          "minutes": 7,
+          "date": "21.11.26"
+        },
+        {
+          "player": "Pinamonti Andrea",
+          "minutes": 88,
+          "date": "21.11.26"
+        },
+        {
+          "player": "Pellegrini Luca",
+          "minutes": 12,
+          "date": "21.11.26"
+        }
+      ]
+    },
+    "Lecce": {
+      "played_api_appearances": 16,
+      "matched_diretta_votes": 0,
+      "without_direct_vote": [
+        {
+          "player": "Tiago Gabriel",
+          "minutes": 90,
+          "date": "21.11.26"
+        },
+        {
+          "player": "Stulic Nikola",
+          "minutes": 4,
+          "date": "21.11.26"
+        },
+        {
+          "player": "Maleh Youssef",
+          "minutes": 74,
+          "date": "21.11.26"
+        },
+        {
+          "player": "Gallo Antonino",
+          "minutes": 90,
+          "date": "21.11.26"
+        },
+        {
+          "player": "K. Ndri",
+          "minutes": 86,
+          "date": "21.11.26"
+        },
+        {
+          "player": "Fatah Amar",
+          "minutes": 90,
+          "date": "21.11.26"
+        },
+        {
+          "player": "Monteiro Joel",
+          "minutes": 16,
+          "date": "21.11.26"
+        },
+        {
+          "player": "Esteban Paco",
+          "minutes": 31,
+          "date": "21.11.26"
+        },
+        {
+          "player": "Coulibaly Lassana",
+          "minutes": 86,
+          "date": "21.11.26"
+        },
+        {
+          "player": "Kaba Mohamed",
+          "minutes": 59,
+          "date": "21.11.26"
+        },
+        {
+          "player": "Geubbels Willem",
+          "minutes": 59,
+          "date": "21.11.26"
+        },
+        {
+          "player": "Ngom Oumar",
+          "minutes": 31,
+          "date": "21.11.26"
+        },
+        {
+          "player": "Siebert Jamil",
+          "minutes": 90,
+          "date": "21.11.26"
+        },
+        {
+          "player": "Fofana Sadik",
+          "minutes": 4,
+          "date": "21.11.26"
+        },
+        {
+          "player": "Falcone Wladimiro",
+          "minutes": 90,
+          "date": "21.11.26"
+        },
+        {
+          "player": "Veiga Danilo",
+          "minutes": 90,
+          "date": "21.11.26"
+        }
+      ]
+    },
+    "Milan": {
+      "played_api_appearances": 16,
+      "matched_diretta_votes": 0,
+      "without_direct_vote": [
+        {
+          "player": "Rabiot Adrien",
+          "minutes": 90,
+          "date": "22.11.26"
+        },
+        {
+          "player": "Pulisic Christian",
+          "minutes": 81,
+          "date": "22.11.26"
+        },
+        {
+          "player": "Jashari Ardon",
+          "minutes": 45,
+          "date": "22.11.26"
+        },
+        {
+          "player": "Ramos Goncalo",
+          "minutes": 51,
+          "date": "22.11.26"
+        },
+        {
+          "player": "Modric Luka",
+          "minutes": 90,
+          "date": "22.11.26"
+        },
+        {
+          "player": "Diawara Sankhoun",
+          "minutes": 71,
+          "date": "22.11.26"
+        },
+        {
+          "player": "Bartesaghi Davide",
+          "minutes": 45,
+          "date": "22.11.26"
+        },
+        {
+          "player": "Cisse Alphadjo",
+          "minutes": 39,
+          "date": "22.11.26"
+        },
+        {
+          "player": "Moreira Diego",
+          "minutes": 90,
+          "date": "22.11.26"
+        },
+        {
+          "player": "Gila Mario",
+          "minutes": 90,
+          "date": "22.11.26"
+        },
+        {
+          "player": "Maignan Mike",
+          "minutes": 90,
+          "date": "22.11.26"
+        },
+        {
+          "player": "Hutchinson Omari",
+          "minutes": 9,
+          "date": "22.11.26"
+        },
+        {
+          "player": "Musah Yunus",
+          "minutes": 71,
+          "date": "22.11.26"
+        },
+        {
+          "player": "Estupinan Pervis",
+          "minutes": 19,
+          "date": "22.11.26"
+        },
+        {
+          "player": "Pavlovic Strahinja",
+          "minutes": 19,
+          "date": "22.11.26"
+        },
+        {
+          "player": "De Winter Koni",
+          "minutes": 90,
+          "date": "22.11.26"
+        }
+      ]
+    },
+    "Monza": {
+      "played_api_appearances": 16,
+      "matched_diretta_votes": 0,
+      "without_direct_vote": [
+        {
+          "player": "Thiam Demba",
+          "minutes": 90,
+          "date": "23.11.26"
+        },
+        {
+          "player": "Varela Gustavo",
+          "minutes": 90,
+          "date": "23.11.26"
+        },
+        {
+          "player": "Robinson Jay",
+          "minutes": 67,
+          "date": "23.11.26"
+        },
+        {
+          "player": "Pessina Matteo",
+          "minutes": 85,
+          "date": "23.11.26"
+        },
+        {
+          "player": "Carboni Andrea",
+          "minutes": 90,
+          "date": "23.11.26"
+        },
+        {
+          "player": "Mangas Ricardo",
+          "minutes": 90,
+          "date": "23.11.26"
+        },
+        {
+          "player": "Goglichidze Saba",
+          "minutes": 90,
+          "date": "23.11.26"
+        },
+        {
+          "player": "Mota Dany",
+          "minutes": 23,
+          "date": "23.11.26"
+        },
+        {
+          "player": "Birindelli Samuele",
+          "minutes": 85,
+          "date": "23.11.26"
+        },
+        {
+          "player": "Kouadio Eddy",
+          "minutes": 74,
+          "date": "23.11.26"
+        },
+        {
+          "player": "Colombo Leonardo",
+          "minutes": 90,
+          "date": "23.11.26"
+        },
+        {
+          "player": "Toure Idrissa",
+          "minutes": 5,
+          "date": "23.11.26"
+        },
+        {
+          "player": "Jan Ziółkowski",
+          "minutes": 16,
+          "date": "23.11.26"
+        },
+        {
+          "player": "F. Ondoa",
+          "minutes": 16,
+          "date": "23.11.26"
+        },
+        {
+          "player": "Lucchesi Lorenzo",
+          "minutes": 5,
+          "date": "23.11.26"
+        },
+        {
+          "player": "Akinsanmiro Ebenezer",
+          "minutes": 74,
+          "date": "23.11.26"
+        }
+      ]
+    },
+    "Napoli": {
+      "played_api_appearances": 16,
+      "matched_diretta_votes": 13,
+      "without_direct_vote": [
+        {
+          "player": "R. Højlund",
+          "minutes": 82,
+          "date": "21.11.26"
+        },
+        {
+          "player": "Giovane",
+          "minutes": 8,
+          "date": "21.11.26"
+        },
+        {
+          "player": "Favasuli Costantino",
+          "minutes": 8,
+          "date": "21.11.26"
+        }
+      ]
+    },
+    "Parma": {
+      "played_api_appearances": 16,
+      "matched_diretta_votes": 0,
+      "without_direct_vote": [
+        {
+          "player": "Elphege Nesta",
+          "minutes": 89,
+          "date": "21.11.26"
+        },
+        {
+          "player": "Valeri Emanuele",
+          "minutes": 90,
+          "date": "21.11.26"
+        },
+        {
+          "player": "De Martis Thomas",
+          "minutes": 1,
+          "date": "21.11.26"
+        },
+        {
+          "player": "Lontani Simone",
+          "minutes": 24,
+          "date": "21.11.26"
+        },
+        {
+          "player": "Diallo Ousmane",
+          "minutes": 15,
+          "date": "21.11.26"
+        },
+        {
+          "player": "Troilo Mariano",
+          "minutes": 90,
+          "date": "21.11.26"
+        },
+        {
+          "player": "Daffara Giovanni",
+          "minutes": 90,
+          "date": "21.11.26"
+        },
+        {
+          "player": "Keita Mandela",
+          "minutes": 90,
+          "date": "21.11.26"
+        },
+        {
+          "player": "Sierro Vincent",
+          "minutes": 75,
+          "date": "21.11.26"
+        },
+        {
+          "player": "Toure El Bilal",
+          "minutes": 66,
+          "date": "21.11.26"
+        },
+        {
+          "player": "Ordonez Christian",
+          "minutes": 23,
+          "date": "21.11.26"
+        },
+        {
+          "player": "Britschgi Sascha",
+          "minutes": 75,
+          "date": "21.11.26"
+        },
+        {
+          "player": "Fabbian Giovanni",
+          "minutes": 67,
+          "date": "21.11.26"
+        },
+        {
+          "player": "Nicolussi Caviglia Hans",
+          "minutes": 15,
+          "date": "21.11.26"
+        },
+        {
+          "player": "Delprato Enrico",
+          "minutes": 90,
+          "date": "21.11.26"
+        },
+        {
+          "player": "Carboni Franco",
+          "minutes": 90,
+          "date": "21.11.26"
+        }
+      ]
+    },
+    "Roma": {
+      "played_api_appearances": 16,
+      "matched_diretta_votes": 0,
+      "without_direct_vote": [
+        {
+          "player": "Malen Donyell",
+          "minutes": 90,
+          "date": "21.11.26"
+        },
+        {
+          "player": "Svilar Mile",
+          "minutes": 90,
+          "date": "21.11.26"
+        },
+        {
+          "player": "Mora Rodrigo",
+          "minutes": 84,
+          "date": "21.11.26"
+        },
+        {
+          "player": "Soule Matias",
+          "minutes": 28,
+          "date": "21.11.26"
+        },
+        {
+          "player": "E. Lulli",
+          "minutes": 56,
+          "date": "21.11.26"
+        },
+        {
+          "player": "Wesley Franca",
+          "minutes": 34,
+          "date": "21.11.26"
+        },
+        {
+          "player": "Cristante Bryan",
+          "minutes": 90,
+          "date": "21.11.26"
+        },
+        {
+          "player": "Ndicka Evan",
+          "minutes": 34,
+          "date": "21.11.26"
+        },
+        {
+          "player": "Balerdi Leonardo",
+          "minutes": 56,
+          "date": "21.11.26"
+        },
+        {
+          "player": "Mancini Gianluca",
+          "minutes": 90,
+          "date": "21.11.26"
+        },
+        {
+          "player": "Dybala Paulo",
+          "minutes": 62,
+          "date": "21.11.26"
+        },
+        {
+          "player": "Molina Nahuel",
+          "minutes": 83,
+          "date": "21.11.26"
+        },
+        {
+          "player": "M. Koné",
+          "minutes": 90,
+          "date": "21.11.26"
+        },
+        {
+          "player": "Hermoso Mario",
+          "minutes": 90,
+          "date": "21.11.26"
+        },
+        {
+          "player": "Koulierakis Konstantinos",
+          "minutes": 7,
+          "date": "21.11.26"
+        },
+        {
+          "player": "Pisilli Niccolo",
+          "minutes": 6,
+          "date": "21.11.26"
+        }
+      ]
+    },
+    "Sassuolo": {
+      "played_api_appearances": 16,
+      "matched_diretta_votes": 0,
+      "without_direct_vote": [
+        {
+          "player": "Matic Nemanja",
+          "minutes": 79,
+          "date": "22.11.26"
+        },
+        {
+          "player": "Thorstvedt Kristian",
+          "minutes": 90,
+          "date": "22.11.26"
+        },
+        {
+          "player": "Lauriente Armand",
+          "minutes": 90,
+          "date": "22.11.26"
+        },
+        {
+          "player": "Sulemana Ibrahim",
+          "minutes": 45,
+          "date": "22.11.26"
+        },
+        {
+          "player": "Idzes Jay",
+          "minutes": 90,
+          "date": "22.11.26"
+        },
+        {
+          "player": "Cande Fali",
+          "minutes": 45,
+          "date": "22.11.26"
+        },
+        {
+          "player": "Berardi Domenico",
+          "minutes": 90,
+          "date": "22.11.26"
+        },
+        {
+          "player": "Doig Josh",
+          "minutes": 5,
+          "date": "22.11.26"
+        },
+        {
+          "player": "Esposito Sebastiano",
+          "minutes": 45,
+          "date": "22.11.26"
+        },
+        {
+          "player": "K. Bowie",
+          "minutes": 45,
+          "date": "22.11.26"
+        },
+        {
+          "player": "Walukiewicz Sebastian",
+          "minutes": 90,
+          "date": "22.11.26"
+        },
+        {
+          "player": "Dominguez Benjamin",
+          "minutes": 11,
+          "date": "22.11.26"
+        },
+        {
+          "player": "Obrador Rafael",
+          "minutes": 85,
+          "date": "22.11.26"
+        },
+        {
+          "player": "Van der Brempt Ignace",
+          "minutes": 79,
+          "date": "22.11.26"
+        },
+        {
+          "player": "Muric Arijanet",
+          "minutes": 90,
+          "date": "22.11.26"
+        },
+        {
+          "player": "Cinquegrano Simone",
+          "minutes": 11,
+          "date": "22.11.26"
+        }
+      ]
+    },
+    "Torino": {
+      "played_api_appearances": 16,
+      "matched_diretta_votes": 0,
+      "without_direct_vote": [
+        {
+          "player": "Lucas Perri",
+          "minutes": 90,
+          "date": "21.11.26"
+        },
+        {
+          "player": "Mandragora Rolando",
+          "minutes": 90,
+          "date": "21.11.26"
+        },
+        {
+          "player": "Ismajli Ardian",
+          "minutes": 72,
+          "date": "21.11.26"
+        },
+        {
+          "player": "Coco Saul",
+          "minutes": 90,
+          "date": "21.11.26"
+        },
+        {
+          "player": "Adams Che",
+          "minutes": 90,
+          "date": "21.11.26"
+        },
+        {
+          "player": "Aboukhlal Zakaria",
+          "minutes": 50,
+          "date": "21.11.26"
+        },
+        {
+          "player": "Gineitis Gvidas",
+          "minutes": 68,
+          "date": "21.11.26"
+        },
+        {
+          "player": "Cacciamani Alessio",
+          "minutes": 90,
+          "date": "21.11.26"
+        },
+        {
+          "player": "Comuzzo Pietro",
+          "minutes": 90,
+          "date": "21.11.26"
+        },
+        {
+          "player": "Comert Eray",
+          "minutes": 18,
+          "date": "21.11.26"
+        },
+        {
+          "player": "Zapata Duvan",
+          "minutes": 18,
+          "date": "21.11.26"
+        },
+        {
+          "player": "Casadei Cesare",
+          "minutes": 22,
+          "date": "21.11.26"
+        },
+        {
+          "player": "Belghali Rafik",
+          "minutes": 40,
+          "date": "21.11.26"
+        },
+        {
+          "player": "Braganca Daniel",
+          "minutes": 45,
+          "date": "21.11.26"
+        },
+        {
+          "player": "Vlasic Nikola",
+          "minutes": 45,
+          "date": "21.11.26"
+        },
+        {
+          "player": "Simeone Giovanni",
+          "minutes": 72,
+          "date": "21.11.26"
+        }
+      ]
+    },
+    "Udinese": {
+      "played_api_appearances": 16,
+      "matched_diretta_votes": 0,
+      "without_direct_vote": [
+        {
+          "player": "Zaniolo Nicolo",
+          "minutes": 79,
+          "date": "22.11.26"
+        },
+        {
+          "player": "Lovric Sandi",
+          "minutes": 56,
+          "date": "22.11.26"
+        },
+        {
+          "player": "Piotrowski Jakub",
+          "minutes": 87,
+          "date": "22.11.26"
+        },
+        {
+          "player": "Kabasele Christian",
+          "minutes": 87,
+          "date": "22.11.26"
+        },
+        {
+          "player": "Solet Oumar",
+          "minutes": 90,
+          "date": "22.11.26"
+        },
+        {
+          "player": "Abankwah James",
+          "minutes": 90,
+          "date": "22.11.26"
+        },
+        {
+          "player": "Karlstrom Jesper",
+          "minutes": 90,
+          "date": "22.11.26"
+        },
+        {
+          "player": "Kamara Hassane",
+          "minutes": 90,
+          "date": "22.11.26"
+        },
+        {
+          "player": "Vojvoda Mergim",
+          "minutes": 11,
+          "date": "22.11.26"
+        },
+        {
+          "player": "Zanoli Alessandro",
+          "minutes": 34,
+          "date": "22.11.26"
+        },
+        {
+          "player": "Bayo Vakoun Issouf",
+          "minutes": 34,
+          "date": "22.11.26"
+        },
+        {
+          "player": "Alaba David",
+          "minutes": 3,
+          "date": "22.11.26"
+        },
+        {
+          "player": "Zarraga Oier",
+          "minutes": 3,
+          "date": "22.11.26"
+        },
+        {
+          "player": "Okoye Maduka",
+          "minutes": 90,
+          "date": "22.11.26"
+        },
+        {
+          "player": "Palma Matteo",
+          "minutes": 56,
+          "date": "22.11.26"
+        },
+        {
+          "player": "Ekkelenkamp Jurgen",
+          "minutes": 90,
+          "date": "22.11.26"
+        }
+      ]
+    },
+    "Venezia": {
+      "played_api_appearances": 16,
+      "matched_diretta_votes": 0,
+      "without_direct_vote": [
+        {
+          "player": "Yeboah John",
+          "minutes": 23,
+          "date": "22.11.26"
+        },
+        {
+          "player": "Lauberbach Lion",
+          "minutes": 67,
+          "date": "22.11.26"
+        },
+        {
+          "player": "Rrahmani Albion",
+          "minutes": 3,
+          "date": "22.11.26"
+        },
+        {
+          "player": "Busio Gianluca",
+          "minutes": 90,
+          "date": "22.11.26"
+        },
+        {
+          "player": "Juan Jesus",
+          "minutes": 90,
+          "date": "22.11.26"
+        },
+        {
+          "player": "Adams Akor",
+          "minutes": 87,
+          "date": "22.11.26"
+        },
+        {
+          "player": "Dagasso Matteo",
+          "minutes": 23,
+          "date": "22.11.26"
+        },
+        {
+          "player": "Stankovic Filip",
+          "minutes": 90,
+          "date": "22.11.26"
+        },
+        {
+          "player": "Moreno Matias",
+          "minutes": 90,
+          "date": "22.11.26"
+        },
+        {
+          "player": "Sohm Simon",
+          "minutes": 67,
+          "date": "22.11.26"
+        },
+        {
+          "player": "Perez Kike",
+          "minutes": 84,
+          "date": "22.11.26"
+        },
+        {
+          "player": "Fanne Lamine",
+          "minutes": 6,
+          "date": "22.11.26"
+        },
+        {
+          "player": "Haps Ridgeciano",
+          "minutes": 90,
+          "date": "22.11.26"
+        },
+        {
+          "player": "Sagrado Richie",
+          "minutes": 6,
+          "date": "22.11.26"
+        },
+        {
+          "player": "Hainaut Antoine",
+          "minutes": 84,
+          "date": "22.11.26"
+        },
+        {
+          "player": "Halhal Redouane",
+          "minutes": 90,
+          "date": "22.11.26"
+        }
+      ]
+    }
+  },
+  "sample": {
+    "player_id": 63,
+    "player": "De Ketelaere Charles",
+    "date": "22.11.26",
+    "rating": 8.45,
+    "diretta_rating": 9.1,
+    "profile_diretta_rating": 9.1
+  },
+  "counts": {
+    "appearances": 14048,
+    "ratings": 4636
+  },
+  "teams_with_votes": 4,
+  "matched_votes": 47
+}

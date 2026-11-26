@@ -68,6 +68,7 @@ class FantacalcioStrategicSquadService(StrategicV8):
                 FROM player_external_season_stats
                 WHERE player_id = ANY(:player_ids)
                   AND verification_status = 'verified'
+                  AND source = 'api_football'
             """), {"player_ids": player_ids}).mappings().all()
         finally:
             db.close()

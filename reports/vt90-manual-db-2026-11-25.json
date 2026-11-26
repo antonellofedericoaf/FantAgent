@@ -1,0 +1,32 @@
+{
+  "success": true,
+  "baseline": {
+    "vt90": 7.5,
+    "vt90_calibrated": 7.0,
+    "fvt90": 8.5,
+    "fvt90_calibrated": 8.0
+  },
+  "grave": {
+    "vt90": 6.4,
+    "vt90_calibrated": 6.4,
+    "fvt90": 7.4,
+    "fvt90_calibrated": 7.4
+  },
+  "gravissimo": {
+    "vt90": 5.7,
+    "vt90_calibrated": 5.8,
+    "fvt90": 6.7,
+    "fvt90_calibrated": 6.8
+  },
+  "removed": {
+    "vt90": 7.5,
+    "vt90_calibrated": 7.0,
+    "fvt90": 8.5,
+    "fvt90_calibrated": 8.0
+  },
+  "idempotency": true,
+  "revision_conflict": true,
+  "audit_actions": 3,
+  "privacy": true,
+  "survives_recompute": true
+}

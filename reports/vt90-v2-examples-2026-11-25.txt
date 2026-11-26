@@ -1,0 +1,603 @@
+{
+  "profilo": "Attaccante, dati forniti",
+  "VT90": 7.9,
+  "VT90_calibrato": 8.0,
+  "breakdown": {
+    "versione": "vt90_v2.0.2",
+    "base": 6.3,
+    "ruolo": "ATTACCANTE",
+    "minuti": 90,
+    "eventi": {
+      "gol": {
+        "conteggio": 0,
+        "dettagli": []
+      },
+      "assist": {
+        "conteggio": null,
+        "dettagli": []
+      },
+      "rigori_procurati": {
+        "conteggio": null,
+        "peso": 0.5,
+        "contributo": null
+      },
+      "rigori_parati": {
+        "conteggio": null,
+        "peso": 1.5,
+        "contributo": null
+      },
+      "rigori_sbagliati": {
+        "conteggio": null,
+        "peso": -1.2,
+        "contributo": null
+      },
+      "rigori_causati": {
+        "conteggio": null,
+        "peso": -0.5,
+        "contributo": null
+      },
+      "autogol": {
+        "conteggio": null,
+        "peso": -1.0,
+        "contributo": null
+      },
+      "ammonizioni": {
+        "conteggio": null,
+        "peso": -0.2,
+        "contributo": null
+      },
+      "espulsioni_dirette": {
+        "conteggio": null,
+        "peso": -0.75,
+        "contributo": null
+      }
+    },
+    "statistiche": {
+      "tiri_in_porta_non_gol": {
+        "valore": 3.0,
+        "peso": 0.2,
+        "contributo": 0.6000000000000001,
+        "contributo_ridistribuito": 0.6000000000000001
+      },
+      "tiri_non_nello_specchio": {
+        "valore": null,
+        "peso": 0.02,
+        "contributo": null,
+        "contributo_ridistribuito": null
+      },
+      "fuorigioco": {
+        "valore": null,
+        "peso": -0.08,
+        "contributo": null,
+        "contributo_ridistribuito": null
+      },
+      "passaggi_chiave": {
+        "valore": 1.0,
+        "peso": 0.25,
+        "contributo": 0.25,
+        "contributo_ridistribuito": 0.25
+      },
+      "scarto_precisione_passaggi": {
+        "valore": null,
+        "peso": 0.015,
+        "contributo": null,
+        "contributo_ridistribuito": null
+      },
+      "dribbling_riusciti": {
+        "valore": 3.0,
+        "peso": 0.2,
+        "contributo": 0.6000000000000001,
+        "contributo_ridistribuito": 0.6000000000000001
+      },
+      "dribbling_subiti": {
+        "valore": null,
+        "peso": -0.04,
+        "contributo": null,
+        "contributo_ridistribuito": null
+      },
+      "dribbling_falliti": {
+        "valore": 0.0,
+        "peso": -0.04,
+        "contributo": -0.0,
+        "contributo_ridistribuito": -0.0
+      },
+      "saldo_duelli": {
+        "valore": 3.0,
+        "peso": 0.04,
+        "contributo": 0.12,
+        "contributo_ridistribuito": 0.12
+      },
+      "interventi_difensivi": {
+        "valore": null,
+        "peso": 0.05,
+        "contributo": null,
+        "contributo_ridistribuito": null
+      },
+      "intercetti": {
+        "valore": 1.0,
+        "peso": 0.05,
+        "contributo": 0.05,
+        "contributo_ridistribuito": 0.05
+      },
+      "tiri_respinti": {
+        "valore": null,
+        "peso": 0.05,
+        "contributo": null,
+        "contributo_ridistribuito": null
+      },
+      "respinte_spazzate": {
+        "valore": null,
+        "peso": 0.05,
+        "contributo": null,
+        "contributo_ridistribuito": null
+      },
+      "falli_subiti": {
+        "valore": null,
+        "peso": 0.08,
+        "contributo": null,
+        "contributo_ridistribuito": null
+      },
+      "falli_commessi": {
+        "valore": null,
+        "peso": -0.06,
+        "contributo": null,
+        "contributo_ridistribuito": null
+      }
+    },
+    "avvisi": [],
+    "portiere": {},
+    "ruolo_tattico": null,
+    "sterilita": {
+      "applicabile": false,
+      "rigori_procurati_noti": false,
+      "riduzione_positivi": 1.0,
+      "positivi_prima": 1.6200000000000003,
+      "negativi": 0.0,
+      "positivi_dopo": 1.6200000000000003
+    },
+    "limiti": {
+      "tipo": null,
+      "motivo": null,
+      "soglia": null,
+      "limite_finale": null,
+      "prima": 7.92,
+      "dopo": 7.92,
+      "riduzione": 0.0
+    },
+    "gol_subiti_in_campo": null,
+    "politica_dati_mancanti": "solo_metriche_osservate_senza_amplificazione",
+    "livello_2": 0,
+    "livello_3_grezzo": 1.6200000000000003,
+    "copertura_metriche": 0.636734693877551,
+    "fattore_ridistribuzione": 1.0,
+    "livello_3_ridistribuito": 1.6200000000000003,
+    "livello_3_limitato": 1.6200000000000003,
+    "k_min": 1.0,
+    "livello_3_applicato": 1.6200000000000003,
+    "voto_algoritmo": 7.92,
+    "calibrazione": {
+      "pesi": {
+        "algoritmo": 0.8,
+        "api_football": 0.2,
+        "diretta": 0.0
+      },
+      "voto_api_football": 8.45,
+      "voto_diretta": null,
+      "riferimento": 8.45,
+      "scarto": -0.5299999999999994,
+      "dinamica": false,
+      "peso_massimo_esterno": 0.45,
+      "prima_del_limite": 8.026,
+      "voto_non_arrotondato": 8.026
+    }
+  }
+}
+{
+  "profilo": "Doppietta: 1-1 e 5-1 prima del gol",
+  "VT90": 8.0,
+  "VT90_calibrato": 8.0,
+  "breakdown": {
+    "versione": "vt90_v2.0.2",
+    "base": 6.3,
+    "ruolo": "ATTACCANTE",
+    "minuti": 90,
+    "eventi": {
+      "gol": {
+        "conteggio": 2,
+        "dettagli": [
+          {
+            "gol_fatti_prima": 1,
+            "gol_subiti_prima": 1,
+            "contesto_disponibile": true,
+            "su_rigore": false,
+            "peso_base": 1.0,
+            "clutch": 1.0,
+            "contributo": 1.0
+          },
+          {
+            "gol_fatti_prima": 5,
+            "gol_subiti_prima": 1,
+            "contesto_disponibile": true,
+            "su_rigore": false,
+            "peso_base": 1.0,
+            "clutch": 0.2,
+            "contributo": 0.2
+          }
+        ]
+      },
+      "assist": {
+        "conteggio": null,
+        "dettagli": []
+      },
+      "rigori_procurati": {
+        "conteggio": null,
+        "peso": 0.5,
+        "contributo": null
+      },
+      "rigori_parati": {
+        "conteggio": null,
+        "peso": 1.5,
+        "contributo": null
+      },
+      "rigori_sbagliati": {
+        "conteggio": null,
+        "peso": -1.2,
+        "contributo": null
+      },
+      "rigori_causati": {
+        "conteggio": null,
+        "peso": -0.5,
+        "contributo": null
+      },
+      "autogol": {
+        "conteggio": null,
+        "peso": -1.0,
+        "contributo": null
+      },
+      "ammonizioni": {
+        "conteggio": null,
+        "peso": -0.2,
+        "contributo": null
+      },
+      "espulsioni_dirette": {
+        "conteggio": null,
+        "peso": -0.75,
+        "contributo": null
+      }
+    },
+    "statistiche": {
+      "tiri_in_porta_non_gol": {
+        "valore": 1.0,
+        "peso": 0.2,
+        "contributo": 0.2,
+        "contributo_ridistribuito": 0.2
+      },
+      "tiri_non_nello_specchio": {
+        "valore": 1.0,
+        "peso": 0.02,
+        "contributo": 0.02,
+        "contributo_ridistribuito": 0.02
+      },
+      "fuorigioco": {
+        "valore": null,
+        "peso": -0.08,
+        "contributo": null,
+        "contributo_ridistribuito": null
+      },
+      "passaggi_chiave": {
+        "valore": 1.0,
+        "peso": 0.25,
+        "contributo": 0.25,
+        "contributo_ridistribuito": 0.25
+      },
+      "scarto_precisione_passaggi": {
+        "valore": null,
+        "peso": 0.015,
+        "contributo": null,
+        "contributo_ridistribuito": null
+      },
+      "dribbling_riusciti": {
+        "valore": null,
+        "peso": 0.2,
+        "contributo": null,
+        "contributo_ridistribuito": null
+      },
+      "dribbling_subiti": {
+        "valore": null,
+        "peso": -0.04,
+        "contributo": null,
+        "contributo_ridistribuito": null
+      },
+      "dribbling_falliti": {
+        "valore": null,
+        "peso": -0.04,
+        "contributo": null,
+        "contributo_ridistribuito": null
+      },
+      "saldo_duelli": {
+        "valore": null,
+        "peso": 0.04,
+        "contributo": null,
+        "contributo_ridistribuito": null
+      },
+      "interventi_difensivi": {
+        "valore": null,
+        "peso": 0.05,
+        "contributo": null,
+        "contributo_ridistribuito": null
+      },
+      "intercetti": {
+        "valore": null,
+        "peso": 0.05,
+        "contributo": null,
+        "contributo_ridistribuito": null
+      },
+      "tiri_respinti": {
+        "valore": null,
+        "peso": 0.05,
+        "contributo": null,
+        "contributo_ridistribuito": null
+      },
+      "respinte_spazzate": {
+        "valore": null,
+        "peso": 0.05,
+        "contributo": null,
+        "contributo_ridistribuito": null
+      },
+      "falli_subiti": {
+        "valore": null,
+        "peso": 0.08,
+        "contributo": null,
+        "contributo_ridistribuito": null
+      },
+      "falli_commessi": {
+        "valore": null,
+        "peso": -0.06,
+        "contributo": null,
+        "contributo_ridistribuito": null
+      }
+    },
+    "avvisi": [],
+    "portiere": {},
+    "ruolo_tattico": null,
+    "sterilita": {
+      "applicabile": false,
+      "rigori_procurati_noti": false,
+      "riduzione_positivi": 1.0,
+      "positivi_prima": 0.47,
+      "negativi": 0.0,
+      "positivi_dopo": 0.47
+    },
+    "limiti": {
+      "tipo": null,
+      "motivo": null,
+      "soglia": null,
+      "limite_finale": null,
+      "prima": 7.97,
+      "dopo": 7.97,
+      "riduzione": 0.0
+    },
+    "gol_subiti_in_campo": null,
+    "politica_dati_mancanti": "solo_metriche_osservate_senza_amplificazione",
+    "livello_2": 1.2,
+    "livello_3_grezzo": 0.47,
+    "copertura_metriche": 0.3836734693877551,
+    "fattore_ridistribuzione": 1.0,
+    "livello_3_ridistribuito": 0.47,
+    "livello_3_limitato": 0.47,
+    "k_min": 1.0,
+    "livello_3_applicato": 0.47,
+    "voto_algoritmo": 7.97,
+    "calibrazione": {
+      "pesi": {
+        "algoritmo": 0.8,
+        "api_football": 0.12,
+        "diretta": 0.08000000000000002
+      },
+      "voto_api_football": 8.6,
+      "voto_diretta": 8.0,
+      "riferimento": 8.36,
+      "scarto": -0.3899999999999997,
+      "dinamica": false,
+      "peso_massimo_esterno": 0.45,
+      "prima_del_limite": 8.048,
+      "voto_non_arrotondato": 8.048
+    }
+  }
+}
+{
+  "profilo": "Difensore, sconfitta 0-1",
+  "VT90": 7.6,
+  "VT90_calibrato": 7.6,
+  "breakdown": {
+    "versione": "vt90_v2.0.2",
+    "base": 6.3,
+    "ruolo": "DIFENSORE",
+    "minuti": 90,
+    "eventi": {
+      "gol": {
+        "conteggio": 0,
+        "dettagli": []
+      },
+      "assist": {
+        "conteggio": null,
+        "dettagli": []
+      },
+      "rigori_procurati": {
+        "conteggio": null,
+        "peso": 0.5,
+        "contributo": null
+      },
+      "rigori_parati": {
+        "conteggio": null,
+        "peso": 1.5,
+        "contributo": null
+      },
+      "rigori_sbagliati": {
+        "conteggio": null,
+        "peso": -1.2,
+        "contributo": null
+      },
+      "rigori_causati": {
+        "conteggio": null,
+        "peso": -0.5,
+        "contributo": null
+      },
+      "autogol": {
+        "conteggio": null,
+        "peso": -1.0,
+        "contributo": null
+      },
+      "ammonizioni": {
+        "conteggio": null,
+        "peso": -0.2,
+        "contributo": null
+      },
+      "espulsioni_dirette": {
+        "conteggio": null,
+        "peso": -0.75,
+        "contributo": null
+      }
+    },
+    "statistiche": {
+      "tiri_in_porta_non_gol": {
+        "valore": null,
+        "peso": 0.15,
+        "contributo": null,
+        "contributo_ridistribuito": null
+      },
+      "tiri_non_nello_specchio": {
+        "valore": null,
+        "peso": 0.02,
+        "contributo": null,
+        "contributo_ridistribuito": null
+      },
+      "fuorigioco": {
+        "valore": null,
+        "peso": -0.08,
+        "contributo": null,
+        "contributo_ridistribuito": null
+      },
+      "passaggi_chiave": {
+        "valore": null,
+        "peso": 0.25,
+        "contributo": null,
+        "contributo_ridistribuito": null
+      },
+      "scarto_precisione_passaggi": {
+        "valore": 6.0,
+        "peso": 0.015,
+        "contributo": 0.09,
+        "contributo_ridistribuito": 0.09
+      },
+      "dribbling_riusciti": {
+        "valore": null,
+        "peso": 0.15,
+        "contributo": null,
+        "contributo_ridistribuito": null
+      },
+      "dribbling_subiti": {
+        "valore": null,
+        "peso": -0.22,
+        "contributo": null,
+        "contributo_ridistribuito": null
+      },
+      "dribbling_falliti": {
+        "valore": null,
+        "peso": -0.04,
+        "contributo": null,
+        "contributo_ridistribuito": null
+      },
+      "saldo_duelli": {
+        "valore": null,
+        "peso": 0.08,
+        "contributo": null,
+        "contributo_ridistribuito": null
+      },
+      "interventi_difensivi": {
+        "valore": 10.0,
+        "peso": 0.12,
+        "contributo": 1.2,
+        "contributo_ridistribuito": 1.2
+      },
+      "intercetti": {
+        "valore": null,
+        "peso": 0.12,
+        "contributo": null,
+        "contributo_ridistribuito": null
+      },
+      "tiri_respinti": {
+        "valore": null,
+        "peso": 0.12,
+        "contributo": null,
+        "contributo_ridistribuito": null
+      },
+      "respinte_spazzate": {
+        "valore": null,
+        "peso": 0.12,
+        "contributo": null,
+        "contributo_ridistribuito": null
+      },
+      "falli_subiti": {
+        "valore": null,
+        "peso": 0.08,
+        "contributo": null,
+        "contributo_ridistribuito": null
+      },
+      "falli_commessi": {
+        "valore": null,
+        "peso": -0.06,
+        "contributo": null,
+        "contributo_ridistribuito": null
+      }
+    },
+    "avvisi": [
+      "Gol subiti durante la presenza non documentati: soglia relativa ai gol non applicata."
+    ],
+    "portiere": {},
+    "ruolo_tattico": null,
+    "sterilita": {
+      "applicabile": false,
+      "rigori_procurati_noti": false,
+      "riduzione_positivi": 1.0,
+      "positivi_prima": 1.29,
+      "negativi": 0.0,
+      "positivi_dopo": 1.29
+    },
+    "limiti": {
+      "tipo": null,
+      "motivo": null,
+      "soglia": null,
+      "limite_finale": null,
+      "prima": 7.59,
+      "dopo": 7.59,
+      "riduzione": 0.0
+    },
+    "gol_subiti_in_campo": null,
+    "politica_dati_mancanti": "solo_metriche_osservate_senza_amplificazione",
+    "livello_2": 0,
+    "livello_3_grezzo": 1.29,
+    "copertura_metriche": 0.08307692307692308,
+    "fattore_ridistribuzione": 1.0,
+    "livello_3_ridistribuito": 1.29,
+    "livello_3_limitato": 1.29,
+    "k_min": 1.0,
+    "livello_3_applicato": 1.29,
+    "voto_algoritmo": 7.59,
+    "calibrazione": {
+      "pesi": {
+        "algoritmo": 1.0,
+        "api_football": 0.0,
+        "diretta": 0.0
+      },
+      "voto_api_football": null,
+      "voto_diretta": null,
+      "riferimento": null,
+      "scarto": null,
+      "dinamica": false,
+      "peso_massimo_esterno": 0.45,
+      "prima_del_limite": 7.59,
+      "voto_non_arrotondato": 7.59
+    }
+  }
+}

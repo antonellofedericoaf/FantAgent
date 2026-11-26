@@ -1,0 +1,28 @@
+{
+  "matches": [
+    {
+      "event_id": 16285089,
+      "match": "Como – Cagliari",
+      "date": "2026-11-21",
+      "players_saved": 32,
+      "players_mapped": 32
+    },
+    {
+      "event_id": 16285088,
+      "match": "Atalanta – Inter",
+      "date": "2026-11-22",
+      "players_saved": 32,
+      "players_mapped": 32
+    },
+    {
+      "event_id": 16285095,
+      "match": "Parma – AS Roma",
+      "date": "2026-11-21",
+      "players_saved": 32,
+      "players_mapped": 32
+    }
+  ],
+  "http_calls": 0,
+  "vt90_unchanged": true,
+  "success": true
+}

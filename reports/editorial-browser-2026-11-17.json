@@ -1,0 +1,15 @@
+{
+  "fixtures": 10,
+  "teams_with_xi": 20,
+  "calendar_unique": true,
+  "pending_sources_render_dash": true,
+  "refresh_button_verified": true,
+  "crosscheck": "compared",
+  "inter_formation": "3-5-2",
+  "inter_real_starters": 10,
+  "inter_placeholders_per_pitch": 1,
+  "admin_limit_fields": 8,
+  "price_cents": 899,
+  "page_errors": [],
+  "generated_at": "2026-11-17T22:38:15.573237+00:00"
+}

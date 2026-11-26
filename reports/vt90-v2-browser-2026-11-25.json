@@ -1,0 +1,25 @@
+{
+  "season_total": 506,
+  "round_total": 471,
+  "pure_xlsx": {
+    "file": "Voti_Tattica90_Stagione_2026-27_Giornata_12.xlsx",
+    "players": 423
+  },
+  "calibrated_xlsx": {
+    "file": "Voti_Tattica90_calibrato_Stagione_2026-27_Giornata_12.xlsx",
+    "players": 423
+  },
+  "csv_rows": 471,
+  "four_conceded_keeper_caps": 2,
+  "sample_row": "Troilo Mariano\tParma\tD\t7,8\t7,2\t8,8\t8,2\t90\t0\t1\t79%\tDettagli",
+  "profile_sample": "90\nMinuti giocati\n6,25\nVoto API-Football\n6,4\nVoto Diretta\n7,8\nVT90 puro\n7,2\nVT90 calibrato",
+  "profile_details": 1,
+  "api_statistics_sample": "Troilo Mariano\t6.3\t6.4\t7,8\t7,2\tdefender\t90\t0\t1\t30 / 38\t8\t78.9%\t1\t1 / 1\t100%\t1 / 2\t50%\t4 / 7\t3\t57.1%\t2\t1\t0\t-\t0 / 0\t0\t0\t-\t0\t0",
+  "form_columns_checked": true,
+  "analysis_pitches": [
+    11,
+    11
+  ],
+  "javascript_errors": [],
+  "success": true
+}

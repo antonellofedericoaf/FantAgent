@@ -1,13 +1,18 @@
 import json
+import hashlib
+import math
 import re
 import unicodedata
 from concurrent.futures import ThreadPoolExecutor, as_completed
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 import requests
 from bs4 import BeautifulSoup
 from playwright.sync_api import sync_playwright
+
+from app.core.data_sources import API_FOOTBALL_SOURCE, LEGACY_ADVANCED_SOURCE
+from app.normalization.team_names import canonical_team_name, same_team
 
 
 class ProbableLineupConsensusService:
@@ -18,162 +23,482 @@ class ProbableLineupConsensusService:
         "gazzetta": {
             "label": "Gazzetta",
             "url": "https://www.gazzetta.it/Calcio/prob_form/?refresh_ce",
-            "weight": 1.05,
+            "weight": 1.0,
         },
         "fantacalcio": {
             "label": "Fantacalcio.it",
             "url": "https://www.fantacalcio.it/probabili-formazioni-serie-a",
-            "weight": 1.20,
+            "weight": 1.0,
         },
         "sosfanta": {
             "label": "SOS Fanta",
             "url": "https://www.sosfanta.com/lista-formazioni/probabili-formazioni-serie-a/",
-            "weight": 1.20,
+            "weight": 1.0,
         },
         "sky": {
             "label": "Sky Sport",
             "url": "https://sport.sky.it/calcio/serie-a/probabili-formazioni",
-            "weight": 1.00,
+            "weight": 1.0,
         },
         "sportmediaset": {
             "label": "SportMediaset",
             "url": "https://www.sportmediaset.mediaset.it/probabili-formazioni/serie-a/",
-            "weight": 0.95,
+            "weight": 1.0,
         },
         "dazn": {
             "label": "DAZN",
             "url": "https://www.dazn.com/it-IT/news/calcio/probabili-formazioni-serie-a-chi-gioca-indisponibili-e-squalificati/n7xdzcbuno6l1pzsf52p6y1cw",
-            "weight": 0.95,
+            "weight": 1.0,
         },
         "corriere": {
             "label": "Corriere dello Sport",
             "url": "https://www.corrieredellosport.it/probabili-formazioni/calcio/serie-a?match=2638134",
-            "weight": 0.90,
+            "weight": 1.0,
         },
         "fantamaster": {
             "label": "FantaMaster",
             "url": "https://www.fantamaster.it/probabili-formazioni-serie-a-live/",
-            "weight": 1.00,
+            "weight": 1.0,
         },
     }
 
+    MODEL_VERSION = "probable_lineups_consensus_v2_1_publisher_cards"
+    CACHE_MAX_AGE_SECONDS = 6 * 3600
+    SOURCE_MAX_AGE_SECONDS = 48 * 3600
+    FIXTURE_HORIZON_DAYS = 7
+
+    def __init__(self, fixture_provider=None, official_provider=None, clock=None):
+        self._clock = clock or (lambda: datetime.now(timezone.utc))
+        self._fixture_provider = fixture_provider or self._local_fixtures
+        self._official_provider = official_provider or self._local_official
+
+    @staticmethod
+    def _timestamp(value):
+        try:
+            parsed = value if isinstance(value, datetime) else datetime.fromisoformat(value.replace("Z", "+00:00"))
+            return parsed.replace(tzinfo=timezone.utc) if parsed.tzinfo is None else parsed.astimezone(timezone.utc)
+        except (AttributeError, TypeError, ValueError):
+            return None
+
+    def get_cached(self):
+        try:
+            result = json.loads(self.CACHE_PATH.read_text(encoding="utf-8"))
+            if not isinstance(result, dict):
+                raise ValueError("Invalid cache")
+        except (OSError, ValueError):
+            return {"generated_at": None, "fixtures": [], "sources": [], "stale": True,
+                    "status": "insufficient_data", "outdated_model": False, "cache_age_seconds": None,
+                    "warning": "Formazioni non ancora disponibili: aggiornamento richiesto all'amministratore."}
+        generated = self._timestamp(result.get("generated_at"))
+        age = int((self._clock() - generated).total_seconds()) if generated else None
+        outdated_model = result.get("model_version") != self.MODEL_VERSION
+        stale = outdated_model or age is None or age < 0 or age > self.CACHE_MAX_AGE_SECONDS
+        return {**result, "stale": stale, "outdated_model": outdated_model, "cache_age_seconds": age,
+                "warning": ("Modello precedente: aggiornamento richiesto all'amministratore."
+                            if outdated_model else
+                            "Dati non aggiornati: consulta la data e le fonti prima di scegliere la formazione."
+                            if stale else result.get("warning"))}
+
     def get(self, refresh=False):
-        if not refresh and self.CACHE_PATH.exists():
-            return json.loads(self.CACHE_PATH.read_text(encoding="utf-8"))
-        return self.refresh()
+        return self.refresh() if refresh else self.get_cached()
 
     def refresh(self):
         fetched = {}
-        with ThreadPoolExecutor(max_workers=len(self.SOURCES)) as pool:
-            futures = {
-                pool.submit(self._fetch, key, source): key
-                for key, source in self.SOURCES.items()
-            }
+        with ThreadPoolExecutor(max_workers=max(1, len(self.SOURCES))) as pool:
+            futures = {pool.submit(self._fetch, key, source): key
+                       for key, source in self.SOURCES.items()}
             for future in as_completed(futures):
                 key = futures[future]
                 try:
-                    fetched[key] = future.result()
+                    fetched[key] = {**self.SOURCES[key], **future.result(), "key": key}
                 except Exception as error:
-                    fetched[key] = {
-                        "key": key,
-                        **self.SOURCES[key],
-                        "status": "error",
-                        "error": str(error)[:240],
-                        "text": "",
-                    }
-
-        detected_days = [
-            self._matchday(item.get("text", ""))
-            for item in fetched.values()
-            if item.get("status") == "ok"
-        ]
-        detected_days = [day for day in detected_days if day is not None]
-        current_matchday = (
-            max(set(detected_days), key=detected_days.count)
-            if detected_days else None
-        )
-        for item in fetched.values():
-            item["matchday"] = self._matchday(item.get("text", ""))
-            if (
-                item.get("status") == "ok"
-                and current_matchday is not None
-                and item["matchday"] is not None
-                and item["matchday"] != current_matchday
-            ):
-                item["status"] = "stale"
-                item["error"] = f"Fermi alla giornata {item['matchday']}"
-
-        anchor = fetched.get("sosfanta", {})
-        fixtures = self._parse_sosfanta(anchor.get("html", ""))
-        available = [
-            item for item in fetched.values()
-            if item.get("status") == "ok"
-        ]
-        for fixture in fixtures:
-            for team in fixture["teams"]:
-                for player in team["starters"]:
-                    confirmations = ["sosfanta"]
-                    source_probability = player.pop("probability")
-                    source_signals = [source_probability]
-                    source_details = {
-                        "sosfanta": {"status": "published",
-                                     "value": source_probability}
-                    }
-                    for source in available:
-                        key = source["key"]
-                        if key == "sosfanta":
-                            continue
-                        signal = self._source_signal(
-                            source, player["player"]
-                        )
-                        source_details[key] = signal
-                        if signal["value"] is not None:
-                            source_signals.append(float(signal["value"]))
-                        if signal["status"] != "absent":
-                            confirmations.append(key)
-                    player["source_probability"] = source_probability
-                    player["probability"] = round(
-                        sum(source_signals) / len(source_signals), 1
-                    )
-                    player["sources_confirming"] = confirmations
-                    player["source_details"] = source_details
-                    player["confirmations"] = len(confirmations)
-                    player["sources_available"] = len(available)
-                team["notes"] = self._team_notes(team)
-
-        generated_at = datetime.now(timezone.utc).isoformat()
-        result = {
-            "model_version": "probable_lineups_consensus_v1.2_editorial_states",
-            "generated_at": generated_at,
-            "sources": [
-                {
-                    "key": key,
-                    "label": item["label"],
-                    "url": item["url"],
-                    "weight": item["weight"],
-                    "status": item["status"],
-                    "error": item.get("error"),
-                    "matchday": item.get("matchday"),
-                    "fetched_at": item.get("fetched_at"),
-                }
-                for key, item in fetched.items()
-            ],
-            "fixtures": fixtures,
-            "disclaimer": (
-                "Stima editoriale: le percentuali combinano SOS Fanta con "
-                "le conferme testuali delle altre testate disponibili."
-            ),
-        }
+                    fetched[key] = {**self.SOURCES[key], "key": key, "status": "error",
+                                    "error": str(error)[:240]}
+        try:
+            result = self.build_consensus(fetched)
+        except Exception:
+            previous = self.get_cached()
+            if previous.get("fixtures"):
+                return {**previous, "stale": True,
+                        "warning": "Aggiornamento non riuscito: mostrate le ultime formazioni disponibili."}
+            raise
+        usable = any(team["starters"] for fixture in result["fixtures"] for team in fixture["teams"])
+        if not usable and fetched and all(r.get('status') == 'error' for r in fetched.values()):
+            previous = self.get_cached()
+            if previous.get('fixtures'):
+                return {**previous, 'stale': True, 'last_checked_at': self._clock().isoformat(),
+                        'warning': 'Impossibile contattare le fonti: conservato l’ultimo aggiornamento disponibile.'}
+        if not usable:
+            result["refresh_status"] = "checked_no_current_lineups"
+            result["warning"] = None
+            result["message"] = "Fonti controllate: non sono disponibili formazioni aggiornate per le prossime gare."
+        if self.CACHE_PATH.exists():
+            # Keep the previous publication as archive, never pass it off as today's check.
+            previous_bytes = self.CACHE_PATH.read_bytes()
+            self.SNAPSHOT_DIR.mkdir(parents=True, exist_ok=True)
+            archive = self.SNAPSHOT_DIR / ("probable-lineups-archive-" + hashlib.sha256(previous_bytes).hexdigest()[:16] + ".json")
+            if not archive.exists():
+                archive.write_bytes(previous_bytes)
         serialized = json.dumps(result, ensure_ascii=False, indent=2)
         self.CACHE_PATH.parent.mkdir(parents=True, exist_ok=True)
-        self.CACHE_PATH.write_text(
-            serialized, encoding="utf-8",
-        )
+        from tempfile import NamedTemporaryFile
+        with NamedTemporaryFile(mode="w", encoding="utf-8", dir=self.CACHE_PATH.parent,
+                                prefix="probable-lineups-", suffix=".tmp", delete=False) as temporary:
+            temporary.write(serialized)
+            temporary_path = Path(temporary.name)
+        temporary_path.replace(self.CACHE_PATH)
         self.SNAPSHOT_DIR.mkdir(parents=True, exist_ok=True)
-        stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
-        (self.SNAPSHOT_DIR / f"probable-lineups-{stamp}.json").write_text(
-            serialized, encoding="utf-8",
+        stamp = self._clock().strftime("%Y%m%dT%H%M%SZ")
+        (self.SNAPSHOT_DIR / f"probable-lineups-{stamp}.json").write_text(serialized, encoding="utf-8")
+        return result
+
+    def _local_fixtures(self, now):
+        """Read the local calendar only; never discover matches from a publisher."""
+        from app.database.connection import SessionLocal
+        from app.database.models import Match
+        with SessionLocal() as db:
+            rows = db.query(Match).filter(
+                Match.competition_scope == "club", Match.is_friendly.is_(False),
+                Match.home_score.is_(None), Match.away_score.is_(None),
+                Match.status.in_(("scheduled", "not_started", "upcoming", "NS", "TBD")),
+            ).order_by(Match.id).all()
+            return [{"match_id": row.id, "home_team": row.home_team, "away_team": row.away_team,
+                     "kickoff_at": row.kickoff_at, "competition": row.competition,
+                     "status": row.status, "season": row.football_season, "source": row.external_source} for row in rows]
+
+    @staticmethod
+    def _official_allowed(record):
+        source = record.get("source")
+        return source == API_FOOTBALL_SOURCE or (
+            source in {"manual", "manual_verified"} and record.get("verified") is True
         )
+
+    def _local_official(self, fixtures, now):
+        from app.database.connection import SessionLocal
+        from app.database.models import MatchTeamLineup
+        ids = [match_id for fixture in fixtures for match_id in fixture["match_ids"]]
+        if not ids:
+            return []
+        with SessionLocal() as db:
+            rows = db.query(MatchTeamLineup).filter(
+                MatchTeamLineup.match_id.in_(ids), MatchTeamLineup.confirmed.is_(True),
+                MatchTeamLineup.source.in_((API_FOOTBALL_SOURCE, "manual", "manual_verified")),
+                MatchTeamLineup.collected_at <= now.replace(tzinfo=None),
+            ).all()
+            result = []
+            for row in rows:
+                raw = row.raw_data or {}
+                record = {"source": row.source, "verified": raw.get("verified") is True}
+                if not self._official_allowed(record) or raw.get("source") == "sofascore":
+                    continue
+                starters = []
+                for item in raw.get("players", []):
+                    if item.get("substitute") is False:
+                        name = (item.get("player") or {}).get("name")
+                        if name:
+                            starters.append({"player": name})
+                result.append({"match_id": row.match_id, "team": row.team_name,
+                               "confirmed": True, "formation": row.formation, "starters": starters,
+                               "source": row.source, "verified": record["verified"],
+                               "collected_at": row.collected_at})
+            return result
+
+    def _calendar(self, rows, now):
+        selected = {}
+        # Provider fixtures supersede placeholder kickoff times from another source.
+        authoritative = {(canonical_team_name(r.get('home_team')), canonical_team_name(r.get('away_team')))
+                         for r in rows if r.get('source') == API_FOOTBALL_SOURCE}
+        for row in rows:
+            if row.get('source') == LEGACY_ADVANCED_SOURCE:
+                continue
+            pair = (canonical_team_name(row.get('home_team')), canonical_team_name(row.get('away_team')))
+            if pair in authoritative and row.get('source') != API_FOOTBALL_SOURCE:
+                continue
+            kickoff = self._timestamp(row.get("kickoff_at"))
+            if (self._normal(row.get("competition")) not in {"serie a", "italy serie a", "italia serie a"}
+                    or not kickoff or not now <= kickoff <= now + timedelta(days=self.FIXTURE_HORIZON_DAYS)
+                    or row.get("status", "scheduled") not in {"scheduled", "not_started", "upcoming", "NS", "TBD"}
+                    or not row.get("home_team") or not row.get("away_team")):
+                continue
+            key = (canonical_team_name(row["home_team"]), canonical_team_name(row["away_team"]), kickoff)
+            if key not in selected:
+                selected[key] = {**row, "fixture": f'{row["home_team"]} - {row["away_team"]}',
+                                 "kickoff_at": kickoff.isoformat(), "match_ids": [], "teams": []}
+            if row.get("match_id") is not None:
+                selected[key]["match_ids"].append(row["match_id"])
+        return sorted(selected.values(), key=lambda row: (row["kickoff_at"], row["fixture"]))
+
+    def _eligibility(self, source, now):
+        if source.get("status") != "ok":
+            return source.get("status", "error"), 0, None
+        fetched = self._timestamp(source.get("fetched_at"))
+        published = self._timestamp(source.get("published_at"))
+        # A newly fetched old article remains old; future metadata is not observable evidence.
+        if (not fetched or fetched > now or (source.get("published_at") and not published)
+                or (published and (published > now or published > fetched))):
+            return "invalid_timestamp", 0, None
+        age = (now - (published or fetched)).total_seconds()
+        if age > self.SOURCE_MAX_AGE_SECONDS:
+            return "stale", 0, age
+        # These are freshness weights, not claims about a publisher's measured accuracy.
+        return "ok", (0.5 if published is None else 1.0) * 2 ** (-age / (12 * 3600)), age
+
+    def build_consensus(self, fetched, fixtures=None, as_of=None, official=None):
+        """Deterministic reducer. Providers and source fixture records are injectable for offline tests."""
+        now = self._timestamp(as_of) if as_of is not None else self._clock()
+        calendar = self._calendar(self._fixture_provider(now) if fixtures is None else fixtures, now)
+        official = self._official_provider(calendar, now) if official is None else official
+        sources, evidence = [], []
+        fingerprints = {}
+        for key in sorted(fetched, key=lambda key: (-self._eligibility(fetched[key], now)[1], key)):
+            source = {**fetched[key], "key": key}
+            status, weight, age = self._eligibility(source, now)
+            body = self._normal(source.get("raw_text") or source.get("text") or
+                                BeautifulSoup(source.get("html", ""), "html.parser").get_text(" ", strip=True))
+            canonical = source.get("canonical_url") or source.get("url", "")
+            fingerprint = hashlib.sha256(body.encode()).hexdigest() if body else None
+            duplicate = fingerprints.get(("body", fingerprint)) if fingerprint else None
+            duplicate = duplicate or (fingerprints.get(("url", canonical)) if canonical else None)
+            if status == "ok":
+                if duplicate:
+                    status = "duplicate"
+                else:
+                    if fingerprint:
+                        fingerprints[("body", fingerprint)] = key
+                    if canonical:
+                        fingerprints[("url", canonical)] = key
+                    evidence.append((source, weight, self._source_fixtures(source, calendar)))
+            sources.append({"key": key, "label": source.get("label", key), "url": source.get("url"),
+                            "weight": round(weight, 4) if status == "ok" else 0,
+                            "accuracy_weight": None, "status": status, "duplicate_of": duplicate,
+                            "error": source.get("error"), "matchday": self._matchday(source.get("text", "")),
+                            "fetched_at": source.get("fetched_at"), "published_at": source.get("published_at"),
+                            "age_seconds": age, "timestamp_basis": "published" if source.get("published_at") else "fetched"})
+        for fixture in calendar:
+            for team_name in (fixture["home_team"], fixture["away_team"]):
+                rows = []
+                for source, weight, source_fixtures in evidence:
+                    for source_fixture in source_fixtures:
+                        if not self._same_fixture(source_fixture, fixture):
+                            continue
+                        scoped_weight = weight
+                        if source_fixture.get('published_at'):
+                            scoped_status, scoped_weight, _ = self._eligibility({**source, 'published_at': source_fixture['published_at']}, now)
+                            if scoped_status != 'ok':
+                                continue
+                        for team in source_fixture.get("teams", []):
+                            if same_team(team.get("team"), team_name):
+                                rows.append((source["key"], scoped_weight, team))
+                confirmed = [row for row in official
+                             if self._official_allowed(row)
+                             and row.get("confirmed") is True and row.get("match_id") in fixture["match_ids"]
+                             and same_team(row.get("team"), team_name)
+                             and self._timestamp(row.get("collected_at")) is not None
+                             and self._timestamp(row["collected_at"]) <= now
+                             and len(row.get("starters", [])) == 11
+                             and len({self._normal(p.get("player")) for p in row.get("starters", [])
+                                      if p.get("player")}) == 11]
+                team = self._consensus_team(team_name, rows, len(sources))
+                if confirmed:
+                    chosen = max(confirmed, key=lambda row: (
+                        row.get("source") == API_FOOTBALL_SOURCE, self._timestamp(row["collected_at"]),
+                        row.get("source", ""),
+                    ))
+                    team.update({"formation": chosen.get("formation"), "status": "official", "confirmed": True,
+                                 "confidence": "official",
+                                 "official_source": chosen.get("source"),
+                                 "official_collected_at": self._timestamp(chosen["collected_at"]).isoformat(),
+                                 "starters": [{**p, "probability": 100, "source_probability": None,
+                                               "probability_kind": "confirmed", "confidence": "official", "confirmations": 1,
+                                               "sources_confirming": [chosen.get("source")],
+                                               "sources_available": 1, "source_details": {},
+                                               "disagreement": False} for p in chosen["starters"]],
+                                 "notes": "Formazione ufficiale confermata per questa partita."})
+                fixture["teams"].append(team)
+            fixture['source_availability'] = {}
+            for meta in sources:
+                matched = any(source['key'] == meta['key'] and any(
+                    self._same_fixture(scoped, fixture) and any(t.get('starters') for t in scoped.get('teams', []))
+                    and (not scoped.get('published_at') or self._eligibility({**source, 'published_at': scoped['published_at']}, now)[0] == 'ok')
+                    for scoped in scoped_rows) for source, _, scoped_rows in evidence)
+                fixture['source_availability'][meta['key']] = {'status': 'available' if matched else 'pending',
+                                                              'label': meta['label'], 'url': meta['url'] if matched else None}
+            fixture["status"] = ("insufficient_data" if not any(t["starters"] for t in fixture["teams"])
+                                 else "ok" if all(len(t["starters"]) == 11 for t in fixture["teams"]) else "partial")
+        complete = bool(calendar) and all(f["status"] == "ok" for f in calendar)
+        usable = any(t["starters"] for f in calendar for t in f["teams"])
+        return {"model_version": self.MODEL_VERSION, "outdated_model": False,
+                "generated_at": now.isoformat(), "fixtures": calendar, "sources": sources,
+                "status": "ok" if complete else "partial" if usable else "insufficient_data",
+                "stale": False, "cache_age_seconds": 0,
+                "warning": None if complete else "Dati insufficienti: copertura delle formazioni incompleta.",
+                "disclaimer": "Consenso editoriale euristico, non probabilita calibrata. Percentuali pubblicate separate dai valori interni; pesi di freschezza, accuratezza non validata."}
+
+    def _same_fixture(self, source, target):
+        if not (same_team(source.get("home_team"), target["home_team"])
+                and same_team(source.get("away_team"), target["away_team"])):
+            return False
+        if source.get("match_id") is not None and source["match_id"] not in target["match_ids"]:
+            return False
+        if source.get("kickoff_at") and self._timestamp(source["kickoff_at"]) != self._timestamp(target["kickoff_at"]):
+            return False
+        return True  # Pair scoped to the short, fresh local calendar window.
+
+    def _consensus_team(self, name, rows, total_sources):
+        players, counted, section_fingerprints = {}, [], set()
+        selections = []
+        duplicates = {}
+        formation = None
+        ballots = []
+        for key, weight, team in sorted(rows, key=lambda row: (-row[1], row[0])):
+            # Also collapse identical scoped articles when publisher navigation differs.
+            content = self._normal(team.get("evidence_text"))
+            fingerprint = hashlib.sha256(content.encode()).hexdigest() if content else None
+            if key in counted or (fingerprint and fingerprint in section_fingerprints):
+                if key not in counted:
+                    duplicates[key] = "identical_team_article"
+                continue
+            counted.append(key)
+            if fingerprint:
+                section_fingerprints.add(fingerprint)
+            nominations = [self._normal(p.get("player")) for p in team.get("starters", [])]
+            selections.append((key, weight, team, list(dict.fromkeys(nominations))))
+            for item in team.get("starters", []) + team.get("signals", []):
+                player_name = item.get("player", "").strip()
+                normalized = self._normal(player_name)
+                if not normalized:
+                    continue
+                published = item.get("published_probability", item.get("probability"))
+                if published is not None:
+                    if isinstance(published, bool) or not isinstance(published, (int, float)) or not math.isfinite(published) or not 0 <= published <= 100:
+                        continue
+                    signal = {"status": "published", "value": published, "estimated": False,
+                              "published_probability": published, "heuristic_value": None}
+                else:
+                    status = item.get("status", "starter")
+                    value = {"starter": 90, "ballot": 50, "bench": 15, "unavailable": 0}.get(status)
+                    if value is None:
+                        continue
+                    signal = {"status": status, "value": value, "estimated": True,
+                              "published_probability": None, "heuristic_value": value}
+                row = players.setdefault(normalized, {"player": player_name, "details": {}})
+                row["details"][key] = {**signal, "weight": weight}
+        candidates = []
+        for row in players.values():
+            details = row["details"]
+            values = list(details.values())
+            confirming = [key for key, signal in details.items()
+                          if signal["status"] in {"starter", "ballot"}
+                          or (signal["status"] == "published" and signal["value"] > 0)]
+            if not confirming:
+                continue
+            score = sum(s["value"] * s["weight"] for s in values) / sum(s["weight"] for s in values)
+            published = [s["published_probability"] for s in values if not s["estimated"]]
+            spread = max(s["value"] for s in values) - min(s["value"] for s in values)
+            candidates.append({"player": row["player"], "probability": round(score, 1),
+                               "source_probability": published[0] if len(published) == 1 else None,
+                               "published_probabilities": {k: s["published_probability"] for k, s in details.items()
+                                                           if not s["estimated"]},
+                               "probability_kind": "editorial_heuristic", "sources_confirming": confirming,
+                               "source_details": details, "confirmations": len(confirming),
+                               "sources_available": len(counted), "disagreement": spread >= 25,
+                               "confidence": "disputed" if spread >= 25 else "corroborated" if len(values) >= 2 else "single_source",
+                               "signal_range": spread, "coverage": len(details)})
+        candidates.sort(key=lambda row: (-row["probability"], -row["confirmations"], self._normal(row["player"])))
+        # Keep an observed XI's order for the JS formation renderer. Do not assemble
+        # an invented XI from fragments or rank a goalkeeper into an attacking slot.
+        by_name = {self._normal(p["player"]): p for p in candidates}
+        selected = []
+        reference = None
+        for key, weight, team, names in selections:
+            eligible_names = [n for n in names if n in by_name and key in by_name[n]["sources_confirming"]]
+            if not eligible_names or len(eligible_names) > 11:
+                continue
+            quality = (len(eligible_names) == 11, weight, len(eligible_names))
+            if reference is None or quality > reference:
+                reference = quality
+                selected = eligible_names
+                formation = team.get("formation")
+                ballots = team.get("ballots", [])
+        starters = [by_name[n] for n in selected]
+        selection_sets = {frozenset(names) for _, _, _, names in selections if names}
+        roster_disagreement = len(selection_sets) > 1
+        return {"team": name, "formation": formation, "starters": starters, "ballots": ballots,
+                "confirmed": False, "status": "probable" if len(starters) == 11 else "insufficient_data",
+                "confidence": ("insufficient_data" if len(starters) < 11 else "disputed"
+                               if roster_disagreement or any(p["disagreement"] for p in candidates)
+                               else "corroborated" if len(counted) >= 2 else "single_source"),
+                "duplicate_sources": duplicates,
+                "coverage": {"eligible_sources": len(counted), "configured_sources": total_sources,
+                             "players": len(candidates), "selected_starters": len(starters)},
+                "disagreement": roster_disagreement or any(p["disagreement"] for p in candidates),
+                "roster_disagreement": roster_disagreement,
+                "alternatives": [p for p in candidates if self._normal(p["player"]) not in selected],
+                "notes": (f"Fonti indipendenti utilizzabili: {len(counted)}. "
+                          + ("Dati insufficienti per un undici completo." if len(starters) < 11
+                             else "Consenso editoriale; verificare eventuali disaccordi."))}
+
+    def _source_fixtures(self, source, calendar):
+        if "fixtures" in source:
+            return source["fixtures"]
+        from app.services.probable_editorial_parsers import parse_gazzetta, parse_fantacalcio
+        if source.get('key') == 'gazzetta' and 'bck-box-match-details' in source.get('html', ''):
+            return parse_gazzetta(source['html'])
+        if source.get('key') == 'fantacalcio' and 'match-item' in source.get('html', ''):
+            return parse_fantacalcio(source['html'])
+        if source.get("key") == "sosfanta":
+            return self._parse_sosfanta(source.get("html", ""))
+        # Parse only explicit fixture/team sections and player entries, never page-wide mentions.
+        soup = BeautifulSoup(source.get("html", ""), "html.parser")
+        result = []
+        for fixture in calendar:
+            headings = []
+            for heading in soup.find_all(["h1", "h2", "h3", "h4"]):
+                text = self._normal(heading.get_text(" ", strip=True))
+                home, away = self._normal(fixture["home_team"]), self._normal(fixture["away_team"])
+                if text == f"{home} {away}":
+                    headings.append(heading)
+            for heading in headings:
+                current_team = None
+                current_status = "starter"
+                teams = {}
+                for node in heading.next_elements:
+                    if getattr(node, "name", None) in {"h1", "h2", "h3", "h4"}:
+                        label = node.get_text(" ", strip=True)
+                        if any(same_team(label, name) for name in (fixture["home_team"], fixture["away_team"])):
+                            current_team = next(name for name in (fixture["home_team"], fixture["away_team"])
+                                                if same_team(label, name))
+                            current_status = "starter"
+                            teams.setdefault(current_team, {"team": current_team, "starters": [], "signals": [],
+                                                            "ballots": [], "evidence_text": ""})
+                        elif self._normal(label) in {"titolari", "probabile formazione", "probabili formazioni"}:
+                            current_status = "starter"
+                        elif self._normal(label) in {"panchina", "riserve", "indisponibili", "infortunati", "squalificati", "ballottaggi"}:
+                            current_status = {"panchina": "bench", "riserve": "bench",
+                                              "ballottaggi": "ballot"}.get(self._normal(label), "unavailable")
+                        elif current_team and re.fullmatch(r"[1-5](?:-[1-5]){2,4}", label.strip()):
+                            teams[current_team]["formation"] = label.strip()
+                        else:
+                            break
+                    if current_team and getattr(node, "name", None) in {"li", "td", "span", "p"}:
+                        # Nested containers must not duplicate entries or turn prose into starters.
+                        if node.find(["li", "td", "span", "p"]):
+                            continue
+                        text = " ".join(node.get_text(" ", strip=True).split())
+                        match = re.fullmatch(r"(\d{1,3})%\s+(.+)|(.+?)\s+(\d{1,3})%", text)
+                        if match:
+                            name = match.group(2) or match.group(3)
+                            value = int(match.group(1) or match.group(4))
+                            target = "starters" if current_status == "starter" else "signals"
+                            teams[current_team][target].append({"player": name, "published_probability": value})
+                        elif ("lineup-team__name" in node.get("class", [])
+                              or "player-name" in node.get("class", [])):
+                            target = "starters" if current_status == "starter" else "signals"
+                            teams[current_team][target].append({"player": text, "status": current_status})
+                        teams[current_team]["evidence_text"] += " " + text
+                if teams:
+                    result.append({"home_team": fixture["home_team"], "away_team": fixture["away_team"],
+                                   "teams": list(teams.values())})
         return result
 
     def _fetch(self, key, source):
@@ -224,6 +549,9 @@ class ProbableLineupConsensusService:
                         " ", strip=True
                     )
                 )
+        from app.services.probable_editorial_parsers import publication_timestamp
+        published_at = publication_timestamp(soup, key)
+        canonical_node = soup.select_one('link[rel="canonical"]')
         raw_text = " ".join([soup.get_text(" ", strip=True), *extra_text])
         text_value = self._normal(" ".join(
             [soup.get_text(" ", strip=True), *extra_text]
@@ -232,7 +560,9 @@ class ProbableLineupConsensusService:
             "key": key,
             **source,
             "status": "ok",
-            "fetched_at": datetime.now(timezone.utc).isoformat(),
+            "fetched_at": self._clock().isoformat(),
+            "published_at": published_at,
+            "canonical_url": canonical_node.get("href") if canonical_node else source["url"],
             "html": response.text,
             "text": text_value,
             "raw_text": raw_text,
@@ -283,7 +613,7 @@ class ProbableLineupConsensusService:
                     if match:
                         players.append({
                             "player": match.group(2).strip(),
-                            "probability": min(100, int(match.group(1))),
+                            "probability": int(match.group(1)),
                         })
                 node = node.find_next()
             if len(players) < 22:
@@ -324,7 +654,10 @@ class ProbableLineupConsensusService:
                             target = self._ballot_team(ballot, team_rows)
                             target["ballots"].append(ballot)
                     ballot_node = ballot_node.find_next()
+            article = heading.find_parent('article')
+            kickoff_node = article.select_one('time[datetime]') if article else None
             fixtures.append({
+                **({'kickoff_at': kickoff_node['datetime']} if kickoff_node else {}),
                 "fixture": f"{home} - {away}",
                 "home_team": home,
                 "away_team": away,
@@ -341,138 +674,6 @@ class ProbableLineupConsensusService:
             teams[0]
             if self._normal(ballot["first"]) in names
             else teams[1]
-        )
-
-    def _structured_source_signal(self, source, player):
-        key = source.get("key")
-        html = source.get("html", "")
-        if not html:
-            return None
-        soup = BeautifulSoup(html, "html.parser")
-        wanted = self._normal(player)
-        if key == "fantamaster":
-            raw = source.get("raw_text", "")
-            for variant in {wanted, wanted.split()[-1]} if wanted.split() else {wanted}:
-                match = re.search(rf"(?<![A-Za-z]){re.escape(variant)}\s+(\d{{1,3}})%", raw, re.IGNORECASE)
-                if match:
-                    return {"status": "published", "value": int(match.group(1)), "estimated": False}
-        if key == "dazn":
-            for cell in soup.select("table td"):
-                cell_raw = cell.get_text(" ", strip=True)
-                cell_tokens = set(self._normal(cell_raw).split())
-                if not (set(wanted.split()) & cell_tokens):
-                    continue
-                if "(" in cell_raw:
-                    before = cell_raw[:cell_raw.find("(")].strip()
-                    inside = cell_raw[cell_raw.find("(") + 1:cell_raw.rfind(")")].strip()
-                    if set(wanted.split()) & set(self._normal(before).split()):
-                        return {"status": "ballot", "value": 60, "opponent": inside, "estimated": True}
-                    return {"status": "ballot", "value": 40, "opponent": before, "estimated": True}
-                return {"status": "starter", "value": 90, "estimated": True}
-        if key == "sportmediaset":
-            source_tokens = set(source.get("text", "").split())
-            player_tokens = set(wanted.split())
-            if player_tokens and player_tokens & source_tokens:
-                return {"status": "starter", "value": 90, "estimated": True}
-        if key == "fantacalcio":
-            for node in soup.select("li.player-item.pill"):
-                text = " ".join(node.get_text(" ", strip=True).split())
-                match = re.search(r"(.+?)\s+(\d{1,3})%$", text)
-                if match and self._normal(match.group(1)) == wanted:
-                    return {"status": "published", "value": int(match.group(2)),
-                            "estimated": False}
-        if key == "gazzetta":
-            for container in soup.find_all(["p", "li", "div"]):
-                container_text = " ".join(container.get_text(" ", strip=True).split())
-                if "Ballottaggio:" not in container_text:
-                    continue
-                body = container_text.split("Ballottaggio:", 1)[1]
-                for item in body.split(","):
-                    names_part = item.split("%", 1)[0].strip()
-                    perc_match = re.search(r"(\d+(?:-\d+)*)$", names_part)
-                    if not perc_match:
-                        continue
-                    percentages = [int(v) for v in perc_match.group(1).split("-")]
-                    names = [name.strip() for name in names_part[:perc_match.start()].strip().split("-") if name.strip()]
-                    matches = [i for i, name in enumerate(names) if set(self._normal(name).split()) & set(wanted.split())]
-                    if matches:
-                        index = matches[0]
-                        opponents = [name for i, name in enumerate(names) if i != index]
-                        value = percentages[index] if index < len(percentages) else 50
-                        return {"status": "ballot", "value": value, "opponent": " / ".join(opponents), "estimated": True}
-            node = soup.find(
-                "span", class_="lineup-team__name",
-                string=lambda value: value and (self._normal(value) == wanted or self._normal(value).split()[0:1] == wanted.split()[0:1]),
-            )
-            if node:
-                return {"status": "starter", "value": 90, "estimated": True}
-        if key == "corriere":
-            node = soup.find(
-                string=lambda value: value and (set(self._normal(value).split()) & set(wanted.split()))
-            )
-            if node and node.parent.name == "span":
-                return {"status": "starter", "value": 90, "estimated": True}
-    def _source_signal(self, source, player):
-        structured = self._structured_source_signal(source, player)
-        if structured is not None:
-            return structured
-        source_text = source.get("text", "")
-        source_key = source.get("key")
-        normalized = self._normal(player)
-        if not normalized:
-            return {"status": "absent", "value": None, "estimated": True}
-        variants = {normalized}
-        tokens = normalized.split()
-        if tokens and len(tokens[0]) >= 5:
-            variants.add(tokens[0])
-        if len(tokens) > 1 and len(tokens[-1]) >= 5:
-            variants.add(tokens[-1])
-        positions = []
-        for variant in variants:
-            positions.extend(
-                match.start() for match in re.finditer(
-                    rf"(?<![a-z0-9]){re.escape(variant)}(?![a-z0-9])",
-                    source_text,
-                )
-            )
-        if not positions:
-            return {"status": "absent", "value": None, "estimated": True}
-        markers = {
-            "starter": ("titolari", "undici titolare"),
-            "ballot": ("ballottaggi", "ballottaggio", "in dubbio"),
-            "bench": ("panchina", "riserve"),
-            "unavailable": ("indisponibili", "squalificati", "infortunati"),
-        }
-        candidates = []
-        for position in positions:
-            best_status, best_distance = None, 81
-            for status, labels in markers.items():
-                for label in labels:
-                    marker = source_text.rfind(label, max(0, position - 80), position)
-                    if marker >= 0 and position - marker < best_distance:
-                        best_status, best_distance = status, position - marker
-            if best_status:
-                candidates.append((best_distance, best_status))
-        if candidates:
-            _, status = min(candidates)
-            value = {"unavailable": 0, "ballot": 50,
-                     "starter": 90, "bench": 15}[status]
-            return {"status": status, "value": value, "estimated": True}
-        return {"status": "mentioned", "value": 85, "estimated": True}
-
-    def _mentions_player(self, source_text, player):
-        normalized = self._normal(player)
-        if not normalized:
-            return False
-        variants = {normalized}
-        tokens = normalized.split()
-        if tokens and len(tokens[0]) >= 5:
-            variants.add(tokens[0])
-        if len(tokens) > 1 and len(tokens[-1]) >= 5:
-            variants.add(tokens[-1])
-        return any(
-            re.search(rf"(?<![a-z0-9]){re.escape(value)}(?![a-z0-9])", source_text)
-            for value in variants
         )
 
     @staticmethod

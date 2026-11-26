@@ -1,16 +1,19 @@
-from collections import defaultdict
+from datetime import datetime, timezone
 import math
 
 from sqlalchemy import text
 
 from app.database.connection import SessionLocal
 from app.services.fantacalcio_service import FantacalcioService
+from app.services.player_form_service import PlayerFormService
+from app.normalization.team_names import same_team
 
 
 class SerieAIncrementalFormService:
-    MODEL_VERSION = "serie_a_incremental_v1.4_fantacalcio_reliability"
-    QA_SIMULATION_VERSION = "qa_scenarios_v1.3_calibrated"
-    # Calibrated on observed Serie A quotation transitions. The five values
+    MODEL_VERSION = "serie_a_incremental_v2_api_coverage"
+    QA_SIMULATION_VERSION = "qa_scenarios_v1.3_heuristic"
+    # Legacy heuristic scenario parameters, kept for descriptive compatibility.
+    # The five values
     # are: expected-vote base/slope, price-resistance base/slope and the
     # divisor which makes negative performances weigh more at high QA.
     QA_ROLE_PARAMETERS = {
@@ -29,137 +32,139 @@ class SerieAIncrementalFormService:
         ("goal_assist_110", "7 + gol + assist", 7.0, 11.0),
     )
 
-    def rank(self, season, role=None, direction=None):
-        if role and role not in {"goalkeeper", "defender", "midfielder", "forward"}:
-            raise ValueError("Ruolo non valido.")
-        if direction not in {None, "rising", "falling"}:
-            raise ValueError("Andamento non valido.")
+    def __init__(self, form_service=None, snapshot_loader=None):
+        self.form = form_service or PlayerFormService()
+        self.snapshot_loader = snapshot_loader or self._snapshot
+
+    @staticmethod
+    def _snapshot(data_type, season, cutoff):
+        # A historical form request must not expose a later FC import, even
+        # though these fields are descriptive and never affect form scoring.
+        table = FantacalcioService._table_name(data_type)
         db = SessionLocal()
         try:
-            rows = db.execute(text("""
-                SELECT a.player_id, p.name AS player, t.name AS team,
-                       p.position, a.match_id, m.kickoff_at,
-                       a.starter, a.minutes, a.rating, a.goals,
-                       a.assists
-                FROM appearances a
-                JOIN matches m ON m.id = a.match_id
-                JOIN players p ON p.id = a.player_id
-                JOIN teams t ON t.id = p.team_id
-                WHERE m.football_season = :season
-                  AND lower(m.competition) = 'serie a'
-                  AND a.played IS TRUE
-                  AND COALESCE(a.minutes, 0) > 0
-                  AND (
-                    lower(m.home_team) = lower(t.name)
-                    OR lower(m.away_team) = lower(t.name)
-                  )
-                ORDER BY a.player_id, m.kickoff_at
-            """), {"season": season}).mappings().all()
+            rows = db.execute(text(f"""
+                SELECT s.*
+                FROM {table} s
+                WHERE s.run_id = (
+                    SELECT id FROM fantacalcio_import_runs
+                    WHERE data_type = :data_type AND season = :season
+                      AND captured_at < :cutoff
+                    ORDER BY captured_at DESC, id DESC LIMIT 1
+                )
+            """), {
+                "data_type": data_type, "season": season,
+                "cutoff": datetime.fromtimestamp(cutoff, timezone.utc),
+            }).mappings().all()
+            return [dict(r) for r in rows]
         finally:
             db.close()
 
-        fc_rows = FantacalcioService().latest("statistics", season)["rows"]
-        fc_by_player = {
-            row["player_id"]: row for row in fc_rows if row.get("player_id")
-        }
-        quote_rows = FantacalcioService().latest("quotations", season)["rows"]
-        quotes_by_player = {
-            row["player_id"]: row for row in quote_rows if row.get("player_id")
-        }
-        grouped = defaultdict(dict)
-        for raw in rows:
-            row = dict(raw)
-            grouped[row["player_id"]].setdefault(row["match_id"], row)
+    def rank(self, season, role=None, direction=None, target_date=None):
+        if role and role not in self.form.WEIGHTS:
+            raise ValueError("Ruolo non valido.")
+        if direction not in {None, "rising", "falling"}:
+            raise ValueError("Andamento non valido.")
+        grouped = self.form._played_rows(
+            season, target_date=target_date, competition="Serie A",
+        )
+        current_rows, previous_rows, latest_rows = [], [], []
+        for (player_id, player, team), rows in grouped.items():
+            position = rows[0].get("position")
+            player_role = self.form._role(position)
+            if player_role not in self.form.WEIGHTS or (role and role != player_role):
+                continue
+            if sum(r.get("minutes") or 0 for r in rows) < self.form.MIN_MINUTES_PER_MATCH:
+                continue
+            count = rows[0]["_team_match_count"]
+            current_rows.append(self.form._metrics(
+                player_id, player, team, position, player_role, rows,
+                team_match_count=count,
+            ))
+            before = [r for r in rows if r["_team_match_index"] >= 1]
+            previous_rows.append(self.form._metrics(
+                player_id, player, team, position, player_role, before,
+                team_match_count=max(count - 1, 1),
+            ))
+            latest_rows.append(self.form._metrics(
+                player_id, player, team, position, player_role,
+                [r for r in rows if r["_team_match_index"] == 0],
+                team_match_count=1,
+            ))
+        # Rank season-to-date and the last fixture in their own role cohorts.
+        # For the incremental change, use a common distribution and only
+        # metrics observed both before and after the most recent fixture.
+        self.form._score(current_rows)
+        self.form._score(latest_rows)
+        comparison_current = [dict(r) for r in current_rows]
+        comparable_metrics = {}
+        for current, previous in zip(comparison_current, previous_rows):
+            common = {
+                metric for metric in self.form.WEIGHTS[current["role"]]
+                if current.get(metric) is not None and previous.get(metric) is not None
+            }
+            comparable_metrics[id(current)] = common
+            comparable_metrics[id(previous)] = common
+        self.form._score(
+            comparison_current + previous_rows, comparable_metrics=comparable_metrics,
+        )
+        if not any(r["form_score"] is not None for r in current_rows):
+            return []
+        cutoff = self.form._cutoff(target_date)
+        fc_rows = self.snapshot_loader("statistics", season, cutoff)
+        quote_rows = self.snapshot_loader("quotations", season, cutoff)
+
+        def for_player(rows, current):
+            return next((
+                r for r in rows
+                if r.get("player_id") == current["player_id"]
+                and same_team(r.get("team_slug") or r.get("team"), current["team"])
+                and (not r.get("captured_at") or self.form._timestamp(r["captured_at"]) < cutoff)
+            ), {})
 
         results = []
-        for player_id, matches_by_id in grouped.items():
-            matches = list(matches_by_id.values())
-            position = matches[-1].get("position")
-            player_role = self._role(position)
-            if not player_role or (role and player_role != role):
+        for current, previous, latest, comparison in zip(
+            current_rows, previous_rows, latest_rows, comparison_current,
+        ):
+            if current["form_score"] is None:
                 continue
-            fc = fc_by_player.get(player_id, {})
-            quote = quotes_by_player.get(player_id, {})
-            qa_scenarios = self._qa_scenarios(quote, fc)
-            match_scores = [self._match_score(row, fc) for row in matches]
-            current = match_scores[-1]
-            previous = (
-                sum(match_scores[:-1]) / len(match_scores[:-1])
-                if len(match_scores) > 1 else 50.0
+            fc, quote = for_player(fc_rows, current), for_player(quote_rows, current)
+            delta = (round(comparison["form_score"] - previous["form_score"], 1)
+                     if previous["form_score"] is not None and comparison["form_score"] is not None
+                     else None)
+            movement = (
+                "insufficient_data" if delta is None
+                else "rising" if delta > 0 else "falling" if delta < 0 else "stable"
             )
-            qa_initial = quote.get("classic_initial")
-            qa_current = quote.get("classic_current")
-            qa_change = (
-                qa_current - qa_initial
-                if qa_current is not None and qa_initial is not None else 0
-            )
-            delta = round(current - previous + max(-3, min(3, qa_change)) * 3, 1)
-            if len(matches) == 1:
-                delta = round(max(-15.0, min(15.0, delta)), 1)
-            movement = "rising" if delta >= 5 else "falling" if delta <= -5 else "stable"
             if direction and movement != direction:
                 continue
-            ratings = [row["rating"] for row in matches if row.get("rating") is not None]
-            minutes = sum(row.get("minutes") or 0 for row in matches)
-            starts = sum(bool(row.get("starter")) for row in matches)
-            fc_rating = fc.get("average_rating")
-            fantasy_average = fc.get("fantasy_average")
-            serie_a_score = round(
-                current * 0.45
-                + (sum(match_scores) / len(match_scores)) * 0.25
-                + self._rating_score(fc_rating) * 0.10
-                + self._fantasy_score(fantasy_average) * 0.10
-                + self._qa_trend_score(qa_change) * 0.10,
-                1,
-            )
-            results.append({
+            initial, price = quote.get("classic_initial"), quote.get("classic_current")
+            current.update({
                 "model_version": self.MODEL_VERSION,
-                "player_id": player_id,
-                "player": matches[-1]["player"],
-                "team": matches[-1]["team"],
-                "position": position,
-                "role": player_role,
-                "matches": len(matches),
-                "starts": starts,
-                "starter_percentage": round(starts / len(matches) * 100, 1),
-                "minutes": minutes,
-                "average_rating": round(sum(ratings) / len(ratings), 2) if ratings else None,
-                "goals": sum(row.get("goals") or 0 for row in matches),
-                "assists": sum(row.get("assists") or 0 for row in matches),
-                "last_match_score": round(current, 1),
-                "previous_score": round(previous, 1),
-                "trend_delta": delta,
-                "trend": movement,
-                "serie_a_score": serie_a_score,
+                "serie_a_score": current["form_score"],
+                "last_match_score": latest["form_score"],
+                "previous_score": previous["form_score"],
+                "trend_current_score": comparison["form_score"],
+                "previous_confidence": previous["confidence"],
+                "trend_delta": delta, "trend": movement,
                 "fantacalcio_appearances": fc.get("appearances"),
-                "fantacalcio_rating": fc_rating,
-                "fantasy_average": fantasy_average,
-                "qa_initial": qa_initial,
-                "qa_current": qa_current,
-                "qa_change": qa_change,
+                "fantacalcio_rating": fc.get("average_rating"),
+                "fantasy_average": fc.get("fantasy_average"),
+                "qa_initial": initial, "qa_current": price,
+                "qa_change": price - initial if price is not None and initial is not None else None,
                 "qa_simulation_model": self.QA_SIMULATION_VERSION,
-                "qa_scenarios": qa_scenarios,
+                "qa_scenarios": self._qa_scenarios(quote, fc),
+                "qa_scenarios_kind": "heuristic_scenarios_not_form_or_probability",
+                "expected_bonus": None,
             })
+            results.append(current)
         return sorted(
             results,
-            key=lambda row: (
-                row["trend_delta"] if direction else row["serie_a_score"],
-                row["serie_a_score"],
-            ),
+            key=lambda r: (r["trend_delta"] if direction else r["serie_a_score"], r["serie_a_score"]),
             reverse=direction != "falling",
         )
-    @staticmethod
-    def _role(position):
-        value = (position or "").casefold()
-        if "goalkeeper" in value:
-            return "goalkeeper"
-        if "defender" in value:
-            return "defender"
-        if "midfielder" in value:
-            return "midfielder"
-        if "forward" in value:
-            return "forward"
-        return None
+
+    _role = staticmethod(PlayerFormService._role)
 
     @staticmethod
     def _clamp(value):
@@ -167,34 +172,26 @@ class SerieAIncrementalFormService:
 
     @classmethod
     def _rating_score(cls, value):
-        return cls._clamp(((float(value or 5.0) - 5.0) / 5.0) * 100)
+        return None if value is None else cls._clamp(((float(value) - 5.0) / 5.0) * 100)
 
     @classmethod
     def _fantasy_score(cls, value):
-        return cls._clamp(((float(value or 5.0) - 5.0) / 15.0) * 100)
+        return None if value is None else cls._clamp(((float(value) - 5.0) / 15.0) * 100)
 
     @classmethod
     def _qa_trend_score(cls, value):
-        return cls._clamp(50 + float(value or 0) * 20)
+        return None if value is None else cls._clamp(50 + float(value) * 20)
 
     @classmethod
     def _match_score(cls, row, fc=None):
-        """Score an appearance from Fantacalcio data and recent reliability."""
-        fc = fc or {}
-        appearances = int(fc.get("appearances") or 0)
-        average_rating = cls._rating_score(fc.get("average_rating"))
-        fantasy_average = cls._fantasy_score(fc.get("fantasy_average"))
-        confidence = 0.70 + 0.30 * min(appearances, 5) / 5.0
-        season_score = average_rating * 0.40 + fantasy_average * 0.35
-        season_score = 50.0 + (season_score - 50.0) * confidence
-        has_match_vote = row.get("rating") is not None
-        latest_score = 50.0
-        if has_match_vote:
-            latest_vote = float(row["rating"]) + (row.get("goals") or 0) * 3.0 + (row.get("assists") or 0)
-            latest_score = cls._fantasy_score(latest_vote)
-        no_vote_penalty = 3.0 * (1.0 - min(appearances, 5) / 5.0) if not has_match_vote else 0.0
-        starter = 100 if row.get("starter") else 0
-        return season_score * 0.75 + latest_score * 0.20 + starter * 0.05 - no_vote_penalty
+        """Legacy helper: performance only, never an FC-season/future prior.
+
+        Active rankings use role-comparable metrics above. Keep the helper for
+        callers of the previous service without its starter/season leakage.
+        """
+        if row.get("rating") is None:
+            return None
+        return cls._rating_score(row["rating"])
 
     @classmethod
     def _qa_scenarios(cls, quote, fc):

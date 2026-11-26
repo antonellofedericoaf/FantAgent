@@ -1,0 +1,33 @@
+{
+  "mode": "read_only_trial",
+  "event_id": 16408275,
+  "requests": [
+    {
+      "url": "https://api.sofascore.com/api/v1/event/16408275/lineups",
+      "status": 403,
+      "content_type": "application/json",
+      "bytes": 48,
+      "error_excerpt": "{\"error\": {\"code\": 403, \"reason\": \"Forbidden\" }}"
+    },
+    {
+      "url": "https://api.sofascore.com/api/v1/event/16408275/incidents",
+      "status": 403,
+      "content_type": "application/json",
+      "bytes": 48,
+      "error_excerpt": "{\"error\": {\"code\": 403, \"reason\": \"Forbidden\" }}"
+    },
+    {
+      "url": "https://www.sofascore.com/api/v1/event/16408275/lineups",
+      "status": 200,
+      "content_type": "application/json",
+      "bytes": 55480,
+      "keys": [
+        "confirmed",
+        "home",
+        "away",
+        "statisticalVersion"
+      ]
+    }
+  ],
+  "database_writes": 0
+}

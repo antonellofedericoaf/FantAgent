@@ -1,0 +1,124 @@
+{
+  "approved": [
+    {
+      "id": 408,
+      "manual_event_id": 765
+    },
+    {
+      "id": 493,
+      "manual_event_id": 766
+    },
+    {
+      "id": 567,
+      "manual_event_id": 767
+    },
+    {
+      "id": 691,
+      "manual_event_id": 768
+    },
+    {
+      "id": 692,
+      "manual_event_id": 769
+    },
+    {
+      "id": 720,
+      "manual_event_id": 770
+    },
+    {
+      "id": 746,
+      "manual_event_id": 771
+    }
+  ],
+  "errors": [],
+  "approved_count": 7,
+  "error_count": 0,
+  "reconciled": [
+    {
+      "id": 408,
+      "name": "Kieron Bowie",
+      "player_id": 1682,
+      "mapping": "confirmed_identity"
+    },
+    {
+      "id": 493,
+      "name": "Álex Jiménez",
+      "player_id": 186,
+      "mapping": "alias_candidate"
+    },
+    {
+      "id": 567,
+      "name": "Zé Pedro",
+      "player_id": 120,
+      "mapping": "confirmed_identity"
+    },
+    {
+      "id": 691,
+      "name": "Pedro Gonçalves",
+      "player_id": 1513,
+      "mapping": "alias_candidate"
+    },
+    {
+      "id": 692,
+      "name": "Pedro Gonçalves",
+      "player_id": 1513,
+      "mapping": "alias_candidate"
+    },
+    {
+      "id": 720,
+      "name": "Manga Foe Ondoa",
+      "player_id": 1744,
+      "mapping": "confirmed_identity"
+    },
+    {
+      "id": 746,
+      "name": "Álex Jiménez",
+      "player_id": 186,
+      "mapping": "alias_candidate"
+    }
+  ],
+  "unresolved": 5,
+  "existing_decisions_preserved": 654,
+  "remaining": [
+    {
+      "id": 276,
+      "source_player_name": "Alessandro Sugamele",
+      "id_giocatore": null,
+      "local_player_name": null,
+      "suggested_code": "ERR_NON_GOL",
+      "association_note": "Sugamele Alessandro: minuti giocati API-Football non disponibili per questa partita. Episodio non applicato."
+    },
+    {
+      "id": 774,
+      "source_player_name": "Duje Ćaleta-Car",
+      "id_giocatore": 1525,
+      "local_player_name": "Caleta-Car Duje",
+      "suggested_code": null,
+      "association_note": null
+    },
+    {
+      "id": 661,
+      "source_player_name": "Matias Moreno",
+      "id_giocatore": 670,
+      "local_player_name": "Moreno Matias",
+      "suggested_code": null,
+      "association_note": null
+    },
+    {
+      "id": 582,
+      "source_player_name": "Christos Mandas",
+      "id_giocatore": 339,
+      "local_player_name": "Mandas Christos",
+      "suggested_code": null,
+      "association_note": null
+    },
+    {
+      "id": 501,
+      "source_player_name": "Giorgio Cittadini",
+      "id_giocatore": 216,
+      "local_player_name": "Cittadini Giorgio",
+      "suggested_code": null,
+      "association_note": null
+    }
+  ],
+  "success": true
+}

@@ -1,0 +1,26 @@
+{
+  "clusters": [
+    {
+      "canonical_id": 166,
+      "canonical_name": "Paz Nico",
+      "api_id": "350037",
+      "source_ids": [
+        1047,
+        1923
+      ],
+      "reason": "verified_official_alias_Nico_Nicolas_same_birth_club",
+      "strength": 1
+    }
+  ],
+  "unresolved": [],
+  "evidence": {
+    "full_name": "Nicolás Paz Martínez",
+    "known_name": "Nico Paz",
+    "birth": "2004-09-08",
+    "club": "Como",
+    "sources": [
+      "https://theanalyst.com/players/4596/nico-paz",
+      "https://comofootball.com/comunicato-ufficiale-nico-paz/"
+    ]
+  }
+}

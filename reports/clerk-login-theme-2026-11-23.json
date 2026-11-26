@@ -1,0 +1,18 @@
+{
+  "1365": {
+    "italian": true,
+    "social_provider_labels": true,
+    "primary_background": "rgb(185, 243, 74)",
+    "primary_text": "rgb(7, 26, 50)",
+    "overflow": false,
+    "javascript_errors": 0
+  },
+  "390": {
+    "italian": true,
+    "social_provider_labels": true,
+    "primary_background": "rgb(185, 243, 74)",
+    "primary_text": "rgb(7, 26, 50)",
+    "overflow": false,
+    "javascript_errors": 0
+  }
+}

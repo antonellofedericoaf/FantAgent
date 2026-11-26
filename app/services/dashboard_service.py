@@ -19,14 +19,14 @@ from app.services.team_analysis_service import TeamAnalysisService
 from app.services.match_query_service import MatchQueryService
 from app.services.player_summary_service import PlayerSummaryService
 from app.services.player_injury_service import PlayerInjuryService
-from app.services.sofascore_stats_service import SofascoreStatsService
+from app.services.api_football_stats_service import ApiFootballStatsService
 from app.services.fixture_service import FixtureService
 from app.services.fantacalcio_service import FantacalcioService
 from app.services.team_match_service import TeamMatchService
 from app.normalization.season import parse_diretta_date
 from app.normalization.team_names import same_team
-from app.collectors.sofascore.team_resolver import (
-    SofascoreTeamResolver,
+from app.collectors.api_football.team_resolver import (
+    ApiFootballTeamResolver,
 )
 
 
@@ -76,10 +76,11 @@ class DashboardService:
         }
 
     def teams(self, season=None):
+        member_names={team.name for team in ApiFootballTeamResolver().league("Serie A",season=season)}
         db = SessionLocal()
         try:
             rows = []
-            for team in db.query(Team).order_by(Team.name).all():
+            for team in db.query(Team).filter(Team.name.in_(member_names)).order_by(Team.name).all():
                 players = (
                     db.query(Player)
                     .filter(
@@ -120,7 +121,7 @@ class DashboardService:
                 rows.append({
                     "id": team.id,
                     "name": team.name,
-                    "league": team.league,
+                    "league": "Serie A", "is_serie_a": True,
                     "country": team.country,
                     "players": players,
                     "active_injuries": injuries,
@@ -196,6 +197,13 @@ class DashboardService:
         finally:
             db.close()
 
+        if season:
+            from app.services.roster_identity_service import RosterIdentityService
+            reference=RosterIdentityService.team(RosterIdentityService().load(season),team.name)
+            if reference is not None:
+                roster=[{'id':pid,'name':p['name'],'position':p['position'],'role':None,'depth_order':None,
+                    'injured':pid in injured_ids,'unavailable':pid in unavailable_ids}
+                    for pid,p in reference['members'].items()]
         freshness = DataFreshnessService().check([team.name])
         return {
             "id": team.id,
@@ -264,7 +272,7 @@ class DashboardService:
     ):
         service = PlayerSummaryService()
         rows = []
-        for team in SofascoreTeamResolver().league(league):
+        for team in ApiFootballTeamResolver().league(league):
             team_rows = service.summarize(
                 team_name=team.name,
                 season=season,
@@ -347,7 +355,7 @@ class DashboardService:
             to_date=to_date,
         )
         allowed = {
-            "date", "player", "minutes", "rating", "goals",
+            "date", "player", "minutes", "rating", "vt90", "vt90_calibrated", "goals",
             "penalty_goals", "assists", "saves",
         }
         if sort_by not in allowed:
@@ -433,6 +441,10 @@ class DashboardService:
                 .filter(Player.id == player_id)
                 .first()
             )
+            if row is not None and row[0].status == "MERGED":
+                from app.services.player_identity_service import resolve_player_id
+                player_id = resolve_player_id(db,player_id)
+                row = db.query(Player,Team).join(Team,Team.id==Player.team_id).filter(Player.id==player_id).first()
             if row is None:
                 raise ValueError(
                     f"Giocatore non trovato: {player_id}"
@@ -519,7 +531,7 @@ class DashboardService:
             selected_team,
             player_name=player.name,
         )
-        sofascore = SofascoreStatsService().list(
+        api_football = ApiFootballStatsService().list(
             team_name=selected_team,
             season=selected_season,
             player_id=player.id,
@@ -547,7 +559,7 @@ class DashboardService:
             "summary": summaries[0] if summaries else None,
             "appearances": appearances,
             "injuries": injuries,
-            "sofascore": sofascore,
+            "api_football": api_football,
             "fantacalcio": fantacalcio,
             "missed_matches": missed_matches,
         }
@@ -687,7 +699,7 @@ class DashboardService:
         active_imports = DashboardService._active_imports()
         paths = [
             *Path("data/league_checkpoints").glob("*.json"),
-            *Path("data/sofascore_checkpoints").glob("*.json"),
+            *Path("data/api_football_checkpoints").glob("*.json"),
         ]
         rows = []
         for path in paths:
@@ -799,8 +811,8 @@ class DashboardService:
                 continue
             if "collect-league" in command:
                 source = "diretta"
-            elif "collect-sofascore-league" in command:
-                source = "sofascore"
+            elif "collect-api-football-league" in command:
+                source = "api_football"
             else:
                 continue
             parts = command.split()

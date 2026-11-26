@@ -1,3 +1,4 @@
+from app.core.data_sources import ADVANCED_SOURCES, source_priority
 from collections import defaultdict
 from datetime import datetime
 import unicodedata
@@ -57,7 +58,7 @@ class RecentTacticalRoleService:
                 db.query(MatchTeamLineup, Match)
                 .join(Match, Match.id == MatchTeamLineup.match_id)
                 .filter(
-                    MatchTeamLineup.source == "sofascore",
+                    MatchTeamLineup.source.in_(ADVANCED_SOURCES),
                     Match.status == "completed",
                     Match.competition_scope == "club",
                 )
@@ -71,11 +72,15 @@ class RecentTacticalRoleService:
                 and lineup.formation in self.FORMATION_ROLES
             ]
             rows.sort(
-                key=lambda row: self._date_key(row[1].date),
+                key=lambda row: (self._date_key(row[1].date), -source_priority(row[0].source)),
                 reverse=True,
             )
             usable = []
+            seen_matches = set()
             for lineup, match in rows:
+                if match.id in seen_matches:
+                    continue
+                seen_matches.add(match.id)
                 starters = [
                     item
                     for item in ((lineup.raw_data or {}).get("players") or [])

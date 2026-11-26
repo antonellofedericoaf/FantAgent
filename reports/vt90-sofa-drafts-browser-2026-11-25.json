@@ -1,0 +1,22 @@
+{
+  "grave_preview": "Anteprima della correzione\nVOTO\tPRIMA\tDOPO\nVT90 puro\t7,5\t6,4\nVT90 calibrato\t7\t6,4\nFVT90\t8,5\t7,4\nFVT90 calibrato\t8\t7,4\n\nSaldo manuale totale: -1,1. Il saldo comprende anche gli altri episodi gia confermati per il giocatore.\n\nERR_MOVIMENTO_GOL [GRAVE] (-1.10)\n\nLa correzione manuale si aggiunge alle componenti automatiche; non le sostituisce.",
+  "gravissimo_preview": "Anteprima della correzione\nVOTO\tPRIMA\tDOPO\nVT90 puro\t7,5\t5,7\nVT90 calibrato\t7\t5,8\nFVT90\t8,5\t6,7\nFVT90 calibrato\t8\t6,8\n\nSaldo manuale totale: -1,8. Il saldo comprende anche gli altri episodi gia confermati per il giocatore.\n\nERR_MOVIMENTO_GOL [GRAVISSIMO] (-1.80)\n\nLa correzione manuale si aggiunge alle componenti automatiche; non le sostituisce.",
+  "source_proposal_preview": true,
+  "source_import": {
+    "job": "bb10ba52ec5e",
+    "drafts": 51,
+    "no_auto_correction": true
+  },
+  "javascript_errors": [],
+  "basic": {
+    "editor_hidden": true,
+    "api_forbidden": true,
+    "detail_private": true
+  },
+  "premium": {
+    "editor_hidden": true,
+    "api_forbidden": true,
+    "detail_private": true
+  },
+  "success": true
+}

@@ -1,0 +1,50 @@
+'use strict';
+const assert=require('node:assert/strict');
+const fs=require('node:fs');
+const vm=require('node:vm');
+const source=fs.readFileSync('app/web/static/auth_provider.js','utf8');
+async function boot(provider='clerk',{status=200,path='/premium',replyStatus=200}={}){
+  const calls=[],redirects=[],signedOut=[];
+  const config=provider==='local'?{provider,configured:true}:{provider,configured:true,frontend_api:'qa.clerk.accounts.dev',publishable_key:'pk_test_fixture'};
+  const clerk={isSignedIn:true,load:async()=>{},session:{getToken:async()=>'offline-session'},signOut:async options=>signedOut.push(options)};
+  const location={origin:'https://app.example',href:'https://app.example'+path,pathname:path,replace:target=>redirects.push(target)};
+  const window={fetch:async(resource,options)=>{
+    const url=new URL(resource instanceof Request?resource.url:resource,location.href);
+    calls.push({url,options,resource});
+    return new Response(JSON.stringify(url.pathname==='/api/auth/config'?config:{detail:{code:'account_link_required'}}),{status:url.pathname==='/api/auth/config'?status:replyStatus,headers:{'Content-Type':'application/json'}});
+  }};
+  const document={createElement:()=>({dataset:{}}),head:{appendChild:script=>queueMicrotask(()=>{if(script.src.includes('clerk-js'))window.Clerk=clerk;script.onload();})}};
+  vm.runInNewContext(source,{window,location,document,URL,Headers,Request,Response,setTimeout,clearTimeout});
+  return {window,calls,redirects,signedOut};
+}
+(async()=>{
+  let test=await boot();await test.window.fantagentAuthReady;
+  await test.window.fetch('/api/account',{headers:{'Content-Type':'application/json'}});
+  let call=test.calls.at(-1);
+  assert.equal(call.options.headers.get('Authorization'),'Bearer offline-session');
+  assert.equal(call.options.headers.get('Content-Type'),'application/json');
+  await test.window.fetch('https://external.example/api/data');
+  assert.equal(test.calls.at(-1).options,undefined);
+  const req=new Request('https://app.example/api/private',{method:'POST',headers:{'X-Test':'preserved'},body:'fixture'});
+  await test.window.fetch(req);
+  assert.equal(test.calls.at(-1).resource,req);
+  assert.equal(test.calls.at(-1).options.headers.get('X-Test'),'preserved');
+  await test.window.fantagentSignOut();
+  assert.equal(test.signedOut.length,1);
+  assert.equal(test.calls.at(-1).url.pathname,'/api/auth/logout');
+  console.log('PASS: fresh token, header preservation, external-origin isolation and Clerk logout');
+  test=await boot('local');await test.window.fantagentAuthReady;
+  await test.window.fetch('/api/account',{method:'GET'});
+  assert.equal(test.calls.at(-1).options.headers,undefined);
+  console.log('PASS: local authentication compatibility');
+  test=await boot('clerk',{status:503});
+  await assert.rejects(test.window.fantagentAuthReady);
+  await assert.rejects(test.window.fetch('/api/account'));
+  assert.equal(test.calls.length,1);
+  console.log('PASS: configuration errors fail closed');
+  test=await boot('clerk',{path:'/app',replyStatus:409});await test.window.fantagentAuthReady;
+  const response=await test.window.fetch('/api/account');
+  assert.deepEqual(test.redirects,['/?link=1']);
+  assert.equal((await response.json()).detail.code,'account_link_required');
+  console.log('PASS: legacy account linking preserves API response');
+})().catch(error=>{console.error(error);process.exitCode=1;});

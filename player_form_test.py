@@ -19,6 +19,9 @@ class FakeStats:
             "player_id": 1 if team_name == "Alpha" else 2,
             "player": "Player " + team_name,
             "position": "F",
+            "source": "api_football",
+            "football_season": "2025-2026",
+            "competition_scope": "club",
             "minutes": 90,
             "goals": 1 if team_name == "Alpha" else 0,
             "assists": 0,
@@ -36,7 +39,7 @@ class FakeStats:
             {
                 **base,
                 "match_id": index + 1,
-                "date": f"0{index + 1}.01.25",
+                "date": f"0{index + 1}.01.26",
             }
             for index in range(5)
         ]
@@ -51,7 +54,18 @@ class FakeStats:
         }]
 
 
-service = PlayerFormService(FakeStats(), FakeResolver())
+fixtures = [
+    {
+        "match_id": index + 1, "date": f"0{index + 1}.01.26",
+        "source": "api_football", "football_season": "2025-2026",
+        "competition_scope": "club", "status": "completed",
+        "home_team": "Alpha", "away_team": "Beta",
+    }
+    for index in range(5)
+]
+service = PlayerFormService(
+    FakeStats(), FakeResolver(), fixture_loader=lambda season: fixtures,
+)
 rows = service.rank("2025-2026", role="forward", window=5)
 assert len(rows) == 2
 assert rows[0]["team"] == "Alpha"

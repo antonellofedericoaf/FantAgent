@@ -1,0 +1,178 @@
+[
+  {
+    "role": "premium",
+    "mobile": false,
+    "js_errors": [],
+    "document_overflow": false,
+    "responses": [
+      {
+        "rows": 40,
+        "calculation": {
+          "status": "ready",
+          "generated_at": "2026-11-17 15:31:06.217584+01:00"
+        },
+        "model": "form_v3_adaptive_windows"
+      },
+      {
+        "rows": 40,
+        "calculation": {
+          "status": "ready",
+          "generated_at": "2026-11-17 15:31:06.217584+01:00"
+        },
+        "model": "form_v3_adaptive_windows"
+      },
+      {
+        "rows": 40,
+        "calculation": {
+          "status": "ready",
+          "generated_at": "2026-11-17 15:31:06.217584+01:00"
+        },
+        "model": "form_v3_adaptive_windows"
+      },
+      {
+        "rows": 1,
+        "calculation": {
+          "status": "ready",
+          "generated_at": "2026-11-17 15:31:06.217584+01:00"
+        },
+        "model": "form_v3_adaptive_windows"
+      },
+      {
+        "rows": 1,
+        "calculation": {
+          "status": "ready",
+          "generated_at": "2026-11-17 15:31:06.217584+01:00"
+        },
+        "model": "form_v3_adaptive_windows"
+      },
+      {
+        "rows": 40,
+        "calculation": {
+          "status": "ready",
+          "generated_at": "2026-11-17 15:31:08.731943+01:00"
+        },
+        "model": "form_v3_adaptive_windows"
+      },
+      {
+        "rows": 40,
+        "calculation": {
+          "status": "ready",
+          "generated_at": "2026-11-17 15:31:13.425647+01:00"
+        },
+        "model": "form_v3_adaptive_windows"
+      }
+    ]
+  },
+  {
+    "role": "basic",
+    "mobile": false,
+    "js_errors": [],
+    "document_overflow": false,
+    "responses": [
+      {
+        "rows": 7,
+        "calculation": {
+          "status": "ready",
+          "generated_at": "2026-11-17 15:31:06.217584+01:00"
+        },
+        "model": "form_v3_adaptive_windows"
+      },
+      {
+        "rows": 2,
+        "calculation": {
+          "status": "ready",
+          "generated_at": "2026-11-17 15:31:06.217584+01:00"
+        },
+        "model": "form_v3_adaptive_windows"
+      },
+      {
+        "rows": 7,
+        "calculation": {
+          "status": "ready",
+          "generated_at": "2026-11-17 15:31:06.217584+01:00"
+        },
+        "model": "form_v3_adaptive_windows"
+      },
+      {
+        "rows": 7,
+        "calculation": {
+          "status": "ready",
+          "generated_at": "2026-11-17 15:31:08.731943+01:00"
+        },
+        "model": "form_v3_adaptive_windows"
+      },
+      {
+        "rows": 7,
+        "calculation": {
+          "status": "ready",
+          "generated_at": "2026-11-17 15:31:13.425647+01:00"
+        },
+        "model": "form_v3_adaptive_windows"
+      }
+    ]
+  },
+  {
+    "role": "admin",
+    "mobile": true,
+    "js_errors": [],
+    "document_overflow": false,
+    "responses": [
+      {
+        "rows": 40,
+        "calculation": {
+          "status": "ready",
+          "generated_at": "2026-11-17 15:31:06.217584+01:00"
+        },
+        "model": "form_v3_adaptive_windows"
+      },
+      {
+        "rows": 40,
+        "calculation": {
+          "status": "ready",
+          "generated_at": "2026-11-17 15:31:06.217584+01:00"
+        },
+        "model": "form_v3_adaptive_windows"
+      },
+      {
+        "rows": 40,
+        "calculation": {
+          "status": "ready",
+          "generated_at": "2026-11-17 15:31:06.217584+01:00"
+        },
+        "model": "form_v3_adaptive_windows"
+      },
+      {
+        "rows": 1,
+        "calculation": {
+          "status": "ready",
+          "generated_at": "2026-11-17 15:31:06.217584+01:00"
+        },
+        "model": "form_v3_adaptive_windows"
+      },
+      {
+        "rows": 1,
+        "calculation": {
+          "status": "ready",
+          "generated_at": "2026-11-17 15:31:06.217584+01:00"
+        },
+        "model": "form_v3_adaptive_windows"
+      },
+      {
+        "rows": 40,
+        "calculation": {
+          "status": "ready",
+          "generated_at": "2026-11-17 15:31:08.731943+01:00"
+        },
+        "model": "form_v3_adaptive_windows"
+      },
+      {
+        "rows": 40,
+        "calculation": {
+          "status": "ready",
+          "generated_at": "2026-11-17 15:31:13.425647+01:00"
+        },
+        "model": "form_v3_adaptive_windows"
+      }
+    ]
+  }
+]

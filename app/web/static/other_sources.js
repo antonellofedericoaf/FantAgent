@@ -118,7 +118,7 @@ loadStatistics = async function () {
     );
     target.innerHTML =
       '<div class="other-source-intro"><p class="eyebrow">SOLO DATI VERIFICATI E PROMOSSI</p>' +
-      '<h2>Altre Fonti aggregate</h2><p>Questa vista resta separata dagli aggregati Diretta e SofaScore.</p></div>' +
+      '<h2>Altre Fonti aggregate</h2><p>Questa vista resta separata dagli aggregati Diretta e API-Football.</p></div>' +
       table(rows, [
         ["Giocatore", "player", playerCell],
         ["Ruolo", "position"],

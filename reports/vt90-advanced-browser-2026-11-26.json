@@ -1,0 +1,31 @@
+{
+  "roles": {
+    "admin": {
+      "mode": "ADVANCED",
+      "vt90": 7.6,
+      "vt90_calibrated": 7.7,
+      "manual_private": false,
+      "javascript_errors": [],
+      "sofascore_requests": 0
+    },
+    "basic": {
+      "mode": "ADVANCED",
+      "vt90": 7.6,
+      "vt90_calibrated": 7.7,
+      "manual_private": true,
+      "javascript_errors": [],
+      "sofascore_requests": 0
+    },
+    "premium": {
+      "mode": "ADVANCED",
+      "vt90": 7.6,
+      "vt90_calibrated": 7.7,
+      "manual_private": true,
+      "javascript_errors": [],
+      "sofascore_requests": 0
+    }
+  },
+  "http_calls_sofascore": 0,
+  "anonymous_status": 401,
+  "success": true
+}

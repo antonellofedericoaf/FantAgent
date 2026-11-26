@@ -1,0 +1,12 @@
+{
+  "anonymous": 401,
+  "basic": 403,
+  "other_owner": 400,
+  "invalid_rejected_without_write": true,
+  "simultaneous_apply": [
+    200,
+    409
+  ],
+  "history_and_cash_once": true,
+  "incomplete_and_stale_manual_rejected": true
+}

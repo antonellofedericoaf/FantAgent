@@ -1,0 +1,128 @@
+{
+  "votes": [
+    {
+      "season": "2026-2027",
+      "model_version": "vt90_v1.0.1",
+      "appearances": 11932,
+      "rated": 4812,
+      "sv": 7120,
+      "data_version": "2a0b4810d408f64dbd77748ce2ffdef1",
+      "generated_at": "2026-11-25T08:54:17.656596+00:00"
+    },
+    {
+      "season": "2025-2026",
+      "model_version": "vt90_v1.0.1",
+      "appearances": 17776,
+      "rated": 10655,
+      "sv": 7121,
+      "data_version": "2a0b4810d408f64dbd77748ce2ffdef1",
+      "generated_at": "2026-11-25T08:54:32.199874+00:00"
+    }
+  ],
+  "form_snapshots": [
+    {
+      "namespace": "player-form-v2-sources",
+      "parameters": {
+        "season": "2026-2027",
+        "role": null,
+        "window": 3,
+        "trend": null,
+        "competitions": "all"
+      },
+      "players": 602
+    },
+    {
+      "namespace": "serie-a-form",
+      "parameters": {
+        "season": "2026-2027",
+        "role": null,
+        "direction": null
+      },
+      "players": 591
+    },
+    {
+      "namespace": "deals-v2",
+      "parameters": {
+        "season": "2026-2027"
+      },
+      "players": 523
+    },
+    {
+      "namespace": "player-form-v2-sources",
+      "parameters": {
+        "season": "2026-2027",
+        "role": null,
+        "window": 5,
+        "trend": null,
+        "competitions": "all"
+      },
+      "players": 602
+    },
+    {
+      "namespace": "player-form-v2-sources",
+      "parameters": {
+        "season": "2026-2027",
+        "role": null,
+        "window": 8,
+        "trend": null,
+        "competitions": "all"
+      },
+      "players": 602
+    },
+    {
+      "namespace": "player-form-v2-sources",
+      "parameters": {
+        "season": "2026-2027",
+        "role": null,
+        "window": 10,
+        "trend": null,
+        "competitions": "all"
+      },
+      "players": 602
+    },
+    {
+      "namespace": "player-form-v2-sources",
+      "parameters": {
+        "season": "2026-2027",
+        "role": null,
+        "window": 15,
+        "trend": null,
+        "competitions": "all"
+      },
+      "players": 602
+    },
+    {
+      "namespace": "player-form-v2-sources",
+      "parameters": {
+        "season": "2026-2027",
+        "role": null,
+        "window": 30,
+        "trend": null,
+        "competitions": "all"
+      },
+      "players": 602
+    },
+    {
+      "namespace": "player-form-v2-sources",
+      "parameters": {
+        "season": "2026-2027",
+        "role": null,
+        "window": 3,
+        "trend": null,
+        "competitions": "official"
+      },
+      "players": 602
+    },
+    {
+      "namespace": "player-form-v2-sources",
+      "parameters": {
+        "season": "2026-2027",
+        "role": null,
+        "window": 3,
+        "trend": null,
+        "competitions": "serie-a"
+      },
+      "players": 591
+    }
+  ]
+}

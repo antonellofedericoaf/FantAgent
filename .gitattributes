@@ -1,0 +1,5 @@
+# Normalize report exports in Git while preserving Excel-friendly CSV checkouts.
+reports/*.csv text eol=crlf
+
+# Patch context lines intentionally consist of a single space.
+*.patch whitespace=-blank-at-eol

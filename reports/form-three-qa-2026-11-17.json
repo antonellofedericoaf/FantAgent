@@ -1,0 +1,33 @@
+{
+  "default_matches_explicit_three": true,
+  "ghedjemis": {
+    "minutes": 250,
+    "form_score": 69.9,
+    "trend_current_score": 69.9,
+    "previous_score": 72.9,
+    "trend_delta": -3.0,
+    "comparison_recent_minutes": 250,
+    "comparison_previous_minutes": 243
+  },
+  "browser": [
+    {
+      "role": "premium",
+      "mobile": false,
+      "js_errors": [],
+      "default_window": 3
+    },
+    {
+      "role": "basic",
+      "mobile": true,
+      "js_errors": [],
+      "default_window": 3
+    },
+    {
+      "role": "admin",
+      "mobile": true,
+      "js_errors": [],
+      "default_window": 3
+    }
+  ],
+  "seasonal_window": 5
+}

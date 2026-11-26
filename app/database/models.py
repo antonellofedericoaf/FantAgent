@@ -926,3 +926,23 @@ class OtherMatchSource(Base):
     comparison_data = Column(JSON, nullable=False, default=dict)
     promoted_at = Column(DateTime)
     promotion_result = Column(JSON)
+
+
+class EventoManualeGiocatore(Base):
+    """Administrator observation; fixed impact comes from the vote configuration."""
+    __tablename__ = 'vt90_manual_events'
+    id = Column(Integer, primary_key=True)
+    id_partita = Column(Integer, ForeignKey('matches.id'), nullable=False)
+    id_giocatore = Column(Integer, ForeignKey('players.id'), nullable=False)
+    codice_evento = Column(String(60), nullable=False)
+    gravita = Column(String(15), nullable=False, default='GRAVE')
+    note_opzionali = Column(String(2000))
+    request_id = Column(String(36), nullable=False, unique=True)
+    revision = Column(Integer, nullable=False, default=1)
+    # SQL migration enforces these references to saas_users (outside this ORM).
+    creato_da_id = Column(Integer)
+    aggiornato_da_id = Column(Integer)
+    origine = Column(String(15), nullable=False, default='admin')
+    created_at = Column(DateTime(timezone=True), nullable=False, default=datetime.utcnow)
+    updated_at = Column(DateTime(timezone=True), nullable=False, default=datetime.utcnow)
+    deleted_at = Column(DateTime(timezone=True))

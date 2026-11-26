@@ -1,0 +1,18 @@
+{
+  "profile_expandable_under_employment": true,
+  "missing_match_section_hidden": true,
+  "match_button": true,
+  "aggregate_button_and_partial_coverage": true,
+  "unavailable_column_hidden": true,
+  "basic": {
+    "available_read": 200,
+    "missing": 404
+  },
+  "premium": {
+    "available_read": 200,
+    "missing": 404
+  },
+  "success": true,
+  "javascript_errors": [],
+  "provider_requests": []
+}

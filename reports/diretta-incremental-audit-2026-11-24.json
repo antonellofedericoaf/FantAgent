@@ -1,0 +1,179 @@
+{
+  "last_manual_run": {
+    "status": "completed",
+    "started": "2026-11-24T18:24:30",
+    "finished": "2026-11-24T18:31:57",
+    "teams": 20,
+    "skipped_profiles": 1376,
+    "teams_with_zero_profiles": [
+      "Atalanta",
+      "Bologna",
+      "Como",
+      "Fiorentina",
+      "Frosinone",
+      "Genoa",
+      "Inter",
+      "Juventus",
+      "Lazio",
+      "Lecce",
+      "Milan",
+      "Monza",
+      "Parma",
+      "Roma",
+      "Sassuolo",
+      "Torino",
+      "Udinese",
+      "Venezia"
+    ]
+  },
+  "atalanta_live": {
+    "transport": "http",
+    "roster_count": 78,
+    "result_ids": [
+      "jkjRvZXb",
+      "fL9wUHJt",
+      "URs8B3zQ",
+      "buLL6lMF",
+      "xU8afKWh",
+      "GMSvV33s",
+      "MyZd83lT",
+      "dzaTNndE",
+      "pQxFkMD6",
+      "GxLyDAQb",
+      "MPvurjRO",
+      "zkzXvQEF",
+      "vsBiJWUs"
+    ],
+    "known_results": [
+      {
+        "external_id": "vsBiJWUs",
+        "date": "05.09.26",
+        "home_team": "Roma",
+        "away_team": "Atalanta",
+        "ratings": 32
+      },
+      {
+        "external_id": "zkzXvQEF",
+        "date": "12.09.26",
+        "home_team": "Atalanta",
+        "away_team": "Cagliari",
+        "ratings": 29
+      },
+      {
+        "external_id": "MPvurjRO",
+        "date": "20.09.26",
+        "home_team": "Juventus",
+        "away_team": "Atalanta",
+        "ratings": 28
+      },
+      {
+        "external_id": "GxLyDAQb",
+        "date": "12.10.26",
+        "home_team": "Atalanta",
+        "away_team": "Venezia",
+        "ratings": 27
+      },
+      {
+        "external_id": "dzaTNndE",
+        "date": "18.10.26",
+        "home_team": "Milan",
+        "away_team": "Atalanta",
+        "ratings": 31
+      },
+      {
+        "external_id": "GMSvV33s",
+        "date": "25.10.26",
+        "home_team": "Atalanta",
+        "away_team": "Frosinone",
+        "ratings": 31
+      },
+      {
+        "external_id": "xU8afKWh",
+        "date": "29.10.26",
+        "home_team": "Fiorentina",
+        "away_team": "Atalanta",
+        "ratings": 26
+      },
+      {
+        "external_id": "buLL6lMF",
+        "date": "02.11.26",
+        "home_team": "Atalanta",
+        "away_team": "Parma",
+        "ratings": 30
+      },
+      {
+        "external_id": "fL9wUHJt",
+        "date": "08.11.26",
+        "home_team": "Monza",
+        "away_team": "Atalanta",
+        "ratings": 27
+      },
+      {
+        "external_id": "jkjRvZXb",
+        "date": "22.11.26",
+        "home_team": "Atalanta",
+        "away_team": "Inter",
+        "ratings": 0
+      },
+      {
+        "external_id": "pQxFkMD6",
+        "date": "15.10.26",
+        "home_team": "Atalanta",
+        "away_team": "Pafos",
+        "ratings": 14
+      },
+      {
+        "external_id": "MyZd83lT",
+        "date": "22.10.26",
+        "home_team": "Ajax",
+        "away_team": "Atalanta",
+        "ratings": 13
+      },
+      {
+        "external_id": "URs8B3zQ",
+        "date": "05.11.26",
+        "home_team": "Atalanta",
+        "away_team": "Kairat Almaty",
+        "ratings": 16
+      }
+    ],
+    "results_with_own_votes": [
+      "GMSvV33s",
+      "GxLyDAQb",
+      "MPvurjRO",
+      "MyZd83lT",
+      "URs8B3zQ",
+      "buLL6lMF",
+      "dzaTNndE",
+      "fL9wUHJt",
+      "pQxFkMD6",
+      "vsBiJWUs",
+      "xU8afKWh",
+      "zkzXvQEF"
+    ],
+    "missing_own_votes": [
+      "jkjRvZXb"
+    ]
+  },
+  "single_profile_read_only": {
+    "name": "De Ketelaere Charles",
+    "matches": [
+      {
+        "date": "22.11.26",
+        "home": "Atalanta",
+        "away": "Inter",
+        "rating": 9.1,
+        "played": true
+      }
+    ]
+  },
+  "fix_validation": {
+    "tests_passed": 22,
+    "subtests_passed": 20,
+    "legacy_incremental_test": "passed",
+    "live_probe": "read_only_no_player_votes_saved",
+    "fresh_job_needed": true,
+    "use_resume": false,
+    "all_update_remains_api_only": true
+  }
+}

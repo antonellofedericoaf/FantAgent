@@ -26,6 +26,9 @@ COUNTRY_TOKENS = {
 }
 YOUTH_TOKENS = {"u19", "u20", "u21", "u23", "primavera", "b"}
 ALIASES = {
+    "ferencvarosi tc": "ferencvaros",
+    "ferencvarosi": "ferencvaros",
+    "ferencvaros tc": "ferencvaros",
     "a coruna": "deportivo coruna",
     "deportivo de a coruna": "deportivo coruna",
     "aris": "aris thessaloniki",

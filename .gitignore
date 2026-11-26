@@ -44,3 +44,7 @@ network_captures/
 debug_diretta.html
 profile_*.json
 graphql*.json
+
+# Local VT90 row backups contain administrative input; retain outside Git.
+reports/vt90-v1-baseline-*.json
+reports/vt90-v31-before-advanced-*.json.gz

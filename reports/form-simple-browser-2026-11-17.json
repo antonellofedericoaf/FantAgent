@@ -1,0 +1,23 @@
+[
+  {
+    "role": "premium",
+    "mobile": false,
+    "js_errors": [],
+    "document_overflow": false,
+    "guide": "Come usare questa vista\n\nForma recente ti aiuta a leggere il momento attuale dei calciatori. Rendimento stagionale offre una visione del loro percorso durante la stagione.\n\nUsa In crescita e In calo per individuare chi sta migliorando o perdendo rendimento. Filtra per ruolo o cerca un nome per trovare i calciatori che ti interessano."
+  },
+  {
+    "role": "basic",
+    "mobile": false,
+    "js_errors": [],
+    "document_overflow": false,
+    "guide": "Come usare questa vista\n\nForma recente ti aiuta a leggere il momento attuale dei calciatori. Rendimento stagionale offre una visione del loro percorso durante la stagione.\n\nUsa In crescita e In calo per individuare chi sta migliorando o perdendo rendimento. Filtra per ruolo o cerca un nome per trovare i calciatori che ti interessano."
+  },
+  {
+    "role": "admin",
+    "mobile": true,
+    "js_errors": [],
+    "document_overflow": false,
+    "guide": "Come usare questa vista\n\nForma recente ti aiuta a leggere il momento attuale dei calciatori. Rendimento stagionale offre una visione del loro percorso durante la stagione.\n\nUsa In crescita e In calo per individuare chi sta migliorando o perdendo rendimento. Filtra per ruolo o cerca un nome per trovare i calciatori che ti interessano."
+  }
+]

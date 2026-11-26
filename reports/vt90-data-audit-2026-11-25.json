@@ -1,0 +1,150 @@
+{
+  "model": "vt90_v1.0.1",
+  "seasons": {
+    "2025-2026": {
+      "appearances": 17776,
+      "rated": 10655,
+      "fantasy_rated": 10655
+    },
+    "2026-2027": {
+      "appearances": 11932,
+      "rated": 4812,
+      "fantasy_rated": 4697
+    }
+  },
+  "errors": [],
+  "role_distribution": [
+    {
+      "season": "2025-2026",
+      "role": "DIFENSORE",
+      "rated": 3123,
+      "average": 7.335,
+      "minimum": 3.7,
+      "maximum": 10.0,
+      "average_coverage": 0.339
+    },
+    {
+      "season": "2025-2026",
+      "role": "ATTACCANTE",
+      "rated": 2646,
+      "average": 7.058,
+      "minimum": 4.1,
+      "maximum": 10.0,
+      "average_coverage": 0.405
+    },
+    {
+      "season": "2025-2026",
+      "role": "CENTROCAMPISTA",
+      "rated": 4120,
+      "average": 7.197,
+      "minimum": 4.1,
+      "maximum": 10.0,
+      "average_coverage": 0.391
+    },
+    {
+      "season": "2025-2026",
+      "role": "PORTIERE",
+      "rated": 766,
+      "average": 7.005,
+      "minimum": 4.6,
+      "maximum": 10.0,
+      "average_coverage": 0.34
+    },
+    {
+      "season": "2026-2027",
+      "role": "DIFENSORE",
+      "rated": 1485,
+      "average": 7.22,
+      "minimum": 4.3,
+      "maximum": 10.0,
+      "average_coverage": 0.559
+    },
+    {
+      "season": "2026-2027",
+      "role": "PORTIERE",
+      "rated": 337,
+      "average": 7.237,
+      "minimum": 4.8,
+      "maximum": 10.0,
+      "average_coverage": 0.53
+    },
+    {
+      "season": "2026-2027",
+      "role": "ATTACCANTE",
+      "rated": 1114,
+      "average": 7.076,
+      "minimum": 4.8,
+      "maximum": 10.0,
+      "average_coverage": 0.62
+    },
+    {
+      "season": "2026-2027",
+      "role": "CENTROCAMPISTA",
+      "rated": 1876,
+      "average": 7.225,
+      "minimum": 4.8,
+      "maximum": 10.0,
+      "average_coverage": 0.625
+    }
+  ],
+  "input_availability": {
+    "ruolo": 29708,
+    "autogol": 29708,
+    "lista_gol": 29399,
+    "gol_subiti": 22966,
+    "gol_totali": 29708,
+    "intercetti": 8205,
+    "ammonizioni": 29708,
+    "tiri_totali": 8557,
+    "duelli_persi": 15500,
+    "duelli_vinti": 15559,
+    "lista_assist": 29399,
+    "assist_totali": 29708,
+    "duelli_totali": 16806,
+    "gol_su_rigore": 29708,
+    "tiri_respinti": 5714,
+    "falli_commessi": 10565,
+    "minuti_giocati": 18079,
+    "passaggi_errati": 17752,
+    "passaggi_totali": 17895,
+    "dribbling_subiti": 5070,
+    "passaggi_precisi": 17752,
+    "rigori_sbagliati": 29708,
+    "dribbling_tentati": 9873,
+    "espulsioni_totali": 29708,
+    "perc_duelli_vinti": 14522,
+    "voto_api_football": 17840,
+    "dribbling_riusciti": 7305,
+    "espulsioni_dirette": 29708,
+    "interventi_difensivi": 10964,
+    "perc_precisione_passaggi": 16906,
+    "falli_subiti": 10024,
+    "voto_diretta": 11694,
+    "passaggi_chiave": 8576,
+    "tiri_in_porta": 6397,
+    "fuorigioco": 4595,
+    "parate": 4154,
+    "rigori_parati": 994,
+    "gol_subiti_ravvicinati_o_rigore": 1070,
+    "rigori_procurati": 736
+  },
+  "round12": {
+    "rows": 471,
+    "rated": 281,
+    "coded": 423,
+    "no_team": 0
+  },
+  "sample": [
+    {
+      "player_id": 63,
+      "player": "De Ketelaere Charles",
+      "team": "Atalanta",
+      "vt90": 8.4,
+      "vt90_calibrated": 8.4,
+      "fvt90": 14.4,
+      "fvt90_calibrated": 14.4,
+      "listone_id": 5995
+    }
+  ],
+  "success": true
+}

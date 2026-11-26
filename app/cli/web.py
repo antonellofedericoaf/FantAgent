@@ -9,10 +9,12 @@ def web(
     """Avvia la dashboard web locale."""
 
     import uvicorn
+    from app.web.access_log import logging_config
 
     uvicorn.run(
         "app.web.main:app",
         host=host,
         port=port,
         reload=reload,
+        log_config=logging_config(),
     )

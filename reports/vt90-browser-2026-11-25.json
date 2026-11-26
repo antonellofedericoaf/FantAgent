@@ -1,0 +1,24 @@
+{
+  "season_total": 506,
+  "round_total": 471,
+  "pure_xlsx": {
+    "file": "Voti_Tattica90_Stagione_2026-27_Giornata_12.xlsx",
+    "players": 423
+  },
+  "calibrated_xlsx": {
+    "file": "Voti_Tattica90_calibrato_Stagione_2026-27_Giornata_12.xlsx",
+    "players": 423
+  },
+  "csv_rows": 471,
+  "sample_row": "De Ketelaere Charles\tAtalanta\tA\t8,4\t8,4\t14,4\t14,4\t90\t2\t0\t84%\tDettagli",
+  "profile_sample": "90\nMinuti giocati\n8,45\nVoto API-Football\n9,1\nVoto Diretta\n8,4\nVT90 puro\n8,4\nVT90 calibrato",
+  "profile_details": 1,
+  "api_statistics_sample": "De Ketelaere Charles\t8.5\t9.1\t8,4\t8,4\tmidfielder\t90\t2\t0\t32 / 39\t7\t82.1%\t1\t3 / 3\t100%\t3 / 3\t100%\t6 / 9\t3\t66.7%\t1\t1\t0\t-\t0 / 0\t0\t0\t-\t0\t0",
+  "form_columns_checked": true,
+  "analysis_pitches": [
+    11,
+    11
+  ],
+  "javascript_errors": [],
+  "success": true
+}

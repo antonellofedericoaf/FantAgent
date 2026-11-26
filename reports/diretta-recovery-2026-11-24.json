@@ -1,0 +1,35 @@
+{
+  "job_id": "ff0c554b7ba2",
+  "pid": 39452,
+  "kind": "update-league",
+  "started_at": "2026-11-24T18:41:30",
+  "season": "2026-2027",
+  "phase": "verified",
+  "status": "completed",
+  "progress": {
+    "finished_teams": 20,
+    "current_team": null,
+    "inserted_rows": 1027,
+    "updated_rows": 6138,
+    "missing_rating_results_reopened": 39
+  },
+  "runtime_seconds": 3024,
+  "returncode": 0,
+  "javascript_errors": [],
+  "finished_at": "2026-11-24T19:31:51",
+  "verification_date": "2026-11-25",
+  "new_ratings": 449,
+  "new_appearances": 1027,
+  "teams_with_matched_votes": 20,
+  "matched_votes_latest_round": 278,
+  "sample": {
+    "player_id": 63,
+    "player": "De Ketelaere Charles",
+    "date": "22.11.26",
+    "rating": 8.45,
+    "diretta_rating": 9.1,
+    "profile_diretta_rating": 9.1
+  },
+  "browser_verified": true,
+  "identity_review": "reports/diretta-recovery-identity-review-2026-11-25.json"
+}

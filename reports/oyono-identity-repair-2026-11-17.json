@@ -1,0 +1,48 @@
+{
+  "merged": 1,
+  "clusters": 1,
+  "moved": {
+    "moved:player_scores": 0,
+    "moved:appearances": 15,
+    "moved:player_availability_events": 0,
+    "moved:lineups": 0,
+    "moved:player_tactical_profiles": 0,
+    "moved:player_serie_a_status": 0,
+    "moved:starter_predictions": 0,
+    "moved:player_external_season_stats": 1,
+    "moved:player_team_seasons": 0,
+    "moved:events": 0,
+    "moved:player_team_memberships": 1,
+    "moved:fantacalcio_stat_snapshots": 0,
+    "moved:player_suspensions": 0,
+    "moved:player_merges": 0,
+    "moved:player_external_identities": 1,
+    "moved:api_football_datasets": 17,
+    "moved:fantacalcio_quotation_snapshots": 0,
+    "moved:player_injuries": 0
+  },
+  "backup": {
+    "backup": "/home/antonellofederico/projects/FantAgent/data/player_identity_backups/players-20261117T211330Z-d6bc56e3.jsonl.gz",
+    "manifest": "/home/antonellofederico/projects/FantAgent/data/player_identity_backups/players-20261117T211330Z-d6bc56e3.jsonl.gz.manifest.json",
+    "file": "players-20261117T211330Z-d6bc56e3.jsonl.gz",
+    "sha256": "ef58afb3963d8bdde6d45d5b5f1e58ea59c1623e227100b0df9ea7ac9dbba243",
+    "counts": {
+      "api_football_datasets": 17,
+      "api_football_roster_changes": 1,
+      "appearance_advanced_stats": 15,
+      "appearances": 61,
+      "fantacalcio_quotation_snapshots": 18,
+      "fantacalcio_stat_snapshots": 14,
+      "lineups": 4,
+      "player_external_identities": 4,
+      "player_external_season_stats": 1,
+      "player_stats": 46,
+      "player_tactical_profiles": 1,
+      "player_team_memberships": 2,
+      "players": 2
+    },
+    "created_at": "2026-11-17T21:13:30.489481+00:00"
+  },
+  "unresolved": [],
+  "preserved_audit": "Gli audit di rosa conservano gli ID originari; gli alias rimandano al canonico."
+}

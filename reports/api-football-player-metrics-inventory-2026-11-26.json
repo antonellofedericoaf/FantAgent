@@ -1,0 +1,158 @@
+{
+  "season": "2026-2027",
+  "league_id": 135,
+  "fixtures": 120,
+  "played_player_stat_rows": 3810,
+  "fields": {
+    "cards.red": {
+      "present": 3810,
+      "non_null": 3810
+    },
+    "cards.yellow": {
+      "present": 3810,
+      "non_null": 3810
+    },
+    "dribbles.attempts": {
+      "present": 3810,
+      "non_null": 2632
+    },
+    "dribbles.past": {
+      "present": 3810,
+      "non_null": 930
+    },
+    "dribbles.success": {
+      "present": 3810,
+      "non_null": 2239
+    },
+    "duels.total": {
+      "present": 3810,
+      "non_null": 3618
+    },
+    "duels.won": {
+      "present": 3810,
+      "non_null": 3438
+    },
+    "fouls.committed": {
+      "present": 3810,
+      "non_null": 2590
+    },
+    "fouls.drawn": {
+      "present": 3810,
+      "non_null": 2507
+    },
+    "games.captain": {
+      "present": 3810,
+      "non_null": 3810
+    },
+    "games.minutes": {
+      "present": 3810,
+      "non_null": 3810
+    },
+    "games.number": {
+      "present": 3810,
+      "non_null": 3808
+    },
+    "games.position": {
+      "present": 3810,
+      "non_null": 3808
+    },
+    "games.rating": {
+      "present": 3810,
+      "non_null": 3778
+    },
+    "games.substitute": {
+      "present": 3810,
+      "non_null": 3810
+    },
+    "goals.assists": {
+      "present": 3810,
+      "non_null": 3810
+    },
+    "goals.conceded": {
+      "present": 3810,
+      "non_null": 2447
+    },
+    "goals.saves": {
+      "present": 3810,
+      "non_null": 1714
+    },
+    "goals.total": {
+      "present": 3810,
+      "non_null": 1768
+    },
+    "offsides": {
+      "present": 3810,
+      "non_null": 1832
+    },
+    "passes.accuracy": {
+      "present": 3810,
+      "non_null": 3783
+    },
+    "passes.key": {
+      "present": 3810,
+      "non_null": 2415
+    },
+    "passes.total": {
+      "present": 3810,
+      "non_null": 3787
+    },
+    "penalty.commited": {
+      "present": 3810,
+      "non_null": 231
+    },
+    "penalty.missed": {
+      "present": 3810,
+      "non_null": 2447
+    },
+    "penalty.saved": {
+      "present": 3810,
+      "non_null": 155
+    },
+    "penalty.scored": {
+      "present": 3810,
+      "non_null": 3810
+    },
+    "penalty.won": {
+      "present": 3810,
+      "non_null": 227
+    },
+    "shots.on": {
+      "present": 3810,
+      "non_null": 2120
+    },
+    "shots.total": {
+      "present": 3810,
+      "non_null": 2422
+    },
+    "tackles.blocks": {
+      "present": 3810,
+      "non_null": 1975
+    },
+    "tackles.interceptions": {
+      "present": 3810,
+      "non_null": 2362
+    },
+    "tackles.total": {
+      "present": 3810,
+      "non_null": 2785
+    }
+  },
+  "vt90_existing_input_coverage": {
+    "dribbling_subiti": {
+      "known": 1558,
+      "total": 5325
+    },
+    "respinte_spazzate": {
+      "known": 0,
+      "total": 5325
+    },
+    "rigori_procurati": {
+      "known": 4761,
+      "total": 5325
+    },
+    "gol_subiti_in_campo": {
+      "known": 4698,
+      "total": 5325
+    }
+  }
+}

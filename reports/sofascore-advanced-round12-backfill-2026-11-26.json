@@ -1,0 +1,109 @@
+{
+  "season": "2026-2027",
+  "round": 12,
+  "status": "completed",
+  "http_calls": 7,
+  "completed": [
+    {
+      "event_id": 16285092,
+      "match": "Lazio – Lecce",
+      "saved": 32,
+      "mapped": 32,
+      "local_cache": false,
+      "vt90_unchanged": true,
+      "completed_at": "2026-11-26T10:41:25.231192+00:00"
+    },
+    {
+      "event_id": 16285096,
+      "match": "SSC Napoli – Torino",
+      "saved": 32,
+      "mapped": 32,
+      "local_cache": false,
+      "vt90_unchanged": true,
+      "completed_at": "2026-11-26T10:42:23.635126+00:00"
+    },
+    {
+      "event_id": 16285091,
+      "match": "Juventus – Venezia",
+      "saved": 32,
+      "mapped": 32,
+      "local_cache": false,
+      "vt90_unchanged": true,
+      "completed_at": "2026-11-26T10:43:23.273666+00:00"
+    },
+    {
+      "event_id": 16285090,
+      "match": "Bologna – Udinese",
+      "saved": 32,
+      "mapped": 32,
+      "local_cache": false,
+      "vt90_unchanged": true,
+      "completed_at": "2026-11-26T10:44:16.731306+00:00"
+    },
+    {
+      "event_id": 16285094,
+      "match": "Sassuolo – Genoa",
+      "saved": 32,
+      "mapped": 32,
+      "local_cache": false,
+      "vt90_unchanged": true,
+      "completed_at": "2026-11-26T10:45:15.951661+00:00"
+    },
+    {
+      "event_id": 16285098,
+      "match": "AC Milan – Frosinone",
+      "saved": 32,
+      "mapped": 32,
+      "local_cache": false,
+      "vt90_unchanged": true,
+      "completed_at": "2026-11-26T10:46:13.744549+00:00"
+    },
+    {
+      "event_id": 16285093,
+      "match": "Monza – Fiorentina",
+      "saved": 31,
+      "mapped": 31,
+      "local_cache": false,
+      "vt90_unchanged": true,
+      "completed_at": "2026-11-26T10:47:13.484040+00:00"
+    }
+  ],
+  "errors": [],
+  "spacing_seconds": [
+    50,
+    60
+  ],
+  "started_at": "2026-11-26T10:41:23.062860+00:00",
+  "already_available": 3,
+  "requested_matches": [
+    {
+      "id": 16285092,
+      "match": "Lazio – Lecce"
+    },
+    {
+      "id": 16285096,
+      "match": "SSC Napoli – Torino"
+    },
+    {
+      "id": 16285091,
+      "match": "Juventus – Venezia"
+    },
+    {
+      "id": 16285090,
+      "match": "Bologna – Udinese"
+    },
+    {
+      "id": 16285094,
+      "match": "Sassuolo – Genoa"
+    },
+    {
+      "id": 16285098,
+      "match": "AC Milan – Frosinone"
+    },
+    {
+      "id": 16285093,
+      "match": "Monza – Fiorentina"
+    }
+  ],
+  "finished_at": "2026-11-26T10:47:13.491273+00:00"
+}

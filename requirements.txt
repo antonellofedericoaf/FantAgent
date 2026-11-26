@@ -25,3 +25,12 @@ typing-inspection==0.4.2
 typing_extensions==4.16.0
 uvicorn==0.35.0
 urllib3==2.7.0
+stripe==17.0.0
+clerk-backend-api==7.1.1
+
+scipy==1.18.1
+numpy==2.5.5
+
+openpyxl==3.1.5
+et_xmlfile==2.0.0
+curl_cffi==0.17.0

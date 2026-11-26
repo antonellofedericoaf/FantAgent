@@ -11,7 +11,7 @@ CHECK_INTERVAL_SECONDS = 15 * 60
 FROM_DATE = datetime.fromisoformat("2026-08-08T00:00:00+02:00")
 ROOT = Path(__file__).resolve().parents[2]
 CHECKPOINT = (
-    ROOT / "data" / "sofascore_checkpoints"
+    ROOT / "data" / "api_football_checkpoints"
     / "serie-a-2026-2027.json"
 )
 REPORT = ROOT / "data" / "reconciliation-2026-2027.json"
@@ -60,7 +60,7 @@ def main():
     if status != "completed":
         save_report({
             "status": "not_started",
-            "reason": f"Checkpoint SofaScore: {status or 'non disponibile'}",
+            "reason": f"Checkpoint API-Football: {status or 'non disponibile'}",
             "monitor_started_at": started_at,
             "checked_at": datetime.now().astimezone().isoformat(),
         })

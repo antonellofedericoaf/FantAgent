@@ -1,0 +1,283 @@
+{
+  "season": {
+    "players": 591,
+    "trend_counts": {
+      "falling": 338,
+      "rising": 146,
+      "stable": 107
+    },
+    "maignan": [
+      {
+        "player": "Maignan Mike",
+        "form_score": 57.67,
+        "trend": "falling",
+        "trend_delta": -8.96,
+        "presence_factor": 1.0,
+        "matches": 12,
+        "team_matches": 12,
+        "comparison_recent_games": 5,
+        "comparison_previous_games": 5
+      }
+    ]
+  },
+  "teams": [
+    {
+      "team": "Monza",
+      "roster": 32,
+      "summary": 31,
+      "advanced": 27,
+      "formation": "3-5-2",
+      "starters": 11,
+      "seconds": 11.31
+    },
+    {
+      "team": "Como",
+      "roster": 31,
+      "summary": 31,
+      "advanced": 26,
+      "formation": "4-2-3-1",
+      "starters": 11,
+      "seconds": 4.12
+    },
+    {
+      "team": "Lecce",
+      "roster": 33,
+      "summary": 33,
+      "advanced": 25,
+      "formation": "4-3-3",
+      "starters": 11,
+      "seconds": 3.73
+    },
+    {
+      "team": "Parma",
+      "roster": 31,
+      "summary": 31,
+      "advanced": 28,
+      "formation": "3-4-2-1",
+      "starters": 11,
+      "seconds": 3.14
+    },
+    {
+      "team": "Venezia",
+      "roster": 33,
+      "summary": 33,
+      "advanced": 28,
+      "formation": "3-5-2",
+      "starters": 11,
+      "seconds": 3.25
+    },
+    {
+      "team": "Frosinone",
+      "roster": 29,
+      "summary": 27,
+      "advanced": 26,
+      "formation": "4-2-3-1",
+      "starters": 11,
+      "seconds": 2.67
+    },
+    {
+      "team": "Inter",
+      "roster": 29,
+      "summary": 29,
+      "advanced": 24,
+      "formation": "3-5-2",
+      "starters": 11,
+      "seconds": 3.35
+    },
+    {
+      "team": "Torino",
+      "roster": 31,
+      "summary": 31,
+      "advanced": 26,
+      "formation": "3-5-2",
+      "starters": 11,
+      "seconds": 2.96
+    },
+    {
+      "team": "Fiorentina",
+      "roster": 29,
+      "summary": 28,
+      "advanced": 21,
+      "formation": "4-2-3-1",
+      "starters": 11,
+      "seconds": 2.8
+    },
+    {
+      "team": "Bologna",
+      "roster": 29,
+      "summary": 28,
+      "advanced": 27,
+      "formation": "3-4-2-1",
+      "starters": 11,
+      "seconds": 3.03
+    },
+    {
+      "team": "Atalanta",
+      "roster": 33,
+      "summary": 33,
+      "advanced": 24,
+      "formation": "4-2-3-1",
+      "starters": 11,
+      "seconds": 2.87
+    },
+    {
+      "team": "AS Roma",
+      "roster": 29,
+      "summary": 27,
+      "advanced": 23,
+      "formation": "3-4-2-1",
+      "starters": 11,
+      "seconds": 2.19
+    },
+    {
+      "team": "Juventus",
+      "roster": 40,
+      "summary": 39,
+      "advanced": 26,
+      "formation": "4-4-2",
+      "starters": 11,
+      "seconds": 3.86
+    },
+    {
+      "team": "Genoa",
+      "roster": 34,
+      "summary": 33,
+      "advanced": 26,
+      "formation": "3-4-2-1",
+      "starters": 11,
+      "seconds": 3.76
+    },
+    {
+      "team": "Udinese",
+      "roster": 28,
+      "summary": 28,
+      "advanced": 27,
+      "formation": "3-4-2-1",
+      "starters": 11,
+      "seconds": 3.88
+    },
+    {
+      "team": "Napoli",
+      "roster": 32,
+      "summary": 32,
+      "advanced": 24,
+      "formation": "3-5-1-1",
+      "starters": 11,
+      "seconds": 3.51
+    },
+    {
+      "team": "Cagliari",
+      "roster": 30,
+      "summary": 30,
+      "advanced": 27,
+      "formation": "4-3-2-1",
+      "starters": 11,
+      "seconds": 3.62
+    },
+    {
+      "team": "AC Milan",
+      "roster": 34,
+      "summary": 28,
+      "advanced": 25,
+      "formation": "3-4-2-1",
+      "starters": 11,
+      "seconds": 2.46
+    },
+    {
+      "team": "Sassuolo",
+      "roster": 33,
+      "summary": 33,
+      "advanced": 27,
+      "formation": "3-4-3",
+      "starters": 11,
+      "seconds": 3.49
+    },
+    {
+      "team": "Lazio",
+      "roster": 33,
+      "summary": 33,
+      "advanced": 23,
+      "formation": "4-3-3",
+      "starters": 11,
+      "seconds": 3.48
+    }
+  ],
+  "recent": {
+    "players": 602,
+    "trend_counts": {
+      "rising": 202,
+      "falling": 248,
+      "stable": 152
+    },
+    "maignan": [
+      {
+        "player": "Maignan Mike",
+        "form_score": 35.35,
+        "trend": "falling",
+        "trend_delta": -28.2167,
+        "presence_factor": 1.0,
+        "matches": 2,
+        "team_matches": 3,
+        "comparison_recent_games": 3,
+        "comparison_previous_games": 3
+      }
+    ]
+  },
+  "doppio": [
+    {
+      "date": "2026-10-30",
+      "player": "A. Doppio",
+      "player_id": null,
+      "from_team": "Cagliari",
+      "to_team": "Svincolato",
+      "source": "API-Football",
+      "type": "Free agent",
+      "active": false,
+      "serie_a_eligible": null,
+      "from_season": "2025-2026",
+      "to_season": "2026-2027"
+    }
+  ],
+  "recorded_returns_sample": [
+    {
+      "player": "M. Pessina",
+      "return_date": "2026-11-07"
+    },
+    {
+      "player": "E. Zeballos",
+      "return_date": "2026-10-22"
+    },
+    {
+      "player": "I. Toure",
+      "return_date": "2026-10-21"
+    },
+    {
+      "player": "I. Toure",
+      "return_date": "2026-10-21"
+    },
+    {
+      "player": "P. Ciurria",
+      "return_date": "2026-10-11"
+    },
+    {
+      "player": "C. Ngonge",
+      "return_date": "2026-09-17"
+    },
+    {
+      "player": "M. Pessina",
+      "return_date": "2026-11-07"
+    },
+    {
+      "player": "P. Ciurria",
+      "return_date": "2026-10-11"
+    },
+    {
+      "player": "G. Varela",
+      "return_date": "2026-09-11"
+    },
+    {
+      "player": "L. Colombo",
+      "return_date": "2026-08-28"
+    }
+  ]
+}

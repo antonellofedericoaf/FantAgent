@@ -1,0 +1,2 @@
+ALTER TABLE saas_users ADD COLUMN IF NOT EXISTS workspace_name VARCHAR(120);
+ALTER TABLE saas_users ADD COLUMN IF NOT EXISTS favorite_team VARCHAR(120);

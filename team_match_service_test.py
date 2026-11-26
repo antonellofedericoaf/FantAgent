@@ -56,7 +56,7 @@ palermo_juventus = TeamMatchService._deduplicate([
     {
         "match_id": 6, "date": "02.08.26",
         "home_team": "Palermo", "away_team": "Juventus",
-        "score": "0-2", "source": "sofascore",
+        "score": "0-2", "source": "api_football",
         "players": 22, "players_with_advanced_stats": 18,
     },
 ])
@@ -83,8 +83,8 @@ diretta = {
     "position": "forward",
     "lineup_order": None,
 }
-sofascore = {
-    "source": "sofascore",
+api_football = {
+    "source": "api_football",
     "played": False,
     "starter": False,
     "minutes": 0,
@@ -96,8 +96,8 @@ sofascore = {
     "position": "F",
     "lineup_order": 8,
 }
-TeamMatchService._merge_player(diretta, sofascore)
-assert diretta["source"] == "diretta+sofascore"
+TeamMatchService._merge_player(diretta, api_football)
+assert diretta["source"] == "api_football+diretta"
 assert diretta["played"] is True
 assert diretta["minutes"] == 30
 assert diretta["rating"] == 7.1
@@ -124,14 +124,14 @@ verified_starter = {
     "played": True,
     "minutes": 90,
 }
-sofascore_substitute = {
-    "source": "sofascore",
+api_football_substitute = {
+    "source": "api_football",
     "starter": False,
     "played": True,
     "minutes": 44,
 }
 TeamMatchService._merge_player(
-    verified_starter, sofascore_substitute,
+    verified_starter, api_football_substitute,
 )
 assert verified_starter["starter"] is False
 assert verified_starter["minutes"] == 44

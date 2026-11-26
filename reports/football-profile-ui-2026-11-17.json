@@ -1,0 +1,35 @@
+{
+  "basic": {
+    "canonical_id": 98,
+    "name": "Lewis Ferguson",
+    "records": 20,
+    "modal_open": true,
+    "profile_name": "Lewis Ferguson",
+    "hero_color": "rgb(234, 243, 255)",
+    "mobile_overflow": false,
+    "errors": [],
+    "past_match_rows_including_bench": 36
+  },
+  "premium": {
+    "canonical_id": 98,
+    "name": "Lewis Ferguson",
+    "records": 20,
+    "modal_open": true,
+    "profile_name": "Lewis Ferguson",
+    "hero_color": "rgb(234, 243, 255)",
+    "mobile_overflow": false,
+    "errors": [],
+    "past_match_rows_including_bench": 36
+  },
+  "admin": {
+    "canonical_id": 98,
+    "name": "Lewis Ferguson",
+    "records": 20,
+    "modal_open": true,
+    "profile_name": "Lewis Ferguson",
+    "hero_color": "rgb(234, 243, 255)",
+    "mobile_overflow": false,
+    "errors": [],
+    "past_match_rows_including_bench": 36
+  }
+}

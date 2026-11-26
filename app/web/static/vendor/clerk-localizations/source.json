@@ -1,0 +1,6 @@
+{
+  "package": "@clerk/localizations",
+  "version": "4.26.3",
+  "license": "MIT",
+  "source": "https://unpkg.com/@clerk/localizations@4.26.3/dist/it-IT.mjs"
+}

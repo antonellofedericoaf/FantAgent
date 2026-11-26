@@ -1,0 +1,16 @@
+{
+  "first_headers": [
+    "Giocatore",
+    "Voto API-Football",
+    "Voto Diretta"
+  ],
+  "matched_statistics_vote": {
+    "player": "Carnesecchi Marco",
+    "match_date": "08.11.26",
+    "api": "9.1",
+    "diretta": "8.4"
+  },
+  "matched_profile_vote": "8,4",
+  "javascript_errors": [],
+  "success": true
+}
