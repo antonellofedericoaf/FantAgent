@@ -1,0 +1,31 @@
+{
+  "authentication": "isolated header identities; real middleware and local services",
+  "http": {
+    "anonymous": [
+      401,
+      401
+    ],
+    "basic": [
+      200,
+      403
+    ],
+    "premium": [
+      200,
+      403
+    ],
+    "admin": [
+      200,
+      200
+    ],
+    "suspended": [
+      403,
+      403
+    ]
+  },
+  "active_auto_events": 81,
+  "preserved_manual_events": 4,
+  "browser_errors": [],
+  "external_browser_requests": [],
+  "manual_preview_weight": 0.1,
+  "status": "passed"
+}

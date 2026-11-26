@@ -108,6 +108,8 @@ class Vt90ManualEventService:
     def save(self,values,actor_id,request_id=None,event_id=None,expected_revision=None,delete=False,invalidate=True,origin='admin'):
         if origin not in {'admin','sofascore'} or (actor_id is None and origin!='sofascore'):raise ValueError('Autore della revisione non valido.')
         event=EventoManualeGiocatore(**{k:values[k] for k in FIELDS});params=asdict(event)
+        if origin=='sofascore' and event.gravita!='AUTO_OPTA':raise ValueError('Gli eventi automatici richiedono AUTO_OPTA.')
+        if origin=='admin' and event.gravita=='AUTO_OPTA' and not delete:raise ValueError('La revisione manuale richiede GRAVE o GRAVISSIMO.')
         params['note_opzionali']=(params['note_opzionali'] or '').strip() or None
         with self.engine.begin() as c:
             season=self._season(c,event.id_partita,event.id_giocatore);lock_season(c,season)

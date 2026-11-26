@@ -1,0 +1,8 @@
+{
+  "reproducible_ratings": 29708,
+  "normalized_fixtures": 120,
+  "manual_confirmation_10_percent": "passed in rollback",
+  "malen_local_reimport_new_special_events": 0,
+  "repeated_local_apply": "idempotent in rollback",
+  "status": "passed"
+}

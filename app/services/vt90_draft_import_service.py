@@ -1,4 +1,4 @@
-"""Season-wide source import with automatic GRAVE episodes and later admin review."""
+"""Season-wide source import with bounded AUTO_OPTA episodes and later admin review."""
 import json,os
 from uuid import uuid4
 from sqlalchemy import text
@@ -63,7 +63,8 @@ class Vt90DraftImportService:
                         fid=int(event['id']);self.log(f'SofaScore: partita {fid}',flush=True)
                         with self.engine.connect() as c:
                             cached=c.execute(text("SELECT facts FROM vt90_review_fixture_cache WHERE source_event_id=:id AND season=:season AND fetched_at>NOW()-make_interval(secs=>:ttl)"),{'id':fid,'season':season,'ttl':ttl}).scalar() if not force else None
-                        fixture=cached if cached is not None else client.fixture(event)
+                        from app.analysis.vt90_import_policy import normalize_fixture
+                        fixture=normalize_fixture(cached if cached is not None else client.fixture(event))
                         with self.engine.begin() as c:
                             counts=self.store.persist_fixture(c,season,number,fixture)
                             if cached is None:c.execute(text("""INSERT INTO vt90_review_fixture_cache(source_event_id,season,facts) VALUES(:id,:season,CAST(:facts AS JSONB))
@@ -88,9 +89,28 @@ class Vt90DraftImportService:
         return summary
 
     def _apply(self,summary):
+        # Cached facts are versioned inputs too. Prepare locally before validating
+        # source episodes against ratings after a newly committed import.
+        self._prepare_votes(summary['season'])
         result=Vt90DraftReviewService(self.engine).apply_pending(summary['season'])
         summary['applied']+=result['approved_count'];summary['unresolved']=result['unresolved']
         if result['errors']:
             seen={error.get('draft') for error in summary['errors']}
             summary['errors'].extend({'draft':error['id'],'error':error['message']} for error in result['errors'] if error['id'] not in seen)
-        if result['approved_count']:self.log(f"VT90: applicati {result['approved_count']} episodi GRAVE; {result['unresolved']} da abbinare/verificare.",flush=True)
+        if result['approved_count']:self.log(f"VT90: applicati {result['approved_count']} episodi AUTO_OPTA; {result['unresolved']} da abbinare/verificare.",flush=True)
+
+    def _prepare_votes(self,season):
+        from app.services.vt90_service import Vt90Service
+        with self.engine.connect() as c:
+            pending=c.execute(text("""SELECT EXISTS(SELECT 1 FROM vt90_review_drafts
+                WHERE season=:season AND status='pending' AND stat_key IN ('errorLeadToAGoal','penaltyConceded')
+                AND occurrence=1 AND suggested_code IS NOT NULL
+                AND id_partita IS NOT NULL AND id_giocatore IS NOT NULL)"""),{'season':season}).scalar()
+            if not pending:return
+            version=Vt90Service.version(c)
+            ready=c.execute(text("""SELECT NOT EXISTS(SELECT 1 FROM appearances a JOIN matches m ON m.id=a.match_id
+                LEFT JOIN vt90_ratings v ON v.appearance_id=a.id
+                WHERE a.source='api_football' AND m.football_season=:season AND
+                (v.model_version IS DISTINCT FROM :model OR v.data_version IS DISTINCT FROM :version))"""),
+                {'season':season,'model':Vt90Service.MODEL_VERSION,'version':version}).scalar()
+        if not ready:Vt90Service(self.engine).recompute(season)

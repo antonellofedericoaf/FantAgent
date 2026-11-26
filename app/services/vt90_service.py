@@ -111,6 +111,8 @@ class Vt90Service:
         with self.engine.connect() as c:
             from app.services.vt90_manual_event_service import load_events,revision
             manual_revision=revision(c);manuals=load_events(c,season)
+            from app.services.vt90_local_counter_service import local_missed_chances
+            missed_chances=local_missed_chances(c,season)
             version=self.version(c)
             aliases=dict(c.execute(text('SELECT source_player_id,target_player_id FROM player_merges')).all())
             identities={pid:int(ext) for pid,ext in c.execute(text("SELECT player_id,external_id FROM player_external_identities WHERE source='api_football' AND external_id ~ '^[0-9]+$'"))}
@@ -143,7 +145,8 @@ class Vt90Service:
             data=match_input(row,bonus,context,pid,external,direct)
             source=advanced.get((pid,row['match_id']))
             data=replace(data,eventi_manuali=manuals.get((pid,row['match_id']),[]),
-                statistiche_sofascore=from_source(source) if source else None)
+                statistiche_sofascore=from_source(source) if source else None,
+                grandi_occasioni_mancate=missed_chances.get((pid,row['match_id'])))
             result=calcola_vt90(data)
             result.breakdown['presenza_in_campo']=(context.get('on_pitch') or {}).get(external,{})
             if metrics_penalty_won_missing(row) and data.rigori_procurati==0:
@@ -304,6 +307,9 @@ class Vt90Service:
         from app.analysis.voto_tattica90 import PESI_RUOLO,TARGET_PASSAGGI
         return {'version':MODEL_VERSION,'base':BASE,'pure_name':'VT90','calibrated_name':'VT90 calibrato',
             'manual_benchmark_maximum':.10,
+            'automatic_import':{'state':'AUTO_OPTA','external_minimum':.15,'external_maximum':.45,
+                'absolute_disagreement':True,'one_event_per_type':True,
+                'fields':['errorLeadToAGoal','penaltyConceded'],'missed_chance_fallback_floor':-.30},
             'advanced':{'modes':['ADVANCED','BASE_FALLBACK'],'fallback':'per_block',
                 'goalkeeper':'base_unchanged','physical_metrics':'display_only',
                 'creativity_cap':.65,'progression_cap':.15,'control_floor':-.12,

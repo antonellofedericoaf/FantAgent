@@ -51,11 +51,11 @@ def test_manual_clamp_occurs_after_addition_and_external_weight_is_fixed():
     assert calcola_vt90(replace(data,eventi_manuali=[episode('SALVATAGGIO_MIRACOLO')]*100)).vt90==10
 
 
-def test_zero_sum_keeps_trace_and_normal_external_policy():
+def test_zero_sum_keeps_trace_and_manual_external_policy():
     r=calcola_vt90(complete(eventi_manuali=[episode('GOL_SBAGLIATO_CLAM'),episode('SALVATAGGIO_MIRACOLO')],voto_api_football=6.3))
     assert r.breakdown['delta_manuale']==0
     assert len(r.breakdown['dettaglio_voto'])==2
-    assert r.breakdown['calibrazione']['pesi']['api_football']==.2
+    assert r.breakdown['calibrazione']['pesi']['api_football']==.1
     only=calcola_vt90(complete(eventi_manuali=[episode()],voto_diretta=9))
     assert only.breakdown['calibrazione']['pesi']=={'algoritmo':.9,'api_football':0.,'diretta':.1}
     no_external=calcola_vt90(complete(eventi_manuali=[episode()]))

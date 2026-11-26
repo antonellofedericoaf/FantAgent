@@ -39,6 +39,10 @@ class Vt90DraftReviewService:
             draft=c.execute(text('SELECT * FROM vt90_review_drafts WHERE id=:id FOR UPDATE'),{'id':draft_id}).mappings().first()
             if draft is None:raise ValueError('Bozza non trovata.')
             if draft['status']!='pending' or draft['revision']!=expected_revision:raise ManualEventConflict('Bozza gia revisionata o aggiornata: ricarica l’elenco.')
+            if automatic:
+                from app.analysis.vt90_import_policy import normalize_fixture
+                fact={**dict(draft),'code':draft['suggested_code'],'penalty':draft['raw_details'].get('penalty',{})}
+                if not normalize_fixture({'facts':[fact]})['facts']:raise ValueError('Segnalazione esclusa dalla policy automatica.')
             match=c.execute(text('SELECT date,home_team,away_team FROM matches WHERE id=:id'),{'id':values['id_partita']}).mappings().first()
             expected_date=draft['source_date'].strftime('%d.%m.%y')
             if not match or match['date']!=expected_date or not same_team(match['home_team'],draft['source_home']) or not same_team(match['away_team'],draft['source_away']):raise ValueError('La partita scelta non corrisponde alla segnalazione SofaScore.')
@@ -84,7 +88,7 @@ class Vt90DraftReviewService:
                     notes=(f"SofaScore: {draft['stat_key']}={draft['raw_count']} · episodio {draft['occurrence']}/{draft['raw_count']}. "
                            f"{warnings} https://www.sofascore.com/api/v1/event/{draft['source_event_id']}/lineups")
                     values={'id_partita':draft['id_partita'],'id_giocatore':draft['id_giocatore'],
-                            'codice_evento':draft['suggested_code'],'gravita':'GRAVE' if automatic else draft['gravita'],'note_opzionali':notes[:2000]}
+                            'codice_evento':draft['suggested_code'],'gravita':'AUTO_OPTA' if automatic else ('GRAVE' if draft['gravita']=='AUTO_OPTA' else draft['gravita']),'note_opzionali':notes[:2000]}
                     result=self.approve(draft['id'],values,actor_id,item['revision'],invalidate=False,**({'automatic':True} if automatic else {}))
                     approved.append({'id':draft['id'],'manual_event_id':result['event']['id']})
                     seasons.add(draft['season'])
@@ -98,8 +102,13 @@ class Vt90DraftReviewService:
         from app.services.vt90_draft_store import Vt90DraftStore
         with self.engine.begin() as c:
             reconciled=Vt90DraftStore().reconcile_pending(c,season,source_player_id)
+            c.execute(text("""UPDATE vt90_review_drafts d SET status='withdrawn',revision=revision+1,
+                raw_details=raw_details||'{"policy_reason":"existing_special_event"}'::jsonb,updated_at=CURRENT_TIMESTAMP
+                WHERE d.season=:season AND d.status='pending' AND EXISTS(
+                    SELECT 1 FROM vt90_manual_events e WHERE e.id_partita=d.id_partita
+                    AND e.id_giocatore=d.id_giocatore AND e.codice_evento=d.suggested_code AND e.deleted_at IS NULL)"""),{'season':season})
         with self.engine.connect() as c:
-            items=[dict(r) for r in c.execute(text("SELECT id,revision FROM vt90_review_drafts WHERE season=:season AND status='pending' AND (:source_player IS NULL OR source_player_id=:source_player) AND id_partita IS NOT NULL AND id_giocatore IS NOT NULL AND suggested_code IS NOT NULL ORDER BY id"),{'season':season,'source_player':source_player_id}).mappings()]
+            items=[dict(r) for r in c.execute(text("SELECT id,revision FROM vt90_review_drafts WHERE season=:season AND status='pending' AND (:source_player IS NULL OR source_player_id=:source_player) AND id_partita IS NOT NULL AND id_giocatore IS NOT NULL AND suggested_code IS NOT NULL AND stat_key IN ('errorLeadToAGoal','penaltyConceded') AND occurrence=1 ORDER BY id"),{'season':season,'source_player':source_player_id}).mappings()]
         result={'approved':[],'errors':[],'approved_count':0,'error_count':0,'reconciled':reconciled}
         for start in range(0,len(items),500):
             batch=self.approve_many(items[start:start+500],None,automatic=True)

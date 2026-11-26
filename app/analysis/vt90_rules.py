@@ -41,7 +41,7 @@ def safeguard(score, role, goals, assists, penalties_won, conceded, saved_penalt
                     'prima':score,'dopo':bounded,'riduzione':score-bounded}
 
 
-def calibration_weights(pure, api, diretta):
+def calibration_weights(pure, api, diretta, *, automatic=False):
     """External disagreement is a signal, never proof of an individual error.
 
     Keep the original 60/40 split inside the external component. From an
@@ -52,8 +52,8 @@ def calibration_weights(pure, api, diretta):
         return {'algoritmo':1.,'api_football':0.,'diretta':0.},None,None
     reference=.6*api+.4*diretta if api is not None and diretta is not None else api if api is not None else diretta
     difference=pure-reference
-    progress=max(0.,min(1.,(difference-.8)/.4))
-    external=.20+.25*progress
+    progress=max(0.,min(1.,((abs(difference) if automatic else difference)-.8)/.4))
+    external=(.15+.30*progress) if automatic else (.20+.25*progress)
     return {'algoritmo':1.-external,
             'api_football':external*(.6 if diretta is not None else 1.) if api is not None else 0.,
             'diretta':external*(.4 if api is not None else 1.) if diretta is not None else 0.},reference,difference

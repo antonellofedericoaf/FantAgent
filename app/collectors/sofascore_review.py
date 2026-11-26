@@ -4,8 +4,7 @@ from datetime import datetime
 from zoneinfo import ZoneInfo
 
 BASE='https://www.sofascore.com/api/v1'
-FIELDS={'errorLeadToAGoal':'ERR_MOVIMENTO_GOL','errorLeadToAShot':'ERR_NON_GOL',
-        'bigChanceMissed':'GOL_SBAGLIATO_CLAM','penaltyConceded':None,'clearanceOffLine':'SALVATAGGIO_MIRACOLO'}
+FIELDS={'errorLeadToAGoal':'ERR_MOVIMENTO_GOL','penaltyConceded':None}
 
 
 class SofaReviewUnavailable(RuntimeError):pass
@@ -51,11 +50,7 @@ class SofaReviewClient:
 
 
 def extract_facts(event,lineups,incidents):
-    """One candidate per occurrence, with conservative penalty attribution.
-
-    Big chances are suggestions, not proof of a glaring miss. A goal error and
-    a shot error may overlap; never confirm both without human verification.
-    """
+    """At most one source event per type; penalties require match-event evidence."""
     penalties=[]
     for i in incidents.get('incidents') or []:
         kind=i.get('incidentType');cls=str(i.get('incidentClass') or '').casefold()
@@ -63,7 +58,7 @@ def extract_facts(event,lineups,incidents):
         if is_penalty and kind not in {'varDecision','card','substitution'}:
             outcome='goal' if kind=='goal' else 'not_goal' if kind in {'penalty','penaltyMissed','missedPenalty','penaltySaved'} else None
             if outcome:penalties.append({'id':i.get('id'),'is_home':i.get('isHome'),'outcome':outcome,'minute':i.get('time'),'extra':i.get('addedTime')})
-    facts=[];seen=set();coverage=[]
+    facts=[];seen=set();coverage=[];big_chances=[]
     for side in ['home','away']:
         team=(event.get(side+'Team') or {}).get('name')
         for member in (lineups.get(side) or {}).get('players') or []:
@@ -71,25 +66,27 @@ def extract_facts(event,lineups,incidents):
             pid=player.get('id')
             if not isinstance(pid,int) or pid in seen or not isinstance(minutes,(int,float)) or minutes<=0:continue
             seen.add(pid)
+            from app.analysis.vt90_import_policy import counter
+            missed=counter(stats.get('bigChanceMissed'))
+            if missed is not None:big_chances.append({'source_player_id':pid,'player_name':player.get('name') or 'Giocatore','team':team,'count':missed})
             for key,default_code in FIELDS.items():
                 count=stats.get(key)
                 if isinstance(count,(int,float)) and not isinstance(count,bool) and 0<=count<=30 and int(count)==count:coverage.append(str(pid)+':'+key)
                 if isinstance(count,bool) or not isinstance(count,(int,float)) or count<1 or count>30 or int(count)!=count:continue
                 code=default_code;evidence={};warnings=[]
                 if key=='errorLeadToAGoal' and (member.get('position') or player.get('position'))=='G':code='ERR_PORTIERE_GOL'
-                if key=='bigChanceMissed':warnings.append('Grande occasione mancata: verificare che sia clamorosa prima di confermare.')
-                if key in {'errorLeadToAGoal','errorLeadToAShot'} and (stats.get('errorLeadToAGoal') or 0)>0 and (stats.get('errorLeadToAShot') or 0)>0:warnings.append('Possibile sovrapposizione fra errore sul gol ed errore sul tiro.')
                 if key=='penaltyConceded':
                     choices=[p for p in penalties if p['is_home'] is (side!='home')]
-                    if len(choices)==1 and count==1:
+                    if len(choices)==1:
                         evidence=choices[0];code='RIGORE_CAUSATO_GOL' if evidence['outcome']=='goal' else 'RIGORE_CAUSATO_NO_GOL'
                         warnings.append('Associazione per unico rigore avversario: verificare il responsabile del fallo.')
                     else:warnings.append('Esito del singolo rigore da verificare: non attribuito automaticamente.')
-                for occurrence in range(1,int(count)+1):
+                for occurrence in (1,):
                     facts.append({'source_player_id':pid,'player_name':player.get('name') or 'Giocatore','team':team,'position':member.get('position') or player.get('position'),
                         'stat_key':key,'raw_count':int(count),'occurrence':occurrence,'code':code,'penalty':evidence,'warnings':warnings})
     date=datetime.fromtimestamp(event['startTimestamp'],ZoneInfo('Europe/Rome')).date().isoformat()
     from app.services.sofascore_advanced_service import extract_players
     advanced=extract_players(lineups)
     for player in advanced:player['team']=event[player.pop('side')+'Team']['name']
-    return {'event_id':int(event['id']),'home':event['homeTeam']['name'],'away':event['awayTeam']['name'],'date':date,'facts':facts,'coverage':coverage,'advanced_players':advanced}
+    from app.analysis.vt90_import_policy import normalize_fixture
+    return normalize_fixture({'event_id':int(event['id']),'home':event['homeTeam']['name'],'away':event['awayTeam']['name'],'date':date,'facts':facts,'coverage':coverage,'advanced_players':advanced,'big_chances':big_chances})

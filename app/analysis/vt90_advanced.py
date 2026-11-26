@@ -94,7 +94,13 @@ def replacements(data,base_stats,sterility):
                 info['esclusioni'].append('spreco_xg_gia_coperto')
             else:waste=-min(.25,.25*max(0.,s['xg']-goals-.75))
         add('finalizzazione',['tiri_in_porta_non_gol','tiri_non_nello_specchio'],{'av_qualita_tiri':quality,'av_spreco_xg':waste})
-    else:fallback('finalizzazione')
+    else:
+        fallback('finalizzazione')
+        # xG can be available even when xGOT is missing: efficiency is independent.
+        if s['xg'] is not None and goals is not None:
+            covered='GOL_SBAGLIATO_CLAM' in codes or (number(data.rigori_sbagliati) or 0)>0 or sterility.get('riduzione_positivi',1.)<1
+            waste=0. if covered else -min(.25,.25*max(0.,s['xg']-goals-.75))
+            add('inefficienza',[],{'av_spreco_xg':waste})
     if s['xa'] is not None:
         creativity=min(.65,.55*s['xa']+.06*(s['grandi_occasioni_create'] or 0))
         add('creazione',['passaggi_chiave'],{'av_creazione':creativity})

@@ -1,0 +1,164 @@
+{
+  "started_at": "2026-11-26T16:28:09.250709+00:00",
+  "external_http_attempts": 0,
+  "backup": {
+    "path": "data/vt90-import-policy-before-20261126T161953Z.json.gz",
+    "sha256": "764e184864a216a66e6f8e706daca697e7eb3cff299aa75c258cb7d88ef097f2"
+  },
+  "stopped_pid": 5035,
+  "normalized_local_fixtures": 120,
+  "recomputed": [
+    {
+      "season": "2025-2026",
+      "model_version": "vt90_v4.1",
+      "appearances": 17776,
+      "rated": 10657,
+      "sv": 7119,
+      "data_version": "21090b55e529bdf8fafb832c7908cbb0",
+      "generated_at": "2026-11-26T16:28:32.957338+00:00"
+    },
+    {
+      "season": "2026-2027",
+      "model_version": "vt90_v4.1",
+      "appearances": 11932,
+      "rated": 4813,
+      "sv": 7119,
+      "data_version": "21090b55e529bdf8fafb832c7908cbb0",
+      "generated_at": "2026-11-26T16:36:01.358553+00:00"
+    }
+  ],
+  "active_events": [
+    {
+      "origine": "admin",
+      "codice_evento": "ERR_MOVIMENTO_GOL",
+      "gravita": "GRAVISSIMO",
+      "count": 2
+    },
+    {
+      "origine": "admin",
+      "codice_evento": "RIGORE_CAUSATO_GOL",
+      "gravita": "GRAVE",
+      "count": 1
+    },
+    {
+      "origine": "admin",
+      "codice_evento": "RIGORE_CAUSATO_NO_GOL",
+      "gravita": "GRAVE",
+      "count": 1
+    },
+    {
+      "origine": "sofascore",
+      "codice_evento": "ERR_MOVIMENTO_GOL",
+      "gravita": "AUTO_OPTA",
+      "count": 48
+    },
+    {
+      "origine": "sofascore",
+      "codice_evento": "ERR_PORTIERE_GOL",
+      "gravita": "AUTO_OPTA",
+      "count": 11
+    },
+    {
+      "origine": "sofascore",
+      "codice_evento": "RIGORE_CAUSATO_GOL",
+      "gravita": "AUTO_OPTA",
+      "count": 22
+    }
+  ],
+  "retired_events": 576,
+  "duplicate_active_automatic_groups": 0,
+  "active_retired_source_types": 0,
+  "changed_ratings": 562,
+  "examples": [
+    {
+      "player": "Malen Donyell",
+      "appearance_id": 71794,
+      "before": {
+        "vt90": 6.0,
+        "vt90_calibrated": 6.1,
+        "fvt90": 7.0,
+        "fvt90_calibrated": 7.1
+      },
+      "after": {
+        "vt90": 7.1,
+        "vt90_calibrated": 7.1,
+        "fvt90": 8.1,
+        "fvt90_calibrated": 8.1
+      },
+      "missed_chances": 4,
+      "fallback_contribution": -0.3,
+      "manual_delta_before": -1.4,
+      "manual_delta_after": 0.0,
+      "calibration": {
+        "pesi": {
+          "diretta": 0.08000000000000002,
+          "algoritmo": 0.8,
+          "api_football": 0.12
+        },
+        "regola": "standard_20_45",
+        "scarto": 0.307347826086958,
+        "dinamica": false,
+        "riferimento": 6.811999999999999,
+        "voto_diretta": 6.8,
+        "prima_del_limite": 7.0578782608695665,
+        "voto_api_football": 6.82,
+        "peso_massimo_esterno": 0.45,
+        "voto_non_arrotondato": 7.0578782608695665
+      }
+    },
+    {
+      "player": "Caleta-Car Duje",
+      "appearance_id": 71806,
+      "before": {
+        "vt90": 7.6,
+        "vt90_calibrated": 7.6,
+        "fvt90": 7.6,
+        "fvt90_calibrated": 7.6
+      },
+      "after": {
+        "vt90": 6.0,
+        "vt90_calibrated": 6.2,
+        "fvt90": 6.0,
+        "fvt90_calibrated": 6.2
+      },
+      "missed_chances": null,
+      "fallback_contribution": null,
+      "manual_delta_before": 1.6,
+      "manual_delta_after": 0.0,
+      "calibration": {
+        "pesi": {
+          "diretta": 0.08000000000000002,
+          "algoritmo": 0.8,
+          "api_football": 0.12
+        },
+        "regola": "standard_20_45",
+        "scarto": -0.9385283018867927,
+        "dinamica": false,
+        "riferimento": 6.974,
+        "voto_diretta": 8.0,
+        "prima_del_limite": 6.223177358490567,
+        "voto_api_football": 6.29,
+        "peso_massimo_esterno": 0.45,
+        "voto_non_arrotondato": 6.223177358490567
+      }
+    }
+  ],
+  "status": "completed",
+  "completed_at": "2026-11-26T16:28:47.313466+00:00",
+  "preserved_original_manual_decisions": 4,
+  "manual_preservation_detail": {
+    "custom_gravissimo": 2,
+    "manually_classified_penalties": 2
+  },
+  "retired_by_policy": 574,
+  "main_server": {
+    "pid": 7938,
+    "port": 8000
+  },
+  "automated_verification": {
+    "pytest_passed": 852,
+    "subtests": 30,
+    "new_policy_cases": 43,
+    "frontend_contracts": 3
+  }
+}

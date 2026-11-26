@@ -12,12 +12,13 @@ def sample(stats,position='D',incidents=None):
     return extract_facts(event,lineups,{'incidents':incidents or []})
 
 
-def test_one_draft_per_occurrence_and_zero_unknown_bench_do_not_become_errors():
+def test_one_draft_per_type_and_zero_unknown_bench_do_not_become_errors():
     r=sample({'errorLeadToAGoal':1,'errorLeadToAShot':0,'bigChanceMissed':2,'penaltyConceded':None})
-    assert len(r['facts'])==3
-    assert [f['occurrence'] for f in r['facts'] if f['stat_key']=='bigChanceMissed']==[1,2]
+    assert len(r['facts'])==1
+    assert [f['occurrence'] for f in r['facts']]==[1]
+    assert r['big_chances'][0]['count']==2
     assert r['facts'][0]['code']=='ERR_MOVIMENTO_GOL'
-    assert '77:errorLeadToAShot' in r['coverage'] and '77:penaltyConceded' not in r['coverage']
+    assert '77:errorLeadToAShot' not in r['coverage'] and '77:penaltyConceded' not in r['coverage']
     assert sample({'errorLeadToAGoal':0})['facts']==[]
     assert sample({'errorLeadToAGoal':'1'})['facts']==[]
     assert sample({'errorLeadToAGoal':1},position='G')['facts'][0]['code']=='ERR_PORTIERE_GOL'
@@ -28,15 +29,15 @@ def test_penalty_outcome_requires_unambiguous_opponent_incident():
     assert sample({'penaltyConceded':1},incidents=[goal])['facts'][0]['code']=='RIGORE_CAUSATO_GOL'
     saved={**goal,'incidentType':'penalty','incidentClass':'saved'}
     assert sample({'penaltyConceded':1},incidents=[saved])['facts'][0]['code']=='RIGORE_CAUSATO_NO_GOL'
-    assert sample({'penaltyConceded':1},incidents=[goal,{**goal,'id':2}])['facts'][0]['code'] is None
-    assert sample({'penaltyConceded':1},incidents=[{**goal,'isHome':True}])['facts'][0]['code'] is None
-    assert sample({'penaltyConceded':2},incidents=[goal])['facts'][0]['code'] is None
+    assert sample({'penaltyConceded':1},incidents=[goal,{**goal,'id':2}])['facts']==[]
+    assert sample({'penaltyConceded':1},incidents=[{**goal,'isHome':True}])['facts']==[]
+    assert sample({'penaltyConceded':2},incidents=[goal])['facts'][0]['code']=='RIGORE_CAUSATO_GOL'
 
 
-def test_error_counters_may_overlap_and_big_chances_require_human_review():
+def test_retired_counters_never_generate_special_events():
     r=sample({'errorLeadToAGoal':1,'errorLeadToAShot':1,'bigChanceMissed':1,'clearanceOffLine':1})
-    assert all(f['warnings'] for f in r['facts'] if f['stat_key']!='clearanceOffLine')
-    assert next(f for f in r['facts'] if f['stat_key']=='clearanceOffLine')['code']=='SALVATAGGIO_MIRACOLO'
+    assert [f['stat_key'] for f in r['facts']]==['errorLeadToAGoal']
+    assert r['big_chances'][0]['count']==1
 
 
 def test_no_retry_after_forbidden_and_polite_spacing():

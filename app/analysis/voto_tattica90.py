@@ -12,7 +12,7 @@ from typing import Any, Mapping
 from app.analysis.vt90_manual_events import EventoManualeGiocatore, manual_breakdown
 from app.analysis.vt90_advanced import StatisticheSofaScore,replacements
 
-MODEL_VERSION = 'vt90_v4.0'
+MODEL_VERSION = 'vt90_v4.1'
 BASE = 6.0
 RUOLI = ('PORTIERE', 'DIFENSORE', 'CENTROCAMPISTA', 'ATTACCANTE')
 
@@ -72,6 +72,7 @@ class DatiPartita:
     voto_api_football: float | None = None
     voto_diretta: float | None = None
     statistiche_sofascore: StatisticheSofaScore | Mapping[str, Any] | None = None
+    grandi_occasioni_mancate: int | None = None
 
 
 @dataclass(frozen=True)
@@ -186,6 +187,8 @@ def calcola_vt90(dati: DatiPartita | Mapping[str, Any]) -> RisultatoVoto:
         allowed = {f.name for f in fields(DatiPartita)}
         dati = DatiPartita(**{k: v for k, v in dati.items() if k in allowed})
     delta_manual,manual_events,manual_labels=manual_breakdown(dati.eventi_manuali)
+    confirmed_manual=any(e['gravita']!='AUTO_OPTA' for e in manual_events)
+    automatic_event=any(e['gravita']=='AUTO_OPTA' for e in manual_events)
     ruolo = str(dati.ruolo or '').upper()
     minutes = conteggio(dati.minuti_giocati)
     breakdown = {'versione': MODEL_VERSION, 'base': BASE, 'ruolo': ruolo,
@@ -274,6 +277,13 @@ def calcola_vt90(dati: DatiPartita | Mapping[str, Any]) -> RisultatoVoto:
         for key in plan['sostituisce']:
             weights[key]=0.;replaced[key]=plan['blocco']
         for key,value in plan['termini'].items():weights[key]=1.;values[key]=value
+    from app.analysis.vt90_advanced import normalize
+    advanced_metrics=normalize(dati.statistiche_sofascore) or {}
+    missed=conteggio(dati.grandi_occasioni_mancate)
+    manual_miss=any(e['codice_evento']=='GOL_SBAGLIATO_CLAM' for e in manual_events)
+    if advanced_metrics.get('xg') is None and missed is not None and not manual_miss and not (observed['rigori_sbagliati'] or 0):
+        weights['occasioni_mancate_fallback']=1.
+        values['occasioni_mancate_fallback']=-min(.30,.10*missed)
     breakdown['avanzate']=advanced_info
     if plans:breakdown['modalita_calcolo']='ADVANCED'
     available_weight = sum(abs(weight) for key, weight in weights.items() if values.get(key) is not None)
@@ -314,8 +324,8 @@ def calcola_vt90(dati: DatiPartita | Mapping[str, Any]) -> RisultatoVoto:
     api, diretta = numero(dati.voto_api_football, massimo=10), numero(dati.voto_diretta, massimo=10)
     api = api if api is not None and api >= 1 else None
     diretta = diretta if diretta is not None and diretta >= 1 else None
-    benchmark_weights,reference,disagreement=calibration_weights(pure,api,diretta)
-    if delta_manual!=0 and reference is not None:
+    benchmark_weights,reference,disagreement=calibration_weights(pure,api,diretta,automatic=automatic_event and not confirmed_manual)
+    if confirmed_manual and reference is not None:
         benchmark_weights={'algoritmo':.90,'api_football':(.06 if diretta is not None else .10) if api is not None else 0.,
             'diretta':(.04 if api is not None else .10) if diretta is not None else 0.}
     calibrated = pure * benchmark_weights['algoritmo']
@@ -340,7 +350,8 @@ def calcola_vt90(dati: DatiPartita | Mapping[str, Any]) -> RisultatoVoto:
         k_min=k_min, livello_3_applicato=field_limited * k_min if field_limited is not None else None,
         voto_algoritmo=pure, calibrazione={'pesi': benchmark_weights,
             'voto_api_football': api, 'voto_diretta': diretta, 'riferimento':reference, 'scarto':disagreement,
-            'dinamica':delta_manual==0 and benchmark_weights['algoritmo']<.80, 'peso_massimo_esterno':.10 if delta_manual!=0 else .45,
+            'dinamica':not confirmed_manual and benchmark_weights['algoritmo']<(.85 if automatic_event else .80), 'peso_massimo_esterno':.10 if confirmed_manual else .45,
+            'regola':'manuale_10' if confirmed_manual else 'auto_opta_15_45' if automatic_event else 'standard_20_45',
             'prima_del_limite':calibrated_before_limit, 'voto_non_arrotondato': calibrated})
     return RisultatoVoto(round(clamp(calibrated, 1.0, 10.0), 1), pure, breakdown)
 

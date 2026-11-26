@@ -117,6 +117,8 @@ class Vt90DraftStore:
         return updated
 
     def persist_fixture(self,c,season,round_number,fixture):
+        from app.analysis.vt90_import_policy import normalize_fixture
+        fixture=normalize_fixture(fixture)
         players=self.local_players(c,season)
         fixture_links=dict(c.execute(text('SELECT source_event_id,match_id FROM vt90_sofa_fixture_links')).all())
         player_links=dict(c.execute(text('SELECT source_player_id,player_id FROM vt90_sofa_player_links')).all())

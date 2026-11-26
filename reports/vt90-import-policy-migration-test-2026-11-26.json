@@ -1,0 +1,12 @@
+{
+  "preserved_manual_cases": [
+    "custom severity",
+    "custom notes",
+    "custom code",
+    "explicit audit update"
+  ],
+  "current_active_events_match_fresh_migration": true,
+  "active_in_synthetic_schema": 89,
+  "original_active": 659,
+  "status": "passed; schema transaction rolled back"
+}
