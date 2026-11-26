@@ -197,7 +197,7 @@ class Vt90Service:
             if cached is not None:return cached
             records=c.execute(text("""SELECT a.player_id,a.match_id,m.date,m.home_team,m.away_team,
                 v.context->>'player_id' AS canonical_id,v.context->>'league_id' AS league_id,
-                v.context->>'team_id' AS team_api_id,v.vt90,v.vt90_calibrated,v.coverage AS vt90_coverage,
+                v.context->>'team_id' AS team_api_id,v.context->>'round' AS round,v.vt90,v.vt90_calibrated,v.coverage AS vt90_coverage,
                 v.breakdown->>'motivo_sv' AS vt90_reason
                 FROM vt90_ratings v JOIN appearances a ON a.id=v.appearance_id JOIN matches m ON m.id=a.match_id
                 WHERE m.football_season=:season AND v.model_version=:model AND v.data_version=:version"""),
@@ -219,6 +219,7 @@ class Vt90Service:
             pid=player_id or row.get('player_id')
             value=lookup.get((pid,row.get('match_id'))) or lookup.get(RatingComparisonService.key(pid,row.get('date'),row.get('home_team'),row.get('away_team')),{})
             row.update({key:value.get(key) for key in ['vt90','vt90_calibrated','vt90_coverage','vt90_model_version','vt90_status']})
+            if value.get('round') is not None:row['round']=value['round']
         return rows
 
     @staticmethod

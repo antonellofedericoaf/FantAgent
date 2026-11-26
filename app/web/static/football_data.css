@@ -106,3 +106,23 @@ button:focus-visible,a:focus-visible,summary:focus-visible,input:focus-visible,s
 #vt90-review > .table-scroll{height:auto;min-height:0;max-height:32rem}
 #review-source-panel input[type=checkbox]{width:auto;min-height:0;margin:0;box-shadow:none}
 #review-source-panel .action-row label,#review-source-panel .football-filters label:has(input[type=checkbox]){display:flex;flex-direction:row;align-items:center;gap:.5rem}
+
+/* Profile chart controls, matchday labels and keyboard/touch details. */
+.profile-chart-controls{display:flex;align-items:end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:12px}
+.profile-chart-toggles{display:flex;gap:8px;flex-wrap:wrap}
+.profile-chart-toggles button{border:1px solid var(--chart-color);color:var(--chart-color);background:#142f47;padding:9px 12px;min-height:40px;border-radius:8px;cursor:pointer}
+.profile-chart-toggles button[aria-pressed="false"]{opacity:.5;background:transparent;border-style:dashed}
+.profile-chart-controls label{display:grid;gap:6px;color:#bbcee1;font-size:12px}
+.profile-chart-controls select{min-height:40px}
+.profile-chart-scroll{overflow-x:auto;max-width:100%;margin:8px 0 16px}
+.profile-chart .profile-chart-scroll svg{width:100%;max-height:320px;overflow:visible}
+.profile-chart-grid{fill:none;stroke:#37556f;stroke-width:1}
+.profile-chart-selected{fill:none;stroke:#adc2d8;stroke-width:1;stroke-dasharray:4 4;opacity:.6}
+.profile-chart svg .profile-chart-event{font-size:13px}
+.profile-chart svg [data-chart-point]{cursor:pointer}
+.profile-chart svg [data-chart-point]:focus{outline:none;stroke:#66e4ef;stroke-width:2;fill:#66e4ef15}
+.profile-chart-detail{display:grid;gap:8px;padding:14px;background:#0b1c30;border:1px solid #294b68;border-radius:10px;min-width:0}
+.profile-chart-detail>span{font-size:13px;color:#bbcee1}
+.profile-chart-values{display:flex;gap:8px 18px;flex-wrap:wrap;font-size:13px}
+.profile-chart-bonuses .profile-bonuses{display:flex;flex-wrap:wrap;gap:8px}
+@media(max-width:600px){.profile-chart-controls{align-items:stretch}.profile-chart-controls>label{width:100%}.profile-chart-controls select{width:100%}.profile-chart-toggles button{min-height:44px;flex:1 1 120px}.profile-chart-detail{padding:10px}}

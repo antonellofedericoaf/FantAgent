@@ -1,0 +1,26 @@
+{
+  "authentication": "isolated local test identities",
+  "http": {
+    "anonymous": 401,
+    "basic": 200,
+    "premium": 200,
+    "admin": 200,
+    "suspended": 403
+  },
+  "direct_vote_counts": {
+    "1882": 8,
+    "1655": 4,
+    "1695": 2,
+    "1701": 3,
+    "1891": 0
+  },
+  "browser_errors": [],
+  "external_requests": [],
+  "series_toggle": true,
+  "last_5_10_all": true,
+  "keyboard_selection": true,
+  "bonus_matchday": true,
+  "mobile_scroll": true,
+  "preferences_survive_competition_change": true,
+  "status": "passed"
+}

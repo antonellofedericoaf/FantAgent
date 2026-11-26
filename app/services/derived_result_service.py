@@ -16,7 +16,7 @@ class SnapshotPending(Exception):
 
 
 class DerivedResultService:
-    MODEL_VERSION = 'algorithms_v6_1_calendar_presence_scipy_rosters'
+    MODEL_VERSION = 'algorithms_v6_2_diretta_fixture_identity'
     FORM_MODEL_VERSION = 'form_v7_2_iff_vt90_columns'
     ANALYSIS_MODEL_VERSION = 'api_lineup_v2_incremental_two_views'
     STATIC_NAMESPACES = {'player-form-v2-sources', 'serie-a-form', 'deals-v2', 'vt90-ratings'}

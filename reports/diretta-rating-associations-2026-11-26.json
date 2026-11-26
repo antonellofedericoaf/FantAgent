@@ -1,0 +1,79 @@
+{
+  "provider_http_attempts": 0,
+  "backup": {
+    "path": "data/diretta-associations-before-20261126T165507Z.json.gz",
+    "sha256": "6d9b3c42fb14a0901b42f311454fd56e62e0f3c8bf6c4ff9b849ae7636152c6a"
+  },
+  "recomputed": [
+    {
+      "season": "2025-2026",
+      "model_version": "vt90_v4.1",
+      "appearances": 17776,
+      "rated": 10657,
+      "sv": 7119,
+      "data_version": "21090b55e529bdf8fafb832c7908cbb0",
+      "generated_at": "2026-11-26T16:55:33.484412+00:00"
+    },
+    {
+      "season": "2026-2027",
+      "model_version": "vt90_v4.1",
+      "appearances": 11932,
+      "rated": 4813,
+      "sv": 7119,
+      "data_version": "21090b55e529bdf8fafb832c7908cbb0",
+      "generated_at": "2026-11-26T16:55:44.696774+00:00"
+    }
+  ],
+  "pure_changed": 0,
+  "calibrated_changed": 122,
+  "new_direct_ratings": 426,
+  "players_with_new_direct_ratings": 28,
+  "targets": [
+    {
+      "id": 1882,
+      "name": "E. Lulli",
+      "direct_ratings": 8,
+      "new_ratings": 8
+    },
+    {
+      "id": 1655,
+      "name": "Y. Trepy",
+      "direct_ratings": 8,
+      "new_ratings": 8
+    },
+    {
+      "id": 1695,
+      "name": "A. Ndiaye",
+      "direct_ratings": 10,
+      "new_ratings": 10
+    },
+    {
+      "id": 1701,
+      "name": "A. Konate",
+      "direct_ratings": 3,
+      "new_ratings": 3
+    },
+    {
+      "id": 1891,
+      "name": "G. Kulla",
+      "direct_ratings": 0,
+      "new_ratings": 0
+    }
+  ],
+  "server_pid": 11556,
+  "status": "completed",
+  "current_season_targets": {
+    "E. Lulli": 8,
+    "Y. Trepy": 4,
+    "A. Ndiaye": 2,
+    "A. Konate": 3,
+    "G. Kulla": 0
+  },
+  "verification": {
+    "python_passed": 871,
+    "subtests": 30,
+    "identity_cases": 19,
+    "frontend_contracts": 4,
+    "browser": "passed"
+  }
+}
