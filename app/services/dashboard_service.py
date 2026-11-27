@@ -33,47 +33,23 @@ from app.collectors.api_football.team_resolver import (
 class DashboardService:
 
     def overview(self, season=None):
-        db = SessionLocal()
-        try:
-            teams = db.query(Team).count()
-            active_players = (
-                db.query(Player)
-                .filter(Player.status == "ACTIVE")
-                .count()
-            )
-            matches_query = db.query(Match)
-            if season:
-                matches_query = matches_query.filter(
-                    Match.football_season == season
-                )
-            matches = matches_query.count()
-            advanced_stats = (
-                db.query(AppearanceAdvancedStat).count()
-            )
-            injuries = (
-                db.query(PlayerInjury)
-                .filter(PlayerInjury.end_date.is_(None))
-                .count()
-            )
-        finally:
-            db.close()
-
-        checkpoints = self._checkpoints()
-        return {
-            "generated_at": datetime.now().isoformat(
-                timespec="seconds"
-            ),
-            "season": season,
-            "counts": {
-                "teams": teams,
-                "active_players": active_players,
-                "matches": matches,
-                "advanced_stats": advanced_stats,
-                "active_injuries": injuries,
-            },
-            "imports": checkpoints,
-            "workflow": self.workflow(checkpoints),
-        }
+        from app.normalization.season import football_season_from_date
+        season = season or football_season_from_date(datetime.now().date())
+        team_names = [t.name for t in ApiFootballTeamResolver().league("Serie A",season=season)]
+        with SessionLocal() as db:
+            counts = dict(db.execute(text("""
+                SELECT
+                (SELECT COUNT(*) FROM teams WHERE name=ANY(:teams)) AS teams,
+                (SELECT COUNT(DISTINCT a.player_id) FROM appearances a JOIN matches m ON m.id=a.match_id JOIN players p ON p.id=a.player_id WHERE m.football_season=:season AND m.competition ILIKE 'Serie A%' AND p.status IS DISTINCT FROM 'MERGED') AS active_players,
+                (SELECT COUNT(*) FROM matches WHERE football_season=:season) AS matches,
+                (SELECT COUNT(*) FROM appearance_advanced_stats s JOIN appearances a ON a.id=s.appearance_id
+                 JOIN matches m ON m.id=a.match_id WHERE m.football_season=:season) AS advanced_stats,
+                (SELECT COUNT(DISTINCT i.player_id) FROM player_injuries i JOIN players p ON p.id=i.player_id JOIN teams t ON t.id=p.team_id
+                 WHERE t.name=ANY(:teams) AND p.status='ACTIVE' AND i.end_date IS NULL) AS active_injuries
+            """), {"season":season,"teams":team_names}).mappings().one())
+        checkpoints = [r for r in self._checkpoints() if r.get("season") == season]
+        return {"generated_at":datetime.now().isoformat(timespec="seconds"),"season":season,
+                "counts":counts,"imports":checkpoints,"workflow":[]}
 
     def teams(self, season=None):
         member_names={team.name for team in ApiFootballTeamResolver().league("Serie A",season=season)}
@@ -709,7 +685,9 @@ class DashboardService:
                 )
             except (OSError, json.JSONDecodeError):
                 continue
-            teams = data.get("teams", {})
+            if not isinstance(data.get("teams"), dict) or not data.get("league"):
+                continue
+            teams = data["teams"]
             source = data.get("source", "diretta")
             league = data.get("league")
             season = data.get("season")

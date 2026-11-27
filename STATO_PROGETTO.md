@@ -1,3 +1,5 @@
+> Stato aggiornato al 27 novembre 2026: importazioni, schedulazioni e probabili formazioni completate. Leggere il checkpoint corrente in [RIPRESA_LAVORI.md](RIPRESA_LAVORI.md) prima delle sezioni storiche seguenti.
+
 # FantAgent - Stato progetto 17/08/2026
 
 Versione applicativa corrente: `0.3.0`.

@@ -89,7 +89,15 @@ class WebJobService:
         "audit", "doctor",
     }
 
-    def start(
+    def start(self, *args, **kwargs):
+        from sqlalchemy import text
+        from app.database.connection import engine
+        from app.services.import_automation_service import START_LOCK
+        with engine.begin() as connection:
+            connection.execute(text("SELECT pg_advisory_xact_lock(:key)"), {"key": START_LOCK})
+            return self._start_locked(*args, **kwargs)
+
+    def _start_locked(
         self,
         kind,
         season,
@@ -118,6 +126,9 @@ class WebJobService:
             delay=delay,
             team_delay=team_delay,
         )
+        from app.services.import_automation_service import ImportAutomationService
+        if any(row['status'] in {'queued','running'} for row in ImportAutomationService().history()):
+            raise ValueError("È attivo un aggiornamento globale. Attendi o interrompilo da Importazioni.")
         conflicts = self._import_processes()
         requested_sources = {
             "update-all": {"api_football"},
@@ -249,7 +260,9 @@ class WebJobService:
                 )
             except (OSError, PermissionError):
                 continue
-            if "collect-league" in command:
+            if "app.web.import_workflow" in command:
+                found.update({"diretta", "api_football", "sofascore", "probable_lineups"})
+            if "collect-league" in command or "fantagent.py collect " in command:
                 found.add("diretta")
             if "collect-api-football-league" in command or "import_api_football_full.py" in command or "app.web.update_all" in command or "app.web.update_team" in command:
                 found.add("api_football")
@@ -269,6 +282,18 @@ class WebJobService:
         raise ValueError(f"Squadra non configurata: {team}")
 
     def start_command(self, command_name, arguments=""):
+        from sqlalchemy import text
+        from app.database.connection import engine
+        from app.services.import_automation_service import ImportAutomationService, START_LOCK
+        with engine.begin() as connection:
+            connection.execute(text("SELECT pg_advisory_xact_lock(:key)"), {"key": START_LOCK})
+            if command_name.startswith("collect"):
+                active = any(r["status"] in {"queued","running"} for r in ImportAutomationService().history())
+                if active or self._import_processes():
+                    raise ValueError("Un import è già attivo. Attendi o interrompilo da Importazioni.")
+            return self._start_command_locked(command_name, arguments)
+
+    def _start_command_locked(self, command_name, arguments=""):
         if command_name not in self.CLI_COMMANDS:
             raise ValueError(
                 f"Comando non consentito: {command_name}"
@@ -409,6 +434,12 @@ class WebJobService:
         return self._public(row)
 
     def cancel_all_imports(self):
+        from app.services.import_automation_service import ImportAutomationService
+        service = ImportAutomationService()
+        for run in service.history():
+            if run["status"] in {"queued", "running"}:
+                service.cancel(run["id"])
+
         process_groups = set()
         proc = Path("/proc")
         if proc.exists():

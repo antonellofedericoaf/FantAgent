@@ -43,6 +43,7 @@ from app.cli.collect_api_football_league import (
 )
 from app.cli.api_football_stats import api_football_stats
 from app.cli.api_football_matches import api_football_matches
+from app.cli.refresh_all import refresh_all
 from app.cli.web import web
 from app.cli.other_sources_search import other_sources_search
 
@@ -123,6 +124,7 @@ app.command(name="collect-api-football-league")(
 )
 app.command(name="api-football-stats")(api_football_stats)
 app.command(name="api-football-matches")(api_football_matches)
+app.command(name="refresh-all")(refresh_all)
 app.command()(web)
 app.command(name="other-sources-search")(other_sources_search)
 

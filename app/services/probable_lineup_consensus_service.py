@@ -9,7 +9,6 @@ from pathlib import Path
 
 import requests
 from bs4 import BeautifulSoup
-from playwright.sync_api import sync_playwright
 
 from app.core.data_sources import API_FOOTBALL_SOURCE, LEGACY_ADVANCED_SOURCE
 from app.normalization.team_names import canonical_team_name, same_team
@@ -40,19 +39,9 @@ class ProbableLineupConsensusService:
             "url": "https://sport.sky.it/calcio/serie-a/probabili-formazioni",
             "weight": 1.0,
         },
-        "sportmediaset": {
-            "label": "SportMediaset",
-            "url": "https://www.sportmediaset.mediaset.it/probabili-formazioni/serie-a/",
-            "weight": 1.0,
-        },
-        "dazn": {
-            "label": "DAZN",
-            "url": "https://www.dazn.com/it-IT/news/calcio/probabili-formazioni-serie-a-chi-gioca-indisponibili-e-squalificati/n7xdzcbuno6l1pzsf52p6y1cw",
-            "weight": 1.0,
-        },
         "corriere": {
             "label": "Corriere dello Sport",
-            "url": "https://www.corrieredellosport.it/probabili-formazioni/calcio/serie-a?match=2638134",
+            "url": "https://www.corrieredellosport.it/probabili-formazioni/calcio/serie-a",
             "weight": 1.0,
         },
         "fantamaster": {
@@ -62,7 +51,7 @@ class ProbableLineupConsensusService:
         },
     }
 
-    MODEL_VERSION = "probable_lineups_consensus_v2_1_publisher_cards"
+    MODEL_VERSION = "probable_lineups_consensus_v4_source_choices"
     CACHE_MAX_AGE_SECONDS = 6 * 3600
     SOURCE_MAX_AGE_SECONDS = 48 * 3600
     FIXTURE_HORIZON_DAYS = 7
@@ -271,7 +260,7 @@ class ProbableLineupConsensusService:
             sources.append({"key": key, "label": source.get("label", key), "url": source.get("url"),
                             "weight": round(weight, 4) if status == "ok" else 0,
                             "accuracy_weight": None, "status": status, "duplicate_of": duplicate,
-                            "error": source.get("error"), "matchday": self._matchday(source.get("text", "")),
+                            "error": source.get("error"), "matchday": source.get("matchday") or self._matchday(source.get("text", "")),
                             "fetched_at": source.get("fetched_at"), "published_at": source.get("published_at"),
                             "age_seconds": age, "timestamp_basis": "published" if source.get("published_at") else "fetched"})
         for fixture in calendar:
@@ -298,7 +287,21 @@ class ProbableLineupConsensusService:
                              and len(row.get("starters", [])) == 11
                              and len({self._normal(p.get("player")) for p in row.get("starters", [])
                                       if p.get("player")}) == 11]
-                team = self._consensus_team(team_name, rows, len(sources))
+                usable_rows = [row for row in rows if len(row[2].get("starters", [])) == 11
+                               and len({self._normal(p.get("player")) for p in row[2]["starters"] if p.get("player")}) == 11]
+                team = self._consensus_team(team_name, usable_rows, len(sources))
+                team["source_availability"] = {}
+                for meta in sources:
+                    available = any(row[0] == meta["key"] for row in usable_rows)
+                    partial = any(row[0] == meta["key"] for row in rows)
+                    reason = ("Formazione incompleta" if partial else
+                              "Pagina non aggiornata" if meta["status"] == "stale" else
+                              "Fonte non raggiungibile" if meta["status"] == "error" else
+                              "Fonte duplicata; esclusa dal consenso" if meta["status"] == "duplicate" else
+                              "Nessuna formazione aggiornata per questa squadra e partita")
+                    team["source_availability"][meta["key"]] = {
+                        "status":"available" if available else "unavailable",
+                        "reason":None if available else reason}
                 if confirmed:
                     chosen = max(confirmed, key=lambda row: (
                         row.get("source") == API_FOOTBALL_SOURCE, self._timestamp(row["collected_at"]),
@@ -314,6 +317,8 @@ class ProbableLineupConsensusService:
                                                "sources_available": 1, "source_details": {},
                                                "disagreement": False} for p in chosen["starters"]],
                                  "notes": "Formazione ufficiale confermata per questa partita."})
+                from app.services.probable_source_choices import annotate_source_choices
+                annotate_source_choices(team, usable_rows)
                 fixture["teams"].append(team)
             fixture['source_availability'] = {}
             for meta in sources:
@@ -345,6 +350,8 @@ class ProbableLineupConsensusService:
         return True  # Pair scoped to the short, fresh local calendar window.
 
     def _consensus_team(self, name, rows, total_sources):
+        from app.services.probable_player_names import player_aliases
+        aliases = player_aliases(rows)
         players, counted, section_fingerprints = {}, [], set()
         selections = []
         duplicates = {}
@@ -361,11 +368,11 @@ class ProbableLineupConsensusService:
             counted.append(key)
             if fingerprint:
                 section_fingerprints.add(fingerprint)
-            nominations = [self._normal(p.get("player")) for p in team.get("starters", [])]
+            nominations = [aliases.get(self._normal(p.get("player")),self._normal(p.get("player"))) for p in team.get("starters", [])]
             selections.append((key, weight, team, list(dict.fromkeys(nominations))))
             for item in team.get("starters", []) + team.get("signals", []):
                 player_name = item.get("player", "").strip()
-                normalized = self._normal(player_name)
+                normalized = aliases.get(self._normal(player_name),self._normal(player_name))
                 if not normalized:
                     continue
                 published = item.get("published_probability", item.get("probability"))
@@ -382,14 +389,15 @@ class ProbableLineupConsensusService:
                     signal = {"status": status, "value": value, "estimated": True,
                               "published_probability": None, "heuristic_value": value}
                 row = players.setdefault(normalized, {"player": player_name, "details": {}})
-                row["details"][key] = {**signal, "weight": weight}
+                row["details"][key] = {**signal, "weight": weight, "selection_status":item.get("status","starter")}
         candidates = []
         for row in players.values():
             details = row["details"]
             values = list(details.values())
             confirming = [key for key, signal in details.items()
-                          if signal["status"] in {"starter", "ballot"}
-                          or (signal["status"] == "published" and signal["value"] > 0)]
+                          if signal.get("selection_status") == "starter" or signal["status"] == "ballot"
+                          or (signal["status"] == "published" and signal["value"] > 0
+                              and signal.get("selection_status") not in {"bench","unavailable"})]
             if not confirming:
                 continue
             score = sum(s["value"] * s["weight"] for s in values) / sum(s["weight"] for s in values)
@@ -407,7 +415,7 @@ class ProbableLineupConsensusService:
         candidates.sort(key=lambda row: (-row["probability"], -row["confirmations"], self._normal(row["player"])))
         # Keep an observed XI's order for the JS formation renderer. Do not assemble
         # an invented XI from fragments or rank a goalkeeper into an attacking slot.
-        by_name = {self._normal(p["player"]): p for p in candidates}
+        by_name = {aliases.get(self._normal(p["player"]),self._normal(p["player"])): p for p in candidates}
         selected = []
         reference = None
         for key, weight, team, names in selections:
@@ -433,7 +441,7 @@ class ProbableLineupConsensusService:
                              "players": len(candidates), "selected_starters": len(starters)},
                 "disagreement": roster_disagreement or any(p["disagreement"] for p in candidates),
                 "roster_disagreement": roster_disagreement,
-                "alternatives": [p for p in candidates if self._normal(p["player"]) not in selected],
+                "alternatives": [p for p in candidates if aliases.get(self._normal(p["player"]),self._normal(p["player"])) not in selected],
                 "notes": (f"Fonti indipendenti utilizzabili: {len(counted)}. "
                           + ("Dati insufficienti per un undici completo." if len(starters) < 11
                              else "Consenso editoriale; verificare eventuali disaccordi."))}
@@ -441,7 +449,10 @@ class ProbableLineupConsensusService:
     def _source_fixtures(self, source, calendar):
         if "fixtures" in source:
             return source["fixtures"]
-        from app.services.probable_editorial_parsers import parse_gazzetta, parse_fantacalcio
+        from app.services.probable_editorial_parsers import parse_gazzetta, parse_fantacalcio, parse_sky, parse_corriere, parse_fantamaster
+        parsers = {'sky':parse_sky,'corriere':parse_corriere,'fantamaster':parse_fantamaster}
+        if source.get('key') in parsers:
+            return parsers[source['key']](source.get('html',''))
         if source.get('key') == 'gazzetta' and 'bck-box-match-details' in source.get('html', ''):
             return parse_gazzetta(source['html'])
         if source.get('key') == 'fantacalcio' and 'match-item' in source.get('html', ''):
@@ -502,6 +513,17 @@ class ProbableLineupConsensusService:
         return result
 
     def _fetch(self, key, source):
+        if key == "fantamaster":
+            from app.services.fantamaster_lineup_parser import parse_fantamaster_live, updated_at
+            response = requests.get("https://publicapi.fantamaster.it/lineups/",
+                                    headers={"User-Agent":self.USER_AGENT},timeout=35)
+            response.raise_for_status()
+            data = response.json()
+            fixtures = parse_fantamaster_live(data)
+            return {**source,"key":key,"status":"ok","fixtures":fixtures,
+                    "published_at":updated_at(data).isoformat(),"fetched_at":self._clock().isoformat(),
+                    "canonical_url":source["url"],"matchday":data.get("day"),
+                    "raw_text":json.dumps(fixtures,ensure_ascii=False)}
         response = requests.get(
             source["url"],
             headers={"User-Agent": self.USER_AGENT},
@@ -510,45 +532,15 @@ class ProbableLineupConsensusService:
         response.raise_for_status()
         soup = BeautifulSoup(response.text, "html.parser")
         extra_text = []
-        if key == "fantamaster":
-            for link in soup.find_all("a", href=True):
-                href = link["href"]
-                if re.search(r"probabili-formazioni-\d+-giornata-seriea-\d{4}-\d{4}-titolari-ballottaggi", href):
-                    article = requests.get(
-                        href, headers={"User-Agent": self.USER_AGENT}, timeout=35
-                    )
-                    article.raise_for_status()
-                    extra_text.append(
-                        BeautifulSoup(article.text, "html.parser").get_text(
-                            " ", strip=True
-                        )
-                    )
-                    break
-            try:
-                with sync_playwright() as playwright:
-                    browser = playwright.chromium.launch(headless=True)
-                    page = browser.new_page()
-                    page.goto(source["url"], wait_until="networkidle", timeout=60000)
-                    extra_text.append(page.locator("body").inner_text())
-                    browser.close()
-            except Exception:
-                pass
-        if key == "sportmediaset":
-            match_urls = []
-            for link in soup.find_all("a", href=True):
-                href = link["href"]
-                if "?match=" in href and href not in match_urls:
-                    match_urls.append(href)
-            for href in match_urls[:20]:
-                tab = requests.get(
-                    href, headers={"User-Agent": self.USER_AGENT}, timeout=35
-                )
-                tab.raise_for_status()
-                extra_text.append(
-                    BeautifulSoup(tab.text, "html.parser").get_text(
-                        " ", strip=True
-                    )
-                )
+        if key == "corriere":
+            from app.services.probable_editorial_parsers import parse_corriere
+            if not parse_corriere(response.text):
+                match = re.search(r'uID\\?":\\?"(\d+)',response.text)
+                if match:
+                    response = requests.get(source["url"] + "?match=" + match[1],
+                                            headers={"User-Agent":self.USER_AGENT},timeout=35)
+                    response.raise_for_status()
+                    soup = BeautifulSoup(response.text,"html.parser")
         from app.services.probable_editorial_parsers import publication_timestamp
         published_at = publication_timestamp(soup, key)
         canonical_node = soup.select_one('link[rel="canonical"]')

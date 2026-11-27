@@ -1,3 +1,48 @@
+# Importazioni, automazioni e probabili formazioni completate — 27 novembre 2026
+
+L'utente conclude il lavoro per questa settimana e chiede di salvare il punto di ripresa e tutte le modifiche su Git. Richieste completate; nessun intervento funzionale ancora pendente. Alla prossima sessione leggere questo checkpoint e concordare il nuovo lavoro, senza ripetere acquisizioni o ricalcoli già eseguiti.
+
+## Importazioni e automazione
+
+Pagina Importazioni riorganizzata con un aggiornamento quotidiano a fonti selezionabili: API-Football, SofaScore, Diretta, probabili formazioni; Fantacalcio.it facoltativo. Default: ultimi 7 giorni, massimo 3 partite recenti per squadra, budget 120 richieste API-Football. API recenti con cache, calendario, rose, trasferimenti, infortuni e coppe/amichevoli selezionabili, senza backfill delle carriere. Diretta conserva il proprio incrementale e le pause; il periodo recente NON limita Diretta. Recupero storico e import mirati nelle operazioni avanzate.
+
+Comando unico: .venv/bin/python fantagent.py refresh-all --season 2026-2027. Opzioni --sources, --days, --event-limit, --max-requests. Non avviarlo automaticamente alla ripresa.
+
+Programmi persistenti con giorni, più orari Europe/Rome, stagione corrente automatica o fissa, fonti e limiti. Modifica, pausa, eliminazione e avvio immediato. Funzionano a browser chiuso mentre il servizio è acceso; non recuperano code arretrate. Lock condivisi e slot unici impediscono duplicazioni; sovrapposizioni registrate come saltate. Esiti e log per fonte, risultati parziali conservati, arresto dei processi. API riservate admin sotto /api/admin/imports.
+
+Migrazione 056_import_automation.sql APPLICATA e seconda esecuzione idempotente verificata. Tabelle import_schedules e import_workflow_runs. Il precedente automatismo Fantacalcio del martedì è un programma modificabile (martedì 07:00, attivo secondo configurazione precedente); nessun nuovo programma tre-volte-al-giorno attivato per l'utente. Valori iniziali FANTACALCIO_AUTO_IMPORT e FANTACALCIO_IMPORT_SEASON, poi gestione dalla pagina. Nuovo ImportScheduler sostituisce l'avvio dello scheduler settimanale nel main.
+
+Panoramica operativa con dati della stagione, esiti reali delle fonti, freschezza, processi e prossimi programmi. L'orario nel menu descrive l'import effettivo. Menu con gruppi richiudibili e scorrimento verticale.
+
+## Probabili formazioni
+
+Corrette le letture di Sky, Corriere e FantaMaster; rimossi DAZN e SportMediaset. Sei fonti: Gazzetta (GAZ), Fantacalcio.it (FC), SOS Fanta (SOS), Sky (SKY), Corriere dello Sport (CDS), FantaMaster (FM).
+
+FantaMaster usa ora il feed pubblico https://publicapi.fantamaster.it/lineups/ individuato nello script del widget: soltanto il blocco fm, percentuali prob originali, ballottaggi *_uncertain, timestamp last_updated e data della gara. Non riutilizza le altre redazioni contenute nello stesso feed. Nessuna nuova API a pagamento attivata.
+
+Versione consenso: probable_lineups_consensus_v4_source_choices. Abbinamenti conservativi dei nomi nella stessa squadra. Fonti complete/fresche verificate per squadra e partita. Fonti assenti/incomplete/obsolete mostrano "Fonte non disponibile"; giocatore fuori dall'undici è un caso distinto. Alternative associate solo quando documentate o identificabili senza ambiguità dal confronto degli undici e dei reparti.
+
+Tabella compatta con sigle e legenda. Valori pubblicati preservati; 100% nelle fonti qualitative significa soltanto "scelto titolare", non probabilità pubblicata né certezza. I pesi interni restano quelli del modello (titolare qualitativo 90). Ball. = ballottaggio pubblicato; Alt. = confronto degli undici. Nessuna sostituzione inventata nei casi ambigui. Una probabilità dalla panchina non conta come conferma di titolarità.
+
+Ultima correzione approvata: intestazioni delle redazioni centrate esattamente sulle percentuali. CSS .probable-team-card thead th:nth-child(n+3) text-align:center. Cache stile index: styles.css?v=20261127-probable-alignment. Browser: differenza fra centri testo sigla/percentuale 0–0,008 px. Ctrl+F5 per ricaricare gli asset.
+
+## Verifiche e stato operativo
+
+18 test mirati passati: .venv/bin/python -m unittest test_probable_source_choices test_import_automation -q. Compilazione Python, node --check app/web/static/app.js e import_center.js, migrazioni, git diff --check validi. Non è stata rieseguita l'intera suite storica.
+
+Test DB con record temporanei poi rimossi: persistenza, slot duplicati, sovrapposizioni, assenza backlog, modifica/pausa/eliminazione. Controlli HTTP non autenticato, Basic, Premium, admin e sessione sospesa sulle nuove API; browser con identità simulata solo nel test, servizi/dati reali in lettura. Nessun nuovo test del login Clerk reale.
+
+Aggiornamenti reali delle sole probabili riusciti, tutte e sei le fonti raggiungibili. Al controllo: 10 gare, 220 titolari con percentuale FM, 192 relazioni di alternativa, quattro formazioni di squadra con una fonte non utilizzabile (44 celle esplicite). Non è stato lanciato l'import globale completo per prova.
+
+Browser desktop 1440 e mobile 390: sigle, percentuali, alternative, fonti assenti e legenda verificati, zero errori JS e documento senza overflow. Screenshot mantenuti in data/runtime/import_review e data/runtime/probable_review; copie selezionate in reports per Git. Audit temporanei rimossi. Cache e storico operativi restano nel database/data ignorati da Git, non sono inclusi nel commit.
+
+Server locale aggiornato su http://127.0.0.1:8000/app; ultimo PID 20771 (volatile, verificare alla ripresa). Nuovo pidfile data/runtime/web_import_center.pid, log data/runtime/web_import_center.log. Health 200. I vecchi pidfile /tmp riportati nei checkpoint precedenti possono essere obsoleti. Nessun deploy e nessuna modifica a credenziali o piani.
+
+Branch di lavoro: develop. Questo checkpoint viene salvato insieme al codice; il riferimento del commit finale si legge con git log -1.
+
+
+## Checkpoint precedenti (storico)
+
 # Voti Diretta associati per partita e grafico interattivo del calciatore — 26 novembre 2026
 
 Richiesta utente completata: recuperare le associazioni mancanti dei voti Diretta (E. Lulli, Y. Trepy, A. Ndiaye, G. Kulla, A. Konate e altri) e aggiungere al grafico linee selezionabili, finestre di partite, giornata sull'ascissa e bonus della gara. Solo dati locali, zero chiamate ai provider. Salvataggio Git secondo la richiesta già autorizzata.

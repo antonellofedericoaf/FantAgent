@@ -261,8 +261,30 @@ I processi avviati dalla dashboard possono essere interrotti con il pulsante
 `Ferma`. I dati già confermati nel database restano disponibili e il
 checkpoint consente una successiva ripresa.
 
-`Aggiorna tutto` esegue Diretta e SofaScore nello stesso job ma in sequenza,
-evitando concorrenza tra browser e riconciliazione delle partite.
+La pagina **Importazioni** avvia un aggiornamento selezionabile di API-Football,
+SofaScore, Diretta e probabili formazioni. Fantacalcio.it è facoltativo.
+Ogni fase ha un proprio esito; un errore conserva i risultati già salvati.
+
+Per avviare lo stesso aggiornamento da terminale:
+
+```bash
+.venv/bin/python fantagent.py refresh-all --season 2026-2027
+```
+
+I valori predefiniti sono 7 giorni, 3 partite recenti per squadra e un budget di
+120 richieste API-Football. Opzioni: `--days`, `--event-limit`,
+`--max-requests`, `--sources api_football,sofascore,probable_lineups`.
+Diretta usa il proprio aggiornamento incrementale con pause tra profili:
+non applica il periodo recente. Il recupero completo è nelle operazioni avanzate.
+
+In **Quando aggiornare** si salvano fonti, limiti, giorni e più orari nel fuso
+Europe/Rome. Il servizio deve restare acceso; il browser può essere chiuso.
+Non viene recuperata una coda di orari persi. Le sovrapposizioni vengono saltate
+e registrate. L'import Fantacalcio.it del martedì viene trasferito in un programma
+modificabile, inizializzato da FANTACALCIO_AUTO_IMPORT e FANTACALCIO_IMPORT_SEASON.
+
+Applicare prima la migrazione con `.venv/bin/python -m app.database.migrate`.
+Le API sotto `/api/admin/imports` sono riservate agli amministratori.
 
 Per renderla raggiungibile dalla rete locale:
 

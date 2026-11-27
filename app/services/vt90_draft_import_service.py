@@ -36,14 +36,21 @@ class Vt90DraftImportService:
                 ON CONFLICT(season,round_number) DO UPDATE SET events=EXCLUDED.events,fetched_at=CURRENT_TIMESTAMP"""),{**params,'events':json.dumps(minimal)})
         return minimal
 
-    def run(self,season,round_number=None,force=False):
+    def run(self,season,round_number=None,force=False,since=None,max_matches=None):
         football_season_date_range(season)
         if os.getenv('VT90_SOFASCORE_DRAFTS_ENABLED','true').lower() in {'false','0','off'}:return {'status':'disabled','new':0}
         available=[n for n in self.completed_rounds(season) if n is not None and 1<=n<=38]
         if round_number is not None and not 1<=round_number<=38:raise ValueError('Giornata non valida.')
         rounds=[round_number] if round_number is not None else available
         if not rounds:return {'status':'skipped','reason':'Nessuna giornata conclusa disponibile','new':0}
-        latest=max(available or rounds)
+        if since is not None:
+            with self.engine.connect() as c:
+                recent=set(c.execute(text("""SELECT DISTINCT substring(payload#>>'{league,round}' from '[0-9]+$')::int
+                    FROM api_football_datasets WHERE season=:season AND league_id=135 AND kind IN ('fixture','fixture_detail')
+                    AND (payload#>>'{fixture,date}')::timestamptz >= CAST(:since AS DATE)"""),{'season':season,'since':since}).scalars())
+            rounds=sorted(set(rounds) & recent,reverse=True)
+        if not rounds:return {"status":"skipped","reason":"Nessuna partita nel periodo selezionato","new":0}
+        latest=max(available or rounds or [0])
         run_id=str(uuid4());summary={'id':run_id,'season':season,'round':round_number,'rounds':rounds,'new':0,'signals':0,'matches':0,'cached':0,'errors':[],'applied':0,'unresolved':0}
         with self.engine.connect() as lock:
             acquired=lock.execute(text("SELECT pg_try_advisory_lock(hashtextextended(:key,0))"),{'key':'vt90-sofa-import:'+season}).scalar();lock.commit()
@@ -60,6 +67,12 @@ class Vt90DraftImportService:
                     events=self._round_events(client,sid,season,number,force,ttl)
                     for event in events:
                         if (event.get('status') or {}).get('type')!='finished':continue
+                        if since is not None:
+                            from datetime import datetime,timezone
+                            if datetime.fromtimestamp(event['startTimestamp'],timezone.utc).date()<since:continue
+                        if max_matches is not None and summary['matches']>=max_matches:
+                            summary['limited']=True
+                            break
                         fid=int(event['id']);self.log(f'SofaScore: partita {fid}',flush=True)
                         with self.engine.connect() as c:
                             cached=c.execute(text("SELECT facts FROM vt90_review_fixture_cache WHERE source_event_id=:id AND season=:season AND fetched_at>NOW()-make_interval(secs=>:ttl)"),{'id':fid,'season':season,'ttl':ttl}).scalar() if not force else None

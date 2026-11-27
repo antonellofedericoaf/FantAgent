@@ -50,7 +50,7 @@ document.addEventListener("click",event=>{
   }).forEach(row=>body.appendChild(row));
 });
 function importProgress(v,r){const current=r.current_team?` · ${esc(r.current_team)}`:"";const processes=r.active_processes>1?` · ${r.active_processes} processi`:"";return `<div class="progress-label"><strong>${v}%</strong><span>${r.processed}/${r.expected_teams}${current}${processes}</span></div><div class="progress-track"><span style="width:${Math.max(0,Math.min(100,v))}%"></span></div>`}
-async function loadOverview(){if(state.user?.role!=="admin")return;const d=await api(`/api/overview?season=${state.season}`);$("#last-update").textContent=`Aggiornato ${new Date(d.generated_at).toLocaleTimeString("it-IT")}`;const labels={teams:"Squadre",active_players:"Giocatori attivi",matches:"Partite",advanced_stats:"Stats avanzate",active_injuries:"Infortuni attivi"};$("#metrics").innerHTML=Object.entries(d.counts).map(([k,v])=>`<div class="metric"><strong>${v}</strong><span>${labels[k]}</span></div>`).join("");$("#workflow").innerHTML=d.workflow.map((w,i)=>`<div class="workflow-item"><span class="workflow-index">${i+1}</span><div><strong>${esc(w.label)}</strong><small>${esc(w.description)}</small></div>${badge(w.status)}</div>`).join("");$("#imports-table").innerHTML=table(d.imports,[["Fonte","source"],["Campionato","league"],["Stagione","season"],["Stato","status",v=>badge(v)],["Avanzamento","progress",importProgress],["Complete","completed"],["Parziali","partial"],["Aggiornato","updated_at"]])}
+async function loadOverview(){if(state.user?.role!=="admin")return;if(window.importCenter)return window.importCenter.overview();const d=await api(`/api/overview?season=${state.season}`);$("#last-update").textContent=`Aggiornato ${new Date(d.generated_at).toLocaleTimeString("it-IT")}`;const labels={teams:"Squadre",active_players:"Giocatori attivi",matches:"Partite",advanced_stats:"Stats avanzate",active_injuries:"Infortuni attivi"};$("#metrics").innerHTML=Object.entries(d.counts).map(([k,v])=>`<div class="metric"><strong>${v}</strong><span>${labels[k]}</span></div>`).join("");$("#workflow").innerHTML=d.workflow.map((w,i)=>`<div class="workflow-item"><span class="workflow-index">${i+1}</span><div><strong>${esc(w.label)}</strong><small>${esc(w.description)}</small></div>${badge(w.status)}</div>`).join("");$("#imports-table").innerHTML=table(d.imports,[["Fonte","source"],["Campionato","league"],["Stagione","season"],["Stato","status",v=>badge(v)],["Avanzamento","progress",importProgress],["Complete","completed"],["Parziali","partial"],["Aggiornato","updated_at"]])}
 function leagueTeamKey(name){const words=String(name||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim().split(/\s+/).filter(w=>!['ac','as','ss','ssc','fc','sc','ita','1908'].includes(w));const key=words.join(' ');return {'internazionale':'inter','internazionale milano':'inter'}[key]||key}
 function isSerieASelectionTeam(name){const key=leagueTeamKey(name);return state.teams.some(team=>leagueTeamKey(team.name)===key)}
 async function loadTeams(){state.teams=await api(`/api/teams?season=${state.season}`);const opts=state.teams.map(t=>`<option>${esc(t.name)}</option>`).join("");$("#analysis-team").innerHTML=opts;$("#stats-team").innerHTML=`<option value="__all__">Tutta Serie A</option>${opts}`;$("#import-team").innerHTML=opts;renderTeams()}
@@ -62,7 +62,7 @@ function importFilters(kind){
   if(kind==="update-team")body.team=$("#import-team").value;
   if(kind==="update-tactical-missing")body.team=$("#analysis-team").value;
   const leagueKinds=["update-league","resume-league","retry-league"];
-  const sofaKinds=["update-api-football","refresh-api-football"];
+  const sofaKinds=["update-api-football","refresh-api-football","full-api-football"];
   if(leagueKinds.includes(kind)||sofaKinds.includes(kind))body.team_limit=optionalNumber("#import-team-limit");
   if(leagueKinds.includes(kind)){
     body.player_limit=optionalNumber("#import-player-limit");
@@ -296,20 +296,28 @@ function probableSourceLabel(key){
   const source=(probableLineupsData?.sources||[]).find(item=>item.key===key);
   return source?source.label:key;
 }
-function sourceSignalCell(detail){
-  if(!detail||detail.status==="absent")return '<td class="source-percentage source-signal absent" title="In attesa di una formazione per questa partita">–</td>';
-  const labels={
-    published:[detail?.value==null?"Dato assente":val(detail.value)+"%",detail?.value==null?"escluso dalla media":"percentuale pubblicata"],
-    starter:["Titolare","peso interno: 90"],
-    ballot:["Ballottaggio","peso interno: 50"],
-    bench:["Panchina","peso interno: 15"],
-    unavailable:["Indisponibile","peso interno: 0"],
-    mentioned:["Citato","peso interno: 85"],
-    absent:["Dato assente","escluso dalla media"]
-  };
-  const copy=labels[detail?.status]||labels.absent;
-  const suffix=detail?.opponent?' contro '+esc(detail.opponent):'';
-  return '<td class="source-percentage source-signal '+esc(detail?.status||"absent")+'"><strong>'+esc(copy[0])+'</strong><small>'+esc(copy[1])+suffix+'</small></td>';
+const probableSourceCodes={gazzetta:"GAZ",fantacalcio:"FC",sosfanta:"SOS",sky:"SKY",corriere:"CDS",fantamaster:"FM"};
+function sourceSignalCell(detail,availability){
+  const available=availability===true||availability?.status==="available";
+  if(!available)return '<td class="source-percentage source-signal source-unavailable" title="'+esc(availability?.reason||"La fonte non ha una formazione aggiornata per questa squadra e partita")+'"><span>Fonte non<br>disponibile</span></td>';
+  const alternatives=detail?.alternatives||[];
+  const chosen=detail?.selection_status==="starter"||(!detail?.selection_status&&detail?.status==="starter");
+  const published=detail?.published_probability??(detail?.status==="published"?detail.value:null);
+  let title="",main="";
+  if(published!=null){main=esc(published)+"%";title="Percentuale pubblicata dalla fonte per questo calciatore.";}
+  else if(chosen){main="100%";title="Indicato titolare dalla redazione, senza percentuale pubblicata. Il 100% rappresenta la scelta nell’undici, non una certezza.";}
+  else if(detail?.status==="ballot"){main="Ball.";title="Ballottaggio senza percentuale pubblicata.";}
+  else if(detail?.selection_status==="bench"||detail?.status==="bench"){main="Panc.";title="Giocatore indicato in panchina dalla fonte.";}
+  else if(detail?.status==="unavailable"){main="Indisp.";title="Giocatore indicato come indisponibile dalla fonte.";}
+  else {main=alternatives.length?"":"Non indicato";title="La fonte non indica questo calciatore tra i propri titolari.";}
+  const alt=alternatives.map(item=>{
+    const chance=item.published_probability!=null?" "+esc(item.published_probability)+"%":item.selection_status==="starter"?" 100%":"";
+    const caption=item.basis==="published_ballot"?"Ball. ":"Alt. ";
+    const explanation=item.basis==="published_ballot"?"Ballottaggio pubblicato dalla redazione.":"Alternativa ricavata dal confronto degli undici; non è un ballottaggio dichiarato dalla redazione.";
+    return '<span class="source-alternative" title="'+esc(explanation)+'">'+caption+esc(item.player)+chance+'</span>';
+  }).join("");
+  return '<td class="source-percentage source-signal '+(chosen?"source-selected":alternatives.length?"source-contested":"source-not-selected")+
+    (published==null&&chosen?" source-qualitative":"")+'" title="'+esc(title)+'">'+(main?'<strong>'+main+'</strong>':"")+alt+'</td>';
 }
 function renderProbableLineups(){
   if(!probableLineupsData)return;
@@ -319,9 +327,15 @@ function renderProbableLineups(){
   const fixtures=(probableLineupsData.fixtures||[]).filter(
     item=>!fixtureFilter||item.fixture===fixtureFilter
   );
-  const sourceColumns=probableLineupsData.sources||[];
+  const allSourceColumns=(probableLineupsData.sources||[]).filter(s=>!["dazn","sportmediaset"].includes(s.key)).sort((a,b)=>Object.keys(probableSourceCodes).indexOf(a.key)-Object.keys(probableSourceCodes).indexOf(b.key));
   const cards=[];
+  let legend=$("#lineups-legend");
+  if(!legend){legend=document.createElement("p");legend.id="lineups-legend";legend.className="probable-source-legend";$("#lineups-sources").after(legend);}
+  legend.innerHTML=allSourceColumns.map(source=>'<span><strong>'+esc(probableSourceCodes[source.key]||source.key)+'</strong> = '+esc(source.label)+'</span>').join(" · ")+
+    '<br><span><strong>100%</strong> senza percentuale pubblicata = scelto titolare, non certezza. Le percentuali pubblicate restano quelle della fonte.</span>'+
+    '<br><span><strong>Ball.</strong> = ballottaggio pubblicato; <strong>Alt.</strong> = alternativa ricavata confrontando gli undici. <strong>Non indicato</strong> = calciatore escluso dai titolari; <strong>Fonte non disponibile</strong> = nessun undici aggiornato utilizzabile per questa squadra.</span>';
   fixtures.forEach(fixture=>{
+    const sourceColumns=allSourceColumns.slice().sort((a,b)=>Object.keys(probableSourceCodes).indexOf(a.key)-Object.keys(probableSourceCodes).indexOf(b.key));
     fixture.teams.filter(team=>!teamFilter||team.team===teamFilter).forEach(team=>{
       const tacticalLines=pitchLines(team.formation||"4-3-3",team.starters||[]);
       const players=(team.starters||[]).filter(player=>!query||player.player.toLowerCase().includes(query));
@@ -331,8 +345,7 @@ function renderProbableLineups(){
         if(!linePlayers.length)return "";
         return '<tr class="formation-group"><td colspan="'+(sourceColumns.length+2)+'">'+esc(line.label)+'</td></tr>'+linePlayers.map(player=>{
           const sourceCells=sourceColumns.map(source=>{
-            return sourceSignalCell(fixture.source_availability?.[source.key]?.status==="available"
-              ?player.source_details?.[source.key]:null);
+            return sourceSignalCell(player.source_details?.[source.key],team.source_availability?.[source.key]||fixture.source_availability?.[source.key]);
           }).join("");
           return '<tr><td><strong>'+esc(player.player)+'</strong></td><td>'+probabilityBar(player.probability)+'</td>'+sourceCells+'</tr>';
         }).join("");
@@ -340,12 +353,12 @@ function renderProbableLineups(){
       const evidence={official:"Formazione ufficiale",corroborated:"Fonti concordi",single_source:"Una sola fonte",disputed:"Fonti in disaccordo",insufficient_data:"Dati insufficienti"};
       const evidenceLabel=evidence[team.confidence]||evidence[team.status]||"Evidenza editoriale";
       const ballots=(team.ballots||[]).map(item=>
-        '<li><strong>'+esc(item.first)+' '+item.first_probability+'%</strong><span> contro </span>'+esc(item.second)+' '+item.second_probability+'%</li>'
+        '<li><strong>'+esc(item.first)+(item.first_probability!=null?' '+esc(item.first_probability)+'%':'')+'</strong><span> contro </span>'+esc(item.second)+(item.second_probability!=null?' '+esc(item.second_probability)+'%':'')+'</li>'
       ).join("");
       cards.push(
         '<article class="panel probable-team-card"><div class="panel-head"><div><p class="eyebrow">'+esc(fixture.fixture)+'</p><h2>'+esc(team.team)+'</h2></div><div class="formation-badges"><span class="badge active">Modulo '+esc(team.formation||"-")+'</span><span class="badge">'+(team.starters||[]).length+' titolari</span></div></div>'+
-        '<div class="table-scroll"><table><thead><tr><th>Giocatore</th><th>Consenso</th>'+sourceColumns.map(source=>'<th>'+esc(source.label)+'</th>').join("")+'</tr></thead><tbody>'+(playerRows||'<tr><td colspan="'+(sourceColumns.length+2)+'">Probabile formazione non ancora disponibile per questa partita.</td></tr>')+'</tbody></table></div>'+
-        '<section class="probable-notes"><h3>Indisponibili e infortunati</h3>'+((team.injuries||[]).length?'<ul>'+team.injuries.map(row=>'<li><strong>'+esc(row.player)+'</strong> · '+esc(row.reason)+' · '+esc(row.return_label)+'</li>').join('')+'</ul>':'<p>Nessuna assenza segnalata nei dati disponibili.</p>')+'</section>'+
+        '<div class="table-scroll"><table><thead><tr><th>Giocatore</th><th>Consenso</th>'+sourceColumns.map(source=>'<th scope="col"><abbr title="'+esc(source.label)+'">'+esc(probableSourceCodes[source.key]||source.label)+'</abbr></th>').join("")+'</tr></thead><tbody>'+(playerRows||'<tr><td colspan="'+(sourceColumns.length+2)+'">Probabile formazione non ancora disponibile per questa partita.</td></tr>')+'</tbody></table></div>'+
+        '<details class="probable-notes"><summary>Indisponibili e infortunati</summary>'+((team.injuries||[]).length?'<ul>'+team.injuries.map(row=>'<li><strong>'+esc(row.player)+'</strong> · '+esc(row.reason)+' · '+esc(row.return_label)+'</li>').join('')+'</ul>':'<p>Nessuna assenza segnalata nei dati disponibili.</p>')+'</details>'+
         '<div class="probable-notes"><strong>'+esc(evidenceLabel)+'</strong><p>'+esc(team.notes)+'</p>'+(ballots?'<ul class="ballot-list">'+ballots+'</ul>':'')+'</div></article>'
       );
     });
@@ -391,11 +404,11 @@ async function loadProbableLineups(refresh=false){
     const generated=probableLineupsData.generated_at&&!Number.isNaN(date.getTime())
       ? "ultimo controllo fonti "+date.toLocaleString("it-IT") : "aggiornamento non disponibile";
     meta.textContent=(probableLineupsData.fixtures||[]).length+" partite · "+generated;
-    if(stale&&warning&&!probableLineupsData.outdated_model)showWarning(warning);
+    if(stale&&warning)showWarning(warning);
     if(Number.isInteger(age)&&age>=0)meta.append(" · cache di "+(age<60?age+" s":Math.floor(age/60)+" min"));
-    $("#lineups-sources").innerHTML=(probableLineupsData.sources||[]).map(source=>
-      '<a class="source-status '+esc(source.status)+'" href="'+esc(source.url)+'" target="_blank" rel="noopener">'+
-      '<span class="source-status-dot"></span><span class="source-status-copy"><strong>'+esc(source.label)+'</strong>'+
+    $("#lineups-sources").innerHTML=(probableLineupsData.sources||[]).slice().sort((a,b)=>Object.keys(probableSourceCodes).indexOf(a.key)-Object.keys(probableSourceCodes).indexOf(b.key)).map(source=>
+      '<a class="source-status '+esc(source.status)+'" title="'+esc(source.label)+'" href="'+esc(source.url)+'" target="_blank" rel="noopener">'+
+      '<span class="source-status-dot"></span><span class="source-status-copy"><strong>'+esc(probableSourceCodes[source.key]||source.label)+'</strong>'+
       '<small>'+(source.status==="ok"?"Fonte consultata: disponibilità indicata per ogni partita":source.status==="stale"?"Pubblicazione precedente: in attesa di aggiornamento":"Non disponibile · esclusa dal consenso")+'</small></span>'+
       '<span class="source-open">Apri fonte ↗</span></a>'
     ).join("");
@@ -414,7 +427,7 @@ $("#lineups-refresh").onclick=()=>loadProbableLineups(true);
 function showView(id){
 if(!state.user)return;
 if(state.user.role!=="admin"&&["overview","imports","tactical-roles","tools","admin-users","admin-analytics","vt90-review"].includes(id))return;
-fetch("/api/analytics/pageview",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({view:id})}).catch(()=>{});if(id==="imports")$("#import-season-label").textContent=state.season;document.querySelectorAll(".view").forEach(v=>v.classList.toggle("active",v.id===id));document.querySelectorAll(".nav").forEach(n=>n.classList.toggle("active",n.dataset.view===id));$("#page-title").textContent={overview:"Panoramica",imports:"Importazioni",teams:"Squadre",statistics:"Statistiche",analysis:"Analisi e previsioni",fantacalcio:"Fantacalcio.it","tactical-roles":"Ruoli Tattici",transfers:"Trasferimenti Serie A",tools:"Strumenti","account-settings":"Impostazioni","admin-users":"Utenti","admin-analytics":"Analytics","probable-lineups":"Probabili formazioni","player-form":"Forma calciatori"}[id]||"Tattica 90";if(id==="imports")loadJobs();if(id==="statistics")loadStatistics();if(id==="transfers")loadTransfers()}
+fetch("/api/analytics/pageview",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({view:id})}).catch(()=>{});if(id==="imports")$("#import-season-label").textContent=state.season;document.querySelectorAll(".view").forEach(v=>v.classList.toggle("active",v.id===id));document.querySelectorAll(".nav").forEach(n=>n.classList.toggle("active",n.dataset.view===id));const activeMenu=document.querySelector(".sidebar .nav.active")?.closest("details");if(activeMenu)activeMenu.open=true;$("#page-title").textContent={overview:"Panoramica",imports:"Importazioni",teams:"Squadre",statistics:"Statistiche",analysis:"Analisi e previsioni",fantacalcio:"Fantacalcio.it","tactical-roles":"Ruoli Tattici",transfers:"Trasferimenti Serie A",tools:"Strumenti","account-settings":"Impostazioni","admin-users":"Utenti","admin-analytics":"Analytics","probable-lineups":"Probabili formazioni","player-form":"Forma calciatori"}[id]||"Tattica 90";if(id==="imports")loadJobs();if(id==="statistics")loadStatistics();if(id==="transfers")loadTransfers()}
 async function loadSeasons(){
   const rows=await api("/api/seasons");
   const select=$("#season");

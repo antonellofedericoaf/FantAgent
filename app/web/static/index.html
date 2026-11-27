@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>Tattica 90 · Football intelligence</title>
-  <link rel="stylesheet" href="/static/styles.css?v=20261126-statistics-2">
+  <link rel="stylesheet" href="/static/styles.css?v=20261127-probable-alignment">
   <link rel="stylesheet" href="/static/plans.css?v=20261123-billing-offers">
   <link rel="stylesheet" href="/static/football_data.css?v=20261126-chart-2">
 </head>
@@ -46,7 +46,7 @@
           <h2>Aggiorna l’intera Serie A</h2>
           <p>Sincronizza rosa, partite e dati incrementali. Il processo continua in background e mostra il log in tempo reale.</p>
           <div class="button-row">
-            <button class="light job-start" data-kind="update-all">Aggiorna tutto</button>
+            <button class="light job-start" data-kind="update-all">Completa archivio API-Football</button>
             <button class="light job-start" data-kind="update-league">Diretta · manuale</button>
             <button class="ghost job-start" data-kind="update-api-football">Aggiorna partite API-Football</button>
           </div>
@@ -56,18 +56,47 @@
     </section>
 
     <section id="imports" class="view" data-admin-only>
-      <article class="panel import-intro">
-        <div>
-          <p class="eyebrow">CENTRO IMPORTAZIONI</p>
-          <h2>Scegli cosa aggiornare</h2>
-          <p>Ogni azione indica la fonte utilizzata, cosa viene aggiornato e quali filtri applica. La stagione attiva è <strong id="import-season-label">2026-2027</strong> e si cambia dal selettore in alto.</p>
+      <article class="panel import-daily">
+        <p class="eyebrow">AGGIORNAMENTO QUOTIDIANO</p>
+        <h2>Tutte le fonti, in un solo avvio</h2><p>Stagione selezionata: <strong id="import-season-label">2026-2027</strong></p>
+        <p>Scegli le fonti e aggiorna le partite recenti. I dati già salvati restano nell’archivio; ogni fonte mostra il proprio risultato.</p>
+        <div id="daily-sources" class="daily-sources"></div>
+        <div class="daily-options">
+          <label>Periodo recente<select id="daily-days"><option value="3">Ultimi 3 giorni</option><option value="7" selected>Ultimi 7 giorni</option><option value="14">Ultimi 14 giorni</option><option value="30">Ultimi 30 giorni</option></select></label>
+          <label>Partite per squadra<input id="daily-events" type="number" min="1" max="10" value="3"></label>
+          <label>Budget richieste API<input id="daily-budget" type="number" min="10" max="500" value="120"></label>
         </div>
-        <div class="import-legend">
-          <span><i class="source-dot diretta"></i>Diretta: archivio storico e raccolta manuale</span>
-          <span><i class="source-dot sofa"></i>API-Football: tabellini, minuti, gol e statistiche</span>
-        </div>
+        <details><summary>Altri limiti e competizioni</summary><div class="daily-options">
+          <label>Squadre (vuoto = tutte)<input id="daily-teams" type="number" min="1" max="20"></label>
+          <label>Profili Diretta per squadra<input id="daily-players" type="number" min="1" max="100" placeholder="Tutta la rosa"></label>
+          <label>Pausa Diretta tra profili (s)<input id="daily-delay" type="number" min="1" max="30" value="2"></label>
+          <label>Pausa Diretta tra squadre (s)<input id="daily-team-delay" type="number" min="1" max="60" value="3"></label>
+          <label class="check-label"><input id="daily-cups" type="checkbox" checked>Includi coppe e amichevoli in API-Football</label>
+        </div></details>
+        <p id="daily-summary" class="import-summary"></p>
+        <p class="hint">Periodo e partite limitano API-Football e SofaScore. Diretta usa il proprio aggiornamento incrementale: può richiedere più tempo e non applica il periodo. Fantacalcio.it salva nuove istantanee. Le probabili riguardano le prossime gare della stagione corrente.</p>
+        <button id="daily-start" class="primary">Avvia aggiornamento selezionato</button>
       </article>
-
+      <article class="panel">
+        <div class="panel-head"><div><p class="eyebrow">AUTOMAZIONE · EUROPE/ROME</p><h2>Quando aggiornare</h2></div><button class="secondary" id="schedule-new">Nuovo programma</button></div>
+        <p>Ogni programma conserva fonti e limiti scelti nel riquadro sopra. Funziona a browser chiuso mentre FantAgent è acceso. Un orario saltato per un altro import attivo viene registrato senza creare una coda.</p>
+        <form id="schedule-form">
+          <div class="daily-options">
+            <label>Nome<input id="schedule-name" maxlength="100" required placeholder="Aggiornamento quotidiano"></label>
+            <label>Orari di Roma, separati da virgola<input id="schedule-times" required value="08:00, 15:00, 23:30"></label>
+            <label class="check-label"><input id="schedule-current" type="checkbox" checked>Segui automaticamente la stagione corrente</label>
+            <label class="check-label"><input id="schedule-enabled" type="checkbox">Attiva il programma</label>
+          </div>
+          <div id="schedule-days" class="schedule-days"></div>
+          <p id="schedule-config" class="hint"></p>
+          <button class="primary" type="submit">Salva programma</button><button class="secondary" id="schedule-reset" type="button">Annulla modifica</button>
+        </form>
+        <div id="import-schedules"></div>
+      </article>
+      <article class="panel"><p class="eyebrow">ESECUZIONI</p><h2>Avanzamento e ultimi risultati</h2><div id="workflow-history"></div>
+        <details id="workflow-log-panel"><summary>Log dell’esecuzione selezionata</summary><pre id="workflow-log">Seleziona un’esecuzione per vedere fasi e log.</pre></details>
+      </article>
+      <details class="import-advanced"><summary>Import mirati, recupero dello storico e processi manuali</summary>
       <article class="panel">
         <div class="panel-head">
           <div><p class="eyebrow">FILTRI FACOLTATIVI</p><h2>Limita il lavoro del prossimo job</h2></div>
@@ -131,9 +160,9 @@
           </article>
 
           <article class="panel import-section">
-            <div class="import-section-head"><div><p class="eyebrow">FLUSSO COMPLETO</p><h2>Aggiorna i dati sportivi</h2></div><span class="source-pill both">API-Football</span></div>
+            <div class="import-section-head"><div><p class="eyebrow">FLUSSO COMPLETO</p><h2>Completa l’archivio API-Football</h2></div><span class="source-pill both">API-Football</span></div>
             <p>Aggiorna da API-Football calendario, statistiche, rose e dati completi della stagione attiva. Riutilizza lo storico e rilegge i dati variabili secondo la loro frequenza di aggiornamento.</p>
-            <button class="primary job-start" data-kind="update-all">Aggiorna tutto</button>
+            <button class="primary job-start" data-kind="update-all">Completa archivio API-Football</button>
           </article>
 
           <article class="panel import-section">
@@ -162,6 +191,7 @@
         </aside>
       </div>
       <article class="panel terminal-panel"><div class="panel-head"><h2>Log del processo</h2><span id="job-label">Nessun job selezionato</span></div><pre id="job-log">Avvia o seleziona un processo per visualizzare il log.</pre></article>
+      </details>
     </section>
 
     <section id="teams" class="view">
@@ -362,7 +392,7 @@
   <div id="player-modal" class="modal"><div class="modal-card"><button id="close-player" class="modal-close">×</button><div id="player-content"></div></div></div>
   <div id="toast"></div>
   <script src="/static/auth_provider.js?v=20261123-clerk5-brand"></script>
-  <script src="/static/app.js?v=20261125-manual-1"></script>
+  <script src="/static/app.js?v=20261127-probable-choices"></script>
     <script src="/static/pagination.js?v=20261116-pages1"></script>
     <script src="/static/analysis_filters.js?v=20261013-3"></script>
   <script src="/static/statistics_views.js?v=20261126-statistics-2"></script>
@@ -386,5 +416,6 @@
 <script src="/static/vt90.js?v=20261126-import-policy-1"></script>
 <script src="/static/vt90_review.js?v=20261126-import-policy-1"></script>
 <script src="/static/vt90_drafts.js?v=20261126-import-policy-2"></script>
+<script src="/static/import_center.js?v=20261127-2"></script>
 </body>
 </html>

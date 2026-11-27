@@ -32,7 +32,7 @@ from app.services.auth_service import AuthService
 from app.web.clerk_auth_routes import router as clerk_auth_router
 from app.services.email_service import EmailService
 from app.services.analytics_service import AnalyticsService
-from app.services.fantacalcio_weekly_scheduler import FantacalcioWeeklyScheduler
+from app.services.import_scheduler import ImportScheduler
 from app.services.response_cache import ResponseCache
 from app.services.statistics_cache_service import StatisticsCacheService
 from app.services.statistics_view_service import StatisticsViewService
@@ -62,6 +62,8 @@ app = FastAPI(
     description="Dashboard e API locale FantAgent.",
 )
 from app.web.plan_settings_routes import router as plan_settings_router
+from app.web.import_automation_routes import router as import_automation_router
+app.include_router(import_automation_router)
 app.include_router(statistics_router)
 app.include_router(plan_settings_router)
 app.include_router(clerk_auth_router)
@@ -79,19 +81,19 @@ app.mount(
 )
 
 
-weekly_scheduler = FantacalcioWeeklyScheduler()
+import_scheduler = ImportScheduler()
 derived_warmup = DerivedResultWarmupService()
 
 
 @app.on_event("startup")
 def start_background_services():
-    weekly_scheduler.start()
+    import_scheduler.start()
     derived_warmup.start()
 
 
 @app.on_event("shutdown")
 def stop_background_services():
-    weekly_scheduler.stop()
+    import_scheduler.stop()
     derived_warmup.stop()
 
 
