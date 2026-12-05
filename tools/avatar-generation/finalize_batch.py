@@ -77,6 +77,8 @@ def finalize(manifest_path, reviewed):
         next_ids=[p["api_id"] for p in todo[:8]],
         next_players=[{"id": p["api_id"], "name": p["name"], "team": p.get("team")} for p in todo[:8]],
         last_completed_batch=manifest_path.stem, generation_active=False, active_goal=True)
+    checkpoint.pop("active_batch", None)
+    checkpoint.pop("generation_cell", None)
     write_json(checkpoint_path, checkpoint)
     progress_path = ROOT / "data/runtime/session_progress_20261203.json"
     progress = json.loads(progress_path.read_text())
@@ -84,6 +86,7 @@ def finalize(manifest_path, reviewed):
         next_ids=checkpoint["next_ids"], active_batch=None, goal_active=True,
         notes="Builtin image_gen only. Last reviewed batch: " + manifest_path.name
               + ". Continue the active goal without asking for confirmation.")
+    progress["avatars"].pop("generation_cell", None)
     progress.update(updated_at=now, latest_update="Avatar batch complete: " + str(ready) + " installed.")
     write_json(progress_path, progress)
     note = ("# Avatar checkpoint " + now[:10] + " — " + str(ready) + " installed\n\n"

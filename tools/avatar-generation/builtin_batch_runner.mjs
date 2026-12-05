@@ -20,6 +20,7 @@ const results=await Promise.all(people.map(async p=>{
   const r=await tools.image_gen__imagegen({prompt,referenced_image_paths:[root+"data\\runtime\\player_avatars\\references\\"+p.id+".png",root+"app\\web\\static\\player_avatars\\cartoon-v2\\5.png"],transparent_background:true});
   const hint=r.output_hint||"",win=hint.match(/as (C:\\[^\n]+?\.png) by default/)?.[1];
   store("avatar_result_"+p.id,{output_hint:hint});
+  text({id:p.id,name:p.name,stage:"generated_pending_review"});
   generatedImage(r);
   if(!win)throw new Error("Missing file path for "+p.id);
   const entry={...p,prompt,source:win.replace(/^C:\\/,"/mnt/c/").replaceAll("\\","/"),status:"pending_visual_review"};

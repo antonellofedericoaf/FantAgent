@@ -8,19 +8,19 @@
   "previous_style": "editorial-avatar-v1-approved",
   "style_approved_by_user": "cartoon-v2: approved after reviewing new previews on 2026-12-01",
   "last_generation_batch": {
-    "manifest": "data/runtime/player_avatars/batch_20261205_juventus3.json",
+    "manifest": "data/runtime/player_avatars/batch_20261205_juventus4.json",
     "status": "installed",
     "ids": [
-      "21104",
-      "36899",
-      "30533",
-      "1929",
-      "498792",
-      "415",
-      "333",
-      "912"
+      "337941",
+      "436927",
+      "410399",
+      "850",
+      "405298",
+      "861",
+      "237129",
+      "116"
     ],
-    "installed_count": 284
+    "installed_count": 292
   },
   "players": [
     {
@@ -5781,10 +5781,10 @@
       ],
       "photo_url": "https://media.api-sports.io/football/players/337941.png",
       "reference": "data/runtime/player_avatars/references/337941.png",
-      "avatar_status": "pending",
+      "avatar_status": "ready",
       "reference_status": "available",
       "reference_hash": "4023d5e7b3cbbab1ec2808b2c4c96bf8d505be7cdda9d9c29116dd1a0677947b",
-      "generation_state": "pending"
+      "generation_state": "ready"
     },
     {
       "api_id": "436927",
@@ -5798,10 +5798,10 @@
       ],
       "photo_url": "https://media.api-sports.io/football/players/436927.png",
       "reference": "data/runtime/player_avatars/references/436927.png",
-      "avatar_status": "pending",
+      "avatar_status": "ready",
       "reference_status": "available",
       "reference_hash": "dc54b90f65df99d35a88f7bf7311b1fc4b44eed6cb9e56d039c9653fe9e44607",
-      "generation_state": "pending"
+      "generation_state": "ready"
     },
     {
       "api_id": "410399",
@@ -5815,10 +5815,10 @@
       ],
       "photo_url": "https://media.api-sports.io/football/players/410399.png",
       "reference": "data/runtime/player_avatars/references/410399.png",
-      "avatar_status": "pending",
+      "avatar_status": "ready",
       "reference_status": "available",
       "reference_hash": "4667e0c4ec55f9f2acd3e8fa41351ad0cb955dd125522fbde60a9171fe78b42a",
-      "generation_state": "pending"
+      "generation_state": "ready"
     },
     {
       "api_id": "850",
@@ -5832,10 +5832,10 @@
       ],
       "photo_url": "https://media.api-sports.io/football/players/850.png",
       "reference": "data/runtime/player_avatars/references/850.png",
-      "avatar_status": "pending",
+      "avatar_status": "ready",
       "reference_status": "available",
       "reference_hash": "61f75884f58679ed646a083897ec9d9d6323b8bbf27eeed37d0a11c8312fb426",
-      "generation_state": "pending"
+      "generation_state": "ready"
     },
     {
       "api_id": "597936",
@@ -5866,10 +5866,10 @@
       ],
       "photo_url": "https://media.api-sports.io/football/players/405298.png",
       "reference": "data/runtime/player_avatars/references/405298.png",
-      "avatar_status": "pending",
+      "avatar_status": "ready",
       "reference_status": "available",
       "reference_hash": "e0db501cb0f4c77416fdb94a167f7ca31d679c3bde7c81e0e9294b209646da3e",
-      "generation_state": "pending"
+      "generation_state": "ready"
     },
     {
       "api_id": "861",
@@ -5883,10 +5883,10 @@
       ],
       "photo_url": "https://media.api-sports.io/football/players/861.png",
       "reference": "data/runtime/player_avatars/references/861.png",
-      "avatar_status": "pending",
+      "avatar_status": "ready",
       "reference_status": "available",
       "reference_hash": "932c7ca1d29650257972459074f2a6f467a69fe3570efaccfafed5b186e6769a",
-      "generation_state": "pending"
+      "generation_state": "ready"
     },
     {
       "api_id": "237129",
@@ -5900,10 +5900,10 @@
       ],
       "photo_url": "https://media.api-sports.io/football/players/237129.png",
       "reference": "data/runtime/player_avatars/references/237129.png",
-      "avatar_status": "pending",
+      "avatar_status": "ready",
       "reference_status": "available",
       "reference_hash": "553e8db774d365079841b68ef1862939eb6b4f8e6f15caf4d04f77a5e0b49107",
-      "generation_state": "pending"
+      "generation_state": "ready"
     },
     {
       "api_id": "116",
@@ -5917,10 +5917,10 @@
       ],
       "photo_url": "https://media.api-sports.io/football/players/116.png",
       "reference": "data/runtime/player_avatars/references/116.png",
-      "avatar_status": "pending",
+      "avatar_status": "ready",
       "reference_status": "available",
       "reference_hash": "cdc844a80be23808f1943cc8a0eb80047373799c8593814b04af4a949d75e782",
-      "generation_state": "pending"
+      "generation_state": "ready"
     },
     {
       "api_id": "31354",

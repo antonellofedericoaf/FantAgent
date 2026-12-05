@@ -1,3 +1,7 @@
+# Avatar checkpoint 2026-12-05 — 292 installed
+
+Reviewed and installed batch batch_20261205_juventus4.json: 337941,436927,410399,850,405298,861,237129,116. RGBA transparency and HTTP200 PNG verified. Remaining with references: 2295. Active Goal continues; next IDs: 31354,158054,48392,2799,333116,407916,286474,1852. Versionable checkpoint/prompts/manifests: docs/avatar-generation/. The separately scheduled 14:45 resume timer is not restarted by this helper.
+
 # Avatar checkpoint 2026-12-05 — 284 installed
 
 Reviewed and installed batch batch_20261205_juventus3.json: 21104,36899,30533,1929,498792,415,333,912. RGBA transparency and HTTP200 PNG verified. Remaining with references: 2303. Active Goal continues; next IDs: 337941,436927,410399,850,405298,861,237129,116. Versionable checkpoint/prompts/manifests: docs/avatar-generation/. The separately scheduled 14:45 resume timer is not restarted by this helper.

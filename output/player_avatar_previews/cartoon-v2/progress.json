@@ -1,15 +1,15 @@
 {
-  "generated_at": "2026-12-05T13:21:52.925971+01:00",
+  "generated_at": "2026-12-05T13:31:02.193434+01:00",
   "style": "cartoon-v2",
   "summary": {
     "profiles": 3318,
-    "cartoon_ready": 284,
+    "cartoon_ready": 292,
     "references": {
       "available": 2587,
       "identity_conflict": 1,
       "placeholder": 730
     },
-    "pending_with_reference": 2303
+    "pending_with_reference": 2295
   },
   "generated": [
     {
@@ -2283,6 +2283,70 @@
       "original": "/mnt/c/Users/antonello.federico/.codex/generated_images/01a231a9-3ae3-79a0-9413-4ecad0aee195/exec-00778ce0-6493-45f6-9e38-626776a9e8b8.png",
       "method": "built-in image_gen",
       "final_asset": "app/web/static/player_avatars/cartoon-v2/912.png"
+    },
+    {
+      "api_id": "337941",
+      "name": "Oboavwoduo Justin",
+      "prompt": "Use case: stylized-concept. Asset type: original cartoon football player avatar for a dashboard, unmistakably drawn even at 72 pixels. Subject: Oboavwoduo Justin. Input images: image 1 is ONLY appearance reference. Preserve these observed broad traits: deep dark brown skin, very short closely cropped black hair, dark brown eyes, youthful clean shaven slim oval face, broad smile and gently rounded cheeks. Image 2 is ONLY the approved cartoon STYLE reference; match the graphic proportions and outlines, never copy its face or complexion. Create an original friendly, respectful sports caricature: oversized head, compact shoulders, slightly oversized expressive eyes, simplified geometric nose and mouth, very thick dark navy outlines, large FLAT color areas, ONE hard-edged shadow tone per material. Hair and facial hair in simple graphic shapes without individual strands. Keep image 1 skin tone, hair color and eye color. Centered forward-facing head and short shoulders in a square, all hair and ears inside with margin, pleasant relaxed smile. Plain unbranded sports shirt in #ededec,#161d26. No sponsor, badge or logo. Genuinely transparent RGBA background. No text, frame or watermark. Avoid all photorealism, pores, skin texture, realistic lighting, soft gradients, detailed hair and painterly rendering.",
+      "original": "/mnt/c/Users/antonello.federico/.codex/generated_images/01a231a9-3ae3-79a0-9413-4ecad0aee195/exec-6e31f774-2ffc-422a-96c0-4bb5423b8898.png",
+      "method": "built-in image_gen",
+      "final_asset": "app/web/static/player_avatars/cartoon-v2/337941.png"
+    },
+    {
+      "api_id": "436927",
+      "name": "Owusu Augusto",
+      "prompt": "Use case: stylized-concept. Asset type: original cartoon football player avatar for a dashboard, unmistakably drawn even at 72 pixels. Subject: Owusu Augusto. Input images: image 1 is ONLY appearance reference. Preserve these observed broad traits: very deep dark brown skin, black cornrow braids running back close to the scalp, dark brown eyes, youthful clean shaven broad oval face, strong brows and full lips. Image 2 is ONLY the approved cartoon STYLE reference; match the graphic proportions and outlines, never copy its face or complexion. Create an original friendly, respectful sports caricature: oversized head, compact shoulders, slightly oversized expressive eyes, simplified geometric nose and mouth, very thick dark navy outlines, large FLAT color areas, ONE hard-edged shadow tone per material. Hair and facial hair in simple graphic shapes without individual strands. Keep image 1 skin tone, hair color and eye color. Centered forward-facing head and short shoulders in a square, all hair and ears inside with margin, pleasant relaxed smile. Plain unbranded sports shirt in #ededec,#161d26. No sponsor, badge or logo. Genuinely transparent RGBA background. No text, frame or watermark. Avoid all photorealism, pores, skin texture, realistic lighting, soft gradients, detailed hair and painterly rendering.",
+      "original": "/mnt/c/Users/antonello.federico/.codex/generated_images/01a231a9-3ae3-79a0-9413-4ecad0aee195/exec-92b3deab-085e-4d29-8255-093f45690e5f.png",
+      "method": "built-in image_gen",
+      "final_asset": "app/web/static/player_avatars/cartoon-v2/436927.png"
+    },
+    {
+      "api_id": "410399",
+      "name": "Pagnucco Filippo",
+      "prompt": "Use case: stylized-concept. Asset type: original cartoon football player avatar for a dashboard, unmistakably drawn even at 72 pixels. Subject: Pagnucco Filippo. Input images: image 1 is ONLY appearance reference. Preserve these observed broad traits: fair lightly rosy skin, short thick dark brown curly hair with a rounded forward fringe and cropped sides, dark brown eyes, youthful clean shaven face and broad dark eyebrows. Image 2 is ONLY the approved cartoon STYLE reference; match the graphic proportions and outlines, never copy its face or complexion. Create an original friendly, respectful sports caricature: oversized head, compact shoulders, slightly oversized expressive eyes, simplified geometric nose and mouth, very thick dark navy outlines, large FLAT color areas, ONE hard-edged shadow tone per material. Hair and facial hair in simple graphic shapes without individual strands. Keep image 1 skin tone, hair color and eye color. Centered forward-facing head and short shoulders in a square, all hair and ears inside with margin, pleasant relaxed smile. Plain unbranded sports shirt in #ededec,#161d26. No sponsor, badge or logo. Genuinely transparent RGBA background. No text, frame or watermark. Avoid all photorealism, pores, skin texture, realistic lighting, soft gradients, detailed hair and painterly rendering.",
+      "original": "/mnt/c/Users/antonello.federico/.codex/generated_images/01a231a9-3ae3-79a0-9413-4ecad0aee195/exec-dc74e1be-8409-454c-a7ea-78cf32b9a046.png",
+      "method": "built-in image_gen",
+      "final_asset": "app/web/static/player_avatars/cartoon-v2/410399.png"
+    },
+    {
+      "api_id": "850",
+      "name": "Pinsoglio Carlo",
+      "prompt": "Use case: stylized-concept. Asset type: original cartoon football player avatar for a dashboard, unmistakably drawn even at 72 pixels. Subject: Pinsoglio Carlo. Input images: image 1 is ONLY appearance reference. Preserve these observed broad traits: fair lightly warm olive skin, short straight dark brown hair swept sideways and back, brown eyes, thick neatly trimmed full dark brown beard and moustache, broad toothy smile and strong jaw. Image 2 is ONLY the approved cartoon STYLE reference; match the graphic proportions and outlines, never copy its face or complexion. Create an original friendly, respectful sports caricature: oversized head, compact shoulders, slightly oversized expressive eyes, simplified geometric nose and mouth, very thick dark navy outlines, large FLAT color areas, ONE hard-edged shadow tone per material. Hair and facial hair in simple graphic shapes without individual strands. Keep image 1 skin tone, hair color and eye color. Centered forward-facing head and short shoulders in a square, all hair and ears inside with margin, pleasant relaxed smile. Plain unbranded sports shirt in #ededec,#161d26. No sponsor, badge or logo. Genuinely transparent RGBA background. No text, frame or watermark. Avoid all photorealism, pores, skin texture, realistic lighting, soft gradients, detailed hair and painterly rendering.",
+      "original": "/mnt/c/Users/antonello.federico/.codex/generated_images/01a231a9-3ae3-79a0-9413-4ecad0aee195/exec-4ad00d69-9481-45dc-8242-4c80df9b3e12.png",
+      "method": "built-in image_gen",
+      "final_asset": "app/web/static/player_avatars/cartoon-v2/850.png"
+    },
+    {
+      "api_id": "405298",
+      "name": "Rizzo Niccolo",
+      "prompt": "Use case: stylized-concept. Asset type: original cartoon football player avatar for a dashboard, unmistakably drawn even at 72 pixels. Subject: Rizzo Niccolo. Input images: image 1 is ONLY appearance reference. Preserve these observed broad traits: fair lightly warm skin, thick medium light brown hair in a long rounded textured forward fringe with slightly golden highlights, hazel grey eyes, youthful clean shaven slim face and straight dark brows. Image 2 is ONLY the approved cartoon STYLE reference; match the graphic proportions and outlines, never copy its face or complexion. Create an original friendly, respectful sports caricature: oversized head, compact shoulders, slightly oversized expressive eyes, simplified geometric nose and mouth, very thick dark navy outlines, large FLAT color areas, ONE hard-edged shadow tone per material. Hair and facial hair in simple graphic shapes without individual strands. Keep image 1 skin tone, hair color and eye color. Centered forward-facing head and short shoulders in a square, all hair and ears inside with margin, pleasant relaxed smile. Plain unbranded sports shirt in #ededec,#161d26. No sponsor, badge or logo. Genuinely transparent RGBA background. No text, frame or watermark. Avoid all photorealism, pores, skin texture, realistic lighting, soft gradients, detailed hair and painterly rendering.",
+      "original": "/mnt/c/Users/antonello.federico/.codex/generated_images/01a231a9-3ae3-79a0-9413-4ecad0aee195/exec-567c301c-acd0-4d56-8d66-c0a43cd7350f.png",
+      "method": "built-in image_gen",
+      "final_asset": "app/web/static/player_avatars/cartoon-v2/405298.png"
+    },
+    {
+      "api_id": "861",
+      "name": "Rugani Daniele",
+      "prompt": "Use case: stylized-concept. Asset type: original cartoon football player avatar for a dashboard, unmistakably drawn even at 72 pixels. Subject: Rugani Daniele. Input images: image 1 is ONLY appearance reference. Preserve these observed broad traits: fair lightly warm skin, short medium brown hair swept up and sideways with neatly cropped sides, brown hazel eyes, short neatly trimmed brown beard and moustache, angular jaw and broad toothy smile. Image 2 is ONLY the approved cartoon STYLE reference; match the graphic proportions and outlines, never copy its face or complexion. Create an original friendly, respectful sports caricature: oversized head, compact shoulders, slightly oversized expressive eyes, simplified geometric nose and mouth, very thick dark navy outlines, large FLAT color areas, ONE hard-edged shadow tone per material. Hair and facial hair in simple graphic shapes without individual strands. Keep image 1 skin tone, hair color and eye color. Centered forward-facing head and short shoulders in a square, all hair and ears inside with margin, pleasant relaxed smile. Plain unbranded sports shirt in #ededec,#161d26. No sponsor, badge or logo. Genuinely transparent RGBA background. No text, frame or watermark. Avoid all photorealism, pores, skin texture, realistic lighting, soft gradients, detailed hair and painterly rendering.",
+      "original": "/mnt/c/Users/antonello.federico/.codex/generated_images/01a231a9-3ae3-79a0-9413-4ecad0aee195/exec-890db7a0-aca9-4795-98d3-131e16360502.png",
+      "method": "built-in image_gen",
+      "final_asset": "app/web/static/player_avatars/cartoon-v2/861.png"
+    },
+    {
+      "api_id": "237129",
+      "name": "Sarr Pape Matar",
+      "prompt": "Use case: stylized-concept. Asset type: original cartoon football player avatar for a dashboard, unmistakably drawn even at 72 pixels. Subject: Sarr Pape Matar. Input images: image 1 is ONLY appearance reference. Preserve these observed broad traits: deep dark brown skin, very short closely cropped black hair, dark brown eyes, youthful clean shaven face with a very faint thin moustache, slim oval jaw and a broad toothy smile. Image 2 is ONLY the approved cartoon STYLE reference; match the graphic proportions and outlines, never copy its face or complexion. Create an original friendly, respectful sports caricature: oversized head, compact shoulders, slightly oversized expressive eyes, simplified geometric nose and mouth, very thick dark navy outlines, large FLAT color areas, ONE hard-edged shadow tone per material. Hair and facial hair in simple graphic shapes without individual strands. Keep image 1 skin tone, hair color and eye color. Centered forward-facing head and short shoulders in a square, all hair and ears inside with margin, pleasant relaxed smile. Plain unbranded sports shirt in #ededec,#161d26. No sponsor, badge or logo. Genuinely transparent RGBA background. No text, frame or watermark. Avoid all photorealism, pores, skin texture, realistic lighting, soft gradients, detailed hair and painterly rendering.",
+      "original": "/mnt/c/Users/antonello.federico/.codex/generated_images/01a231a9-3ae3-79a0-9413-4ecad0aee195/exec-297228ff-84cd-4135-aa95-ed78cc237760.png",
+      "method": "built-in image_gen",
+      "final_asset": "app/web/static/player_avatars/cartoon-v2/237129.png"
+    },
+    {
+      "api_id": "116",
+      "name": "Thuram Khephren",
+      "prompt": "Use case: stylized-concept. Asset type: original cartoon football player avatar for a dashboard, unmistakably drawn even at 72 pixels. Subject: Thuram Khephren. Input images: image 1 is ONLY appearance reference. Preserve these observed broad traits: medium dark warm brown skin, long chunky black braids or locks pulled back from a short flat top and hanging toward the shoulders, dark brown eyes, thin black moustache and a small fuller black chin beard patch, strong angular oval face. Image 2 is ONLY the approved cartoon STYLE reference; match the graphic proportions and outlines, never copy its face or complexion. Create an original friendly, respectful sports caricature: oversized head, compact shoulders, slightly oversized expressive eyes, simplified geometric nose and mouth, very thick dark navy outlines, large FLAT color areas, ONE hard-edged shadow tone per material. Hair and facial hair in simple graphic shapes without individual strands. Keep image 1 skin tone, hair color and eye color. Centered forward-facing head and short shoulders in a square, all hair and ears inside with margin, pleasant relaxed smile. Plain unbranded sports shirt in #ededec,#161d26. No sponsor, badge or logo. Genuinely transparent RGBA background. No text, frame or watermark. Avoid all photorealism, pores, skin texture, realistic lighting, soft gradients, detailed hair and painterly rendering.",
+      "original": "/mnt/c/Users/antonello.federico/.codex/generated_images/01a231a9-3ae3-79a0-9413-4ecad0aee195/exec-ec69e7a4-2728-49df-9788-476b5d11d14d.png",
+      "method": "built-in image_gen",
+      "final_asset": "app/web/static/player_avatars/cartoon-v2/116.png"
     }
   ],
   "reference_unavailable": [
