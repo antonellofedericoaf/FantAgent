@@ -1,3 +1,16 @@
+Verifica successiva: tools/resume_avatars_at.ps1 -VerifyLauncher terminato con statusverified, native_exit_code0, creates_messagefalse. Correzione del solo avvio verificata; nessun invio al daemon o nuovo timer eseguito dal test.
+
+# Aggiornamento5dicembre — Ripresa14:45 fallita, avatar316 completati
+
+Utente alle17:13 circa ha segnalato mancata ripresa immagini. Verificato timer: statusfailed, attempts1, updated_at2026-12-05T14:45:03.7733509+01:00, error_typeRemoteException. Logstderr mostra codex.cmd che scrive il percorso UNC della cartella WSL; $ErrorActionPreference=Stop ha trattato il messaggio nativo come errore terminante. NON dichiarare riuscita la ripresa14:45. Nessuna nuova ripresa futura è stata pianificata.
+Corretto tools/resume_avatars_at.ps1: avvio CLI da directory Windows del launcher, stderr nativo catturato senza fermarsi a un avviso, valutazione su codiceuscita; -VerifyLauncher verifica solo codex queue --help, non accoda messaggi né apre un nuovo turno. Stato storico del tentativo preservatofailed. Checkpoint versionabile aggiornato con errore reale.
+
+Il lotto Lazio3 era stato generato e lasciato in attesa di revisione/installazione. Recuperato handle1114 con functions.wait: terminale con8draft salvati.6immagini viste nel ritorno;2(Pedraza1702,Pellegrini30554) omesse dal limite output e quindi ispezionate singolarmente con view_image prima di approvarle. Installati tutti8 e verificati RGBA/HTTP:316avatar,2271pendenti. Manifest batch_20261205_lazio3.json inruntime e docs/avatar-generation/manifests. Goal generale restaattivo, non finito; proseguire da next_ids del checkpoint, preservare immagini già pronte e nessun fallback CLI/API.
+
+# Avatar checkpoint 2026-12-05 — 316 installed
+
+Reviewed and installed batch batch_20261205_lazio3.json: 376,26644,1844,431413,133729,1702,30554,31094. RGBA transparency and HTTP200 PNG verified. Remaining with references: 2271. Active Goal continues; next IDs: 350857,405241,408625,30784,436244,41577,38749,30937. Versionable checkpoint/prompts/manifests: docs/avatar-generation/. The separately scheduled 14:45 resume timer is not restarted by this helper.
+
 # Avatar checkpoint 2026-12-05 — 308 installed
 
 Reviewed and installed batch batch_20261205_lazio2.json: 144740,37117,483662,342651,31173,63934,135519,30866. RGBA transparency and HTTP200 PNG verified. Remaining with references: 2279. Active Goal continues; next IDs: 376,26644,1844,431413,133729,1702,30554,31094. Versionable checkpoint/prompts/manifests: docs/avatar-generation/. The separately scheduled 14:45 resume timer is not restarted by this helper.

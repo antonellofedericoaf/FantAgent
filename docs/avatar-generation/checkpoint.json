@@ -1,71 +1,75 @@
 {
-  "updated_at": "2026-12-05T12:48:45.897232+00:00",
-  "ready": 308,
-  "pending_with_reference": 2279,
+  "updated_at": "2026-12-05T16:15:50.715306+00:00",
+  "ready": 316,
+  "pending_with_reference": 2271,
   "active_goal": true,
   "goal_thread_id": "01a231a9-3ae3-79a0-9413-4ecad0aee195",
   "next_ids": [
-    "376",
-    "26644",
-    "1844",
-    "431413",
-    "133729",
-    "1702",
-    "30554",
-    "31094"
+    "350857",
+    "405241",
+    "408625",
+    "30784",
+    "436244",
+    "41577",
+    "38749",
+    "30937"
   ],
   "next_players": [
     {
-      "id": "376",
-      "name": "Leite Diogo",
+      "id": "350857",
+      "name": "Provstgaard Oliver",
       "team": "Lazio"
     },
     {
-      "id": "26644",
-      "name": "Mandas Christos",
+      "id": "405241",
+      "name": "Przyborek Adrian",
       "team": "Lazio"
     },
     {
-      "id": "1844",
-      "name": "Marušić Adam",
+      "id": "408625",
+      "name": "Renzetti Davide",
       "team": "Lazio"
     },
     {
-      "id": "431413",
-      "name": "Motta Edoardo",
+      "id": "30784",
+      "name": "Rovella Nicolo",
       "team": "Lazio"
     },
     {
-      "id": "133729",
-      "name": "Noslin Tijjani",
+      "id": "436244",
+      "name": "Serra Federico",
       "team": "Lazio"
     },
     {
-      "id": "1702",
-      "name": "Pedraza Alfonso",
+      "id": "41577",
+      "name": "Tavares Nuno",
       "team": "Lazio"
     },
     {
-      "id": "30554",
-      "name": "Pellegrini Luca",
+      "id": "38749",
+      "name": "Taylor Kenneth",
       "team": "Lazio"
     },
     {
-      "id": "31094",
-      "name": "Pinamonti Andrea",
+      "id": "30937",
+      "name": "Zaccagni Mattia",
       "team": "Lazio"
     }
   ],
-  "last_completed_batch": "batch_20261205_lazio2",
+  "last_completed_batch": "batch_20261205_lazio3",
   "generation_active": false,
   "resume_schedule": {
-    "at": "2026-12-05T14:45:00+01:00",
+    "at": "2026-12-05T14:45:00.0000000+01:00",
     "timezone": "Europe/Rome",
     "method": "codex queue --resume",
     "helper": "tools/resume_avatars_at.ps1",
     "runtime_state": "data/runtime/avatar_resume_20261205_1445.json",
-    "status": "waiting",
-    "verified_pid": 41696
+    "status": "failed",
+    "attempts": 1,
+    "failed_at": "2026-12-05T14:45:03.7733509+01:00",
+    "cause": "UNC working directory triggered native launcher stderr and PowerShell RemoteException",
+    "launcher_fix": "safe Windows working directory; handle native stderr without suppressing exit-code failures",
+    "new_resume_scheduled": false
   },
   "constraints": [
     "builtin image_gen only; no paid API/CLI fallback",

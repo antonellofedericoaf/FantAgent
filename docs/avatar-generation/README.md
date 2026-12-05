@@ -11,7 +11,7 @@ The user authorized autonomous continuation of all available player avatars, wit
 - Prompts and generation manifests are backed up here. Runtime copies remain under data/runtime/player_avatars/.
 - Keep both this checkpoint and runtime progress current. Do not copy credentials, authentication sessions, database dumps or raw administrative row backups into Git.
 
-The local one-off timer in tools/resume_avatars_at.ps1 queues a resume request for this exact thread on 5 December 2026 at 14:45 Europe/Rome. The helper is active in the current Windows session; local state/logs are under data/runtime/. Running the script with -DryRun only describes its action. The computer must remain awake and connected; the queue request still depends on available usage quota and a reachable local Codex daemon.
+The local one-off timer in tools/resume_avatars_at.ps1 queues a resume request for this exact thread on 5 December 2026 at 14:45 Europe/Rome. The 14:45 attempt failed on 5 December with a UNC/native-launcher PowerShell error. The launcher has been corrected; no later restart is scheduled. Local state/logs are under data/runtime/. Running the script with -DryRun only describes its action. The computer must remain awake and connected; the queue request still depends on available usage quota and a reachable local Codex daemon.
 
 Runtime helper copies needed to resume are under tools/avatar-generation/. The batch runner is code for the Codex functions.exec environment, not a standalone Node or paid image API process.
 
@@ -22,3 +22,5 @@ The code_mode_helpers.json file contains orchestration source strings for restor
 After manual review and installation of every member of a batch, run the finalizer from the project root:
 .venv/bin/python tools/avatar-generation/finalize_batch.py --manifest data/runtime/player_avatars/batch_<date>_<name>.json --reviewed <all batch api IDs>
 It verifies the installed assets and updates runtime and versionable checkpoint files. It does not generate, approve, install, commit or push images on its own.
+
+Use -VerifyLauncher to exercise only the corrected native launcher with codex queue --help. This check creates no message and schedules no new restart.
