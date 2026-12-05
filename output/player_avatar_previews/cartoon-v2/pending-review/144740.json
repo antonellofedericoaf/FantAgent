@@ -1,0 +1,12 @@
+{
+  "id": "144740",
+  "name": "Dele-Bashiru Fisayo",
+  "traits": "deep dark brown skin, short dense black tight curls with a low rounded top and cropped sides, dark brown eyes, very faint thin black moustache and small chin beard patch, strong broad oval face",
+  "colors": [
+    "#7dc2e1",
+    "#e7edf1"
+  ],
+  "prompt": "Use case: stylized-concept. Asset type: original cartoon football player avatar for a dashboard, unmistakably drawn even at 72 pixels. Subject: Dele-Bashiru Fisayo. Input images: image 1 is ONLY appearance reference. Preserve these observed broad traits: deep dark brown skin, short dense black tight curls with a low rounded top and cropped sides, dark brown eyes, very faint thin black moustache and small chin beard patch, strong broad oval face. Image 2 is ONLY the approved cartoon STYLE reference; match the graphic proportions and outlines, never copy its face or complexion. Create an original friendly, respectful sports caricature: oversized head, compact shoulders, slightly oversized expressive eyes, simplified geometric nose and mouth, very thick dark navy outlines, large FLAT color areas, ONE hard-edged shadow tone per material. Hair and facial hair in simple graphic shapes without individual strands. Keep image 1 skin tone, hair color and eye color. Centered forward-facing head and short shoulders in a square, all hair and ears inside with margin, pleasant relaxed smile. Plain unbranded sports shirt in #7dc2e1,#e7edf1. No sponsor, badge or logo. Genuinely transparent RGBA background. No text, frame or watermark. Avoid all photorealism, pores, skin texture, realistic lighting, soft gradients, detailed hair and painterly rendering.",
+  "source": "/mnt/c/Users/antonello.federico/.codex/generated_images/01a231a9-3ae3-79a0-9413-4ecad0aee195/exec-090954a2-b6ef-4be1-a4d3-8cb7627e0c75.png",
+  "status": "pending_visual_review"
+}

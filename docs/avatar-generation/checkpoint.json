@@ -1,62 +1,62 @@
 {
-  "updated_at": "2026-12-05T12:40:07.707212+00:00",
-  "ready": 300,
-  "pending_with_reference": 2287,
+  "updated_at": "2026-12-05T12:48:45.897232+00:00",
+  "ready": 308,
+  "pending_with_reference": 2279,
   "active_goal": true,
   "goal_thread_id": "01a231a9-3ae3-79a0-9413-4ecad0aee195",
   "next_ids": [
-    "144740",
-    "37117",
-    "483662",
-    "342651",
-    "31173",
-    "63934",
-    "135519",
-    "30866"
+    "376",
+    "26644",
+    "1844",
+    "431413",
+    "133729",
+    "1702",
+    "30554",
+    "31094"
   ],
   "next_players": [
     {
-      "id": "144740",
-      "name": "Dele-Bashiru Fisayo",
+      "id": "376",
+      "name": "Leite Diogo",
       "team": "Lazio"
     },
     {
-      "id": "37117",
-      "name": "Doekhi Danilho",
+      "id": "26644",
+      "name": "Mandas Christos",
       "team": "Lazio"
     },
     {
-      "id": "483662",
-      "name": "Farcomeni Valerio",
+      "id": "1844",
+      "name": "Marušić Adam",
       "team": "Lazio"
     },
     {
-      "id": "342651",
-      "name": "Floriani Romano",
+      "id": "431413",
+      "name": "Motta Edoardo",
       "team": "Lazio"
     },
     {
-      "id": "31173",
-      "name": "Frattesi Davide",
+      "id": "133729",
+      "name": "Noslin Tijjani",
       "team": "Lazio"
     },
     {
-      "id": "63934",
-      "name": "Furlanetto Alessio",
+      "id": "1702",
+      "name": "Pedraza Alfonso",
       "team": "Lazio"
     },
     {
-      "id": "135519",
-      "name": "Isaksen Gustav",
+      "id": "30554",
+      "name": "Pellegrini Luca",
       "team": "Lazio"
     },
     {
-      "id": "30866",
-      "name": "Lazzari Manuel",
+      "id": "31094",
+      "name": "Pinamonti Andrea",
       "team": "Lazio"
     }
   ],
-  "last_completed_batch": "batch_20261205_juventus5_lazio1",
+  "last_completed_batch": "batch_20261205_lazio2",
   "generation_active": false,
   "resume_schedule": {
     "at": "2026-12-05T14:45:00+01:00",

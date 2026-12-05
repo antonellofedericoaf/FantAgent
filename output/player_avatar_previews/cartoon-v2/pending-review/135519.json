@@ -1,0 +1,12 @@
+{
+  "id": "135519",
+  "name": "Isaksen Gustav",
+  "traits": "fair lightly pink skin, short light blond hair with slightly darker blond roots and a textured forward fringe, light blue eyes, thin light brown eyebrows and clean shaven slim angular face with high cheekbones",
+  "colors": [
+    "#7dc2e1",
+    "#e7edf1"
+  ],
+  "prompt": "Use case: stylized-concept. Asset type: original cartoon football player avatar for a dashboard, unmistakably drawn even at 72 pixels. Subject: Isaksen Gustav. Input images: image 1 is ONLY appearance reference. Preserve these observed broad traits: fair lightly pink skin, short light blond hair with slightly darker blond roots and a textured forward fringe, light blue eyes, thin light brown eyebrows and clean shaven slim angular face with high cheekbones. Image 2 is ONLY the approved cartoon STYLE reference; match the graphic proportions and outlines, never copy its face or complexion. Create an original friendly, respectful sports caricature: oversized head, compact shoulders, slightly oversized expressive eyes, simplified geometric nose and mouth, very thick dark navy outlines, large FLAT color areas, ONE hard-edged shadow tone per material. Hair and facial hair in simple graphic shapes without individual strands. Keep image 1 skin tone, hair color and eye color. Centered forward-facing head and short shoulders in a square, all hair and ears inside with margin, pleasant relaxed smile. Plain unbranded sports shirt in #7dc2e1,#e7edf1. No sponsor, badge or logo. Genuinely transparent RGBA background. No text, frame or watermark. Avoid all photorealism, pores, skin texture, realistic lighting, soft gradients, detailed hair and painterly rendering.",
+  "source": "/mnt/c/Users/antonello.federico/.codex/generated_images/01a231a9-3ae3-79a0-9413-4ecad0aee195/exec-b5df55c8-713d-45a1-902f-e2db6e383b9a.png",
+  "status": "pending_visual_review"
+}
