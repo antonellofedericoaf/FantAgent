@@ -1,62 +1,62 @@
 {
-  "updated_at": "2026-12-05T12:31:07.904596+00:00",
-  "ready": 292,
-  "pending_with_reference": 2295,
+  "updated_at": "2026-12-05T12:40:07.707212+00:00",
+  "ready": 300,
+  "pending_with_reference": 2287,
   "active_goal": true,
   "goal_thread_id": "01a231a9-3ae3-79a0-9413-4ecad0aee195",
   "next_ids": [
-    "31354",
-    "158054",
-    "48392",
-    "2799",
-    "333116",
-    "407916",
-    "286474",
-    "1852"
+    "144740",
+    "37117",
+    "483662",
+    "342651",
+    "31173",
+    "63934",
+    "135519",
+    "30866"
   ],
   "next_players": [
     {
-      "id": "31354",
-      "name": "Vicario Guglielmo",
-      "team": "Juventus"
-    },
-    {
-      "id": "158054",
-      "name": "Woltemade Nick",
-      "team": "Juventus"
-    },
-    {
-      "id": "48392",
-      "name": "Zhegrova Edon",
-      "team": "Juventus"
-    },
-    {
-      "id": "2799",
-      "name": "Albert Guðmundsson",
+      "id": "144740",
+      "name": "Dele-Bashiru Fisayo",
       "team": "Lazio"
     },
     {
-      "id": "333116",
-      "name": "Belahyane Reda",
+      "id": "37117",
+      "name": "Doekhi Danilho",
       "team": "Lazio"
     },
     {
-      "id": "407916",
-      "name": "Bordon Filipe",
+      "id": "483662",
+      "name": "Farcomeni Valerio",
       "team": "Lazio"
     },
     {
-      "id": "286474",
-      "name": "Cancellieri Matteo",
+      "id": "342651",
+      "name": "Floriani Romano",
       "team": "Lazio"
     },
     {
-      "id": "1852",
-      "name": "Cataldi Danilo",
+      "id": "31173",
+      "name": "Frattesi Davide",
+      "team": "Lazio"
+    },
+    {
+      "id": "63934",
+      "name": "Furlanetto Alessio",
+      "team": "Lazio"
+    },
+    {
+      "id": "135519",
+      "name": "Isaksen Gustav",
+      "team": "Lazio"
+    },
+    {
+      "id": "30866",
+      "name": "Lazzari Manuel",
       "team": "Lazio"
     }
   ],
-  "last_completed_batch": "batch_20261205_juventus4",
+  "last_completed_batch": "batch_20261205_juventus5_lazio1",
   "generation_active": false,
   "resume_schedule": {
     "at": "2026-12-05T14:45:00+01:00",
