@@ -29,11 +29,14 @@ def execute_workflow(service, run_id):
             signal.signal(signal.SIGTERM, interrupted)
             try:
                 order = [*SOURCES]
+                if "sofascore" in config["sources"]:
+                    order.insert(order.index("sofascore") + 1, "vt90_preview")
                 if any(key in config["sources"] for key in ("api_football","sofascore","diretta","fantacalcio")):
                     order.append("vt90")
-                labels = {**SOURCES,"vt90":"Ricalcolo VT90 e aggiornamento viste"}
+                labels = {**SOURCES,"vt90_preview":"VT90 provvisori dopo SofaScore",
+                          "vt90":"Ricalcolo VT90 e aggiornamento viste"}
                 for key in order:
-                    if key!="vt90" and key not in config["sources"]:
+                    if key not in {"vt90", "vt90_preview"} and key not in config["sources"]:
                         continue
                     stage = {"source": key, "label": labels[key], "status": "running",
                              "started_at": datetime.now(timezone.utc).isoformat()}
@@ -41,7 +44,11 @@ def execute_workflow(service, run_id):
                     service.update(run_id, stages=stages)
                     print("\n=== " + labels[key] + " ===", flush=True)
                     try:
-                        result = run_stage(key, config, season)
+                        core = [s for s in stages if s["source"] in {"api_football", "sofascore"}]
+                        if key == "vt90_preview" and any(s["status"] not in {"completed", "partial", "quota_paused"} for s in core):
+                            result = {"status":"skipped", "message":"Dati API-Football/SofaScore non aggiornati: resta il ricalcolo finale."}
+                        else:
+                            result = run_stage(key, config, season)
                         stage.update(status=result.get("status", "completed"), result=result)
                         if stage["status"] == "ok":
                             stage["status"] = "completed"
@@ -74,9 +81,12 @@ def execute_workflow(service, run_id):
 
 
 def run_stage(key, config, season):
-    if key == "vt90":
+    if key in {"vt90", "vt90_preview"}:
         from app.services.vt90_service import Vt90Service
         result = Vt90Service().recompute(season)
+        # Stored drafts only; publication and final league validation stay separate.
+        for prefix in ("vt90:", "stats-view:", "player-form:", "serie-a-form:", "fixture-identities:"):
+            ResponseCache.clear_prefix(prefix)
         return {"status":"completed","result":result}
     if key == "api_football":
         from app.collectors.api_football.client import ApiFootballClient
@@ -91,7 +101,7 @@ def run_stage(key, config, season):
         since = (datetime.now(timezone.utc) - timedelta(days=config["days"])).date()
         return Vt90DraftImportService().run(season, since=since, max_matches=config["event_limit"] * 10)
     if key == "diretta":
-        command = [sys.executable, "fantagent.py", "collect-league", "Serie A", "--full", "--incremental",
+        command = [sys.executable, "fantagent.py", "collect-league", "Serie A", "--full", "--incremental", "--skip-injuries",
                    "--season", season, "--delay", str(config["delay"]), "--team-delay", str(config["team_delay"])]
         for name in ("team_limit", "player_limit"):
             if config[name]:

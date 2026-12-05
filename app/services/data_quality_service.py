@@ -52,10 +52,10 @@ class DataQualityService:
                 or not player.external_id
             )
         ]
+        from app.services.api_football_availability_service import ApiFootballAvailabilityService
+        availability = ApiFootballAvailabilityService().current_statuses(team_name)
         missing_injury_sync = [
-            player.name
-            for player in source_players
-            if player.injuries_checked_at is None
+            player.name for player in source_players if player.name not in availability
         ]
         missing_external_identity = [
             player.name

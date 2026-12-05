@@ -46,6 +46,7 @@ class LeagueCollectService:
         team_delay=2.0,
         progress=None,
         discoverer=None,
+        skip_injuries=False,
     ):
         teams = (
             discoverer(league_name)
@@ -120,6 +121,7 @@ class LeagueCollectService:
                     team.name,
                     season=season,
                     full=full,
+                    skip_injuries=skip_injuries,
                     previous_season=previous_season,
                     incremental=incremental,
                     player_limit=player_limit,
@@ -215,6 +217,7 @@ class LeagueCollectService:
         player_limit,
         retries,
         delay,
+        skip_injuries=False,
     ):
         collect_service = CollectService()
         runs = []
@@ -250,7 +253,7 @@ class LeagueCollectService:
         current = collect_service.collect_team(
             team_name,
             collect_player_matches=full,
-            collect_injuries=full,
+            collect_injuries=full and not skip_injuries,
             injury_from_date=injury_from_date,
             injury_to_date=injury_to_date,
             incremental=incremental,

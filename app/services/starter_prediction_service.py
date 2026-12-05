@@ -8,7 +8,7 @@ from app.database.connection import SessionLocal
 from app.database.models import (
     Appearance, Match, MatchTeamLineup, Player, PlayerTeamMembership, Team,
 )
-from app.database.repositories import PlayerInjuryRepository, StarterPredictionRepository
+from app.database.repositories import StarterPredictionRepository
 from app.services.formation_history_service import FormationHistoryService, same_squad as same_team
 from app.services.player_availability_service import PlayerAvailabilityService
 from app.normalization.team_names import canonical_team_name
@@ -102,11 +102,11 @@ class StarterPredictionService:
         )
         db = SessionLocal()
         try:
+            from app.services.api_football_availability_service import ApiFootballAvailabilityService
             injury_starts = {
-                player.name: injury.start_date
-                for _, player, injury in PlayerInjuryRepository(db).find(team_name)
-                if injury.start_date <= reference
-                and (injury.end_date is None or injury.end_date >= reference)
+                row["player"]: row["start_date"]
+                for row in ApiFootballAvailabilityService(db.get_bind()).load(team_name, reference)["history"]
+                if row["active"] and row["start_date"] <= reference
             }
         finally:
             db.close()

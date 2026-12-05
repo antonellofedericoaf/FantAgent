@@ -15,6 +15,7 @@ UNAVAILABLE_STATUSES = {
 }
 
 STATUS_PRIORITY = {
+    "injured": 45,
     "suspended": 50,
     "not_called": 40,
     "international_duty": 30,

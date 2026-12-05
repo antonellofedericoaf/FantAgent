@@ -4,8 +4,8 @@ from app.database.connection import SessionLocal
 from app.database.models import Player, Team
 from app.database.repositories import (
     PlayerAvailabilityRepository,
-    PlayerInjuryRepository,
 )
+from app.services.api_football_availability_service import ApiFootballAvailabilityService
 from app.models.availability import (
     STATUS_PRIORITY,
     normalize_availability_status,
@@ -131,9 +131,7 @@ class PlayerAvailabilityService:
     def current_statuses(self, team_name, on_date=None):
         db = SessionLocal()
         try:
-            injuries = PlayerInjuryRepository(
-                db
-            ).current_statuses(team_name, on_date=on_date)
+            injuries = ApiFootballAvailabilityService(db.get_bind()).current_statuses(team_name, on_date=on_date)
             events = PlayerAvailabilityRepository(
                 db
             ).current_statuses(team_name, on_date=on_date)

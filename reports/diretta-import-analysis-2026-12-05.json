@@ -1,0 +1,271 @@
+{
+  "workflow_id": "23934f9cf621449db1ee139fc6a31319",
+  "workflow_status": "partial",
+  "stages": [
+    {
+      "source": "api_football",
+      "status": "completed",
+      "seconds": 107.18
+    },
+    {
+      "source": "sofascore",
+      "status": "completed",
+      "seconds": 65.0
+    },
+    {
+      "source": "diretta",
+      "status": "completed",
+      "seconds": 2108.03
+    },
+    {
+      "source": "fantacalcio",
+      "status": "completed",
+      "seconds": 9.65
+    },
+    {
+      "source": "probable_lineups",
+      "status": "partial",
+      "seconds": 2.52
+    },
+    {
+      "source": "vt90",
+      "status": "completed",
+      "seconds": 19.74
+    }
+  ],
+  "teams": [
+    {
+      "team": "Atalanta",
+      "elapsed_since_previous_team_seconds": 4,
+      "matches_collected": 0,
+      "match_rows_inserted": 0,
+      "match_rows_updated": 0,
+      "injuries_collected": 0,
+      "matches_missing_ratings": 0,
+      "profiles_skipped_no_new_match": 81
+    },
+    {
+      "team": "Bologna",
+      "elapsed_since_previous_team_seconds": 5,
+      "matches_collected": 0,
+      "match_rows_inserted": 0,
+      "match_rows_updated": 0,
+      "injuries_collected": 0,
+      "matches_missing_ratings": 0,
+      "profiles_skipped_no_new_match": 58
+    },
+    {
+      "team": "Cagliari",
+      "elapsed_since_previous_team_seconds": 20,
+      "matches_collected": 0,
+      "match_rows_inserted": 0,
+      "match_rows_updated": 0,
+      "injuries_collected": 0,
+      "matches_missing_ratings": 0,
+      "profiles_skipped_no_new_match": 77
+    },
+    {
+      "team": "Como",
+      "elapsed_since_previous_team_seconds": 276,
+      "matches_collected": 236,
+      "match_rows_inserted": 36,
+      "match_rows_updated": 200,
+      "injuries_collected": 0,
+      "matches_missing_ratings": 1,
+      "profiles_skipped_no_new_match": 0
+    },
+    {
+      "team": "Fiorentina",
+      "elapsed_since_previous_team_seconds": 5,
+      "matches_collected": 0,
+      "match_rows_inserted": 0,
+      "match_rows_updated": 0,
+      "injuries_collected": 0,
+      "matches_missing_ratings": 0,
+      "profiles_skipped_no_new_match": 70
+    },
+    {
+      "team": "Frosinone",
+      "elapsed_since_previous_team_seconds": 301,
+      "matches_collected": 723,
+      "match_rows_inserted": 0,
+      "match_rows_updated": 723,
+      "injuries_collected": 0,
+      "matches_missing_ratings": 1,
+      "profiles_skipped_no_new_match": 0
+    },
+    {
+      "team": "Genoa",
+      "elapsed_since_previous_team_seconds": 404,
+      "matches_collected": 850,
+      "match_rows_inserted": 0,
+      "match_rows_updated": 850,
+      "injuries_collected": 0,
+      "matches_missing_ratings": 1,
+      "profiles_skipped_no_new_match": 0
+    },
+    {
+      "team": "Inter",
+      "elapsed_since_previous_team_seconds": 9,
+      "matches_collected": 0,
+      "match_rows_inserted": 0,
+      "match_rows_updated": 0,
+      "injuries_collected": 0,
+      "matches_missing_ratings": 0,
+      "profiles_skipped_no_new_match": 91
+    },
+    {
+      "team": "Juventus",
+      "elapsed_since_previous_team_seconds": 7,
+      "matches_collected": 0,
+      "match_rows_inserted": 0,
+      "match_rows_updated": 0,
+      "injuries_collected": 0,
+      "matches_missing_ratings": 0,
+      "profiles_skipped_no_new_match": 104
+    },
+    {
+      "team": "Lazio",
+      "elapsed_since_previous_team_seconds": 347,
+      "matches_collected": 690,
+      "match_rows_inserted": 0,
+      "match_rows_updated": 690,
+      "injuries_collected": 0,
+      "matches_missing_ratings": 2,
+      "profiles_skipped_no_new_match": 0
+    },
+    {
+      "team": "Lecce",
+      "elapsed_since_previous_team_seconds": 5,
+      "matches_collected": 0,
+      "match_rows_inserted": 0,
+      "match_rows_updated": 0,
+      "injuries_collected": 0,
+      "matches_missing_ratings": 0,
+      "profiles_skipped_no_new_match": 73
+    },
+    {
+      "team": "Milan",
+      "elapsed_since_previous_team_seconds": 5,
+      "matches_collected": 0,
+      "match_rows_inserted": 0,
+      "match_rows_updated": 0,
+      "injuries_collected": 0,
+      "matches_missing_ratings": 0,
+      "profiles_skipped_no_new_match": 84
+    },
+    {
+      "team": "Monza",
+      "elapsed_since_previous_team_seconds": 399,
+      "matches_collected": 901,
+      "match_rows_inserted": 33,
+      "match_rows_updated": 868,
+      "injuries_collected": 0,
+      "matches_missing_ratings": 3,
+      "profiles_skipped_no_new_match": 0
+    },
+    {
+      "team": "Napoli",
+      "elapsed_since_previous_team_seconds": 4,
+      "matches_collected": 0,
+      "match_rows_inserted": 0,
+      "match_rows_updated": 0,
+      "injuries_collected": 0,
+      "matches_missing_ratings": 0,
+      "profiles_skipped_no_new_match": 79
+    },
+    {
+      "team": "Parma",
+      "elapsed_since_previous_team_seconds": 5,
+      "matches_collected": 0,
+      "match_rows_inserted": 0,
+      "match_rows_updated": 0,
+      "injuries_collected": 0,
+      "matches_missing_ratings": 0,
+      "profiles_skipped_no_new_match": 79
+    },
+    {
+      "team": "Roma",
+      "elapsed_since_previous_team_seconds": 5,
+      "matches_collected": 0,
+      "match_rows_inserted": 0,
+      "match_rows_updated": 0,
+      "injuries_collected": 0,
+      "matches_missing_ratings": 0,
+      "profiles_skipped_no_new_match": 78
+    },
+    {
+      "team": "Sassuolo",
+      "elapsed_since_previous_team_seconds": 5,
+      "matches_collected": 0,
+      "match_rows_inserted": 0,
+      "match_rows_updated": 0,
+      "injuries_collected": 0,
+      "matches_missing_ratings": 0,
+      "profiles_skipped_no_new_match": 85
+    },
+    {
+      "team": "Torino",
+      "elapsed_since_previous_team_seconds": 5,
+      "matches_collected": 0,
+      "match_rows_inserted": 0,
+      "match_rows_updated": 0,
+      "injuries_collected": 0,
+      "matches_missing_ratings": 0,
+      "profiles_skipped_no_new_match": 75
+    },
+    {
+      "team": "Udinese",
+      "elapsed_since_previous_team_seconds": 280,
+      "matches_collected": 675,
+      "match_rows_inserted": 0,
+      "match_rows_updated": 675,
+      "injuries_collected": 0,
+      "matches_missing_ratings": 1,
+      "profiles_skipped_no_new_match": 0
+    },
+    {
+      "team": "Venezia",
+      "elapsed_since_previous_team_seconds": 5,
+      "matches_collected": 0,
+      "match_rows_inserted": 0,
+      "match_rows_updated": 0,
+      "injuries_collected": 0,
+      "matches_missing_ratings": 0,
+      "profiles_skipped_no_new_match": 80
+    }
+  ],
+  "totals": {
+    "matches_collected": 4075,
+    "match_rows_inserted": 69,
+    "match_rows_updated": 4006,
+    "injuries_collected": 0,
+    "matches_missing_ratings": 9
+  },
+  "observations": [
+    "Six teams with missing Diretta ratings dominate elapsed time; durations include inter-team pauses and are not per-request profiling.",
+    "No injuries collected in this run. Disabling Diretta injury scraping alone would not have shortened this particular run.",
+    "Code opens the entire roster on any unknown result or missing rating; extends each player's overlap back to the earliest missing result.",
+    "Unrated friendly fixtures exist in the archive and are not excluded by the missing-rating check.",
+    "The available log does not retain the exact nine triggering result IDs; identifying each trigger requires added diagnostics."
+  ],
+  "proposed_not_implemented": [
+    "Target missing fixtures rather than reopening every player from the earliest gap.",
+    "Record provider vote availability separately from import completeness, with bounded retries, expiry and manual force refresh.",
+    "Use API-Football participation/minutes/events as the normal source and collect only Diretta-specific ratings where needed.",
+    "Move older repairs to a separate explicit or periodic job; preserve historical records.",
+    "Skip unchanged persistence updates and collect phase timings to verify improvements."
+  ],
+  "optimization_approval": "awaiting_user_decision",
+  "implemented_scope": [
+    "Early VT90 draft calculation after SofaScore, final recomputation retained",
+    "API-Football availability reader; preserve manual availability events and historical Diretta records",
+    "Automated Diretta workflow skips injury history pages"
+  ],
+  "verification": {
+    "targeted_tests": 54,
+    "subtests": 10,
+    "health": "ok",
+    "preexisting_test_collection_issue": "data_quality_test.py expects Hojlund transliterations not to match; unchanged normalizer already matches them."
+  }
+}

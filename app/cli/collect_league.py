@@ -27,6 +27,9 @@ def collect_league(
             "ruoli tattici e audit."
         ),
     ),
+    skip_injuries: bool = typer.Option(
+        False, "--skip-injuries", help="Usa gli infortuni API-Football senza visitarne lo storico Diretta.",
+    ),
     previous_season: bool = typer.Option(
         False,
         "--previous-season",
@@ -107,6 +110,7 @@ def collect_league(
             league_name=league,
             season=season,
             full=full,
+            skip_injuries=skip_injuries,
             previous_season=previous_season,
             incremental=incremental,
             resume=resume,

@@ -1413,3 +1413,15 @@ identita univoche e audit; gli import storici non riattivano calciatori.
 AGENTS.md esistente preservato. google.png preesistente non toccato.
 
 Checkpoint finale richiesto dall’utente: leggere il riepilogo iniziale e data/runtime/session_progress_20261203.json alla ripresa. Consegna completata: leghe, gestione prove utenti e feedback richieste squadra. Ultimo server verificato PID 101227. Avatar 247 pronti, 2340 pendenti con riferimento; nessun lotto attivo, prosecuzione a lotti autorizzata. Non assegnare automaticamente le richieste reali e non azzerare la prova reale di test_basic. Conservare il worktree e tutti gli account test. Nessuna credenziale in questo checkpoint.
+
+
+## 2026-12-05 — VT90 dopo SofaScore e indisponibilità API-Football
+
+- Aggiunta fase vt90_preview subito dopo SofaScore; ricalcolo finale e pubblicazione ufficiale invariati. Se una fonte core fallisce, anteprima saltata e ricalcolo finale mantenuto.
+- Infortuni/indisponibilità letti dagli archivi API, con identità canoniche, assenze limitate alla partita, snapshot vuoti validi e controlli di freschezza. Eventi manuali preservati; dati Diretta storici conservati.
+- Workflow Diretta usa --skip-injuries; raccolta legacy manuale ancora disponibile. Grafica invariata. Nuove versioni cache forma/analisi evitano di servire vecchie indisponibilità.
+- Import 23934f9cf621449db1ee139fc6a31319 terminato: API e Sofa completati; Diretta 35m08s; probabili parziali; VT90 finale riuscito. Monza–Como: 49 righe, 28 voti.
+- Analisi lentezza: 4.075 righe raccolte, 69 inserite, 4.006 aggiornate, 9 segnalazioni di voti mancanti, zero infortuni raccolti. Sei squadre occupano circa il 95% della fase. Proposta ottimizzazione da sottoporre all'utente, NON applicata: recupero per partita, disponibilità voto distinta, tentativi limitati con scadenza, riparazioni storiche separate, aggiornamenti solo se cambiati.
+- Verifica: 54 test e 10 sottocasi passati, sintassi Python, CLI --skip-injuries, migrazioni tutte applicate, HTTP health/profilo 200. Report reports/api-availability-vt90-preview-2026-12-05.json e reports/diretta-import-analysis-2026-12-05.json. data_quality_test.py ha un'asserzione preesistente obsoleta sui nomi normalizzati (funzione non cambiata).
+- Web riavviato solo dopo fine import: PID 137395, health OK.
+- Avatar invariati: 316 installati, 2271 pendenti con foto. Obiettivo persistente ancora attivo.

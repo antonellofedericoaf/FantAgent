@@ -17,8 +17,8 @@ class SnapshotPending(Exception):
 
 class DerivedResultService:
     MODEL_VERSION = 'algorithms_v6_3_vt90_involvement'
-    FORM_MODEL_VERSION = 'form_v7_3_explicit_sv'
-    ANALYSIS_MODEL_VERSION = 'api_lineup_v2_incremental_two_views'
+    FORM_MODEL_VERSION = 'form_v7_4_api_availability'
+    ANALYSIS_MODEL_VERSION = 'api_lineup_v3_api_availability'
     STATIC_NAMESPACES = {'player-form-v2-sources', 'serie-a-form', 'deals-v2', 'vt90-ratings'}
     CORE_NAMESPACES = STATIC_NAMESPACES | {'analysis'}
     _locks = [threading.Lock() for _ in range(64)]

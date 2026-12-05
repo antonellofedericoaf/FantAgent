@@ -21,7 +21,6 @@ from app.database.models import (
     PlayerTeamMembership,
     Team,
 )
-from app.database.repositories import PlayerInjuryRepository
 from app.normalization.season import football_season_date_range
 from app.normalization.season import parse_diretta_date
 from app.normalization.team_names import (
@@ -891,8 +890,7 @@ class PlayerSummaryService:
     def _verified_statuses(team_name):
         db = SessionLocal()
         try:
-            return PlayerInjuryRepository(
-                db
-            ).current_statuses(team_name)
+            from app.services.api_football_availability_service import ApiFootballAvailabilityService
+            return ApiFootballAvailabilityService(db.get_bind()).current_statuses(team_name)
         finally:
             db.close()

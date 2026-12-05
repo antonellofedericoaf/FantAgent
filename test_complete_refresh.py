@@ -66,3 +66,69 @@ def test_empty_standings_response_does_not_erase_previous_table():
     with pytest.raises(BulkSectionError):
         service.standings("2026-2027",{"league":135,"season":2026})
     service.store.put.assert_not_called()
+
+
+def workflow(sources, fail=None):
+    from app.services.import_workflow_executor import execute_workflow
+    lock,reader=MagicMock(),MagicMock()
+    lock.execute.return_value.scalar.return_value=True
+    reader.execute.return_value.mappings.return_value.one.return_value={
+        "status":"queued","season":"2026-2027","config":{"sources":sources}}
+    first,second=MagicMock(),MagicMock()
+    first.__enter__.return_value=lock;second.__enter__.return_value=reader
+    storage=MagicMock();calls=[]
+    def stage(key,config,season):
+        calls.append(key)
+        if key==fail:raise RuntimeError("test")
+        return {"status":"completed"}
+    with patch("app.services.import_workflow_executor.engine.connect",side_effect=[first,second]), \
+         patch("app.services.import_workflow_executor.signal.signal"), \
+         patch("app.services.import_workflow_executor.run_stage",side_effect=stage), \
+         patch("app.services.import_workflow_executor.ResponseCache.clear_prefix"):
+        execute_workflow(storage,"run")
+    return calls,storage.update.call_args.kwargs
+
+
+def test_preview_precedes_diretta_and_final_calculation_is_retained():
+    calls,final=workflow(["api_football","sofascore","diretta","fantacalcio"])
+    assert calls==["api_football","sofascore","vt90_preview","diretta","fantacalcio","vt90"]
+    assert final["status"]=="completed"
+
+
+def test_failed_core_source_skips_preview_but_does_not_skip_final():
+    calls,final=workflow(["api_football","sofascore","diretta"],fail="sofascore")
+    assert calls==["api_football","sofascore","diretta","vt90"]
+    preview=next(s for s in final["stages"] if s["source"]=="vt90_preview")
+    assert preview["status"]=="skipped"
+    assert final["status"]=="partial"
+
+
+def test_failed_final_stage_preserves_completed_preview():
+    calls,final=workflow(["sofascore","diretta"],fail="vt90")
+    assert calls==["sofascore","vt90_preview","diretta","vt90"]
+    assert final["stages"][1]["status"]=="completed"
+    assert final["status"]=="partial"
+
+
+def test_api_only_refresh_keeps_single_final_calculation():
+    calls,final=workflow(["api_football"])
+    assert calls==["api_football","vt90"]
+
+
+def test_preview_stores_same_model_without_publishing_votes():
+    from app.services.import_workflow_executor import run_stage
+    with patch("app.services.vt90_service.Vt90Service") as service:
+        service.return_value.recompute.return_value={"rated":10}
+        result=run_stage("vt90_preview",{},"2026-2027")
+    service.return_value.recompute.assert_called_once_with("2026-2027")
+    assert result["status"]=="completed"
+
+
+def test_automated_diretta_keeps_matches_but_skips_injury_profiles():
+    from app.services.import_workflow_executor import run_stage
+    config=dict(delay=1,team_delay=2,team_limit=None,player_limit=None)
+    with patch("app.services.import_workflow_executor.subprocess.run") as run:
+        run.return_value.returncode=0
+        assert run_stage("diretta",config,"2026-2027")["status"]=="completed"
+    command=run.call_args.args[0]
+    assert "--full" in command and "--skip-injuries" in command and "--incremental" in command

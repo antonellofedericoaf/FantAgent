@@ -78,10 +78,11 @@ class DataFreshnessService:
             db.close()
 
         roster_checked_at = max(last_seen) if last_seen else None
+        from app.services.api_football_availability_service import ApiFootballAvailabilityService
+        availability = ApiFootballAvailabilityService().current_statuses(team_name)
         injury_checks = [
-            player.injuries_checked_at
-            for player in players
-            if player.injuries_checked_at is not None
+            availability[player.name]["checked_at"].replace(tzinfo=None)
+            for player in players if player.name in availability
         ]
         oldest_injury_check = (
             min(injury_checks) if injury_checks else None

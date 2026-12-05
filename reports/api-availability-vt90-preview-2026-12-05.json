@@ -1,0 +1,61 @@
+{
+  "checks": [
+    {
+      "path": "/api/health",
+      "status": 200,
+      "seconds": 0.01,
+      "keys": [
+        "status",
+        "service"
+      ]
+    },
+    {
+      "path": "/api/players/759?season=2026-2027",
+      "status": 200,
+      "seconds": 7.91,
+      "keys": [
+        "id",
+        "name",
+        "team",
+        "position",
+        "role",
+        "status",
+        "seasons",
+        "season",
+        "summary",
+        "appearances",
+        "injuries",
+        "api_football",
+        "fantacalcio",
+        "missed_matches"
+      ]
+    },
+    {
+      "team": "Bologna",
+      "availability_source": "api_football",
+      "verified_players": 30,
+      "absences": 0,
+      "historical_records": 140
+    },
+    {
+      "team": "Milan",
+      "availability_source": "api_football",
+      "verified_players": 35,
+      "absences": 5,
+      "historical_records": 186
+    },
+    {
+      "team": "Monza",
+      "availability_source": "api_football",
+      "verified_players": 32,
+      "absences": 3,
+      "historical_records": 68
+    }
+  ],
+  "monza_como": {
+    "stored": 49,
+    "rated": 28,
+    "sv_or_incomplete": 4,
+    "computed": "2026-12-05 17:52:44.712277+01:00"
+  }
+}
