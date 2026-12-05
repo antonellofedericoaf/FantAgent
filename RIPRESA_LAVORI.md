@@ -1,3 +1,7 @@
+# Avatar checkpoint 2026-12-05 — 284 installed
+
+Reviewed and installed batch batch_20261205_juventus3.json: 21104,36899,30533,1929,498792,415,333,912. RGBA transparency and HTTP200 PNG verified. Remaining with references: 2303. Active Goal continues; next IDs: 337941,436927,410399,850,405298,861,237129,116. Versionable checkpoint/prompts/manifests: docs/avatar-generation/. The separately scheduled 14:45 resume timer is not restarted by this helper.
+
 # Aggiornamento 5 dicembre 2026 — Goal attivo, salvataggio Git e ripresa14:45
 
 Utente ha chiesto esplicitamente di continuare gli avatar autonomamente, senza dover sollecitare ogni lotto, fino a esaurimento quota; di salvare tutto e Git; e di riprendere automaticamente alle14:45 quando torna la quota. Attivato goal persistente per tutti gli avatar con riferimenti validi (create_goal, thread01a231a9-3ae3-79a0-9413-4ecad0aee195, statoactive). Non va marcato completo a fine lotto. I messaggi di stato non interrompono l'obiettivo.

@@ -18,3 +18,7 @@ Runtime helper copies needed to resume are under tools/avatar-generation/. The b
 When restoring onto a fresh checkout, copy the versioned catalogue, prompts and manifests back into the corresponding data/runtime/player_avatars locations before using the existing runtime scripts. References may be downloaded from their public photo_url if not already present. The approved installed PNGs are committed in app/web/static/player_avatars/cartoon-v2/.
 
 The code_mode_helpers.json file contains orchestration source strings for restoring the thread-local functions store; it contains no credentials. Load those helpers and builtin_batch_runner.mjs only in the Codex code-mode environment, where the tools object and built-in image generation are available.
+
+After manual review and installation of every member of a batch, run the finalizer from the project root:
+.venv/bin/python tools/avatar-generation/finalize_batch.py --manifest data/runtime/player_avatars/batch_<date>_<name>.json --reviewed <all batch api IDs>
+It verifies the installed assets and updates runtime and versionable checkpoint files. It does not generate, approve, install, commit or push images on its own.

@@ -1,62 +1,62 @@
 {
-  "updated_at": "2026-12-05T12:12:21.059228+00:00",
-  "ready": 276,
-  "pending_with_reference": 2311,
+  "updated_at": "2026-12-05T12:21:55.383234+00:00",
+  "ready": 284,
+  "pending_with_reference": 2303,
   "active_goal": true,
   "goal_thread_id": "01a231a9-3ae3-79a0-9413-4ecad0aee195",
   "next_ids": [
-    "21104",
-    "36899",
-    "30533",
-    "1929",
-    "498792",
-    "415",
-    "333",
-    "912"
+    "337941",
+    "436927",
+    "410399",
+    "850",
+    "405298",
+    "861",
+    "237129",
+    "116"
   ],
   "next_players": [
     {
-      "id": "21104",
-      "name": "Kolo Muani Randal",
+      "id": "337941",
+      "name": "Oboavwoduo Justin",
       "team": "Juventus"
     },
     {
-      "id": "36899",
-      "name": "Koopmeiners Teun",
+      "id": "436927",
+      "name": "Owusu Augusto",
       "team": "Juventus"
     },
     {
-      "id": "30533",
-      "name": "Locatelli Manuel",
+      "id": "410399",
+      "name": "Pagnucco Filippo",
       "team": "Juventus"
     },
     {
-      "id": "1929",
-      "name": "Lucumi Jhon",
+      "id": "850",
+      "name": "Pinsoglio Carlo",
       "team": "Juventus"
     },
     {
-      "id": "498792",
-      "name": "Makiobo Grady",
+      "id": "405298",
+      "name": "Rizzo Niccolo",
       "team": "Juventus"
     },
     {
-      "id": "415",
-      "name": "McKennie Weston",
+      "id": "861",
+      "name": "Rugani Daniele",
       "team": "Juventus"
     },
     {
-      "id": "333",
-      "name": "Milik Arkadiusz",
+      "id": "237129",
+      "name": "Sarr Pape Matar",
       "team": "Juventus"
     },
     {
-      "id": "912",
-      "name": "Neto",
+      "id": "116",
+      "name": "Thuram Khephren",
       "team": "Juventus"
     }
   ],
-  "last_completed_batch": "juventus2",
+  "last_completed_batch": "batch_20261205_juventus3",
   "generation_active": false,
   "resume_schedule": {
     "at": "2026-12-05T14:45:00+01:00",
