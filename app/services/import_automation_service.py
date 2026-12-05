@@ -42,6 +42,11 @@ def validate_config(value):
     if not isinstance(include_cups, bool):
         raise ValueError("Opzione coppe non valida.")
     result["include_cups"] = include_cups
+    for name in ("diretta_history_repair", "diretta_force_ratings"):
+        item=value.get(name,False)
+        if not isinstance(item,bool):
+            raise ValueError("Opzione recupero Diretta non valida.")
+        result[name]=item
     return result
 
 

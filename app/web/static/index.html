@@ -78,9 +78,11 @@
           <label>Pausa Diretta tra profili (s)<input id="daily-delay" type="number" min="1" max="30" value="2"></label>
           <label>Pausa Diretta tra squadre (s)<input id="daily-team-delay" type="number" min="1" max="60" value="3"></label>
           <label class="check-label"><input id="daily-cups" type="checkbox" checked>Includi coppe e amichevoli in API-Football</label>
+          <label class="check-label"><input id="daily-diretta-history" type="checkbox">Diretta: recupera anche le lacune storiche</label>
+          <label class="check-label"><input id="daily-diretta-force" type="checkbox">Diretta: forza il controllo dei voti senza attendere il prossimo tentativo</label>
         </div></details>
         <p id="daily-summary" class="import-summary"></p>
-        <p class="hint">Periodo e partite limitano API-Football e SofaScore. Diretta usa il proprio aggiornamento incrementale: può richiedere più tempo e non applica il periodo. Tattica Listone salva nuove istantanee. Le probabili riguardano le prossime gare della stagione corrente.</p>
+        <p class="hint">Il periodo limita anche i recuperi recenti Diretta; le lacune storiche si recuperano con l’opzione dedicata. Il numero di partite per squadra limita API-Football e SofaScore. Tattica Listone salva nuove istantanee. Le probabili riguardano le prossime gare della stagione corrente.</p>
         <button id="daily-start" class="primary">Avvia aggiornamento selezionato</button>
         <button id="import-open-vt90" type="button" class="secondary">Apri Voti Tattica90</button>
         <p class="hint">Puoi consultare i voti già salvati anche durante un import. Nella pagina Voti Tattica90 scegli stagione e giornata; un avviso indica se i nuovi dati sono ancora in aggiornamento.</p>
@@ -415,7 +417,7 @@
 <script src="/static/vt90.js?v=20261205-admin-archive1"></script>
 <script src="/static/vt90_review.js?v=20261202-single-vt90-1"></script>
 <script src="/static/vt90_drafts.js?v=20261126-import-policy-2"></script>
-<script src="/static/import_center.js?v=20261205-daily7500"></script>
+<script src="/static/import_center.js?v=20261205-diretta-repair1"></script>
 <script src="/static/league_simulator_common.js?v=20261202-sv-lineups-2"></script>
 <script src="/static/league_screenshot_review.js?v=20261201-substitutions-3"></script>
 <script src="/static/league_simulator_rules.js?v=20261202-mantra-modifiers-1"></script>

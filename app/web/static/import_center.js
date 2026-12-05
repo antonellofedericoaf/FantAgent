@@ -5,7 +5,7 @@
   const descriptions = {
     api_football:"Calendario, risultati, statistiche delle partite e stagionali, classifiche individuali, squadre, rose, trasferimenti e infortuni. Ricalcolo VT90 al termine.",
     sofascore:"Episodi VT90 e statistiche aggiuntive delle partite recenti, quando disponibili.",
-    diretta:"Profili e storico incrementale della rosa, con pause tra le richieste.",
+    diretta:"Rose e voti delle partite recenti. Recuperi mirati con presenze API-Football e tentativi distanziati; storico recuperabile separatamente.",
     fantacalcio:"Nuove istantanee di quotazioni e statistiche ufficiali.",
     probable_lineups:"Controlla tutte le fonti editoriali per le prossime gare."
   };
@@ -30,11 +30,14 @@
     return {sources:[...document.querySelectorAll("[data-daily-source]:checked")].map(n=>n.value),
       days:number("#daily-days",7),event_limit:number("#daily-events",3),max_requests:7500,
       team_limit:number("#daily-teams",null),player_limit:number("#daily-players",null),
-      delay:number("#daily-delay",2),team_delay:number("#daily-team-delay",3),include_cups:q("#daily-cups").checked};
+      delay:number("#daily-delay",2),team_delay:number("#daily-team-delay",3),include_cups:q("#daily-cups").checked,
+      diretta_history_repair:q("#daily-diretta-history").checked,diretta_force_ratings:q("#daily-diretta-force").checked};
   }
   function summary(c=config()) {
     return c.sources.map(s=>labels[s]).join(" · ")+" — ultimi "+c.days+" giorni, fino a "+c.event_limit+
-      " partite recenti per squadra; API-Football: massimo 7.500 richieste al giorno condivise tra tutti gli avvii; "+(c.team_limit||"tutte le")+" squadre.";
+      " partite recenti per squadra; API-Football: massimo 7.500 richieste al giorno condivise tra tutti gli avvii; "+(c.team_limit||"tutte le")+" squadre."+
+      (c.sources.includes("diretta")?" Diretta: "+(c.diretta_history_repair?"includi lacune storiche":"recuperi recenti")+
+        (c.diretta_force_ratings?", forza controllo voti.":", rispetta attesa tra tentativi."):"");
   }
   function updateSummary() {
     q("#daily-summary").textContent=summary();
@@ -46,6 +49,8 @@
     for(const [id,key] of [["days","days"],["events","event_limit"],["budget","max_requests"],["teams","team_limit"],
       ["players","player_limit"],["delay","delay"],["team-delay","team_delay"]])q("#daily-"+id).value=key==="max_requests"?7500:(c[key]??"");
     q("#daily-cups").checked=c.include_cups;
+    q("#daily-diretta-history").checked=!!c.diretta_history_repair;
+    q("#daily-diretta-force").checked=!!c.diretta_force_ratings;
     updateSummary();
   }
   async function launch(c=config(), season=state.season) {

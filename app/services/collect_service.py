@@ -1,7 +1,7 @@
 from app.normalization.player_names import TRANSLITERATION
 from datetime import date, datetime, timedelta
 import re
-from time import sleep
+from time import sleep, perf_counter
 import unicodedata
 
 from app.services.diretta_lineup_service import (
@@ -50,7 +50,12 @@ class CollectService:
         incremental=False,
         retries=2,
         delay=1.0,
+        history_repair=False,
+        force_ratings=False,
+        repair_days=7,
     ):
+        started = perf_counter()
+        timings = {name:0.0 for name in ('roster','planning','profiles','persistence','lineups','checks','pauses')}
         if collect_injuries and season:
             season_start, season_end = (
                 football_season_date_range(season)
@@ -67,7 +72,9 @@ class CollectService:
 
             manager = CollectorManager()
 
+            roster_started = perf_counter()
             results = manager.collect_team(team_name)
+            timings['roster'] += perf_counter()-roster_started
 
             team_repo = TeamRepository(db)
             player_repo = PlayerRepository(db)
@@ -109,6 +116,8 @@ class CollectService:
             matches_missing_ratings = 0
             profiles_skipped_no_new_match = 0
             matched_player_names = []
+            deferred_history = deferred_cooldown = api_narrowed = profiles_skipped_api = 0
+            match_rows_unchanged = fixture_rows_unchanged = 0
 
             player_collector = (
                 PlayerCollector()
@@ -131,6 +140,9 @@ class CollectService:
                 )
                 collect_all_profiles = True
                 rating_repair_from = None
+                missing_ratings = unknown_results = set()
+                repair = plan = None
+                successful = {}
                 if (
                     incremental
                     and collect_player_matches
@@ -166,7 +178,32 @@ class CollectService:
                     fixtures_collected += len(fixtures)
                     fixture_rows_inserted += fixture_inserted
                     fixture_rows_updated += fixture_updated
+                    fixture_rows_unchanged += getattr(fixture_repo, 'unchanged', 0)
                     db.commit()
+
+                if (incremental and collect_player_matches and season and recent_result_ids
+                        and from_date is None and to_date is None and player_name is None):
+                    from app.services.diretta_repair_service import DirettaRepairService
+                    planning_started = perf_counter()
+                    repair = DirettaRepairService(db, season, team_name)
+                    candidates = set(recent_result_ids) if force_ratings else unknown_results | missing_ratings
+                    if history_repair:
+                        from app.normalization.team_names import canonical_team_name
+                        historical_ids = {m.external_id for m in db.query(Match).filter(
+                            Match.external_source=="diretta", Match.football_season==season,
+                            Match.status=="completed",
+                        ).all() if m.external_id and canonical_team_name(team_name) in {
+                            canonical_team_name(m.home_team),canonical_team_name(m.away_team)}}
+                        candidates |= historical_ids if force_ratings else historical_ids - self._rated_result_ids(
+                            db,list(historical_ids),players or [])
+                    plan = repair.plan(candidates, players or [],
+                        history=history_repair, force=force_ratings, recent_days=repair_days)
+                    collect_all_profiles = bool(plan.fixtures)
+                    rating_repair_from = plan.from_date
+                    deferred_history += plan.deferred_history
+                    deferred_cooldown += plan.deferred_cooldown
+                    api_narrowed += plan.api_narrowed
+                    timings['planning'] += perf_counter()-planning_started
 
                 if not players:
                     continue
@@ -181,10 +218,12 @@ class CollectService:
                             player.external_id,
                         )
                     )
-                    collect_this_profile = (
-                        collect_all_profiles
-                        or existing_player is None
+                    targets = plan.targets_for(player) if plan is not None else None
+                    collect_this_profile = bool(targets) if plan is not None else (
+                        collect_all_profiles or existing_player is None
                     )
+                    if plan is not None and plan.fixtures and not targets:
+                        profiles_skipped_api += 1
                     selected = (
                         player_collector
                         and collect_this_profile
@@ -204,6 +243,7 @@ class CollectService:
                     )
 
                     if selected:
+                        profile_started = perf_counter()
                         if player_collector.browser.page is None:
                             player_collector.start()
                         players_selected += 1
@@ -232,8 +272,17 @@ class CollectService:
                                                 self.MATCH_OVERLAP_DAYS,
                                             ).isoformat()
                                         )
-                            if incremental and from_date is None and rating_repair_from:
-                                effective_from_date = min(effective_from_date, rating_repair_from) if effective_from_date else rating_repair_from
+                            if plan is not None:
+                                dates = [parse_diretta_date(plan.fixtures[fid].date)
+                                         for fid in targets if plan.fixtures[fid]]
+                                dates = [d for d in dates if d]
+                                effective_from_date = (min(dates)-timedelta(days=3)).isoformat() if dates else plan.from_date
+                            elif incremental and from_date is None:
+                                if not history_repair:
+                                    floor = (date.today()-timedelta(days=repair_days)).isoformat()
+                                    effective_from_date = max(effective_from_date, floor) if effective_from_date else floor
+                                elif rating_repair_from:
+                                    effective_from_date = min(effective_from_date, rating_repair_from) if effective_from_date else rating_repair_from
                             effective_collect_injuries = (
                                 collect_injuries
                                 and collect_all_profiles
@@ -284,6 +333,7 @@ class CollectService:
                                 ),
                                 injury_to_date=injury_to_date,
                                 collect_matches=collect_player_matches,
+                                **({'target_match_ids':targets} if plan is not None else {}),
                             )
                             players_processed += 1
                             profile_collected = True
@@ -308,6 +358,10 @@ class CollectService:
                                 "error": str(error),
                             })
 
+                    if selected:
+                        timings['profiles'] += perf_counter()-profile_started
+
+                    persistence_started = perf_counter()
                     try:
                         player_match_inserted = 0
                         player_match_updated = 0
@@ -336,6 +390,7 @@ class CollectService:
                             )
                             player_match_inserted = match_inserted
                             player_match_updated = match_updated
+                            match_rows_unchanged += getattr(match_repo, 'unchanged', 0)
 
                         if player.injuries:
                             db_player = (
@@ -379,6 +434,7 @@ class CollectService:
 
                         if selected and profile_collected:
                             players_succeeded += 1
+                            successful[str(player.external_id)] = targets or {m.external_match_id for m in player.matches}
 
                     except Exception as error:
                         db.rollback()
@@ -389,8 +445,11 @@ class CollectService:
                             "error": str(error),
                         })
 
+                    timings['persistence'] += perf_counter()-persistence_started
                     if selected and delay:
+                        pause_started = perf_counter()
                         sleep(delay)
+                        timings['pauses'] += perf_counter()-pause_started
                     elif (
                         player_collector
                         and not collect_this_profile
@@ -414,6 +473,7 @@ class CollectService:
                     and collected_match_ids
                     and roster_source == "diretta"
                 ):
+                    lineups_started = perf_counter()
                     reconciliation = (
                         DirettaLineupService().reconcile_matches(
                             collected_match_ids,
@@ -425,6 +485,13 @@ class CollectService:
                             lineup_reconciliation[key].extend(value)
                         else:
                             lineup_reconciliation[key] += value
+                    timings['lineups'] += perf_counter()-lineups_started
+                if repair is not None:
+                    checks_started = perf_counter()
+                    rated_now = self._rated_result_ids(db, list(plan.fixtures), players)
+                    repair.finish(plan, players, successful, player_errors, rated_now,
+                                  limited=player_limit is not None)
+                    timings['checks'] += perf_counter()-checks_started
                 roster_activated += activated
                 roster_deactivated += deactivated
 
@@ -454,6 +521,14 @@ class CollectService:
                     profiles_skipped_no_new_match
                 ),
                 "matched_players": matched_player_names,
+                "match_rows_unchanged": match_rows_unchanged,
+                "fixture_rows_unchanged": fixture_rows_unchanged,
+                "rating_repairs_deferred_history": deferred_history,
+                "rating_repairs_deferred_cooldown": deferred_cooldown,
+                "rating_repairs_api_narrowed": api_narrowed,
+                "profiles_skipped_not_participant": profiles_skipped_api,
+                "phase_seconds": {k:round(v,3) for k,v in timings.items()},
+                "elapsed_seconds": round(perf_counter()-started,3),
                 "player_errors": player_errors,
                 "lineup_reconciliation": lineup_reconciliation,
             }

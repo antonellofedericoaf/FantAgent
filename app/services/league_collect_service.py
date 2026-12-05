@@ -1,3 +1,4 @@
+from time import perf_counter
 import json
 import re
 from datetime import datetime
@@ -47,6 +48,9 @@ class LeagueCollectService:
         progress=None,
         discoverer=None,
         skip_injuries=False,
+        history_repair=False,
+        force_ratings=False,
+        repair_days=7,
     ):
         teams = (
             discoverer(league_name)
@@ -78,6 +82,10 @@ class LeagueCollectService:
                 previous_season=previous_season,
                 incremental=incremental,
             )
+        repair_options = {"history":history_repair,"force":force_ratings,"days":repair_days}
+        if resume and checkpoint.get("repair_options", {"history":False,"force":False,"days":7}) != repair_options:
+            raise ValueError("Il checkpoint usa opzioni di recupero diverse: avvia un nuovo controllo.")
+        checkpoint["repair_options"] = repair_options
         completed = {
             name.casefold()
             for name, row in checkpoint[
@@ -122,6 +130,9 @@ class LeagueCollectService:
                     season=season,
                     full=full,
                     skip_injuries=skip_injuries,
+                    history_repair=history_repair,
+                    force_ratings=force_ratings,
+                    repair_days=repair_days,
                     previous_season=previous_season,
                     incremental=incremental,
                     player_limit=player_limit,
@@ -218,7 +229,11 @@ class LeagueCollectService:
         retries,
         delay,
         skip_injuries=False,
+        history_repair=False,
+        force_ratings=False,
+        repair_days=7,
     ):
+        started = perf_counter()
         collect_service = CollectService()
         runs = []
 
@@ -254,6 +269,9 @@ class LeagueCollectService:
             team_name,
             collect_player_matches=full,
             collect_injuries=full and not skip_injuries,
+            history_repair=history_repair,
+            force_ratings=force_ratings,
+            repair_days=repair_days,
             injury_from_date=injury_from_date,
             injury_to_date=injury_to_date,
             incremental=incremental,
@@ -265,6 +283,7 @@ class LeagueCollectService:
         )
         runs.append(current)
 
+        tactical_started = perf_counter()
         tactical = None
         tactical_error = None
         if full:
@@ -292,6 +311,8 @@ class LeagueCollectService:
             except Exception as exc:
                 tactical_error = str(exc)
 
+        tactical_seconds = perf_counter()-tactical_started
+        audit_started = perf_counter()
         reconciliation = (
             PlayerReconciliationService().preview(
                 team_name
@@ -307,6 +328,15 @@ class LeagueCollectService:
             for error in run.get("player_errors", [])
         ]
         return {
+            "elapsed_seconds": round(perf_counter()-started,3),
+            "phase_seconds": {
+                **{name:round(sum(run.get("phase_seconds",{}).get(name,0) for run in runs),3)
+                   for name in ("roster","planning","profiles","persistence","lineups","checks","pauses")},
+                "tactical":round(tactical_seconds,3),"audit":round(perf_counter()-audit_started,3),
+            },
+            **{name:sum(run.get(name,0) for run in runs) for name in (
+                "match_rows_unchanged","fixture_rows_unchanged","rating_repairs_deferred_history",
+                "rating_repairs_deferred_cooldown","rating_repairs_api_narrowed","profiles_skipped_not_participant")},
             "collection_runs": len(runs),
             "players_succeeded": sum(
                 run.get("players_succeeded", 0)

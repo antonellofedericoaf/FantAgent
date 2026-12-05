@@ -256,7 +256,7 @@
     "Move older repairs to a separate explicit or periodic job; preserve historical records.",
     "Skip unchanged persistence updates and collect phase timings to verify improvements."
   ],
-  "optimization_approval": "awaiting_user_decision",
+  "optimization_approval": "approved by user on 2026-12-05",
   "implemented_scope": [
     "Early VT90 draft calculation after SofaScore, final recomputation retained",
     "API-Football availability reader; preserve manual availability events and historical Diretta records",
@@ -267,5 +267,7 @@
     "subtests": 10,
     "health": "ok",
     "preexisting_test_collection_issue": "data_quality_test.py expects Hojlund transliterations not to match; unchanged normalizer already matches them."
-  }
+  },
+  "implementation_report": "reports/diretta-optimized-benchmark-2026-12-05.json",
+  "implementation_status": "implemented and verified; historical records retained"
 }

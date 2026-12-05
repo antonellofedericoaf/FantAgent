@@ -1136,3 +1136,17 @@ Checkpoint finale richiesto dall’utente: leggere il riepilogo iniziale e data/
 - Verifica: 54 test e 10 sottocasi passati, sintassi Python, CLI --skip-injuries, migrazioni tutte applicate, HTTP health/profilo 200. Report reports/api-availability-vt90-preview-2026-12-05.json e reports/diretta-import-analysis-2026-12-05.json. data_quality_test.py ha un'asserzione preesistente obsoleta sui nomi normalizzati (funzione non cambiata).
 - Web riavviato solo dopo fine import: PID 137395, health OK.
 - Avatar invariati: 316 installati, 2271 pendenti con foto. Obiettivo persistente ancora attivo.
+
+
+## 2026-12-05 — Ottimizzazione Diretta approvata e completata
+
+- Recupero ordinario limitato al periodo recente (7 giorni predefiniti), con finestre per partita e filtro prima degli eventi. Le lacune storiche non riaprono tutta la stagione.
+- DirettaRepairService usa solo identità/merge espliciti e formazioni API complete per selezionare i partecipanti; archivio incompleto, nomi incerti o dati malformati mantengono la rosa completa.
+- Migrazione 068_diretta_rating_rechecks.sql applicata: tentativi persistenti distinti da voti/S.V. Controlli senza voto con partecipazioni reali ritentati dopo 1h, 6h, 24h, poi 7 giorni; raccolte incomplete restano incomplete. Nuovi partecipanti o risultato cambiato riaprono il controllo.
+- Admin Importazioni > Altri limiti e competizioni: checkbox recupero storico e controllo forzato, entrambe disattivate inizialmente. CLI equivalenti --history-repair / --force-ratings / --repair-days. Resume verifica compatibilità opzioni.
+- Repository conta solo cambi effettivi e righe identiche. NULL sorgenti preservati all'inserimento, senza convertirli in zeri/False per i default ORM. Nessun peso VT90 modificato.
+- Registrati tempi per fase, inclusi profili, database, moduli, audit e pause.
+- Prova reale 91ba855dd2234feab22f39ca943d7876: 20/20 squadre completate, Diretta 114.917s (1m55s), workflow con VT90 131.789s (2m12s). Zero nuove partite/presenze; sette lacune storiche rinviate, 494 fixture identiche e 26 cambiate. Precedente Diretta 2108.030s: confronto operativo, non prova del costo di una nuova giornata.
+- Modello VT90 v4.2 invariato: ricalcolo finale riuscito, 12958 righe / 5442 voti. Test: 91 + 10 sottocasi passati. Sintassi Python/JS e form admin desktop/mobile verificati; preview browser senza avvii o programmi reali.
+- Report reports/diretta-optimized-benchmark-2026-12-05.json e reports/diretta-repair-ui-2026-12-05.json; screenshot in reports/screenshots/diretta-repair-admin-*.png. Script ripetibile tools/verify_diretta_repair_ui.py.
+- Avatar invariati: 316 installati, 2271 pendenti con foto. Obiettivo persistente rimane attivo.

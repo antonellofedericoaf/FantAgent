@@ -1,5 +1,5 @@
 """Calendar presence is not evidence that this team's Diretta votes exist."""
-from datetime import date
+from datetime import date, datetime, timezone
 from types import SimpleNamespace
 import pytest
 from sqlalchemy import create_engine
@@ -84,13 +84,14 @@ def test_incremental_orchestration_reopens_missing_votes_and_respects_explicit_d
     repos=MagicMock();repos.get_by_external_id.return_value=existing;repos.save.return_value=False;repos.sync_roster.return_value=(0,0)
     manager=MagicMock();manager.collect_team.return_value=[{'result':{'players':[player],'recent_result_ids':[fixture_id],'fixtures':[]}}]
     match_repo=PlayerMatchRepository(db)
-    with patch('app.services.collect_service.SessionLocal',return_value=db),patch('app.services.collect_service.CollectorManager',return_value=manager),patch('app.services.collect_service.PlayerRepository',return_value=repos),patch('app.services.collect_service.PlayerCollector'),patch.object(CollectService,'_collect_player_with_retry',return_value=1) as collect:
-        result=CollectService().collect_team('Atalanta',season='2026-2027',incremental=True,collect_player_matches=True,from_date=from_date,delay=0)
+    with patch('app.services.collect_service.SessionLocal',return_value=db),patch('app.services.collect_service.CollectorManager',return_value=manager),patch('app.services.collect_service.PlayerRepository',return_value=repos),patch('app.services.collect_service.PlayerCollector'),patch('app.services.diretta_repair_service.datetime') as clock,patch.object(CollectService,'_collect_player_with_retry',return_value=1) as collect:
+        clock.now.return_value=datetime(2026,11,23,tzinfo=timezone.utc)
+        result=CollectService().collect_team('Atalanta',season='2026-2027',incremental=True,collect_player_matches=True,from_date=from_date,delay=0,repair_days=30)
     assert collect.call_count==expected_calls
     assert result['players_succeeded']==expected_calls
     assert result['matches_missing_ratings']==expected_calls
     if expected_calls:
-        assert collect.call_args.kwargs['from_date']==(from_date or '2026-11-05')
+        assert collect.call_args.kwargs['from_date']==(from_date or '2026-11-19')
 
 
 def test_league_report_preserves_repair_and_saved_row_counts():

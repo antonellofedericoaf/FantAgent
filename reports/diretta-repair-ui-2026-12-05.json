@@ -1,0 +1,13 @@
+{
+  "mode": "isolated_admin_form_no_mutations",
+  "errors": [],
+  "screenshots": [
+    "reports/screenshots/diretta-repair-admin-desktop.png",
+    "reports/screenshots/diretta-repair-admin-mobile.png"
+  ],
+  "submitted_flags": {
+    "diretta_history_repair": true,
+    "diretta_force_ratings": true
+  },
+  "status": "passed"
+}

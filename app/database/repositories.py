@@ -1,4 +1,4 @@
-from sqlalchemy import or_
+from sqlalchemy import or_, null
 from sqlalchemy.orm import Session
 from datetime import date, datetime
 
@@ -323,6 +323,7 @@ class PlayerMatchRepository:
     ):
         inserted = 0
         updated = 0
+        self.unchanged = 0
 
         for match_data in matches:
             match, match_created = self._save_match(
@@ -335,15 +336,17 @@ class PlayerMatchRepository:
                     match_data,
                 )
             )
-            self._save_stats(
+            stats_changed = self._save_stats(
                 appearance,
                 match_data,
             )
 
             if match_created or appearance_created:
                 inserted += 1
-            else:
+            elif self._last_match_changed or self._last_appearance_changed or stats_changed:
                 updated += 1
+            else:
+                self.unchanged += 1
 
         return inserted, updated
 
@@ -426,6 +429,7 @@ class PlayerMatchRepository:
         match.is_friendly = data.is_friendly
         match.match_url = data.match_url
 
+        self._last_match_changed = created or self.db.is_modified(match, include_collections=False)
         self.db.flush()
         return match, created
 
@@ -470,6 +474,13 @@ class PlayerMatchRepository:
             data.substituted_out_minute
         )
 
+        if created:
+            # Unknown source values must remain NULL instead of becoming the
+            # ORM's zero/False defaults on first insert and changing on replay.
+            for field in ("played","starter","minutes","goals","assists","on_bench"):
+                if getattr(data,field) is None:
+                    setattr(appearance,field,null())
+        self._last_appearance_changed = created or self.db.is_modified(appearance, include_collections=False)
         self.db.flush()
         return appearance, created
 
@@ -499,6 +510,7 @@ class PlayerMatchRepository:
         stats.saves = data.saves
         stats.shots_faced = data.shots_faced
         stats.raw_stats = data.raw_stats
+        return stats in self.db.new or self.db.is_modified(stats, include_collections=False)
 
 
 class FixtureRepository:
@@ -510,6 +522,7 @@ class FixtureRepository:
         inserted = 0
         updated = 0
 
+        self.unchanged = 0
         for data in fixtures:
             match = (
                 self.db.query(Match)
@@ -520,15 +533,14 @@ class FixtureRepository:
                 )
                 .first()
             )
-            if match is None:
+            created = match is None
+            if created:
                 match = Match(
                     external_source=data.source,
                     external_id=data.external_match_id,
                 )
                 self.db.add(match)
                 inserted += 1
-            else:
-                updated += 1
 
             match.date = data.date
             match.kickoff_at = data.kickoff_at
@@ -544,6 +556,11 @@ class FixtureRepository:
             match.away_score = data.away_score
             match.is_friendly = data.is_friendly
             match.match_url = data.match_url
+            if not created:
+                if self.db.is_modified(match, include_collections=False):
+                    updated += 1
+                else:
+                    self.unchanged += 1
 
         return inserted, updated
 

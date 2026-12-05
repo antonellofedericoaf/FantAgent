@@ -30,6 +30,15 @@ def collect_league(
     skip_injuries: bool = typer.Option(
         False, "--skip-injuries", help="Usa gli infortuni API-Football senza visitarne lo storico Diretta.",
     ),
+    history_repair: bool = typer.Option(
+        False, "--history-repair", help="Include le lacune Diretta più vecchie della finestra recente.",
+    ),
+    force_ratings: bool = typer.Option(
+        False, "--force-ratings", help="Ignora l'attesa tra controlli dei voti Diretta; non modifica VT90.",
+    ),
+    repair_days: int = typer.Option(
+        7, "--repair-days", min=1, max=30, help="Finestra ordinaria dei recuperi Diretta in giorni.",
+    ),
     previous_season: bool = typer.Option(
         False,
         "--previous-season",
@@ -111,6 +120,9 @@ def collect_league(
             season=season,
             full=full,
             skip_injuries=skip_injuries,
+            history_repair=history_repair,
+            force_ratings=force_ratings,
+            repair_days=repair_days,
             previous_season=previous_season,
             incremental=incremental,
             resume=resume,
@@ -169,6 +181,15 @@ def _progress(index, total, row):
         console.print(
             "  Controllo completato: nessuna novita trovata."
         )
+
+    history = row.get("rating_repairs_deferred_history", 0)
+    cooldown = row.get("rating_repairs_deferred_cooldown", 0)
+    if history or cooldown:
+        console.print(f"  Recuperi rinviati: {history} storici, {cooldown} in attesa del prossimo tentativo.")
+    if "elapsed_seconds" in row:
+        phases = ", ".join(f"{key} {value:.1f}s" for key,value in row.get("phase_seconds",{}).items())
+        console.print(f"  Tempi: {row['elapsed_seconds']:.1f}s totali; {phases}.")
+        console.print(f"  Profili evitati con API: {row.get('profiles_skipped_not_participant',0)}; righe identiche: {row.get('match_rows_unchanged',0)}.")
 
 
 def _print_discovery(league, teams):

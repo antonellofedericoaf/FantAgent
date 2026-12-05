@@ -49,6 +49,7 @@ class PlayerCollector:
         injury_from_date=None,
         injury_to_date=None,
         collect_matches=True,
+        target_match_ids=None,
     ):
 
         manages_browser = self.browser.page is None
@@ -111,6 +112,8 @@ class PlayerCollector:
                 )
             ]
 
+            if target_match_ids is not None:
+                result.matches = [m for m in result.matches if m.external_match_id in target_match_ids]
             self._enrich_match_events(result)
 
             if collect_injuries:

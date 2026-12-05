@@ -103,6 +103,11 @@ def run_stage(key, config, season):
     if key == "diretta":
         command = [sys.executable, "fantagent.py", "collect-league", "Serie A", "--full", "--incremental", "--skip-injuries",
                    "--season", season, "--delay", str(config["delay"]), "--team-delay", str(config["team_delay"])]
+        command += ["--repair-days",str(config.get("days",7))]
+        if config.get("diretta_history_repair"):
+            command.append("--history-repair")
+        if config.get("diretta_force_ratings"):
+            command.append("--force-ratings")
         for name in ("team_limit", "player_limit"):
             if config[name]:
                 command += ["--" + name.replace("_", "-"), str(config[name])]
