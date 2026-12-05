@@ -1,0 +1,106 @@
+{
+  "version": "vt90-ref-g12-2026-2027-v1",
+  "season": "2026-2027",
+  "round": 12,
+  "observations_45min": 210,
+  "provisional": true,
+  "neutral_band": 0.2,
+  "groups": {
+    "Ali": {
+      "totalOwnHalfPasses": 7.670708283199273,
+      "totalOppositionHalfPasses": 27.068414911886236,
+      "totalProgression": 137.04911649978658,
+      "kilometersCovered": 9.789892579130376,
+      "numberOfSprints": 11.355190966763777,
+      "metersCoveredRunningKm": 1.5166598223048189,
+      "metersCoveredHighSpeedRunningKm": 0.49853849758948704,
+      "metersCoveredSprintingKm": 0.15034554554084564
+    },
+    "Attaccanti": {
+      "totalOwnHalfPasses": 7.517762728530817,
+      "totalOppositionHalfPasses": 16.72231423659001,
+      "totalProgression": 68.61593958010481,
+      "kilometersCovered": 9.933704977663748,
+      "numberOfSprints": 12.328723653199201,
+      "metersCoveredRunningKm": 1.4322952592123661,
+      "metersCoveredHighSpeedRunningKm": 0.4893602384848487,
+      "metersCoveredSprintingKm": 0.1796244255206186
+    },
+    "Centrali": {
+      "totalOwnHalfPasses": 34.17719394732236,
+      "totalOppositionHalfPasses": 19.615500616469884,
+      "totalProgression": 51.22160593369777,
+      "kilometersCovered": 9.443688233910567,
+      "numberOfSprints": 8.328062472260838,
+      "metersCoveredRunningKm": 1.128451737990783,
+      "metersCoveredHighSpeedRunningKm": 0.3560308826853526,
+      "metersCoveredSprintingKm": 0.11338105195155321
+    },
+    "Centrocampisti": {
+      "totalOwnHalfPasses": 17.633701676850954,
+      "totalOppositionHalfPasses": 26.059874075882842,
+      "totalProgression": 74.30374839040348,
+      "kilometersCovered": 10.628348884664472,
+      "numberOfSprints": 11.002758870782232,
+      "metersCoveredRunningKm": 1.7351962980627487,
+      "metersCoveredHighSpeedRunningKm": 0.5211541623140493,
+      "metersCoveredSprintingKm": 0.15387022728594765
+    },
+    "Centrocampisti centrali": {
+      "totalOwnHalfPasses": 20.65600150172969,
+      "totalOppositionHalfPasses": 26.599828513269152,
+      "totalProgression": 69.9895355035184,
+      "kilometersCovered": 10.89808506718856,
+      "numberOfSprints": 8.133345161471093,
+      "metersCoveredRunningKm": 1.8300456375740108,
+      "metersCoveredHighSpeedRunningKm": 0.46783932999380723,
+      "metersCoveredSprintingKm": 0.1070873258164375
+    },
+    "Difensori": {
+      "totalOwnHalfPasses": 29.861613428138778,
+      "totalOppositionHalfPasses": 19.90822116712246,
+      "totalProgression": 57.65689675463032,
+      "kilometersCovered": 9.565610270248795,
+      "numberOfSprints": 9.96159282074445,
+      "metersCoveredRunningKm": 1.20602157503115,
+      "metersCoveredHighSpeedRunningKm": 0.3911754627401356,
+      "metersCoveredSprintingKm": 0.1493473521504157
+    },
+    "Punte": {
+      "totalOwnHalfPasses": 8.349163983488811,
+      "totalOppositionHalfPasses": 11.928561981156662,
+      "totalProgression": 46.16298425808049,
+      "kilometersCovered": 9.836660860713922,
+      "numberOfSprints": 11.401219457106668,
+      "metersCoveredRunningKm": 1.3667575215326946,
+      "metersCoveredHighSpeedRunningKm": 0.4557425440503145,
+      "metersCoveredSprintingKm": 0.16252998414736108
+    },
+    "Terzini e quinti": {
+      "totalOwnHalfPasses": 16.020055055285354,
+      "totalOppositionHalfPasses": 21.67570637067862,
+      "totalProgression": 82.3624226831365,
+      "kilometersCovered": 9.868332966276393,
+      "numberOfSprints": 13.053531992393,
+      "metersCoveredRunningKm": 1.481413573800603,
+      "metersCoveredHighSpeedRunningKm": 0.5043337607392824,
+      "metersCoveredSprintingKm": 0.1985520849744013
+    }
+  },
+  "accuracy": {
+    "Ali": 79.71657793552204,
+    "Attaccanti": 76.17267596653502,
+    "Centrali": 87.96668980201035,
+    "Centrocampisti": 84.03535457587391,
+    "Centrocampisti centrali": 83.88107342243332,
+    "Difensori": 87.60972943371448,
+    "Terzini e quinti": 82.12131624984764
+  },
+  "criteria": {
+    "minimum_minutes": 45,
+    "minimum_observations": 12,
+    "minimum_players": 8,
+    "minimum_coverage": 0.7,
+    "trim_each_tail": 0.1
+  }
+}

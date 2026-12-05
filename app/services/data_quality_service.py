@@ -1,3 +1,4 @@
+from app.normalization.player_names import TRANSLITERATION
 import unicodedata
 from collections import defaultdict
 
@@ -120,7 +121,7 @@ class DataQualityService:
     def _canonical_name(value):
         normalized = unicodedata.normalize(
             "NFKD",
-            value.casefold(),
+            value.translate(TRANSLITERATION).casefold(),
         )
         plain = "".join(
             character

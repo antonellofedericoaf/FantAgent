@@ -1,0 +1,76 @@
+{
+  "date": "2026-12-05",
+  "status": "passed",
+  "migration": "067_api_football_daily_quota.sql",
+  "daily_quota": {
+    "limit": 7500,
+    "used": 120,
+    "remaining": 7380,
+    "day": "2026-12-05",
+    "provider_remaining": 7380,
+    "resets_at": "2026-12-06T00:00:00+00:00"
+  },
+  "server_pid": 121609,
+  "previous_import": {
+    "id": "aa7f905ae6304862b78b201c999b62bc",
+    "status": "partial",
+    "stages": [
+      {
+        "source": "api_football",
+        "status": "quota_paused"
+      },
+      {
+        "source": "sofascore",
+        "status": "completed"
+      },
+      {
+        "source": "diretta",
+        "status": "completed"
+      },
+      {
+        "source": "fantacalcio",
+        "status": "completed"
+      },
+      {
+        "source": "probable_lineups",
+        "status": "partial"
+      },
+      {
+        "source": "vt90",
+        "status": "completed"
+      }
+    ]
+  },
+  "admin_catalogue": {
+    "rounds": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14
+    ],
+    "rated": 3745,
+    "appearances": 6223,
+    "mode": "admin_preview"
+  },
+  "round_13_total": 471,
+  "verification": {
+    "targeted_tests_verified": 54,
+    "publication_test_rechecked_after_refresh": true,
+    "browser": "reports/import-quota-vt90-browser-2026-12-05.json",
+    "live_health": "ok",
+    "authenticated_local_data_smoke": "TestClient with mocked identity; production Clerk unchanged",
+    "real_api_requests_by_agent": 0
+  },
+  "quota_reset_source": "https://www.api-football.com/terms",
+  "relaunch_started_by_agent": false
+}

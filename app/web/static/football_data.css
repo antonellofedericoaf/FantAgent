@@ -37,7 +37,7 @@ button:focus-visible,a:focus-visible,summary:focus-visible,input:focus-visible,s
 #close-player{position:sticky;top:0;float:right;z-index:2;background:#173b5a;color:#eaf3ff;border-radius:10px;width:40px;height:40px;border:1px solid #54718b;cursor:pointer;font-size:24px}
 .profile-hero{display:flex;align-items:center;gap:24px;clear:both;padding:8px 0 26px;flex-wrap:wrap}
 .profile-photo{width:110px;height:110px;position:relative;flex-shrink:0;display:grid;place-items:center;overflow:hidden;border-radius:24px;background:#173b5a;border:1px solid #41617c}
-.profile-photo>span{font-size:34px;font-weight:800;color:#b9f34a}.profile-photo img{position:absolute;width:100%;height:100%;object-fit:contain;background:#dce7ef}
+.profile-photo.profile-avatar{background:radial-gradient(circle at 50% 35%,#38516b,#15283f 80%);box-shadow:0 6px 20px #0003}.profile-photo.profile-avatar img{background:transparent;object-fit:contain;inset:0}.profile-photo>span{font-size:34px;font-weight:800;color:#b9f34a}.profile-photo img{position:absolute;width:100%;height:100%;object-fit:contain;background:#dce7ef}
 .profile-identity{flex:1;min-width:180px}.profile-identity h2{font-size:clamp(26px,4vw,40px);letter-spacing:-.04em;margin:8px 0}.profile-identity p{margin:6px 0;color:#d2e7ff}.profile-identity small{color:#adc2d8}
 .profile-kpis{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}
 .profile-kpis>div{display:grid;gap:5px;padding:18px 12px;background:#102a47;border:1px solid #294b68;border-radius:12px}
@@ -126,3 +126,67 @@ button:focus-visible,a:focus-visible,summary:focus-visible,input:focus-visible,s
 .profile-chart-values{display:flex;gap:8px 18px;flex-wrap:wrap;font-size:13px}
 .profile-chart-bonuses .profile-bonuses{display:flex;flex-wrap:wrap;gap:8px}
 @media(max-width:600px){.profile-chart-controls{align-items:stretch}.profile-chart-controls>label{width:100%}.profile-chart-controls select{width:100%}.profile-chart-toggles button{min-height:44px;flex:1 1 120px}.profile-chart-detail{padding:10px}}
+
+/* Compact season-match box score. */
+.match-detail-view{min-width:0;max-width:100%}
+.match-detail-heading{padding-right:22px;margin-bottom:16px}
+.match-detail-heading h1{font-size:clamp(22px,3vw,30px);line-height:1.2;margin:8px 0;overflow-wrap:anywhere}
+.match-detail-heading h1 span{color:var(--lime);white-space:nowrap}
+.match-detail-heading p{margin:6px 0}
+.match-detail-panel{padding:16px}
+.match-detail-view .match-filters{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.match-detail-view .match-filters label{min-width:0;font-size:12px}
+.match-detail-view .match-filters input,.match-detail-view .match-filters select{padding:9px 10px}
+.match-stat-legend{font-size:11px;line-height:1.5;margin:12px 0}
+.match-team-players{margin:18px 0 0;min-width:0}
+.match-team-players h3{margin:0 0 8px;font-size:16px}
+.match-team-players h3 small{font-size:11px;font-weight:400;color:var(--muted);margin-left:8px}
+.match-compact-scroll{width:100%;min-width:0}
+.match-compact-table{width:100%;table-layout:fixed;border-collapse:collapse;font-size:12px}
+.match-compact-table th,.match-compact-table td{padding:8px 5px;text-align:center;white-space:normal;overflow-wrap:anywhere}
+.match-compact-table th{font-size:10px;letter-spacing:.02em}
+.match-compact-table th:first-child,.match-compact-table .match-player-name{width:35%;text-align:left}
+.match-player-name a{font-size:13px}
+.match-player-name small{display:block;color:var(--muted);font-size:10px;line-height:1.4;margin-top:3px}
+.match-yellow-count{color:#ffde59;margin-left:4px}.match-red-count{color:#ff6b73;margin-left:4px}
+.match-compact-table .match-extra-button{padding:7px 5px;font-size:11px;min-width:0;width:100%}
+.match-compact-table .match-extra-row>td{padding:12px;text-align:left;background:#102840;white-space:normal}
+.match-extra-row[hidden]{display:none!important}
+.match-extra-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px}
+.match-extra-grid section{min-width:0}.match-extra-grid h5{margin:0 0 8px;font-size:12px;color:#91deed}
+.match-extra-grid dl{margin:0}.match-extra-grid dl>div{display:flex;justify-content:space-between;gap:10px;border-bottom:1px solid #28465f;padding:4px 0;font-size:11px}
+.match-extra-grid dt{color:#b4cadf}.match-extra-grid dd{margin:0;color:#eaf3ff;font-weight:700}
+.match-team-statistics{border:1px solid #294b68;border-radius:12px;padding:12px 14px;margin:12px 0 16px}
+.match-team-statistics summary{cursor:pointer;font-weight:700;color:#94e5f1}
+.match-team-statistics table{width:100%;table-layout:fixed;margin-top:12px}
+.match-team-statistics th,.match-team-statistics td{padding:7px;font-size:12px;white-space:normal;overflow-wrap:anywhere}
+.match-team-statistics th:first-child{width:44%;text-align:left}.match-team-statistics td{text-align:center}
+@media(max-width:700px){
+ .match-detail-panel{padding:12px}
+ .match-detail-view .match-filters{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .match-compact-table,.match-compact-table tbody{display:block;width:100%}
+ .match-compact-table thead{display:none}
+ .match-compact-table .match-player-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;border:1px solid #294b68;border-radius:10px;margin-bottom:8px;padding:10px}
+ .match-compact-table .match-player-row td{display:block;min-width:0;border:0;padding:4px;text-align:left;width:auto}
+ .match-compact-table .match-player-name{grid-column:1/-1}
+ .match-player-name a{font-size:14px}
+ .match-compact-table td[data-label]::before{content:attr(data-label);display:block;color:var(--muted);font-size:10px;margin-bottom:3px}
+ .match-compact-table .match-player-action{grid-column:1/-1}
+ .match-compact-table .match-extra-button{width:auto;min-width:90px;padding:8px 12px}
+ .match-compact-table .match-extra-row{display:block;margin:0 0 12px}
+ .match-compact-table .match-extra-row>td{display:block;border-radius:10px}
+ .match-extra-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+
+/* Administrative tools use the dashboard palette in every state. */
+#tools .tool-card{padding:22px;border:1px solid var(--line);border-radius:14px}
+#tools .tool-card h3,#tools .tools-console summary{color:var(--ink)}
+#tools .tool-card p,#tools .tool-card small{color:var(--muted)}
+#tools .tool-card .command{background:#081b30;color:#a8d7e8;border:1px solid #244664;border-radius:8px;padding:8px 10px;margin:12px 0}
+#tools .tool-actions button{background:#153653;color:#bceeff;border:1px solid #245173;border-radius:8px;padding:10px 14px;cursor:pointer}
+#tools .tools-console summary{cursor:pointer;font-weight:700;padding:8px 0}
+#tools .command-runner{margin-top:16px}
+
+#admin-access-settings .table-scroll{max-height:none;overflow-x:auto}
+#admin-access-settings .access-matrix th[scope=row]{font-size:14px;text-transform:none;letter-spacing:normal;color:var(--ink);font-weight:600}
+#admin-plan-settings .filters label{flex:1 1 220px;min-width:180px}

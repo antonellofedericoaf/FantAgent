@@ -1,0 +1,24 @@
+{
+  "api_id": "30505",
+  "player_id": 124,
+  "name": "Adopo Michel",
+  "team": "Cagliari",
+  "priority": 0,
+  "shirt_colors": [
+    "#a3213b",
+    "#17395c"
+  ],
+  "photo_url": "https://media.api-sports.io/football/players/30505.png",
+  "reference": "data/runtime/player_avatars/references/30505.png",
+  "avatar_status": "ready",
+  "reference_status": "available",
+  "reference_hash": "025967128bcb762bebbcfdcb521a9154d6068bdf63409cda47f43ac44023c17b",
+  "generation_state": "ready",
+  "avatar_file": "app/web/static/player_avatars/cartoon-v2/30505.png",
+  "generation_method": "built-in image_gen",
+  "avatar_style": "cartoon-v2",
+  "generated_original": "/mnt/c/Users/antonello.federico/.codex/generated_images/01a231a9-3ae3-79a0-9413-4ecad0aee195/exec-0e42ba4c-57c9-49a3-8ee3-a404d6828e70.png",
+  "prompt": "Use case: stylized-concept.\nAsset type: original illustrated football player avatar for a dashboard, unmistakably CARTOON even at 72 pixels.\nSubject: Michel Adopo.\nInput images: image 1 is ONLY an appearance reference. Preserve these observed broad traits: deep dark-brown skin, short dense upright curly dark-brown hair with a subtle reddish-brown cast, dark brown eyes, a fine moustache and small beard on chin/jaw, long oval face. Image 2 is ONLY the approved cartoon STYLE reference; match its proportions, graphic outlines and simple shapes, never copy its person's face, skin or hair.\nPrimary request: create an original friendly, respectful sports caricature: oversized head and compact shoulders, slightly oversized expressive eyes, simplified geometric nose and mouth, thick dark-navy outlines, broad FLAT color areas and ONE hard-edged shadow tone per material. Hair and facial hair must be simple graphic shapes, no individual strands. Keep the complexion from image 1.\nFraming: centered head and short shoulders in a square image, all hair and ears inside frame with margin; forward-facing, pleasant relaxed smile. Unbranded plain sports shirt in #a3213b red and #17395c navy, no sponsor, club badge or logos.\nAvoid: photorealism, face texture, pores, detailed hair, gradients, soft photographic or painterly lighting, realistic anatomical shading, background objects, text, frame and watermark.\nBackground: genuinely transparent RGBA.",
+  "generated_at": "2026-12-04T08:09:46.625523+00:00",
+  "visual_review": "approved: matches reference traits, approved cartoon style, no branding"
+}

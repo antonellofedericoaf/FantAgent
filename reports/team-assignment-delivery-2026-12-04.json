@@ -1,0 +1,27 @@
+{
+  "completed_at": "2026-12-04T13:52:28.877720+00:00",
+  "server_pid": 105726,
+  "migration": 65,
+  "flows": [
+    "user_claim_commissioner_approval",
+    "commissioner_email_invitation_recipient_acceptance"
+  ],
+  "owner_controls": [
+    "remove_assignment",
+    "reassign_after_acceptance",
+    "revoke_or_resend_invitation"
+  ],
+  "verified_email_required": true,
+  "invitation_expiry_days": 7,
+  "email_transport_configured": false,
+  "fallback": [
+    "in_app_inbox",
+    "copyable_recipient_link"
+  ],
+  "real_emails_sent": 0,
+  "real_ANTIJUVE_assignment_removed": true,
+  "roster_preserved": 25,
+  "credits_preserved": true,
+  "tests": 80,
+  "browser_report": "reports/team-assignment-browser-2026-12-04.json"
+}

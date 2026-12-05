@@ -18,6 +18,12 @@ def _active_user(request: Request):
     return user
 
 
+def _profile_reader(request: Request):
+    if getattr(request.state,"guest_authorized",False):
+        return {"role":"guest"}
+    return _active_user(request)
+
+
 def _admin(user=Depends(_active_user)):
     if user.get("role") != "admin":
         raise HTTPException(403, "Importazione riservata agli amministratori.")
@@ -31,7 +37,7 @@ class HistoryImportRequest(BaseModel):
 
 @router.get("/{player_id}/external-history")
 def external_history(
-    player_id: int, season: str | None = None, user=Depends(_active_user),
+    player_id: int, season: str | None = None, user=Depends(_profile_reader),
 ):
     try:
         cached = ExternalPlayerHistoryService().list_rows(season=season, player_id=player_id)

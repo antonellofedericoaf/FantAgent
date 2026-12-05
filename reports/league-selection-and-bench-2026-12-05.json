@@ -1,0 +1,77 @@
+{
+  "date": "2026-12-05",
+  "status": "passed",
+  "changes": [
+    "used_players_hidden_in_picker",
+    "used_roster_players_disabled",
+    "assigned_avatar_drag_preserved",
+    "list_bench_section",
+    "pitch_bench_roles"
+  ],
+  "browser_report": "reports/league-editor-browser-2026-12-05.json",
+  "live_health": "ok",
+  "server_restart_needed": false,
+  "production_lineups_modified": false,
+  "avatars_added": 8,
+  "avatars_total": 255,
+  "pending_with_reference": 2332,
+  "avatar_manifest": "data/runtime/player_avatars/batch_20261205_inter9.json",
+  "avatar_checks": {
+    "10077": {
+      "size": [
+        1254,
+        1254
+      ],
+      "transparent": true
+    },
+    "46988": {
+      "size": [
+        1254,
+        1254
+      ],
+      "transparent": true
+    },
+    "217": {
+      "size": [
+        1254,
+        1254
+      ],
+      "transparent": true
+    },
+    "1457": {
+      "size": [
+        1254,
+        1254
+      ],
+      "transparent": true
+    },
+    "2725": {
+      "size": [
+        1254,
+        1254
+      ],
+      "transparent": true
+    },
+    "31037": {
+      "size": [
+        1254,
+        1254
+      ],
+      "transparent": true
+    },
+    "19235": {
+      "size": [
+        1254,
+        1254
+      ],
+      "transparent": true
+    },
+    "342230": {
+      "size": [
+        1254,
+        1254
+      ],
+      "transparent": true
+    }
+  }
+}

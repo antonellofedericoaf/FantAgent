@@ -21,16 +21,16 @@
   function highlights(row){
     const p=row.payload||{},s=p.statistics||{};let values=[];
     if(row.kind==='team_season')values=[['Partite',p.fixtures?.played?.total],['Vittorie',p.fixtures?.wins?.total],['Gol fatti',p.goals?.for?.total?.total],['Gol subiti',p.goals?.against?.total?.total],['Porta inviolata',p.clean_sheet?.total]];
-    if(row.kind==='player_season')values=[['Presenze',s.games?.appearences??s.games?.appearances],['Minuti',s.games?.minutes],['Gol',s.goals?.total],['Assist',s.goals?.assists],['Voto API-Football',s.games?.rating],['VT90 puro',row.vt90],['VT90 calibrato',row.vt90_calibrated]];
+    if(row.kind==='player_season')values=[['Presenze',s.games?.appearences??s.games?.appearances],['Minuti',s.games?.minutes],['Gol',s.goals?.total],['Assist',s.goals?.assists],['Voto API-Football',s.games?.rating],['VT90',row.vt90]];
     if(row.kind==='standing')values=[['Posizione',p.rank],['Punti',p.points],['Differenza reti',p.goalsDiff],['Partite',p.all?.played]];
     if(row.kind==='fixture_team_statistics'||row.kind==='fixture_period_statistics')values=(p.statistics||[]).filter(m=>['expected_goals','goals_prevented','Ball Possession','Total Shots','Corner Kicks'].includes(m.type)).map(m=>[label(m.type),m.value]);
     return values.length?'<div class="football-highlights">'+values.map(([k,v])=>`<div><strong>${scalar(v)}</strong><small>${esc(k)}</small></div>`).join('')+'</div>':'';
   }
   function bind(root,season=state.season){root.querySelectorAll('[data-local-player],[data-api-player]').forEach(el=>el.onclick=()=>el.dataset.localPlayer?openPlayer(Number(el.dataset.localPlayer),season):window.openFootballPlayer(Number(el.dataset.apiPlayer),season));}
   window.FootballUI={label,tree,bind,playerLink,number,scalar};
-  const nav=document.createElement('button');nav.className='nav';nav.dataset.view='football-data';nav.textContent='Dati completi';
+  const nav=document.createElement('button');nav.className='nav';nav.dataset.view='football-data';nav.setAttribute('data-admin-only','');nav.hidden=true;nav.textContent='Dati completi';
   document.querySelector('nav [data-view="statistics"]').after(nav);
-  const section=document.createElement('section');section.id='football-data';section.className='view';
+  const section=document.createElement('section');section.id='football-data';section.className='view';section.setAttribute('data-admin-only','');
   section.innerHTML=`<article class="panel football-intro"><p class="eyebrow">IL CAMPIONATO, IN OGNI DETTAGLIO</p><h2>Oltre il tabellino</h2><p>Esplora squadre, calciatori e partite. Tutti gli indicatori gia importati sono consultabili qui.</p><div id="football-catalog-metrics" class="football-mini-metrics"></div></article><article class="panel"><form id="football-filter" class="football-filters"><label>Esplora<select id="football-kind"></select></label><label>Squadra<select id="football-team"><option value="">Tutte le squadre</option></select></label><label>Cerca un nome o un dato<input id="football-query" maxlength="100" placeholder="Es. Ferguson, Bologna, expected_goals"></label><button class="primary" type="submit">Cerca</button></form><p class="hint">Un trattino indica un dato assente. Le rose attuali descrivono la situazione al momento della raccolta; carriere e trasferimenti possono includere altre stagioni. Le previsioni sono del fornitore, non il consenso delle probabili formazioni.</p><div id="football-pager" class="server-pagination"></div><div id="football-rows" aria-live="polite"></div></article>`;
   document.querySelector('main').append(section);
   let loadedSeason=null,page=1,size=30,controller=null,version=0;

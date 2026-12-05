@@ -1,11 +1,12 @@
 """Conservative identity evidence when a provider omits a full player name."""
+from app.normalization.player_names import TRANSLITERATION
 from collections import Counter,defaultdict
 import re
 import unicodedata
 
 
 def tokens(value):
-    value=''.join(c for c in unicodedata.normalize('NFKD',value or '').casefold() if not unicodedata.combining(c))
+    value=''.join(c for c in unicodedata.normalize('NFKD',(value or '').translate(TRANSLITERATION)).casefold() if not unicodedata.combining(c))
     return re.findall(r'[a-z0-9]+',value)
 
 

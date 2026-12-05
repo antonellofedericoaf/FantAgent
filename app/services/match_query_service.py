@@ -199,6 +199,8 @@ class MatchQueryService:
         if not rows:
             return rows
         match_ids = {row["match_id"] for row in rows}
+        from app.services.lineup_identity_service import LineupIdentityService
+        identity = LineupIdentityService(db)
         lineups = {}
         for lineup in (
             db.query(MatchTeamLineup)
@@ -210,7 +212,7 @@ class MatchQueryService:
             players = lineups.setdefault(lineup.match_id, [])
             for item in (lineup.raw_data or {}).get("players", []):
                 source_player = item.get("player") or {}
-                name = source_player.get("name")
+                name = identity.player(lineup.source, source_player)["name"]
                 if name:
                     players.append({"name": name})
 
@@ -265,6 +267,8 @@ class MatchQueryService:
             query = query.filter(
                 Match.competition_scope == competition_scope
             )
+        from app.services.lineup_identity_service import LineupIdentityService
+        identity = LineupIdentityService(db)
         lineups = {}
         for match, lineup in query.all():
             key = cls._lineup_match_key(
@@ -278,7 +282,7 @@ class MatchQueryService:
                 (lineup.raw_data or {}).get("players", [])
             ):
                 source_player = item.get("player") or {}
-                name = source_player.get("name")
+                name = identity.player(lineup.source, source_player)["name"]
                 if not name:
                     continue
                 target.append({

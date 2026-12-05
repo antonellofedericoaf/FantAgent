@@ -28,7 +28,8 @@ GROUPS=[('Occasioni e finalizzazione',[
  ('aerialWon','Duelli aerei vinti','','sum'),('aerialLost','Duelli aerei persi','','sum'),
  ('totalClearance','Spazzate e respinte','','sum'),('lastManTackle','Contrasti da ultimo uomo','','sum')]),
  ('Portiere',[
- ('goalsPrevented','Gol evitati rispetto alle attese','','sum'),('savedShotsFromInsideTheBox','Parate su tiri in area','','sum'),
+ ('goalsPrevented','Gol evitati rispetto alle attese','','sum'),
+ ('penaltySave','Rigori parati','','sum'),('penaltyFaced','Rigori affrontati','','sum'),('savedShotsFromInsideTheBox','Parate su tiri in area','','sum'),
  ('totalKeeperSweeper','Uscite da libero tentate','','sum'),('accurateKeeperSweeper','Uscite da libero riuscite','','sum'),
  ('goodHighClaim','Prese alte','','sum'),('punches','Interventi di pugno','','sum')]),
  ('Prestazione fisica',[
@@ -46,6 +47,7 @@ def clean_metrics(stats,position):
         if key in KEEPER_KEYS and position!='G':continue
         if isinstance(value,bool) or not isinstance(value,(int,float)) or not math.isfinite(value):continue
         if key!='goalsPrevented' and value<0:continue
+        if key in {'penaltySave','penaltyFaced'} and (value>30 or int(value)!=value):continue
         # Exclude corrupted values while keeping signed goals prevented.
         limit=100000 if 'Distance' in key else 10000
         if abs(value)>limit:continue

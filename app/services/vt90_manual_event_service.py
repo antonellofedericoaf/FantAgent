@@ -31,7 +31,8 @@ def load_events(connection,season):
 
 def public_rating(row):
     """Never expose administrative notes/episodes through ordinary vote endpoints."""
-    row=dict(row)
+    from app.services.vt90_policy import single_rating
+    row=single_rating(row)
     row.pop('input_hash',None)
     for name in ['input_data','inputs']:
         if name in row:row[name]={k:v for k,v in row[name].items() if k!='eventi_manuali'}
@@ -71,9 +72,9 @@ class Vt90ManualEventService:
         from app.services.vt90_service import fantasy_adjustment
         data=DatiPartita(**{**row['input_data'],'eventi_manuali':events})
         result=calcola_vt90(data);f=fantasy_adjustment(data);delta=f['delta']
-        return data,result,f,{'vt90':result.vt90,'vt90_calibrated':result.vt90_calibrato,
+        return data,result,f,{'vt90':result.vt90,'vt90_calibrated':result.vt90,
             'fvt90':round(result.vt90+delta,1) if result.vt90 is not None and delta is not None else None,
-            'fvt90_calibrated':round(result.vt90_calibrato+delta,1) if result.vt90_calibrato is not None and delta is not None else None}
+            'fvt90_calibrated':round(result.vt90+delta,1) if result.vt90 is not None and delta is not None else None}
 
     @classmethod
     def _refresh(cls,c,season,match_id,player_id):

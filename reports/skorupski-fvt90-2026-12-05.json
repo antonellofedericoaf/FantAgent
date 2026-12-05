@@ -1,0 +1,24 @@
+{
+  "before": {
+    "vt90": 7.3,
+    "fvt90": null,
+    "saves": null
+  },
+  "after": {
+    "vt90": 8.8,
+    "fvt90": 11.8,
+    "saves": 1,
+    "source": "sofascore:penaltySave"
+  },
+  "recompute": {
+    "season": "2026-2027",
+    "model_version": "vt90_v4.2",
+    "appearances": 12905,
+    "rated": 5414,
+    "sv": 7491,
+    "data_version": "45c312b8ff259f4be887e1506184f0ab",
+    "generated_at": "2026-12-05T10:31:32.183504+00:00"
+  },
+  "source_archive": "data/runtime/skorupski-source-20261205.json",
+  "verification": "Persisted after web restart; partial projection contains only fantasy counters, no private manual notes."
+}

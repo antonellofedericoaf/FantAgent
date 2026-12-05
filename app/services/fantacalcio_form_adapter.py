@@ -31,5 +31,5 @@ def fantasy_match(row, extra=None):
         supplied = next((value(row.get(k)) for k in ('fantavoto','fantasy_rating','fantasy_vote') if value(row.get(k)) is not None),None)
     base = None if inconsistent and supplied is None else value(row.get('api_rating',row.get('rating')))
     match = FantasyMatch(row['match_id'],played,base_rating=base,fantavoto=supplied,
-                         is_goalkeeper=keeper,**fields)
+                         is_goalkeeper=keeper,without_vote=row.get("api_vote_status")=="sv" and base is None and supplied is None,**fields)
     return match, tuple(missing) if supplied is None else (), 'provided' if supplied is not None else 'api_football_calculated'

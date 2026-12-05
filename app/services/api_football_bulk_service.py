@@ -4,7 +4,7 @@ import time
 from datetime import datetime, timezone, timedelta
 from uuid import uuid4
 from sqlalchemy import text
-from app.collectors.api_football.client import ApiFootballClient, ApiFootballError
+from app.collectors.api_football.client import ApiFootballClient, ApiFootballError, ApiFootballQuotaError
 from app.collectors.api_football.collector import ApiFootballCollector
 from app.collectors.api_football.team_resolver import ApiFootballTeamResolver
 from app.services.api_football_dataset_store import ApiFootballDatasetStore
@@ -13,7 +13,9 @@ from app.services.external_player_history_service import ApiFootballHistoryAdapt
 
 
 class BulkQuotaStop(RuntimeError):
-    pass
+    def __init__(self,message,reason="quota"):
+        super().__init__(message)
+        self.reason=reason
 
 
 class BulkSectionError(RuntimeError):
@@ -54,15 +56,18 @@ class ApiFootballBulkService:
                 data = (self.client.get_object if object_response else self.client.get)(endpoint,**parameters)
                 break
             except ApiFootballError as error:
+                if isinstance(error,ApiFootballQuotaError):
+                    raise BulkQuotaStop(str(error),error.reason) from None
                 if self.client.remaining == 0 or self.client.requests_made >= self.client.max_requests:
-                    raise BulkQuotaStop("Quota giornaliera o budget del processo esaurito; riprendere con lo stesso comando.") from None
+                    reason="daily" if self.client.remaining==0 else "run_limit"
+                    raise BulkQuotaStop("Quota giornaliera esaurita." if reason=="daily" else "Limite del singolo avvio raggiunto.",reason) from None
                 if self.client.rate_remaining == 0 or "HTTP 429" in str(error):
                     if attempt == 0:
                         self.emit(status="rate_limit_wait",seconds=60)
                         time.sleep(30); time.sleep(30)
                         self.client.rate_remaining = None
                         continue
-                    raise BulkQuotaStop("Limite al minuto persistente; avanzamento conservato.") from None
+                    raise BulkQuotaStop("Limite al minuto persistente; avanzamento conservato.","minute") from None
                 self.store.save_response(key,endpoint,parameters,None,error=str(error))
                 raise BulkSectionError(str(error)) from None
         self.store.save_response(key,endpoint,parameters,data)
@@ -139,7 +144,9 @@ class ApiFootballBulkService:
                     self._run_update(seasons,"running",completed)
             except BulkQuotaStop as error:
                 status = "quota_paused"
-                self.emit(status=status,message=str(error))
+                self.stop_reason=error.reason
+                self.stop_message=str(error)
+                self.emit(status=status,message=str(error),stop_reason=error.reason)
             except BaseException:
                 # Full stack/DB connection details must not enter public progress logs.
                 status = "failed"
@@ -152,7 +159,8 @@ class ApiFootballBulkService:
             self._run_update(seasons,status,completed)
             return {"id":self.run_id,"mode":self.mode,"status":status,"completed_seasons":completed,"errors":self.errors,
                     "requests_made":self.client.requests_made,"requests_remaining":self.client.remaining,
-                    "cached_requests":self.cached_requests,"inventory":self.store.inventory()}
+                    "cached_requests":self.cached_requests,"stop_reason":getattr(self,"stop_reason",None),
+                    "message":getattr(self,"stop_message",None),"inventory":self.store.inventory()}
 
     def _run_update(self, seasons, status, completed=None):
         with self.store.engine.begin() as connection:
@@ -162,7 +170,7 @@ class ApiFootballBulkService:
                   requests_remaining=EXCLUDED.requests_remaining,summary=EXCLUDED.summary,updated_at=NOW(),
                   finished_at=CASE WHEN EXCLUDED.status='running' THEN NULL ELSE NOW() END"""),
                 {"id":self.run_id,"seasons":json.dumps(seasons),"status":status,"requests":self.client.requests_made,
-                 "remaining":self.client.remaining,"summary":json.dumps({"completed_seasons":completed or [],"errors":self.errors,"mode":getattr(self,"mode","all")})})
+                 "remaining":self.client.remaining,"summary":json.dumps({"completed_seasons":completed or [],"errors":self.errors,"mode":getattr(self,"mode","all"),"stop_reason":getattr(self,"stop_reason",None),"message":getattr(self,"stop_message",None)})})
 
 
     def season(self, season):
@@ -261,6 +269,8 @@ class ApiFootballBulkService:
 
     def standings(self, season, params):
         response,key = self.fetch("standings",params)
+        if not any((item.get("league") or {}).get("standings") for item in response):
+            raise BulkSectionError("Classifica squadre non disponibile; dati precedenti conservati.")
         records=[]
         for league in response:
             for index,group in enumerate((league.get("league") or {}).get("standings",[])):
@@ -322,6 +332,8 @@ class ApiFootballBulkService:
 
     def players(self, season, params):
         response,key=self.fetch("players",params)
+        if not any(self.player_rows(season,response)):
+            raise BulkSectionError("Statistiche stagionali dei calciatori non disponibili; dati precedenti conservati.")
         records=[]; profiles={item["player"]["id"]:item["player"] for item in response if (item.get("player") or {}).get("id")}; external_rows=[]
         self.player_ids.update(int(player) for player in profiles)
         for profile,stats in self.player_rows(season,response):

@@ -1,0 +1,1057 @@
+{
+  "method": "same-fixture, same-side, unique identity, minutes within one, same starter; read-time links only",
+  "players": [
+    {
+      "season": "2025-2026",
+      "player_id": 13,
+      "name": "Vanja Milinković-Savić",
+      "groups": [
+        "balkan"
+      ],
+      "before": 36,
+      "after": 36,
+      "recovered_votes": 0,
+      "raw_names_modified": false
+    },
+    {
+      "season": "2025-2026",
+      "player_id": 56,
+      "name": "Sead Kolašinac",
+      "groups": [
+        "baltic",
+        "balkan"
+      ],
+      "before": 26,
+      "after": 26,
+      "recovered_votes": 0,
+      "raw_names_modified": false
+    },
+    {
+      "season": "2025-2026",
+      "player_id": 70,
+      "name": "Lazar Vujadin Samardžić",
+      "groups": [
+        "baltic",
+        "balkan"
+      ],
+      "before": 32,
+      "after": 32,
+      "recovered_votes": 0,
+      "raw_names_modified": false
+    },
+    {
+      "season": "2025-2026",
+      "player_id": 76,
+      "name": "Nikola Krstović",
+      "groups": [
+        "balkan"
+      ],
+      "before": 45,
+      "after": 45,
+      "recovered_votes": 0,
+      "raw_names_modified": false
+    },
+    {
+      "season": "2025-2026",
+      "player_id": 92,
+      "name": "Mihajlo Ilić",
+      "groups": [
+        "balkan"
+      ],
+      "before": 9,
+      "after": 9,
+      "recovered_votes": 0,
+      "raw_names_modified": false
+    },
+    {
+      "season": "2025-2026",
+      "player_id": 114,
+      "name": "Boris Radunović",
+      "groups": [
+        "balkan"
+      ],
+      "before": 16,
+      "after": 16,
+      "recovered_votes": 0,
+      "raw_names_modified": false
+    },
+    {
+      "season": "2025-2026",
+      "player_id": 155,
+      "name": "Ivan Smolčić",
+      "groups": [
+        "baltic",
+        "balkan"
+      ],
+      "before": 28,
+      "after": 28,
+      "recovered_votes": 0,
+      "raw_names_modified": false
+    },
+    {
+      "season": "2025-2026",
+      "player_id": 174,
+      "name": "Nicolas-Gerrit Kühn",
+      "groups": [
+        "baltic"
+      ],
+      "before": 20,
+      "after": 20,
+      "recovered_votes": 0,
+      "raw_names_modified": false
+    },
+    {
+      "season": "2025-2026",
+      "player_id": 189,
+      "name": "Marin Pongračić",
+      "groups": [
+        "baltic",
+        "balkan"
+      ],
+      "before": 39,
+      "after": 39,
+      "recovered_votes": 0,
+      "raw_names_modified": false
+    },
+    {
+      "season": "2025-2026",
+      "player_id": 292,
+      "name": "Aleksandar Stanković",
+      "groups": [
+        "balkan"
+      ],
+      "before": 46,
+      "after": 46,
+      "recovered_votes": 0,
+      "raw_names_modified": false
+    },
+    {
+      "season": "2025-2026",
+      "player_id": 293,
+      "name": "Petar Sučić",
+      "groups": [
+        "baltic",
+        "balkan"
+      ],
+      "before": 36,
+      "after": 36,
+      "recovered_votes": 0,
+      "raw_names_modified": false
+    },
+    {
+      "season": "2025-2026",
+      "player_id": 321,
+      "name": "Vasilije Adžić",
+      "groups": [
+        "baltic",
+        "balkan"
+      ],
+      "before": 10,
+      "after": 10,
+      "recovered_votes": 0,
+      "raw_names_modified": false
+    },
+    {
+      "season": "2025-2026",
+      "player_id": 347,
+      "name": "Adam Marušić",
+      "groups": [
+        "baltic",
+        "balkan"
+      ],
+      "before": 38,
+      "after": 38,
+      "recovered_votes": 0,
+      "raw_names_modified": false
+    },
+    {
+      "season": "2025-2026",
+      "player_id": 374,
+      "name": "Christian Früchtl",
+      "groups": [
+        "baltic"
+      ],
+      "before": 1,
+      "after": 1,
+      "recovered_votes": 0,
+      "raw_names_modified": false
+    },
+    {
+      "season": "2025-2026",
+      "player_id": 398,
+      "name": "Nikola Štulić",
+      "groups": [
+        "baltic",
+        "balkan"
+      ],
+      "before": 34,
+      "after": 34,
+      "recovered_votes": 0,
+      "raw_names_modified": false
+    },
+    {
+      "season": "2025-2026",
+      "player_id": 411,
+      "name": "Strahinja Pavlović",
+      "groups": [
+        "balkan"
+      ],
+      "before": 37,
+      "after": 37,
+      "recovered_votes": 0,
+      "raw_names_modified": false
+    },
+    {
+      "season": "2025-2026",
+      "player_id": 419,
+      "name": "Luka Modrić",
+      "groups": [
+        "balkan"
+      ],
+      "before": 20,
+      "after": 20,
+      "recovered_votes": 0,
+      "raw_names_modified": false
+    },
+    {
+      "season": "2025-2026",
+      "player_id": 432,
+      "name": "Andrej Kostić",
+      "groups": [
+        "balkan"
+      ],
+      "before": 27,
+      "after": 27,
+      "recovered_votes": 0,
+      "raw_names_modified": false
+    },
+    {
+      "season": "2025-2026",
+      "player_id": 435,
+      "name": "Christian Mate Pulišić",
+      "groups": [
+        "baltic",
+        "balkan"
+      ],
+      "before": 31,
+      "after": 31,
+      "recovered_votes": 0,
+      "raw_names_modified": false
+    },
+    {
+      "season": "2025-2026",
+      "player_id": 523,
+      "name": "Arijanet Murić",
+      "groups": [
+        "balkan"
+      ],
+      "before": 32,
+      "after": 32,
+      "recovered_votes": 0,
+      "raw_names_modified": false
+    },
+    {
+      "season": "2025-2026",
+      "player_id": 545,
+      "name": "Nemanja Matić",
+      "groups": [
+        "balkan"
+      ],
+      "before": 31,
+      "after": 31,
+      "recovered_votes": 0,
+      "raw_names_modified": false
+    },
+    {
+      "season": "2025-2026",
+      "player_id": 576,
+      "name": "Ivan Ilić",
+      "groups": [
+        "balkan"
+      ],
+      "before": 8,
+      "after": 8,
+      "recovered_votes": 0,
+      "raw_names_modified": false
+    },
+    {
+      "season": "2025-2026",
+      "player_id": 579,
+      "name": "Nikola Vlašić",
+      "groups": [
+        "baltic",
+        "balkan"
+      ],
+      "before": 41,
+      "after": 41,
+      "recovered_votes": 0,
+      "raw_names_modified": false
+    },
+    {
+      "season": "2025-2026",
+      "player_id": 583,
+      "name": "Sandro Kulenović",
+      "groups": [
+        "balkan"
+      ],
+      "before": 31,
+      "after": 31,
+      "recovered_votes": 0,
+      "raw_names_modified": false
+    },
+    {
+      "season": "2025-2026",
+      "player_id": 608,
+      "name": "Jesper Kewe Karlström",
+      "groups": [
+        "nordic",
+        "baltic"
+      ],
+      "before": 38,
+      "after": 38,
+      "recovered_votes": 0,
+      "raw_names_modified": false
+    },
+    {
+      "season": "2025-2026",
+      "player_id": 609,
+      "name": "Sandi Lovrić",
+      "groups": [
+        "balkan"
+      ],
+      "before": 12,
+      "after": 12,
+      "recovered_votes": 0,
+      "raw_names_modified": false
+    },
+    {
+      "season": "2025-2026",
+      "player_id": 624,
+      "name": "Filip Stanković",
+      "groups": [
+        "balkan"
+      ],
+      "before": 38,
+      "after": 38,
+      "recovered_votes": 0,
+      "raw_names_modified": false
+    },
+    {
+      "season": "2025-2026",
+      "player_id": 633,
+      "name": "Toma Bašić",
+      "groups": [
+        "baltic",
+        "balkan"
+      ],
+      "before": 26,
+      "after": 26,
+      "recovered_votes": 0,
+      "raw_names_modified": false
+    },
+    {
+      "season": "2025-2026",
+      "player_id": 641,
+      "name": "Bartol Franjić",
+      "groups": [
+        "balkan"
+      ],
+      "before": 17,
+      "after": 17,
+      "recovered_votes": 0,
+      "raw_names_modified": false
+    },
+    {
+      "season": "2025-2026",
+      "player_id": 668,
+      "name": "Eray Ervin Cömert",
+      "groups": [
+        "nordic",
+        "baltic"
+      ],
+      "before": 19,
+      "after": 19,
+      "recovered_votes": 0,
+      "raw_names_modified": false
+    },
+    {
+      "season": "2025-2026",
+      "player_id": 757,
+      "name": "Torbjørn Lysaker Heggem",
+      "groups": [
+        "nordic"
+      ],
+      "before": 17,
+      "after": 17,
+      "recovered_votes": 0,
+      "raw_names_modified": false
+    },
+    {
+      "season": "2025-2026",
+      "player_id": 759,
+      "name": "Łukasz Skorupski",
+      "groups": [],
+      "before": 0,
+      "after": 15,
+      "recovered_votes": 15,
+      "raw_names_modified": false
+    },
+    {
+      "season": "2025-2026",
+      "player_id": 1219,
+      "name": "Leo Skiri Østigård",
+      "groups": [
+        "nordic"
+      ],
+      "before": 0,
+      "after": 30,
+      "recovered_votes": 30,
+      "raw_names_modified": false
+    },
+    {
+      "season": "2025-2026",
+      "player_id": 1245,
+      "name": "Kenan Yıldız",
+      "groups": [],
+      "before": 0,
+      "after": 33,
+      "recovered_votes": 33,
+      "raw_names_modified": false
+    },
+    {
+      "season": "2025-2026",
+      "player_id": 1603,
+      "name": "Rasmus Winther Højlund",
+      "groups": [
+        "nordic"
+      ],
+      "before": 0,
+      "after": 33,
+      "recovered_votes": 33,
+      "raw_names_modified": false
+    },
+    {
+      "season": "2025-2026",
+      "player_id": 2116,
+      "name": "Oliver Sørensen Jensen",
+      "groups": [
+        "nordic"
+      ],
+      "before": 32,
+      "after": 32,
+      "recovered_votes": 0,
+      "raw_names_modified": false
+    },
+    {
+      "season": "2026-2027",
+      "player_id": 13,
+      "name": "Vanja Milinković-Savić",
+      "groups": [
+        "balkan"
+      ],
+      "before": 9,
+      "after": 9,
+      "recovered_votes": 0,
+      "raw_names_modified": false
+    },
+    {
+      "season": "2026-2027",
+      "player_id": 56,
+      "name": "Sead Kolašinac",
+      "groups": [
+        "baltic",
+        "balkan"
+      ],
+      "before": 13,
+      "after": 13,
+      "recovered_votes": 0,
+      "raw_names_modified": false
+    },
+    {
+      "season": "2026-2027",
+      "player_id": 58,
+      "name": "Relja Obrić",
+      "groups": [
+        "balkan"
+      ],
+      "before": 6,
+      "after": 6,
+      "recovered_votes": 0,
+      "raw_names_modified": false
+    },
+    {
+      "season": "2026-2027",
+      "player_id": 70,
+      "name": "Lazar Vujadin Samardžić",
+      "groups": [
+        "baltic",
+        "balkan"
+      ],
+      "before": 15,
+      "after": 15,
+      "recovered_votes": 0,
+      "raw_names_modified": false
+    },
+    {
+      "season": "2026-2027",
+      "player_id": 76,
+      "name": "Nikola Krstović",
+      "groups": [
+        "balkan"
+      ],
+      "before": 19,
+      "after": 19,
+      "recovered_votes": 0,
+      "raw_names_modified": false
+    },
+    {
+      "season": "2026-2027",
+      "player_id": 114,
+      "name": "Boris Radunović",
+      "groups": [
+        "balkan"
+      ],
+      "before": 1,
+      "after": 1,
+      "recovered_votes": 0,
+      "raw_names_modified": false
+    },
+    {
+      "season": "2026-2027",
+      "player_id": 148,
+      "name": "Noel Max Joachim Törnqvist",
+      "groups": [
+        "nordic",
+        "baltic"
+      ],
+      "before": 7,
+      "after": 7,
+      "recovered_votes": 0,
+      "raw_names_modified": false
+    },
+    {
+      "season": "2026-2027",
+      "player_id": 155,
+      "name": "Ivan Smolčić",
+      "groups": [
+        "baltic",
+        "balkan"
+      ],
+      "before": 11,
+      "after": 11,
+      "recovered_votes": 0,
+      "raw_names_modified": false
+    },
+    {
+      "season": "2026-2027",
+      "player_id": 174,
+      "name": "Nicolas-Gerrit Kühn",
+      "groups": [
+        "baltic"
+      ],
+      "before": 1,
+      "after": 1,
+      "recovered_votes": 0,
+      "raw_names_modified": false
+    },
+    {
+      "season": "2026-2027",
+      "player_id": 189,
+      "name": "Marin Pongračić",
+      "groups": [
+        "baltic",
+        "balkan"
+      ],
+      "before": 4,
+      "after": 4,
+      "recovered_votes": 0,
+      "raw_names_modified": false
+    },
+    {
+      "season": "2026-2027",
+      "player_id": 292,
+      "name": "Aleksandar Stanković",
+      "groups": [
+        "balkan"
+      ],
+      "before": 9,
+      "after": 9,
+      "recovered_votes": 0,
+      "raw_names_modified": false
+    },
+    {
+      "season": "2026-2027",
+      "player_id": 293,
+      "name": "Petar Sučić",
+      "groups": [
+        "baltic",
+        "balkan"
+      ],
+      "before": 17,
+      "after": 17,
+      "recovered_votes": 0,
+      "raw_names_modified": false
+    },
+    {
+      "season": "2026-2027",
+      "player_id": 294,
+      "name": "Luka Topalović",
+      "groups": [
+        "balkan"
+      ],
+      "before": 2,
+      "after": 2,
+      "recovered_votes": 0,
+      "raw_names_modified": false
+    },
+    {
+      "season": "2026-2027",
+      "player_id": 321,
+      "name": "Vasilije Adžić",
+      "groups": [
+        "baltic",
+        "balkan"
+      ],
+      "before": 12,
+      "after": 12,
+      "recovered_votes": 0,
+      "raw_names_modified": false
+    },
+    {
+      "season": "2026-2027",
+      "player_id": 347,
+      "name": "Adam Marušić",
+      "groups": [
+        "baltic",
+        "balkan"
+      ],
+      "before": 2,
+      "after": 2,
+      "recovered_votes": 0,
+      "raw_names_modified": false
+    },
+    {
+      "season": "2026-2027",
+      "player_id": 398,
+      "name": "Nikola Štulić",
+      "groups": [
+        "baltic",
+        "balkan"
+      ],
+      "before": 10,
+      "after": 10,
+      "recovered_votes": 0,
+      "raw_names_modified": false
+    },
+    {
+      "season": "2026-2027",
+      "player_id": 411,
+      "name": "Strahinja Pavlović",
+      "groups": [
+        "balkan"
+      ],
+      "before": 18,
+      "after": 18,
+      "recovered_votes": 0,
+      "raw_names_modified": false
+    },
+    {
+      "season": "2026-2027",
+      "player_id": 419,
+      "name": "Luka Modrić",
+      "groups": [
+        "balkan"
+      ],
+      "before": 17,
+      "after": 17,
+      "recovered_votes": 0,
+      "raw_names_modified": false
+    },
+    {
+      "season": "2026-2027",
+      "player_id": 432,
+      "name": "Andrej Kostić",
+      "groups": [
+        "balkan"
+      ],
+      "before": 1,
+      "after": 1,
+      "recovered_votes": 0,
+      "raw_names_modified": false
+    },
+    {
+      "season": "2026-2027",
+      "player_id": 435,
+      "name": "Christian Mate Pulišić",
+      "groups": [
+        "baltic",
+        "balkan"
+      ],
+      "before": 14,
+      "after": 14,
+      "recovered_votes": 0,
+      "raw_names_modified": false
+    },
+    {
+      "season": "2026-2027",
+      "player_id": 523,
+      "name": "Arijanet Murić",
+      "groups": [
+        "balkan"
+      ],
+      "before": 11,
+      "after": 11,
+      "recovered_votes": 0,
+      "raw_names_modified": false
+    },
+    {
+      "season": "2026-2027",
+      "player_id": 545,
+      "name": "Nemanja Matić",
+      "groups": [
+        "balkan"
+      ],
+      "before": 13,
+      "after": 13,
+      "recovered_votes": 0,
+      "raw_names_modified": false
+    },
+    {
+      "season": "2026-2027",
+      "player_id": 576,
+      "name": "Ivan Ilić",
+      "groups": [
+        "balkan"
+      ],
+      "before": 5,
+      "after": 5,
+      "recovered_votes": 0,
+      "raw_names_modified": false
+    },
+    {
+      "season": "2026-2027",
+      "player_id": 579,
+      "name": "Nikola Vlašić",
+      "groups": [
+        "baltic",
+        "balkan"
+      ],
+      "before": 15,
+      "after": 15,
+      "recovered_votes": 0,
+      "raw_names_modified": false
+    },
+    {
+      "season": "2026-2027",
+      "player_id": 583,
+      "name": "Sandro Kulenović",
+      "groups": [
+        "balkan"
+      ],
+      "before": 9,
+      "after": 9,
+      "recovered_votes": 0,
+      "raw_names_modified": false
+    },
+    {
+      "season": "2026-2027",
+      "player_id": 608,
+      "name": "Jesper Kewe Karlström",
+      "groups": [
+        "nordic",
+        "baltic"
+      ],
+      "before": 15,
+      "after": 15,
+      "recovered_votes": 0,
+      "raw_names_modified": false
+    },
+    {
+      "season": "2026-2027",
+      "player_id": 609,
+      "name": "Sandi Lovrić",
+      "groups": [
+        "balkan"
+      ],
+      "before": 3,
+      "after": 3,
+      "recovered_votes": 0,
+      "raw_names_modified": false
+    },
+    {
+      "season": "2026-2027",
+      "player_id": 613,
+      "name": "David Pejičić",
+      "groups": [
+        "baltic",
+        "balkan"
+      ],
+      "before": 1,
+      "after": 1,
+      "recovered_votes": 0,
+      "raw_names_modified": false
+    },
+    {
+      "season": "2026-2027",
+      "player_id": 624,
+      "name": "Filip Stanković",
+      "groups": [
+        "balkan"
+      ],
+      "before": 15,
+      "after": 15,
+      "recovered_votes": 0,
+      "raw_names_modified": false
+    },
+    {
+      "season": "2026-2027",
+      "player_id": 633,
+      "name": "Toma Bašić",
+      "groups": [
+        "baltic",
+        "balkan"
+      ],
+      "before": 9,
+      "after": 9,
+      "recovered_votes": 0,
+      "raw_names_modified": false
+    },
+    {
+      "season": "2026-2027",
+      "player_id": 641,
+      "name": "Bartol Franjić",
+      "groups": [
+        "balkan"
+      ],
+      "before": 3,
+      "after": 3,
+      "recovered_votes": 0,
+      "raw_names_modified": false
+    },
+    {
+      "season": "2026-2027",
+      "player_id": 668,
+      "name": "Eray Ervin Cömert",
+      "groups": [
+        "nordic",
+        "baltic"
+      ],
+      "before": 6,
+      "after": 6,
+      "recovered_votes": 0,
+      "raw_names_modified": false
+    },
+    {
+      "season": "2026-2027",
+      "player_id": 679,
+      "name": "Kerim-Sam Alajbegović",
+      "groups": [
+        "balkan"
+      ],
+      "before": 16,
+      "after": 16,
+      "recovered_votes": 0,
+      "raw_names_modified": false
+    },
+    {
+      "season": "2026-2027",
+      "player_id": 757,
+      "name": "Torbjørn Lysaker Heggem",
+      "groups": [
+        "nordic"
+      ],
+      "before": 7,
+      "after": 7,
+      "recovered_votes": 0,
+      "raw_names_modified": false
+    },
+    {
+      "season": "2026-2027",
+      "player_id": 759,
+      "name": "Łukasz Skorupski",
+      "groups": [],
+      "before": 0,
+      "after": 11,
+      "recovered_votes": 11,
+      "raw_names_modified": false
+    },
+    {
+      "season": "2026-2027",
+      "player_id": 904,
+      "name": "Jan Ziółkowski",
+      "groups": [],
+      "before": 0,
+      "after": 3,
+      "recovered_votes": 3,
+      "raw_names_modified": false
+    },
+    {
+      "season": "2026-2027",
+      "player_id": 1089,
+      "name": "Albert Guðmundsson",
+      "groups": [
+        "nordic"
+      ],
+      "before": 0,
+      "after": 3,
+      "recovered_votes": 3,
+      "raw_names_modified": false
+    },
+    {
+      "season": "2026-2027",
+      "player_id": 1219,
+      "name": "Leo Skiri Østigård",
+      "groups": [
+        "nordic"
+      ],
+      "before": 0,
+      "after": 13,
+      "recovered_votes": 13,
+      "raw_names_modified": false
+    },
+    {
+      "season": "2026-2027",
+      "player_id": 1245,
+      "name": "Kenan Yıldız",
+      "groups": [],
+      "before": 0,
+      "after": 1,
+      "recovered_votes": 1,
+      "raw_names_modified": false
+    },
+    {
+      "season": "2026-2027",
+      "player_id": 1311,
+      "name": "Þórir Jóhann Helgason",
+      "groups": [
+        "nordic"
+      ],
+      "before": 0,
+      "after": 7,
+      "recovered_votes": 7,
+      "raw_names_modified": false
+    },
+    {
+      "season": "2026-2027",
+      "player_id": 1412,
+      "name": "Aleksa Terzić",
+      "groups": [
+        "balkan"
+      ],
+      "before": 8,
+      "after": 8,
+      "recovered_votes": 0,
+      "raw_names_modified": false
+    },
+    {
+      "season": "2026-2027",
+      "player_id": 1464,
+      "name": "Josip Šutalo",
+      "groups": [
+        "baltic",
+        "balkan"
+      ],
+      "before": 8,
+      "after": 8,
+      "recovered_votes": 0,
+      "raw_names_modified": false
+    },
+    {
+      "season": "2026-2027",
+      "player_id": 1486,
+      "name": "Tomáš Bobček",
+      "groups": [
+        "baltic",
+        "balkan"
+      ],
+      "before": 5,
+      "after": 5,
+      "recovered_votes": 0,
+      "raw_names_modified": false
+    },
+    {
+      "season": "2026-2027",
+      "player_id": 1487,
+      "name": "Milutin Osmajić",
+      "groups": [
+        "balkan"
+      ],
+      "before": 14,
+      "after": 14,
+      "recovered_votes": 0,
+      "raw_names_modified": false
+    },
+    {
+      "season": "2026-2027",
+      "player_id": 1525,
+      "name": "Duje Ćaleta-Car",
+      "groups": [
+        "balkan"
+      ],
+      "before": 7,
+      "after": 7,
+      "recovered_votes": 0,
+      "raw_names_modified": false
+    },
+    {
+      "season": "2026-2027",
+      "player_id": 1532,
+      "name": "Lazar Jovanović",
+      "groups": [
+        "balkan"
+      ],
+      "before": 1,
+      "after": 1,
+      "recovered_votes": 0,
+      "raw_names_modified": false
+    },
+    {
+      "season": "2026-2027",
+      "player_id": 1585,
+      "name": "Leon Jakirović",
+      "groups": [
+        "balkan"
+      ],
+      "before": 11,
+      "after": 11,
+      "recovered_votes": 0,
+      "raw_names_modified": false
+    },
+    {
+      "season": "2026-2027",
+      "player_id": 1603,
+      "name": "Rasmus Winther Højlund",
+      "groups": [
+        "nordic"
+      ],
+      "before": 0,
+      "after": 17,
+      "recovered_votes": 17,
+      "raw_names_modified": false
+    },
+    {
+      "season": "2026-2027",
+      "player_id": 2116,
+      "name": "Oliver Sørensen Jensen",
+      "groups": [
+        "nordic"
+      ],
+      "before": 1,
+      "after": 1,
+      "recovered_votes": 0,
+      "raw_names_modified": false
+    },
+    {
+      "season": "2026-2027",
+      "player_id": 2185,
+      "name": "Hjalte Morel Lærke",
+      "groups": [
+        "nordic"
+      ],
+      "before": 1,
+      "after": 1,
+      "recovered_votes": 0,
+      "raw_names_modified": false
+    }
+  ]
+}

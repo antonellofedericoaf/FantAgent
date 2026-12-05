@@ -1,0 +1,21 @@
+{
+  "tool": "built-in image_gen",
+  "status": "style_previews_only",
+  "notes": "Two previews generated; the remaining player catalogue has not been generated or replaced. Lulli reference is a generic provider silhouette, so no physical traits have been invented.",
+  "assets": [
+    {
+      "name": "Manu Koné",
+      "api_id": "22147",
+      "file": "22147-kone.png",
+      "reference": "data/runtime/avatar_references/22147.png",
+      "prompt": "Use case: stylized-concept. Create one original illustrated football avatar of Manu Koné for the Tattica 90 dashboard, using the supplied photograph only as a visual reference. Preserve the observed skin tone, face shape, hair color and hairstyle, facial hair, eyebrows and distinguishing facial features; do not infer ethnicity or invent new physical characteristics. Draw the portrait from scratch with a consistent premium 2D editorial cartoon style: clean dark outlines, restrained cel shading, warm natural skin colors, recognizable human proportions, subtly expressive face. Head and upper shoulders centered in a square composition, fully visible hair and ears, generous transparent margin around the silhouette. Clothing: plain burgundy jersey with subtle golden collar trim. No club crest, sponsor, brand logo, text, frame or watermark. A clearly hand-illustrated avatar, with simplified graphic shapes and no retained photographic texture or pixels. Background must be genuinely transparent."
+    },
+    {
+      "name": "Leo Østigård",
+      "api_id": "18967",
+      "file": "18967-ostigard.png",
+      "reference": "data/runtime/avatar_references/18967.png",
+      "prompt": "Use case: stylized-concept. Create one original illustrated football avatar of Leo Østigård for the Tattica 90 dashboard, using the supplied photograph only as a visual reference. Preserve the observed skin tone, face shape, hair color and hairstyle, facial hair, eyebrows and distinguishing facial features; do not infer ethnicity or invent new physical characteristics. Draw the portrait from scratch with a consistent premium 2D editorial cartoon style: clean dark outlines, restrained cel shading, warm natural skin colors, recognizable human proportions, subtly expressive face. Head and upper shoulders centered in a square composition, fully visible hair and ears, generous transparent margin around the silhouette. Clothing: plain half dark-red half navy-blue jersey. No club crest, sponsor, brand logo, text, frame or watermark. A clearly hand-illustrated avatar, with simplified graphic shapes and no retained photographic texture or pixels. Background must be genuinely transparent."
+    }
+  ]
+}

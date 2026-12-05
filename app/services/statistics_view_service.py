@@ -20,7 +20,10 @@ class StatisticsViewService:
     @staticmethod
     def select(rows,player_name=None,sort_by='rating',order='desc',limit=None):
         ApiFootballStatsService._validate_sort(sort_by,order)
-        if player_name:rows=[r for r in rows if player_name.casefold() in r.get('player','').casefold()]
+        if player_name:
+            from app.normalization.player_names import name_tokens
+            needle=' '.join(name_tokens(player_name))
+            rows=[r for r in rows if needle in ' '.join(name_tokens(r.get('player','')))]
         rows=ApiFootballStatsService._sort(rows,sort_by=sort_by,order=order)
         return rows[:limit] if limit else rows
 
@@ -31,7 +34,7 @@ class StatisticsViewService:
             official_only=False,competition=None,scope='club',from_date=None,to_date=None,
             sort_by='minutes',position=None)
         parameters={**defaults,**parameters,'sort_by':'minutes'}
-        return StatisticsCacheService.get('summary',parameters,
+        return StatisticsCacheService.get('summary-v2-lineup-identities',parameters,
             lambda:DashboardService.league_summary(**parameters))
 
     @classmethod

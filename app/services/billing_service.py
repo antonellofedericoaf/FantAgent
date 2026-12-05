@@ -93,7 +93,10 @@ class BillingService:
         EntitlementService.require_user(user)
         if not self.enabled:
             raise HTTPException(503, "Abbonamenti non ancora configurati.")
-        if EntitlementService.is_premium(user):
+        from app.services.premium_trial_service import PremiumTrialService
+        if EntitlementService.is_premium(user) and not (user.get("role") != "admin"
+                and user.get("stored_plan", user["plan"]) not in {"pro", "premium"}
+                and PremiumTrialService.active(user["id"])):
             raise HTTPException(409, "Il tuo account dispone gia di Premium.")
         config = PlanSettingsService.get()
         offers = {r["code"]: r for r in PlanSettingsService.offers(config)}

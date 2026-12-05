@@ -1,6 +1,6 @@
 /* Interactive provider-rating chart. All data comes from the current profile. */
 (() => {
- const series=[['rating','API-Football','#66e4ef'],['diretta_rating','Diretta','#ffcf73'],['vt90','VT90 puro','#b9f34a'],['vt90_calibrated','VT90 calibrato','#c6a3ff']];
+ const series=[['rating','API-Football','#66e4ef'],['diretta_rating','Diretta','#ffcf73'],['vt90','VT90','#b9f34a']];
  let resizeObserver=null;
  const preferences={window:'all',enabled:new Set(series.map(s=>s[0]))};
  const escape=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));

@@ -1,0 +1,34 @@
+{
+  "identity_mode": "isolated QA headers; real middleware/services; no external provider traffic",
+  "http": {
+    "anonymous": {
+      "deals": 401,
+      "insights": 401
+    },
+    "basic": {
+      "deals": 200,
+      "insights": 200
+    },
+    "premium": {
+      "deals": 200,
+      "insights": 200
+    },
+    "admin": {
+      "deals": 200,
+      "insights": 200
+    },
+    "suspended": {
+      "deals": 403,
+      "insights": 403
+    }
+  },
+  "forecast_detail_checked": true,
+  "vt90_breakdown_checked": true,
+  "browser_errors": [],
+  "external_requests_blocked": 0,
+  "viewports": [
+    1440,
+    390
+  ],
+  "status": "passed"
+}

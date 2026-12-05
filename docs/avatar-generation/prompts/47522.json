@@ -1,0 +1,24 @@
+{
+  "api_id": "47522",
+  "player_id": 323,
+  "name": "Douglas Luiz",
+  "team": "Juventus",
+  "priority": 0,
+  "shirt_colors": [
+    "#ededec",
+    "#161d26"
+  ],
+  "photo_url": "https://media.api-sports.io/football/players/47522.png",
+  "reference": "data/runtime/player_avatars/references/47522.png",
+  "avatar_status": "ready",
+  "reference_status": "available",
+  "reference_hash": "a6105a469cc6df2b7ce8c988c1edf61fe17e791053c3846df0aa3a584a83b970",
+  "generation_state": "ready",
+  "avatar_file": "app/web/static/player_avatars/cartoon-v2/47522.png",
+  "generation_method": "built-in image_gen",
+  "avatar_style": "cartoon-v2",
+  "generated_original": "/mnt/c/Users/antonello.federico/.codex/generated_images/01a231a9-3ae3-79a0-9413-4ecad0aee195/exec-b272dcac-e702-4d93-bad1-10dfc08b83d2.png",
+  "prompt": "Use case: stylized-concept. Asset type: original cartoon football player avatar for a dashboard, unmistakably drawn even at 72 pixels. Subject: Douglas Luiz. Input images: image 1 is ONLY appearance reference. Preserve these observed broad traits: medium warm brown skin, short tightly curled black hair with close faded sides, dark brown eyes, thick neatly shaped black full beard and moustache, oval face and strong straight eyebrows. Image 2 is ONLY the approved cartoon STYLE reference; match the graphic proportions and outlines, never copy its face or complexion. Create an original friendly, respectful sports caricature: oversized head, compact shoulders, slightly oversized expressive eyes, simplified geometric nose and mouth, very thick dark navy outlines, large FLAT color areas, ONE hard-edged shadow tone per material. Hair and facial hair in simple graphic shapes without individual strands. Keep image 1 skin tone, hair color and eye color. Centered forward-facing head and short shoulders in a square, all hair and ears inside with margin, pleasant relaxed smile. Plain unbranded sports shirt in #ededec,#161d26. No sponsor, badge or logo. Genuinely transparent RGBA background. No text, frame or watermark. Avoid all photorealism, pores, skin texture, realistic lighting, soft gradients, detailed hair and painterly rendering.",
+  "generated_at": "2026-12-05T11:37:24.906447+00:00",
+  "visual_review": "approved: reference traits, approved cartoon style, no branding"
+}

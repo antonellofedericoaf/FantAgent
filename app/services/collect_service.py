@@ -1,3 +1,4 @@
+from app.normalization.player_names import TRANSLITERATION
 from datetime import date, datetime, timedelta
 import re
 from time import sleep
@@ -504,7 +505,7 @@ class CollectService:
     def _matches_player_name(query, candidate):
         def tokens(value):
             normalized = unicodedata.normalize(
-                "NFKD", (value or "").casefold()
+                "NFKD", (value or "").translate(TRANSLITERATION).casefold()
             )
             plain = "".join(
                 char for char in normalized

@@ -6,7 +6,8 @@ from app.services.sofascore_advanced_service import SofascoreAdvancedService
 from app.services.entitlement_service import EntitlementService
 
 def active_reader(request:Request):
-    EntitlementService.require_user(getattr(request.state,'user',None))
+    if not getattr(request.state,'guest_authorized',False):
+        EntitlementService.require_user(getattr(request.state,'user',None))
 
 router=APIRouter(prefix='/api/football/advanced',tags=['Advanced statistics'],dependencies=[Depends(active_reader)])
 

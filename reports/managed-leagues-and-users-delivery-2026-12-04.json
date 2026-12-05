@@ -1,0 +1,85 @@
+{
+  "completed_at": "2026-12-04T11:19:16.953716+00:00",
+  "server": {
+    "pid": 101227,
+    "health": "ok",
+    "url": "http://127.0.0.1:8000/app"
+  },
+  "migrations_applied": [
+    "061_managed_leagues_and_publications.sql",
+    "062_managed_league_integrity.sql",
+    "063_publication_revision_reverts.sql",
+    "064_admin_user_trials.sql"
+  ],
+  "league_features": [
+    "Leagues and membership with invite codes",
+    "25-player rosters, variable participant counts, commissioner budget",
+    "XLSX/CSV preview and reviewed import",
+    "Classic and Mantra",
+    "Berger schedules, odd-team byes, total-points competitions",
+    "Pitch editor, 14 ordered substitutes, captain and vice",
+    "Server deadlines and immutable round ownership/rules",
+    "VT90 official publication and reviewed episodes",
+    "Official-only scoring, substitutions, modifiers and standings",
+    "Explicit versioned recalculation",
+    "Atomic player/credit trades and free-agent replacement",
+    "Season rollover and credit audit"
+  ],
+  "roster_audit": {
+    "teams": 10,
+    "players": 250,
+    "matched": 250,
+    "duplicates": 0,
+    "terracciano_role_specific": true,
+    "automated_production_import": false
+  },
+  "claim_fix": {
+    "inline_pending_state": true,
+    "commissioner_explicit_self_assignment": true,
+    "idempotent_request_id": true,
+    "close_other_own_pending_requests_on_accept": true,
+    "production_requests_assigned_automatically": false
+  },
+  "admin_users": {
+    "trial_dates_and_status": true,
+    "stored_vs_effective_plan": true,
+    "grant_revoke_reset": true,
+    "configurable_trial_days": [
+      1,
+      90
+    ],
+    "history_and_search_filters": true,
+    "optimistic_revisions": true,
+    "paid_access_preserved": true,
+    "test_basic_actual_trial": "left unchanged"
+  },
+  "verification": {
+    "focused_suite_tests": 99,
+    "additional_paid_subscription_test": 1,
+    "all_passed": true,
+    "python_all_services": "passed",
+    "javascript_assets": 10,
+    "league_browser": "reports/managed-league-browser-2026-12-04.json",
+    "admin_users_browser": "reports/admin-users-browser-2026-12-04.json",
+    "guest_basic_premium_admin_suspended": "passed",
+    "hostile_imports": "passed",
+    "concurrent_market_and_trial_actions": "passed",
+    "affari_assessment_unchanged": true
+  },
+  "avatars": {
+    "ready": 247,
+    "pending_with_reference": 2340,
+    "generation_mode": "built-in image_gen",
+    "style": "cartoon-v2",
+    "active_batch": null,
+    "gallery": "output/player_avatar_previews/cartoon-v2/index.html",
+    "prompts": "data/runtime/player_avatars/prompts/cartoon-v2"
+  },
+  "operational_notes": [
+    "Official VT90 catalogue and new league scoring require an explicit site-admin match publication.",
+    "Legacy statistical/forecast computations retain their existing calculation engine.",
+    "No automatic assignment was performed on the user's league or pending requests.",
+    "No real account trial was reset during verification.",
+    "No commit, push or external deployment performed."
+  ]
+}

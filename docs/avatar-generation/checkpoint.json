@@ -1,0 +1,77 @@
+{
+  "updated_at": "2026-12-05T12:12:21.059228+00:00",
+  "ready": 276,
+  "pending_with_reference": 2311,
+  "active_goal": true,
+  "goal_thread_id": "01a231a9-3ae3-79a0-9413-4ecad0aee195",
+  "next_ids": [
+    "21104",
+    "36899",
+    "30533",
+    "1929",
+    "498792",
+    "415",
+    "333",
+    "912"
+  ],
+  "next_players": [
+    {
+      "id": "21104",
+      "name": "Kolo Muani Randal",
+      "team": "Juventus"
+    },
+    {
+      "id": "36899",
+      "name": "Koopmeiners Teun",
+      "team": "Juventus"
+    },
+    {
+      "id": "30533",
+      "name": "Locatelli Manuel",
+      "team": "Juventus"
+    },
+    {
+      "id": "1929",
+      "name": "Lucumi Jhon",
+      "team": "Juventus"
+    },
+    {
+      "id": "498792",
+      "name": "Makiobo Grady",
+      "team": "Juventus"
+    },
+    {
+      "id": "415",
+      "name": "McKennie Weston",
+      "team": "Juventus"
+    },
+    {
+      "id": "333",
+      "name": "Milik Arkadiusz",
+      "team": "Juventus"
+    },
+    {
+      "id": "912",
+      "name": "Neto",
+      "team": "Juventus"
+    }
+  ],
+  "last_completed_batch": "juventus2",
+  "generation_active": false,
+  "resume_schedule": {
+    "at": "2026-12-05T14:45:00+01:00",
+    "timezone": "Europe/Rome",
+    "method": "codex queue --resume",
+    "helper": "tools/resume_avatars_at.ps1",
+    "runtime_state": "data/runtime/avatar_resume_20261205_1445.json",
+    "status": "waiting",
+    "verified_pid": 41696
+  },
+  "constraints": [
+    "builtin image_gen only; no paid API/CLI fallback",
+    "inspect references and outputs",
+    "install only new approved avatars",
+    "preserve existing files and source originals",
+    "update checkpoint and Git after batches"
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "api_id": "26845",
+  "player_id": 171,
+  "name": "Douvikas Anastasios",
+  "team": "Como",
+  "priority": 0,
+  "shirt_colors": [
+    "#174ba0",
+    "#e8e8e3"
+  ],
+  "photo_url": "https://media.api-sports.io/football/players/26845.png",
+  "reference": "data/runtime/player_avatars/references/26845.png",
+  "avatar_status": "ready",
+  "reference_status": "available",
+  "reference_hash": "27e217fdc7e66f1e8aab267534f8fb983cf4d42d1e15b6010f1cadfc486ab707",
+  "generation_state": "ready",
+  "avatar_file": "app/web/static/player_avatars/cartoon-v2/26845.png",
+  "generation_method": "built-in image_gen",
+  "avatar_style": "cartoon-v2",
+  "generated_original": "/mnt/c/Users/antonello.federico/.codex/generated_images/01a231a9-3ae3-79a0-9413-4ecad0aee195/exec-eaff1f71-dda4-426f-a704-e33984d6ad21.png",
+  "prompt": "Use case: stylized-concept. Asset type: original cartoon football player avatar for a dashboard, unmistakably drawn even at 72 pixels. Subject: Anastasios Douvikas. Input images: image 1 is ONLY appearance reference. Preserve these observed broad traits: fair warm skin, short dark brown hair swept up in a quiff, brown eyes, nearly clean-shaven face with only very faint stubble, long face and relaxed smile. Image 2 is ONLY the approved cartoon STYLE reference; match the graphic proportions and outlines, never copy its face or complexion. Create an original friendly, respectful sports caricature: oversized head, compact shoulders, slightly oversized expressive eyes, simplified geometric nose and mouth, very thick dark navy outlines, large FLAT color areas, ONE hard-edged shadow tone per material. Hair and facial hair in simple graphic shapes without individual strands. Keep image 1 skin tone, hair color and eye color. Centered forward-facing head and short shoulders in a square, all hair and ears inside with margin, pleasant relaxed smile. Plain unbranded sports shirt in Como blue #174ba0 and warm white #e8e8e3. No sponsor, badge or logo. Genuinely transparent RGBA background. No text, frame or watermark. Avoid all photorealism, pores, skin texture, realistic lighting, soft gradients, detailed hair and painterly rendering.",
+  "generated_at": "2026-12-04T09:15:17.259831+00:00",
+  "visual_review": "approved: reference traits, approved cartoon style, no branding"
+}

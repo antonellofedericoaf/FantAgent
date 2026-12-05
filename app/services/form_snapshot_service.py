@@ -9,7 +9,7 @@ from app.services.form_availability_service import FormAvailabilityService
 
 
 class FormSnapshotService(PlayerFormService):
-    MODEL_VERSION = 'form_v7_2_iff_vt90_columns'
+    MODEL_VERSION = 'form_v7_3_explicit_sv'
     DEFAULT_RECENT_WINDOW = 3
     MIN_CONFIDENCE = 0.0
     MIN_AVAILABLE_WEIGHT = 0.0
@@ -46,7 +46,8 @@ class FormSnapshotService(PlayerFormService):
                 'formula':'P_recent + 0.40 * (P_recent - P_previous) + bonus_streak',
                 'momentum_weight':0.40,'streak_bonus':0.35,'absence_tolerance':1,
                 'bonus_rules':asdict(BonusRules()),'base_vote':'api_football',
-                'provided_fantavoto_priority':True,'missing_votes_are_not_zero':True}
+                'provided_fantavoto_priority':True,'missing_votes_are_not_zero':True,
+                'explicit_sv_excluded_from_fantasy_appearances':True}
 
 
     def _load_fixtures(self, season):
@@ -225,7 +226,8 @@ class FormSnapshotService(PlayerFormService):
                 recent_presence_factor=model.recent.presence_factor,previous_presence_factor=model.previous.presence_factor,
                 trend_current_score=rounded(p_recent),previous_score=rounded(p_previous) if previous_n else None,
                 trend_delta=rounded(delta),trend=movement,
-                trend_status='missing_votes' if iff is None or not recent_covered or not previous_covered else 'ready' if previous_n else 'not_enough_games',
+                trend_status='missing_votes' if p_recent is None or previous_n and p_previous is None or not recent_covered or not previous_covered else 'ready' if previous_n else 'not_enough_games',
+                without_vote_recent=model.recent.without_vote,without_vote_previous=model.previous.without_vote,
                 fantasy_sources=sorted(sources),fantasy_missing_counters=sorted(missing),
                 fantasy_complete_matches=complete_votes,bonus_games_recent=model.recent.bonus_games,
                 fantasy_vote_samples=model.recent.rated,calendar_coverage_complete=recent_covered and previous_covered,

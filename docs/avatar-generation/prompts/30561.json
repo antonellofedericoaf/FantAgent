@@ -1,0 +1,24 @@
+{
+  "api_id": "30561",
+  "player_id": 128,
+  "name": "Deiola Alessandro",
+  "team": "Cagliari",
+  "priority": 0,
+  "shirt_colors": [
+    "#a3213b",
+    "#17395c"
+  ],
+  "photo_url": "https://media.api-sports.io/football/players/30561.png",
+  "reference": "data/runtime/player_avatars/references/30561.png",
+  "avatar_status": "ready",
+  "reference_status": "available",
+  "reference_hash": "2d84c1fa82ce61c0353524bcd678650703832e4d96decf4960b504978e0d40e5",
+  "generation_state": "ready",
+  "avatar_file": "app/web/static/player_avatars/cartoon-v2/30561.png",
+  "generation_method": "built-in image_gen",
+  "avatar_style": "cartoon-v2",
+  "generated_original": "/mnt/c/Users/antonello.federico/.codex/generated_images/01a231a9-3ae3-79a0-9413-4ecad0aee195/exec-9718be48-f2b2-4bf5-86c2-58bc1fec031d.png",
+  "prompt": "Use case: stylized-concept.\nAsset type: original cartoon football avatar for a dashboard, unmistakably drawn even at 72 pixels.\nSubject: Alessandro Deiola.\nInput images: image 1 is ONLY appearance reference. Keep these observed broad traits: light-medium olive skin, cropped dark hair with faded sides and a small grey/white streak near the front, brown eyes, dark eyebrows, thin dark moustache and short jaw/chin stubble. Image 2 is ONLY the approved cartoon STYLE reference; match the graphic proportions and outlines, never copy its face or complexion.\nCreate an original friendly, respectful sports caricature: oversized head, compact shoulders, slightly oversized expressive eyes, simplified geometric nose and mouth, very thick dark navy outlines, large FLAT color areas, ONE hard-edged shadow tone per material. Hair and facial hair in simple graphic shapes without individual strands. Keep image 1 skin tone, hair color and eye color.\nCentered forward-facing head and short shoulders in a square, all hair and ears inside with margin, pleasant relaxed smile. Plain unbranded sports shirt in Cagliari red #a3213b and navy #17395c. No sponsor, badge or logo.\nGenuinely transparent RGBA background. No text, frame or watermark. Avoid all photorealism, pores, skin texture, realistic lighting, soft gradients, detailed hair and painterly rendering.",
+  "generated_at": "2026-12-04T08:33:51.942086+00:00",
+  "visual_review": "approved: reference traits and approved cartoon style"
+}

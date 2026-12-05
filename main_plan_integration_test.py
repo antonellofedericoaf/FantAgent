@@ -26,7 +26,7 @@ async def exchange(url, user=BASIC, method="GET"):
     scope={"type":"http","asgi":{"version":"3.0","spec_version":"2.4"},
            "http_version":"1.1","scheme":"http","method":method,"path":unquote(parts.path),
            "raw_path":parts.path.encode(),"query_string":parts.query.encode(),
-           "headers":[],"server":("test",80),"client":("127.0.0.1",1234)}
+           "headers":[(b"authorization",b"Bearer isolated-test")] if user else [],"server":("test",80),"client":("127.0.0.1",1234)}
     with patch.object(main.AuthService,"user_from_request",return_value=user),patch.object(main.AnalyticsService,"record"):
         await main.app(scope,receive,send)
     status=next(m["status"] for m in messages if m["type"]=="http.response.start")

@@ -65,7 +65,7 @@ def export_row(**changes):
     row.update(changes);return row
 
 
-def test_xlsx_has_team_blocks_typed_ids_exact_header_and_separate_variants():
+def test_xlsx_has_team_blocks_typed_ids_exact_header_and_single_vote():
     rows=[export_row(),export_row(player_id=100,player='NO CODE',listone_id=None)]
     data=Vt90ExportService.excel(rows,'2026-2027',12,'calibrated')
     wb=load_workbook(BytesIO(data),data_only=False)
@@ -73,10 +73,10 @@ def test_xlsx_has_team_blocks_typed_ids_exact_header_and_separate_variants():
     ws=wb['Fantacalcio']
     assert ws['A5'].value=='A' and [c.value for c in ws[6]]==STANDARD_HEADERS
     assert ws['A7'].value==1234 and ws['A7'].data_type=='n'
-    assert ws['D7'].value==7.4 and ws['E7'].value==1 and ws['I7'].value==1
+    assert ws['D7'].value==7.2 and ws['E7'].value==1 and ws['I7'].value==1
     assert ws.max_column==13 and ws.max_row==7
     assert dict(wb['Regolamento'].values)['Base voto']==6.0
-    assert wb['Tattica90']['E2'].value==7.2 and wb['Tattica90']['G2'].value==13.2
+    assert wb['Tattica90']['E2'].value==7.2 and wb['Tattica90']['F2'].value==13.2
     assert wb['Non associati']['A2'].value==100
 
 
@@ -104,6 +104,16 @@ def test_view_filters_before_pagination_and_averages_only_real_votes():
     assert agg[0]['matches']==2 and agg[0]['vt90_sample_size']==1 and agg[0]['vt90']==7.2
 
 
+@pytest.fixture(autouse=True)
+def stable_private_vote_permissions(monkeypatch):
+    from app.services.site_access_service import SiteAccessService
+    from app.services.auth_service import AuthService
+    config={"revision":1,"pages":SiteAccessService.defaults(),"guest_profile_limit":3,
+            "trial_enabled":True,"trial_days":7,"catalogue":[]}
+    monkeypatch.setattr(SiteAccessService,"get",classmethod(lambda cls:config))
+    monkeypatch.setattr(AuthService,"provider",staticmethod(lambda:"local"))
+
+
 @pytest.mark.parametrize('plan,role',[('basic','user'),('premium','user'),('premium','admin')])
 def test_private_vote_views_and_csv_are_available_to_authenticated_plans(plan,role):
     from unittest.mock import patch
@@ -116,7 +126,7 @@ def test_private_vote_views_and_csv_are_available_to_authenticated_plans(plan,ro
         assert request('/api/vt90/ratings?page_size=30',user)[0]==200
         assert request('/api/vt90/ratings?page_size=35',user)[0]==400
         status,body=request('/api/vt90/export?format=csv&round=12',user)
-        assert status==200 and 'VT90 calibrato' in body and 'FVT90' in body
+        assert status==200 and ';VT90;' in body and 'VT90 calibrato' not in body and 'FVT90' in body
         assert request('/api/vt90/export?format=xlsx',user)[0]==400
         assert request('/api/vt90/ratings?round=0',user)[0]==422
 
@@ -132,7 +142,7 @@ def test_suspended_session_cannot_download_votes():
             messages=[]
             async def receive():return {'type':'http.request','body':b'','more_body':False}
             async def send(message):messages.append(message)
-            scope={'type':'http','asgi':{'version':'3.0','spec_version':'2.4'},'http_version':'1.1','scheme':'http','method':'GET','path':'/api/vt90/export','raw_path':b'/api/vt90/export','query_string':b'format=csv','headers':[],'server':('test',80),'client':('127.0.0.1',1234)}
+            scope={'type':'http','asgi':{'version':'3.0','spec_version':'2.4'},'http_version':'1.1','scheme':'http','method':'GET','path':'/api/vt90/export','raw_path':b'/api/vt90/export','query_string':b'format=csv','headers':[(b'authorization',b'Bearer suspended-test-session')],'server':('test',80),'client':('127.0.0.1',1234)}
             with patch.object(main.AuthService,'user_from_request',side_effect=HTTPException(403,'Account sospeso')):
                 await main.app(scope,receive,send)
             return next(m['status'] for m in messages if m['type']=='http.response.start')

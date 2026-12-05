@@ -16,6 +16,7 @@
     document.querySelector('#team-grid').innerHTML=rows.map(t=>`<article class="team-card club-card"><button class="club-title" data-club="${t.api_team_id}" data-club-tab="summary">${safeLogo(t.logo)}<span><strong>${esc(t.name)}</strong><small>Statistiche della stagione →</small></span></button><div class="team-meta"><button data-club="${t.api_team_id}" data-club-tab="roster"><strong>${t.players}</strong><span>ROSA</span></button><button data-club="${t.api_team_id}" data-club-tab="matches"><strong>${t.matches}</strong><span>PARTITE</span></button><button data-club="${t.api_team_id}" data-club-tab="injuries"><strong>${t.active_injuries}</strong><span>INFORTUNI</span></button></div><small class="hint club-card-note">Assenze segnalate all’ultima gara · ${p.date(t.injury_reference)}</small></article>`).join('')||empty('Nessuna squadra disponibile per questa ricerca o stagione.');
   }
   renderTeams=function(){
+    if(state.user?.role!=="admin" && !state.access?.allowed_pages?.includes("teams"))return;
     if(catalogSeason===state.season&&catalog){drawCatalog();return}
     const season=state.season;if(catalogPending===season)return;catalogPending=season;
     document.querySelector('#team-grid').innerHTML=empty('Caricamento squadre…');
@@ -31,7 +32,7 @@
   function roster(data){
     const positions={Goalkeeper:'Portiere',Defender:'Difensore',Midfielder:'Centrocampista',Attacker:'Attaccante'};
     const rows=[...data.roster].sort((a,b)=>['Goalkeeper','Defender','Midfielder','Attacker'].indexOf(a.position)-['Goalkeeper','Defender','Midfielder','Attacker'].indexOf(b.position)||a.name.localeCompare(b.name));
-    return `<h3>Rosa ${esc(data.season)}</h3><p class="hint">Rosa fotografata al ${p.date(data.roster_updated_at)}. Le statistiche si riferiscono alla Serie A con questa squadra; clicca un nome per la scheda completa.</p>`+p.table(['N°','Calciatore','Ruolo','Età','Presenze','Minuti','Gol','Assist','Voto API-Football','VT90 puro','VT90 calibrato'],rows.map(r=>{const s=r.season_statistics[0]||{};return [fmt(r.number),ui.playerLink(r.api_player_id,r.name,r.local_player_id),esc(positions[r.position]||r.position||'—'),fmt(r.age),fmt(s.games?.appearences),fmt(s.games?.minutes),fmt(s.goals?.total),fmt(s.goals?.assists),fmt(s.games?.rating),fmt(r.vt90),fmt(r.vt90_calibrated)]}));
+    return `<h3>Rosa ${esc(data.season)}</h3><p class="hint">Rosa fotografata al ${p.date(data.roster_updated_at)}. Le statistiche si riferiscono alla Serie A con questa squadra; clicca un nome per la scheda completa.</p>`+p.table(['N°','Calciatore','Ruolo','Età','Presenze','Minuti','Gol','Assist','Voto API-Football','VT90'],rows.map(r=>{const s=r.season_statistics[0]||{};return [fmt(r.number),ui.playerLink(r.api_player_id,r.name,r.local_player_id),esc(positions[r.position]||r.position||'—'),fmt(r.age),fmt(s.games?.appearences),fmt(s.games?.minutes),fmt(s.goals?.total),fmt(s.goals?.assists),fmt(s.games?.rating),fmt(r.vt90)]}));
   }
   function statTiles(stats){return stats?.length?p.cards(stats.map(s=>[ui.label(s.type),s.value])):empty('Statistiche non presenti nell’archivio per questa gara.');}
   function matches(data){
@@ -59,6 +60,7 @@
     ui.bind(detail,data.season);
   }
   async function openClub(id,tab='summary'){
+    if(window.FantagentAccess&&!window.FantagentAccess.allowed('teams')){window.FantagentAccess.gate();return;}
     const token=++teamRequest,season=state.season;clubSeason=season;
     showView('teams');container.classList.add('club-open');detail.hidden=false;detail.innerHTML=empty('Caricamento squadra…');
     try{const data=await api(`/api/football/teams/${Number(id)}/profile?`+new URLSearchParams({season}));if(token!==teamRequest||season!==state.season)return;activeClub=data;drawClub(data,tab);detail.scrollIntoView({block:'start',behavior:'smooth'})}catch(error){if(token===teamRequest){detail.innerHTML=`<button class="secondary club-back">← Tutte le squadre</button>${empty(error.message)}`;detail.querySelector('button').onclick=closeClub}}

@@ -1,0 +1,74 @@
+{
+  "http": {
+    "guest": {
+      "/api/fantacalcio/insights?season=2026-2027&kind=price": 401,
+      "/api/fantacalcio/insights?season=2026-2027&kind=trend": 401,
+      "/api/football/catalog?season=2026-2027": 401,
+      "/api/admin/analytics": 401,
+      "/api/jobs": 401,
+      "/api/overview": 401,
+      "absolute": 200
+    },
+    "basic": {
+      "/api/fantacalcio/insights?season=2026-2027&kind=price": 403,
+      "/api/fantacalcio/insights?season=2026-2027&kind=trend": 403,
+      "/api/football/catalog?season=2026-2027": 403,
+      "/api/admin/analytics": 403,
+      "/api/jobs": 403,
+      "/api/overview": 403,
+      "absolute": 200
+    },
+    "premium": {
+      "/api/fantacalcio/insights?season=2026-2027&kind=price": 403,
+      "/api/fantacalcio/insights?season=2026-2027&kind=trend": 403,
+      "/api/football/catalog?season=2026-2027": 403,
+      "/api/admin/analytics": 403,
+      "/api/jobs": 403,
+      "/api/overview": 403,
+      "absolute": 200
+    },
+    "admin": {
+      "/api/fantacalcio/insights?season=2026-2027&kind=price": 200,
+      "/api/fantacalcio/insights?season=2026-2027&kind=trend": 200,
+      "/api/football/catalog?season=2026-2027": 200,
+      "/api/admin/analytics": 200,
+      "/api/jobs": 200,
+      "/api/overview": 200,
+      "absolute": 200
+    },
+    "suspended": {
+      "/api/fantacalcio/insights?season=2026-2027&kind=price": 403,
+      "/api/fantacalcio/insights?season=2026-2027&kind=trend": 403,
+      "/api/football/catalog?season=2026-2027": 403,
+      "/api/admin/analytics": 403,
+      "/api/jobs": 403,
+      "/api/overview": 403,
+      "absolute": 403
+    }
+  },
+  "screenshots": [],
+  "statistics_verified": true,
+  "browser": {
+    "guest": {
+      "errors": [],
+      "width": 390,
+      "status": "passed"
+    },
+    "basic": {
+      "errors": [],
+      "width": 1440,
+      "status": "passed"
+    },
+    "premium": {
+      "errors": [],
+      "width": 1440,
+      "status": "passed"
+    },
+    "admin": {
+      "errors": [],
+      "width": 1440,
+      "status": "passed"
+    }
+  },
+  "status": "passed"
+}

@@ -1,0 +1,23 @@
+{
+  "browser": {
+    "basic-1440": {
+      "status": "passed",
+      "errors": []
+    },
+    "basic-390": {
+      "status": "passed",
+      "errors": []
+    },
+    "admin-1440": {
+      "status": "passed",
+      "errors": []
+    }
+  },
+  "screenshots": [
+    "reports/managed-league-lineup-1440-2026-12-04.png",
+    "reports/managed-league-lineup-390-2026-12-04.png",
+    "reports/managed-league-settings-2026-12-04.png",
+    "reports/vt90-publication-2026-12-04.png"
+  ],
+  "status": "passed"
+}

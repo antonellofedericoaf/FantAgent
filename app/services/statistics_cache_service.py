@@ -13,7 +13,8 @@ class StatisticsCacheService:
     @classmethod
     def get(cls,name,parameters,compute):
         from app.analysis.voto_tattica90 import MODEL_VERSION
-        parameters={**parameters,'_vt90_model':MODEL_VERSION}
+        from app.services.player_name_service import PlayerNameService
+        parameters={**parameters,'_vt90_model':MODEL_VERSION,'_player_names':PlayerNameService.VERSION}
         namespace='statistics-v3-'+name
         with engine.connect() as c:version=DerivedResultService._version(c)
         day=datetime.now(ZoneInfo('Europe/Rome')).date().isoformat()

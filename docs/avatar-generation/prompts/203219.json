@@ -1,0 +1,18 @@
+{
+  "api_id": "203219",
+  "player_id": 383,
+  "name": "Siebert Jamil",
+  "team": "Lecce",
+  "priority": 0,
+  "shirt_colors": [
+    "#e9bd40",
+    "#b22b3c"
+  ],
+  "photo_url": "https://media.api-sports.io/football/players/203219.png",
+  "reference": "data/runtime/player_avatars/references/203219.png",
+  "avatar_status": "pending",
+  "reference_status": "available",
+  "reference_hash": "e7b7054351fc9f74fdd6d55029e2f5e0786dba6e93996bc641a65893b41107f4",
+  "generation_state": "queued_cartoon_v2",
+  "prompt": "Use case: stylized-concept. Create an original, unmistakably CARTOON football avatar of Siebert Jamil. The supplied photo is a reference ONLY for observed skin color, hair color and hairstyle, facial hair and a few distinctive face traits. Reinterpret the person as a bold hand-drawn comic character, visibly cartoon even at 72 pixels: oversized head, compact narrow shoulders, slightly oversized expressive eyes and simplified geometric nose and mouth, thick dark navy ink outlines, broad flat color areas and just ONE hard-edged shadow tone per material. Hair and beard are graphic solid shapes with a few broad strokes; do not draw individual hairs. Skin is a smooth flat color with zero pores, no realistic texture, no gradients, no photographic or painterly rendering, no realistic lighting, no detailed anatomical shading. Preserve the observed complexion without lightening it. Cheerful, stylish, respectful sports caricature. Centered head and short upper-shoulders bust, square composition, all hair and ears inside frame with margin. Plain unbranded shirt in #e9bd40 and #b22b3c, no sponsor, badge or logo. Transparent background, no text, no frame, no watermark. A clearly drawn cartoon character is the overriding priority; do not recreate the source as a realistic portrait. Image 1 is the person's appearance reference. Image 2 is ONLY the approved cartoon STYLE reference: match its bold outlines, shape simplification and proportions, while retaining the first person's own observed complexion and distinctive features. Do not copy image 2's skin, face or hair."
+}

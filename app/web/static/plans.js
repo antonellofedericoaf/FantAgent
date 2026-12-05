@@ -1,6 +1,7 @@
 /* Plan presentation only; access and preview identities are enforced by the API. */
 (() => {
   "use strict";
+  let visitor = false;
   let entitlement = null, latestUsage = null, accountActive = false, administrator = false;
   const previews = new Map();
   const defaults = {analysis: 3, player_form: 7, deals: 7, probable_lineups: 1};
@@ -64,15 +65,16 @@
   }
   function render() {
     if (!accountActive || !entitlement) return;
+    if(visitor){const badge=document.getElementById("account-plan");if(badge)badge.textContent="Ospite";document.querySelectorAll('[id^="plan-"]').forEach(node=>node.hidden=true);return;}
     if(administrator){const badge=document.getElementById("account-plan");if(badge)badge.textContent="Admin";document.querySelectorAll('[id^="plan-"]').forEach(node=>node.hidden=true);return;}
     document.querySelectorAll('[id^="plan-"]').forEach(node => { node.hidden = false; });
     const premium = entitlement.premium === true, badge = document.getElementById("account-plan");
-    if (badge) { badge.textContent = premium ? "Premium" : "Basic"; badge.classList.add("plan-badge"); badge.dataset.plan = premium ? "premium" : "basic"; }
+    if (badge) { badge.textContent = premium ? (entitlement.trial?.active ? "Premium in prova" : "Premium") : "Basic"; badge.classList.add("plan-badge"); badge.dataset.plan = premium ? "premium" : "basic"; }
     const header = slot("plan-header-action", document.querySelector(".header-actions"));
     const side = slot("plan-sidebar-card", document.querySelector(".sidebar"));
     const banner = slot("plan-banner", document.querySelector("main > header"), true);
     if (header) {
-      const action = link(premium ? "Gestisci abbonamento" : "Passa a Premium", premium ? "plan-manage" : "plan-upgrade");
+      const action = link(premium ? (entitlement.trial?.active ? "Continua con Premium" : "Gestisci abbonamento") : "Passa a Premium", premium ? "plan-manage" : "plan-upgrade");
       if (premium) action.href = "/premium#subscription";
       replace(header, action);
     }
@@ -80,7 +82,7 @@
       side.className = "plan-sidebar-card";
       const children = [el("span", "plan-kicker", "IL TUO PIANO"), el("strong", "plan-title", premium ? "Premium attivo" : "Basic · entra in partita"), el("p", "", usageLabel())];
       if (!premium) children.push(el("p", "", limit("player_form") + " calciatori Forma · " + limit("deals") + " affari · " + limit("probable_lineups") + " partita nelle Probabili"));
-      const action = link(premium ? "Gestisci abbonamento" : "Scopri Premium →", premium ? "plan-manage" : "plan-upgrade");
+      const action = link(premium ? (entitlement.trial?.active ? "Continua con Premium" : "Gestisci abbonamento") : "Scopri Premium →", premium ? "plan-manage" : "plan-upgrade");
       if (premium) action.href = "/premium#subscription";
       children.push(action); replace(side, ...children);
     }
@@ -103,6 +105,7 @@
   function acceptAccount(account, initial = false) {
     accountActive = !!account?.user && account.user.status !== "suspended";
     administrator = account?.user?.role === "admin";
+    visitor = account?.user?.role === "guest";
     entitlement = accountActive ? account.entitlements || null : null;
     if (initial && entitlement && latestUsage) entitlement = {...entitlement, analysis: latestUsage};
     if (!accountActive || !entitlement) {

@@ -141,17 +141,17 @@
       ["Bonus", "components", value => value.bonuses == null ? "—" : `${value.bonuses}%`],
       [`Voto ${shortSeason(state.season)}`, "components", value => value.average_rating ?? "-"],
       [`VT90 ${shortSeason(state.season)}`, "components", value => value.vt90 ?? "—"],
-      [`VT90 calibrato ${shortSeason(state.season)}`, "components", value => value.vt90_calibrated ?? "—"],
+
       [`Gol ${shortSeason(state.season)}`, "components", value => value.goals],
       [`Assist ${shortSeason(state.season)}`, "components", value => value.assists],
       [`Voto ${shortSeason(seasonAtOffset(state.season, 1))}`, "season_history", (value, row) => historyValue(row, "average_rating", 0)],
       [`VT90 ${shortSeason(seasonAtOffset(state.season, 1))}`, "season_history", (value, row) => historyValue(row, "vt90", 0)],
-      [`VT90 calibrato ${shortSeason(seasonAtOffset(state.season, 1))}`, "season_history", (value, row) => historyValue(row, "vt90_calibrated", 0)],
+
       [`Gol ${shortSeason(seasonAtOffset(state.season, 1))}`, "season_history", (value, row) => historyValue(row, "goals", 0)],
       [`Assist ${shortSeason(seasonAtOffset(state.season, 1))}`, "season_history", (value, row) => historyValue(row, "assists", 0)],
       [`Voto ${shortSeason(seasonAtOffset(state.season, 2))}`, "season_history", (value, row) => historyValue(row, "average_rating", 1)],
       [`VT90 ${shortSeason(seasonAtOffset(state.season, 2))}`, "season_history", (value, row) => historyValue(row, "vt90", 1)],
-      [`VT90 calibrato ${shortSeason(seasonAtOffset(state.season, 2))}`, "season_history", (value, row) => historyValue(row, "vt90_calibrated", 1)],
+
       [`Gol ${shortSeason(seasonAtOffset(state.season, 2))}`, "season_history", (value, row) => historyValue(row, "goals", 1)],
       [`Assist ${shortSeason(seasonAtOffset(state.season, 2))}`, "season_history", (value, row) => historyValue(row, "assists", 1)],
     ]);
@@ -594,6 +594,7 @@
   });
 
   [builderTab, reviewTab].forEach(button => button.onclick = async () => {
+    if(!fcAllowed(button.dataset.fcTab))return;
     showFantacalcioTab(button.dataset.fcTab);
     try { await loadPool(); } catch (error) { toast(error.message); }
   });
@@ -601,9 +602,9 @@
   [review, builder].forEach(panel => tabObserver.observe(panel, {attributes:true, attributeFilter:["class"]}));
   // Il tab può essere ripristinato già attivo dopo un refresh: in quel
   // caso non riceve alcun click, quindi carichiamo subito l'elenco salvato.
-  accountReady.then(account=>{if(account.user)return loadSavedSquads().then(() => {if (review.classList.contains("active") || builder.classList.contains("active")) return loadPool();})}).catch(error => toast(error.message));
+  accountReady.then(account=>{if(account.user?.id&&(account.user.role==="admin"||account.access?.allowed_pages?.includes("fantacalcio-squad")))return loadSavedSquads().then(() => {if (review.classList.contains("active") || builder.classList.contains("active")) return loadPool();})}).catch(error => toast(error.message));
   $("#season").addEventListener("change", async () => {
-    if (!state.user) return;
+    if (!state.user?.id || (state.user.role!=="admin"&&!state.access?.allowed_pages?.includes("fantacalcio-squad"))) return;
     squadState.activeSavedId = null; squadState.savedRow = null; squadState.generated = null;
     $("#fc-builder-save").hidden = true; $("#fc-squad-result").innerHTML = "";
     $("#fc-saved-squad").value = "";

@@ -1,0 +1,727 @@
+{
+  "recent_all": {
+    "players": 604,
+    "trends": {
+      "rising": 137,
+      "stable": 317,
+      "falling": 150
+    },
+    "examples": [
+      {
+        "player_id": 297,
+        "player": "Esposito Francesco Pio",
+        "team": "Inter",
+        "iff": 10.936,
+        "delta": 1.2733,
+        "p_recent": 10.4267,
+        "previous_score": 9.1533,
+        "g_recent": 3,
+        "matches": 3,
+        "minutes": 194,
+        "trend": "rising",
+        "trend_status": "ready",
+        "without_vote_recent": 0,
+        "without_vote_previous": 0
+      },
+      {
+        "player_id": 367,
+        "player": "Isaksen Gustav",
+        "team": "Lazio",
+        "iff": 8.018,
+        "delta": -1.9133,
+        "p_recent": 8.4333,
+        "previous_score": 10.3467,
+        "g_recent": 3,
+        "matches": 3,
+        "minutes": 250,
+        "trend": "falling",
+        "trend_status": "ready",
+        "without_vote_recent": 0,
+        "without_vote_previous": 0
+      },
+      {
+        "player_id": 500,
+        "player": "Ghilardi Daniele",
+        "team": "Roma",
+        "iff": 6.6003,
+        "delta": -0.6617,
+        "p_recent": 6.865,
+        "previous_score": 7.5267,
+        "g_recent": 2,
+        "matches": 2,
+        "minutes": 43,
+        "trend": "stable",
+        "trend_status": "ready",
+        "without_vote_recent": 0,
+        "without_vote_previous": 0
+      },
+      {
+        "player_id": 680,
+        "player": "Kolo Muani Randal",
+        "team": "Juventus",
+        "iff": 6.126,
+        "delta": -2.11,
+        "p_recent": 6.97,
+        "previous_score": 9.08,
+        "g_recent": 2,
+        "matches": 3,
+        "minutes": 93,
+        "trend": "falling",
+        "trend_status": "ready",
+        "without_vote_recent": 1,
+        "without_vote_previous": 0
+      },
+      {
+        "player_id": 1503,
+        "player": "Mbangula Samuel",
+        "team": "Bologna",
+        "iff": 4.3867,
+        "delta": -5.6167,
+        "p_recent": 6.6333,
+        "previous_score": 12.25,
+        "g_recent": 3,
+        "matches": 3,
+        "minutes": 131,
+        "trend": "falling",
+        "trend_status": "ready",
+        "without_vote_recent": 0,
+        "without_vote_previous": 1
+      }
+    ],
+    "still_missing_votes": []
+  },
+  "recent_serie-a": {
+    "players": 593,
+    "trends": {
+      "rising": 125,
+      "stable": 315,
+      "falling": 153
+    },
+    "examples": [
+      {
+        "player_id": 297,
+        "player": "Esposito Francesco Pio",
+        "team": "Inter",
+        "iff": 14.1987,
+        "delta": 5.2133,
+        "p_recent": 11.7633,
+        "previous_score": 6.55,
+        "g_recent": 3,
+        "matches": 3,
+        "minutes": 180,
+        "trend": "rising",
+        "trend_status": "ready",
+        "without_vote_recent": 0,
+        "without_vote_previous": 0
+      },
+      {
+        "player_id": 367,
+        "player": "Isaksen Gustav",
+        "team": "Lazio",
+        "iff": 8.018,
+        "delta": -1.9133,
+        "p_recent": 8.4333,
+        "previous_score": 10.3467,
+        "g_recent": 3,
+        "matches": 3,
+        "minutes": 250,
+        "trend": "falling",
+        "trend_status": "ready",
+        "without_vote_recent": 0,
+        "without_vote_previous": 0
+      },
+      {
+        "player_id": 680,
+        "player": "Kolo Muani Randal",
+        "team": "Juventus",
+        "iff": 7.9513,
+        "delta": 0.8867,
+        "p_recent": 7.2467,
+        "previous_score": 6.36,
+        "g_recent": 3,
+        "matches": 3,
+        "minutes": 179,
+        "trend": "rising",
+        "trend_status": "ready",
+        "without_vote_recent": 0,
+        "without_vote_previous": 0
+      },
+      {
+        "player_id": 500,
+        "player": "Ghilardi Daniele",
+        "team": "Roma",
+        "iff": 6.9153,
+        "delta": -0.4867,
+        "p_recent": 7.11,
+        "previous_score": 7.5967,
+        "g_recent": 2,
+        "matches": 2,
+        "minutes": 25,
+        "trend": "stable",
+        "trend_status": "ready",
+        "without_vote_recent": 0,
+        "without_vote_previous": 0
+      },
+      {
+        "player_id": 1503,
+        "player": "Mbangula Samuel",
+        "team": "Bologna",
+        "iff": 4.3867,
+        "delta": -5.6167,
+        "p_recent": 6.6333,
+        "previous_score": 12.25,
+        "g_recent": 3,
+        "matches": 3,
+        "minutes": 131,
+        "trend": "falling",
+        "trend_status": "ready",
+        "without_vote_recent": 0,
+        "without_vote_previous": 1
+      }
+    ],
+    "still_missing_votes": []
+  },
+  "season_serie-a": {
+    "players": 593,
+    "trends": {
+      "rising": 157,
+      "stable": 259,
+      "falling": 177
+    },
+    "examples": [
+      {
+        "player_id": 1503,
+        "player": "Mbangula Samuel",
+        "team": "Bologna",
+        "iff": 11.782,
+        "delta": 7.255,
+        "p_recent": 8.88,
+        "previous_score": 1.625,
+        "g_recent": 5,
+        "matches": 8,
+        "minutes": 267,
+        "trend": "rising",
+        "trend_status": "ready",
+        "without_vote_recent": 0,
+        "without_vote_previous": 1
+      },
+      {
+        "player_id": 297,
+        "player": "Esposito Francesco Pio",
+        "team": "Inter",
+        "iff": 10.5632,
+        "delta": 2.188,
+        "p_recent": 9.688,
+        "previous_score": 7.5,
+        "g_recent": 5,
+        "matches": 13,
+        "minutes": 687,
+        "trend": "rising",
+        "trend_status": "ready",
+        "without_vote_recent": 0,
+        "without_vote_previous": 1
+      },
+      {
+        "player_id": 367,
+        "player": "Isaksen Gustav",
+        "team": "Lazio",
+        "iff": 10.4972,
+        "delta": 0.998,
+        "p_recent": 9.748,
+        "previous_score": 8.75,
+        "g_recent": 5,
+        "matches": 13,
+        "minutes": 809,
+        "trend": "rising",
+        "trend_status": "ready",
+        "without_vote_recent": 0,
+        "without_vote_previous": 1
+      },
+      {
+        "player_id": 500,
+        "player": "Ghilardi Daniele",
+        "team": "Roma",
+        "iff": 10.085,
+        "delta": 4.9125,
+        "p_recent": 7.77,
+        "previous_score": 2.8575,
+        "g_recent": 4,
+        "matches": 9,
+        "minutes": 273,
+        "trend": "rising",
+        "trend_status": "ready",
+        "without_vote_recent": 0,
+        "without_vote_previous": 1
+      },
+      {
+        "player_id": 680,
+        "player": "Kolo Muani Randal",
+        "team": "Juventus",
+        "iff": 6.6296,
+        "delta": -0.736,
+        "p_recent": 6.924,
+        "previous_score": 7.66,
+        "g_recent": 5,
+        "matches": 13,
+        "minutes": 1025,
+        "trend": "stable",
+        "trend_status": "ready",
+        "without_vote_recent": 0,
+        "without_vote_previous": 0
+      }
+    ],
+    "still_missing_votes": []
+  },
+  "milan": [
+    {
+      "player_id": 399,
+      "player": "Maignan Mike",
+      "team_matches": 13,
+      "appearances": 13,
+      "starts": 13,
+      "minutes": 1170
+    },
+    {
+      "player_id": 405,
+      "player": "De Winter Koni",
+      "team_matches": 13,
+      "appearances": 13,
+      "starts": 12,
+      "minutes": 1150
+    },
+    {
+      "player_id": 436,
+      "player": "Ramos Goncalo",
+      "team_matches": 13,
+      "appearances": 13,
+      "starts": 13,
+      "minutes": 1120
+    },
+    {
+      "player_id": 409,
+      "player": "Gila Mario",
+      "team_matches": 13,
+      "appearances": 11,
+      "starts": 11,
+      "minutes": 964
+    },
+    {
+      "player_id": 411,
+      "player": "Pavlović Strahinja",
+      "team_matches": 13,
+      "appearances": 11,
+      "starts": 10,
+      "minutes": 919
+    },
+    {
+      "player_id": 420,
+      "player": "Musah Yunus",
+      "team_matches": 13,
+      "appearances": 13,
+      "starts": 10,
+      "minutes": 919
+    },
+    {
+      "player_id": 421,
+      "player": "Rabiot Adrien",
+      "team_matches": 13,
+      "appearances": 11,
+      "starts": 9,
+      "minutes": 846
+    },
+    {
+      "player_id": 419,
+      "player": "Modrić Luka",
+      "team_matches": 13,
+      "appearances": 12,
+      "starts": 9,
+      "minutes": 836
+    },
+    {
+      "player_id": 435,
+      "player": "Pulišić Christian",
+      "team_matches": 13,
+      "appearances": 10,
+      "starts": 8,
+      "minutes": 720
+    },
+    {
+      "player_id": 1471,
+      "player": "Moreira Diego",
+      "team_matches": 13,
+      "appearances": 9,
+      "starts": 7,
+      "minutes": 664
+    },
+    {
+      "player_id": 429,
+      "player": "Chukwueze Samuel",
+      "team_matches": 13,
+      "appearances": 7,
+      "starts": 6,
+      "minutes": 526
+    },
+    {
+      "player_id": 430,
+      "player": "Cisse Alphadjo",
+      "team_matches": 13,
+      "appearances": 11,
+      "starts": 5,
+      "minutes": 463
+    },
+    {
+      "player_id": 417,
+      "player": "Jashari Ardon",
+      "team_matches": 13,
+      "appearances": 11,
+      "starts": 4,
+      "minutes": 440
+    },
+    {
+      "player_id": 407,
+      "player": "Estupinan Pervis",
+      "team_matches": 13,
+      "appearances": 11,
+      "starts": 6,
+      "minutes": 424
+    },
+    {
+      "player_id": 406,
+      "player": "Diawara Sankhoun",
+      "team_matches": 13,
+      "appearances": 6,
+      "starts": 5,
+      "minutes": 396
+    },
+    {
+      "player_id": 404,
+      "player": "Bartesaghi Davide",
+      "team_matches": 13,
+      "appearances": 7,
+      "starts": 4,
+      "minutes": 325
+    },
+    {
+      "player_id": 1520,
+      "player": "Hutchinson Omari",
+      "team_matches": 13,
+      "appearances": 9,
+      "starts": 3,
+      "minutes": 298
+    },
+    {
+      "player_id": 418,
+      "player": "Loftus-Cheek Ruben",
+      "team_matches": 13,
+      "appearances": 7,
+      "starts": 3,
+      "minutes": 241
+    },
+    {
+      "player_id": 423,
+      "player": "Saelemaekers Alexis",
+      "team_matches": 13,
+      "appearances": 4,
+      "starts": 2,
+      "minutes": 186
+    },
+    {
+      "player_id": 1786,
+      "player": "F. Tomori",
+      "team_matches": 13,
+      "appearances": 4,
+      "starts": 2,
+      "minutes": 161
+    },
+    {
+      "player_id": 408,
+      "player": "Gabbia Matteo",
+      "team_matches": 13,
+      "appearances": 3,
+      "starts": 1,
+      "minutes": 37
+    },
+    {
+      "player_id": 428,
+      "player": "Camarda Francesco",
+      "team_matches": 13,
+      "appearances": 4,
+      "starts": 0,
+      "minutes": 34
+    },
+    {
+      "player_id": 425,
+      "player": "Terracciano Filippo",
+      "team_matches": 13,
+      "appearances": 4,
+      "starts": 0,
+      "minutes": 32
+    },
+    {
+      "player_id": 415,
+      "player": "Comotto Christian",
+      "team_matches": 13,
+      "appearances": 3,
+      "starts": 0,
+      "minutes": 5
+    },
+    {
+      "player_id": 413,
+      "player": "Vladimirov Valeri",
+      "team_matches": 13,
+      "appearances": 0,
+      "starts": 0,
+      "minutes": 0
+    },
+    {
+      "player_id": 402,
+      "player": "Torriani Lorenzo",
+      "team_matches": 13,
+      "appearances": 0,
+      "starts": 0,
+      "minutes": 0
+    },
+    {
+      "player_id": 401,
+      "player": "Terracciano Pietro",
+      "team_matches": 13,
+      "appearances": 0,
+      "starts": 0,
+      "minutes": 0
+    },
+    {
+      "player_id": 2019,
+      "player": "N. Perera",
+      "team_matches": 13,
+      "appearances": 0,
+      "starts": 0,
+      "minutes": 0
+    },
+    {
+      "player_id": 1953,
+      "player": "L. P. Bouyer",
+      "team_matches": 13,
+      "appearances": 0,
+      "starts": 0,
+      "minutes": 0
+    },
+    {
+      "player_id": 2049,
+      "player": "L. Menon",
+      "team_matches": 13,
+      "appearances": 0,
+      "starts": 0,
+      "minutes": 0
+    },
+    {
+      "player_id": 2047,
+      "player": "E. Cisse",
+      "team_matches": 13,
+      "appearances": 0,
+      "starts": 0,
+      "minutes": 0
+    },
+    {
+      "player_id": 414,
+      "player": "Cliff Robbie Vos Silvano",
+      "team_matches": 13,
+      "appearances": 0,
+      "starts": 0,
+      "minutes": 0
+    }
+  ],
+  "cagliari_milan": [
+    {
+      "player_id": 112,
+      "player": "Caprile Elia",
+      "team": "Cagliari",
+      "minutes": 90.0
+    },
+    {
+      "player_id": 121,
+      "player": "Rodriguez Juan",
+      "team": "Cagliari",
+      "minutes": 90.0
+    },
+    {
+      "player_id": 662,
+      "player": "Kofler Raphael",
+      "team": "Cagliari",
+      "minutes": 37.0
+    },
+    {
+      "player_id": 120,
+      "player": "Pedro Jose",
+      "team": "Cagliari",
+      "minutes": 74.0
+    },
+    {
+      "player_id": 119,
+      "player": "Obert Adam",
+      "team": "Cagliari",
+      "minutes": 90.0
+    },
+    {
+      "player_id": 124,
+      "player": "Adopo Michel",
+      "team": "Cagliari",
+      "minutes": 90.0
+    },
+    {
+      "player_id": 139,
+      "player": "Winks Harry",
+      "team": "Cagliari",
+      "minutes": 90.0
+    },
+    {
+      "player_id": 136,
+      "player": "Romano Alessandro",
+      "team": "Cagliari",
+      "minutes": 74.0
+    },
+    {
+      "player_id": 172,
+      "player": "Fadera Alieu",
+      "team": "Cagliari",
+      "minutes": 58.0
+    },
+    {
+      "player_id": 129,
+      "player": "Fazzini Jacopo",
+      "team": "Cagliari",
+      "minutes": 16.0
+    },
+    {
+      "player_id": 128,
+      "player": "Deiola Alessandro",
+      "team": "Cagliari",
+      "minutes": 53.0
+    },
+    {
+      "player_id": 131,
+      "player": "Grandu Nicola",
+      "team": "Cagliari",
+      "minutes": 32.0
+    },
+    {
+      "player_id": 144,
+      "player": "Mendy Paul",
+      "team": "Cagliari",
+      "minutes": 90.0
+    },
+    {
+      "player_id": 67,
+      "player": "Maldini Daniel",
+      "team": "Cagliari",
+      "minutes": 58.0
+    },
+    {
+      "player_id": 1655,
+      "player": "Trepy Yael",
+      "team": "Cagliari",
+      "minutes": 32.0
+    },
+    {
+      "player_id": 207,
+      "player": "Nzola M'Bala",
+      "team": "Cagliari",
+      "minutes": 16.0
+    },
+    {
+      "player_id": 399,
+      "player": "Maignan Mike",
+      "team": "Milan",
+      "minutes": 90.0
+    },
+    {
+      "player_id": 406,
+      "player": "Diawara Sankhoun",
+      "team": "Milan",
+      "minutes": 59.0
+    },
+    {
+      "player_id": 405,
+      "player": "De Winter Koni",
+      "team": "Milan",
+      "minutes": 90.0
+    },
+    {
+      "player_id": 409,
+      "player": "Gila Mario",
+      "team": "Milan",
+      "minutes": 89.0
+    },
+    {
+      "player_id": 1786,
+      "player": "Tomori Fikayo",
+      "team": "Milan",
+      "minutes": 31.0
+    },
+    {
+      "player_id": 425,
+      "player": "Terracciano Filippo",
+      "team": "Milan",
+      "minutes": 1.0
+    },
+    {
+      "player_id": 407,
+      "player": "Estupinan Pervis",
+      "team": "Milan",
+      "minutes": 1.0
+    },
+    {
+      "player_id": 1471,
+      "player": "Moreira Diego",
+      "team": "Milan",
+      "minutes": 90.0
+    },
+    {
+      "player_id": 420,
+      "player": "Musah Yunus",
+      "team": "Milan",
+      "minutes": 90.0
+    },
+    {
+      "player_id": 417,
+      "player": "Jashari Ardon",
+      "team": "Milan",
+      "minutes": 90.0
+    },
+    {
+      "player_id": 1520,
+      "player": "Hutchinson Omari",
+      "team": "Milan",
+      "minutes": 72.0
+    },
+    {
+      "player_id": 435,
+      "player": "Pulišić Christian",
+      "team": "Milan",
+      "minutes": 89.0
+    },
+    {
+      "player_id": 421,
+      "player": "Rabiot Adrien",
+      "team": "Milan",
+      "minutes": 90.0
+    },
+    {
+      "player_id": 430,
+      "player": "Cisse Alphadjo",
+      "team": "Milan",
+      "minutes": 18.0
+    },
+    {
+      "player_id": 415,
+      "player": "Comotto Christian",
+      "team": "Milan",
+      "minutes": 1.0
+    },
+    {
+      "player_id": 436,
+      "player": "Ramos Goncalo",
+      "team": "Milan",
+      "minutes": 89.0
+    }
+  ]
+}

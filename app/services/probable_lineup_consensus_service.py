@@ -1,3 +1,4 @@
+from app.normalization.player_names import TRANSLITERATION
 import json
 import hashlib
 import math
@@ -694,7 +695,7 @@ class ProbableLineupConsensusService:
 
     @staticmethod
     def _normal(value):
-        plain = unicodedata.normalize("NFKD", (value or "").casefold())
+        plain = unicodedata.normalize("NFKD", (value or "").translate(TRANSLITERATION).casefold())
         return " ".join(
             re.sub(
                 r"[^a-z0-9]+",

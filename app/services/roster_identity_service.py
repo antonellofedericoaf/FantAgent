@@ -1,15 +1,14 @@
 """Read-only canonical roster membership shared by club and statistics views."""
 from collections import defaultdict
 from html import unescape
-import unicodedata
 from sqlalchemy import text
 from app.database.connection import engine as default_engine
 from app.normalization.team_names import same_team
 
 
 def name_key(value):
-    value=unicodedata.normalize('NFKD',unescape(value or '')).encode('ascii','ignore').decode().casefold()
-    return tuple(sorted(''.join(c if c.isalnum() else ' ' for c in value).split()))
+    from app.normalization.player_names import name_tokens
+    return tuple(sorted(name_tokens(value)))
 
 
 class RosterIdentityService:
@@ -25,6 +24,9 @@ class RosterIdentityService:
             identities={int(e):pid for e,pid in c.execute(text("SELECT external_id,player_id FROM player_external_identities WHERE source='api_football' AND external_id ~ '^[0-9]+$'"))}
             aliases=dict(c.execute(text('SELECT source_player_id,target_player_id FROM player_merges')).all())
             players={r.id:dict(r._mapping) for r in c.execute(text('SELECT id,name,position,team_id FROM players'))}
+            from app.services.player_name_service import PlayerNameService
+            display_names=PlayerNameService.load(c,{pid:p['name'] for pid,p in players.items()})
+            for pid,name in display_names.items():players[pid]['name']=name
         def canonical(pid):
             seen=set()
             while pid in aliases and pid not in seen:

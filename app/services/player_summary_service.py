@@ -1,3 +1,4 @@
+from app.normalization.player_names import TRANSLITERATION
 from collections import defaultdict
 from datetime import date
 import unicodedata
@@ -225,7 +226,7 @@ class PlayerSummaryService:
 
     @staticmethod
     def _name_tokens(value):
-        text = unicodedata.normalize("NFKD", value or "")
+        text = unicodedata.normalize("NFKD", (value or "").translate(TRANSLITERATION))
         text = "".join(character for character in text if not unicodedata.combining(character)).casefold()
         text = text.translate(str.maketrans({"ø": "o", "ł": "l", "đ": "d", "ð": "d", "þ": "th", "æ": "ae", "œ": "oe", "ı": "i"}))
         return {token for token in "".join(character if character.isalnum() else " " for character in text).split() if len(token) > 1}
@@ -368,6 +369,8 @@ class PlayerSummaryService:
                     "name": row["player"],
                 })
 
+            from app.services.lineup_identity_service import LineupIdentityService
+            identity = LineupIdentityService(db)
             added = set()
             for match, lineup in query.all():
                 if not same_team(lineup.team_name, team_name):
@@ -388,7 +391,7 @@ class PlayerSummaryService:
                     if item.get("substitute", False):
                         continue
                     source_player = item.get("player") or {}
-                    name = source_player.get("name")
+                    name = identity.player(lineup.source, source_player)["name"]
                     if not name:
                         continue
                     if player_name and (
@@ -406,7 +409,7 @@ class PlayerSummaryService:
                     added.add(synthetic_key)
                     candidates.append({"name": name})
                     rows.append({
-                        "player_id": None,
+                        "player_id": identity.player(lineup.source, source_player)["player_id"],
                         "player": name,
                         "position": (
                             item.get("position")
@@ -684,6 +687,7 @@ class PlayerSummaryService:
         from_date=None,
         to_date=None,
     ):
+        from app.services.statistics_match_service import competition_key
         start = date.fromisoformat(from_date) if from_date else None
         end = date.fromisoformat(to_date) if to_date else None
         matches = TeamMatchService().list(
@@ -697,8 +701,8 @@ class PlayerSummaryService:
                 continue
             if (
                 competition
-                and (match.get("competition") or "").casefold()
-                != competition.casefold()
+                and competition_key(match.get("competition"))
+                != competition_key(competition)
             ):
                 continue
             match_date = parse_diretta_date(match.get("date"))

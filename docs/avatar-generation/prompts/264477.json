@@ -1,0 +1,24 @@
+{
+  "api_id": "264477",
+  "player_id": 1407,
+  "name": "Aurelio Giuseppe",
+  "team": "Cagliari",
+  "priority": 0,
+  "shirt_colors": [
+    "#a3213b",
+    "#17395c"
+  ],
+  "photo_url": "https://media.api-sports.io/football/players/264477.png",
+  "reference": "data/runtime/player_avatars/references/264477.png",
+  "avatar_status": "ready",
+  "reference_status": "available",
+  "reference_hash": "5baf230de7abe64f6fa8d52d620004544c1641d5d7950ed979e72607623ff0ad",
+  "generation_state": "ready",
+  "avatar_file": "app/web/static/player_avatars/cartoon-v2/264477.png",
+  "generation_method": "built-in image_gen",
+  "avatar_style": "cartoon-v2",
+  "generated_original": "/mnt/c/Users/antonello.federico/.codex/generated_images/01a231a9-3ae3-79a0-9413-4ecad0aee195/exec-a313f5f2-fbd7-4b16-8e44-5595f3e9fe9c.png",
+  "prompt": "Use case: stylized-concept.\nAsset type: original illustrated football player avatar for a dashboard, unmistakably CARTOON even at 72 pixels.\nSubject: Giuseppe Aurelio.\nInput images: image 1 is ONLY an appearance reference. Preserve these observed broad traits: light-medium warm olive skin, cropped near-black straight hair with a short uneven fringe, dark-brown eyes, strong dark eyebrows, short dark stubble with moustache, square lower jaw. Image 2 is ONLY the approved cartoon STYLE reference; match its proportions, graphic outlines and simple shapes, never copy its person's face, skin or hair.\nPrimary request: create an original friendly, respectful sports caricature: oversized head and compact shoulders, slightly oversized expressive eyes, simplified geometric nose and mouth, thick dark-navy outlines, broad FLAT color areas and ONE hard-edged shadow tone per material. Hair and facial hair must be simple graphic shapes, no individual strands. Keep the complexion from image 1.\nFraming: centered head and short shoulders in a square image, all hair and ears inside frame with margin; forward-facing, pleasant relaxed smile. Unbranded plain sports shirt in #a3213b red and #17395c navy, no sponsor, club badge or logos.\nAvoid: photorealism, face texture, pores, detailed hair, gradients, soft photographic or painterly lighting, realistic anatomical shading, background objects, text, frame and watermark.\nBackground: genuinely transparent RGBA.",
+  "generated_at": "2026-12-04T08:09:46.945712+00:00",
+  "visual_review": "approved: matches reference traits, approved cartoon style, no branding"
+}

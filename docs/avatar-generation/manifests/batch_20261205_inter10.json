@@ -1,0 +1,83 @@
+{
+  "status": "installed_after_visual_review",
+  "ids": [
+    "626",
+    "348205",
+    "449683",
+    "21509",
+    "329"
+  ],
+  "installed_count": 260,
+  "started": "2026-12-05T09:29:57.331Z",
+  "mode": "built-in image_gen",
+  "results": [
+    {
+      "id": "626",
+      "status": "draft_saved_pending_visual_review"
+    },
+    {
+      "id": "348205",
+      "status": "draft_saved_pending_visual_review"
+    },
+    {
+      "id": "449683",
+      "status": "draft_saved_pending_visual_review"
+    },
+    {
+      "id": "21509",
+      "status": "draft_saved_pending_visual_review"
+    },
+    {
+      "id": "329",
+      "status": "draft_saved_pending_visual_review"
+    }
+  ],
+  "installed_at": "2026-12-05T09:35:39.381290+00:00",
+  "assets": [
+    {
+      "api_id": "626",
+      "name": "Stones John",
+      "asset": "app/web/static/player_avatars/cartoon-v2/626.png",
+      "prompt_file": "data/runtime/player_avatars/prompts/cartoon-v2/626.json",
+      "prompt": "Use case: stylized-concept. Asset type: original cartoon football player avatar for a dashboard, unmistakably drawn even at 72 pixels. Subject: Stones John. Input images: image 1 is ONLY appearance reference. Preserve these observed broad traits: fair lightly rosy skin, short thick dark brown curly hair, brown hazel eyes, very light brown beard stubble, angular jaw and a broad toothy smile. Image 2 is ONLY the approved cartoon STYLE reference; match the graphic proportions and outlines, never copy its face or complexion. Create an original friendly, respectful sports caricature: oversized head, compact shoulders, slightly oversized expressive eyes, simplified geometric nose and mouth, very thick dark navy outlines, large FLAT color areas, ONE hard-edged shadow tone per material. Hair and facial hair in simple graphic shapes without individual strands. Keep image 1 skin tone, hair color and eye color. Centered forward-facing head and short shoulders in a square, all hair and ears inside with margin, pleasant relaxed smile. Plain unbranded sports shirt in #1763a2,#101a2a. No sponsor, badge or logo. Genuinely transparent RGBA background. No text, frame or watermark. Avoid all photorealism, pores, skin texture, realistic lighting, soft gradients, detailed hair and painterly rendering.",
+      "generated_original": "/mnt/c/Users/antonello.federico/.codex/generated_images/01a231a9-3ae3-79a0-9413-4ecad0aee195/exec-576927ca-2d1c-4238-af89-34177ae284fe.png",
+      "visual_review": "approved: reference traits, approved cartoon style, transparency and no branding"
+    },
+    {
+      "api_id": "348205",
+      "name": "Sučić Petar",
+      "asset": "app/web/static/player_avatars/cartoon-v2/348205.png",
+      "prompt_file": "data/runtime/player_avatars/prompts/cartoon-v2/348205.json",
+      "prompt": "Use case: stylized-concept. Asset type: original cartoon football player avatar for a dashboard, unmistakably drawn even at 72 pixels. Subject: Sučić Petar. Input images: image 1 is ONLY appearance reference. Preserve these observed broad traits: fair lightly warm skin, short straight medium brown hair swept sideways with neat faded sides, brown eyes, dark straight brows, short neatly trimmed brown moustache and beard around the jaw and chin. Image 2 is ONLY the approved cartoon STYLE reference; match the graphic proportions and outlines, never copy its face or complexion. Create an original friendly, respectful sports caricature: oversized head, compact shoulders, slightly oversized expressive eyes, simplified geometric nose and mouth, very thick dark navy outlines, large FLAT color areas, ONE hard-edged shadow tone per material. Hair and facial hair in simple graphic shapes without individual strands. Keep image 1 skin tone, hair color and eye color. Centered forward-facing head and short shoulders in a square, all hair and ears inside with margin, pleasant relaxed smile. Plain unbranded sports shirt in #1763a2,#101a2a. No sponsor, badge or logo. Genuinely transparent RGBA background. No text, frame or watermark. Avoid all photorealism, pores, skin texture, realistic lighting, soft gradients, detailed hair and painterly rendering.",
+      "generated_original": "/mnt/c/Users/antonello.federico/.codex/generated_images/01a231a9-3ae3-79a0-9413-4ecad0aee195/exec-75031295-c887-42f8-a3f0-51bbea72bd1c.png",
+      "visual_review": "approved: reference traits, approved cartoon style, transparency and no branding"
+    },
+    {
+      "api_id": "449683",
+      "name": "Taho Alain",
+      "asset": "app/web/static/player_avatars/cartoon-v2/449683.png",
+      "prompt_file": "data/runtime/player_avatars/prompts/cartoon-v2/449683.json",
+      "prompt": "Use case: stylized-concept. Asset type: original cartoon football player avatar for a dashboard, unmistakably drawn even at 72 pixels. Subject: Taho Alain. Input images: image 1 is ONLY appearance reference. Preserve these observed broad traits: fair lightly pink skin, short tousled light brown hair with curly ash blond highlights and darker roots, brown eyes, youthful clean shaven face and narrow straight brows. Image 2 is ONLY the approved cartoon STYLE reference; match the graphic proportions and outlines, never copy its face or complexion. Create an original friendly, respectful sports caricature: oversized head, compact shoulders, slightly oversized expressive eyes, simplified geometric nose and mouth, very thick dark navy outlines, large FLAT color areas, ONE hard-edged shadow tone per material. Hair and facial hair in simple graphic shapes without individual strands. Keep image 1 skin tone, hair color and eye color. Centered forward-facing head and short shoulders in a square, all hair and ears inside with margin, pleasant relaxed smile. Plain unbranded sports shirt in #1763a2,#101a2a. No sponsor, badge or logo. Genuinely transparent RGBA background. No text, frame or watermark. Avoid all photorealism, pores, skin texture, realistic lighting, soft gradients, detailed hair and painterly rendering.",
+      "generated_original": "/mnt/c/Users/antonello.federico/.codex/generated_images/01a231a9-3ae3-79a0-9413-4ecad0aee195/exec-b9e586ff-e66b-42b0-a9f3-86e5b61807eb.png",
+      "visual_review": "approved: reference traits, approved cartoon style, transparency and no branding"
+    },
+    {
+      "api_id": "21509",
+      "name": "Thuram Marcus",
+      "asset": "app/web/static/player_avatars/cartoon-v2/21509.png",
+      "prompt_file": "data/runtime/player_avatars/prompts/cartoon-v2/21509.json",
+      "prompt": "Use case: stylized-concept. Asset type: original cartoon football player avatar for a dashboard, unmistakably drawn even at 72 pixels. Subject: Thuram Marcus. Input images: image 1 is ONLY appearance reference. Preserve these observed broad traits: rich dark brown skin, short black twisted hair with small raised twist knots on top, dark brown eyes, trimmed full black beard and moustache, broad jaw and relaxed expression. Image 2 is ONLY the approved cartoon STYLE reference; match the graphic proportions and outlines, never copy its face or complexion. Create an original friendly, respectful sports caricature: oversized head, compact shoulders, slightly oversized expressive eyes, simplified geometric nose and mouth, very thick dark navy outlines, large FLAT color areas, ONE hard-edged shadow tone per material. Hair and facial hair in simple graphic shapes without individual strands. Keep image 1 skin tone, hair color and eye color. Centered forward-facing head and short shoulders in a square, all hair and ears inside with margin, pleasant relaxed smile. Plain unbranded sports shirt in #1763a2,#101a2a. No sponsor, badge or logo. Genuinely transparent RGBA background. No text, frame or watermark. Avoid all photorealism, pores, skin texture, realistic lighting, soft gradients, detailed hair and painterly rendering.",
+      "generated_original": "/mnt/c/Users/antonello.federico/.codex/generated_images/01a231a9-3ae3-79a0-9413-4ecad0aee195/exec-18a9bc21-dc42-4a09-9e90-7b18679a34ed.png",
+      "visual_review": "approved: reference traits, approved cartoon style, transparency and no branding"
+    },
+    {
+      "api_id": "329",
+      "name": "Zielinski Piotr",
+      "asset": "app/web/static/player_avatars/cartoon-v2/329.png",
+      "prompt_file": "data/runtime/player_avatars/prompts/cartoon-v2/329.json",
+      "prompt": "Use case: stylized-concept. Asset type: original cartoon football player avatar for a dashboard, unmistakably drawn even at 72 pixels. Subject: Zielinski Piotr. Input images: image 1 is ONLY appearance reference. Preserve these observed broad traits: fair lightly rosy skin, short straight medium brown hair brushed to the side and back, light blue eyes, faint light brown stubble with otherwise clean shaven face, broad friendly smile. Image 2 is ONLY the approved cartoon STYLE reference; match the graphic proportions and outlines, never copy its face or complexion. Create an original friendly, respectful sports caricature: oversized head, compact shoulders, slightly oversized expressive eyes, simplified geometric nose and mouth, very thick dark navy outlines, large FLAT color areas, ONE hard-edged shadow tone per material. Hair and facial hair in simple graphic shapes without individual strands. Keep image 1 skin tone, hair color and eye color. Centered forward-facing head and short shoulders in a square, all hair and ears inside with margin, pleasant relaxed smile. Plain unbranded sports shirt in #1763a2,#101a2a. No sponsor, badge or logo. Genuinely transparent RGBA background. No text, frame or watermark. Avoid all photorealism, pores, skin texture, realistic lighting, soft gradients, detailed hair and painterly rendering.",
+      "generated_original": "/mnt/c/Users/antonello.federico/.codex/generated_images/01a231a9-3ae3-79a0-9413-4ecad0aee195/exec-8c2646c6-5b6f-469a-aaf6-3dba35d2ef65.png",
+      "visual_review": "approved: reference traits, approved cartoon style, transparency and no branding"
+    }
+  ]
+}

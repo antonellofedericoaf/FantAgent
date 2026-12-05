@@ -1,0 +1,24 @@
+{
+  "api_id": "134926",
+  "player_id": 67,
+  "name": "Maldini Daniel",
+  "team": "Cagliari",
+  "priority": 0,
+  "shirt_colors": [
+    "#a3213b",
+    "#17395c"
+  ],
+  "photo_url": "https://media.api-sports.io/football/players/134926.png",
+  "reference": "data/runtime/player_avatars/references/134926.png",
+  "avatar_status": "ready",
+  "reference_status": "available",
+  "reference_hash": "2f6def482208400e70abd9cad17f197524d13ac34d70c14469e7a6839440a604",
+  "generation_state": "ready",
+  "avatar_file": "app/web/static/player_avatars/cartoon-v2/134926.png",
+  "generation_method": "built-in image_gen",
+  "avatar_style": "cartoon-v2",
+  "generated_original": "/mnt/c/Users/antonello.federico/.codex/generated_images/01a231a9-3ae3-79a0-9413-4ecad0aee195/exec-d264ad74-af1c-47ca-9ea6-6e9f3671a9ff.png",
+  "prompt": "Use case: stylized-concept.\nAsset type: original cartoon football player avatar for a dashboard, unmistakably drawn even at 72 pixels.\nSubject: Daniel Maldini.\nInput images: image 1 is ONLY appearance reference. Preserve these observed broad traits: fair lightly tanned skin, short wavy dark brown hair with a loose fringe, light hazel-green eyes, thick brows, a faint moustache and subtle chin stubble, long angular face. Image 2 is ONLY the approved cartoon STYLE reference; match the graphic proportions and outlines, never copy its face or complexion.\nCreate an original friendly, respectful sports caricature: oversized head, compact shoulders, slightly oversized expressive eyes, simplified geometric nose and mouth, very thick dark navy outlines, large FLAT color areas, ONE hard-edged shadow tone per material. Hair and facial hair in simple graphic shapes without individual strands. Keep image 1 skin tone, hair color and eye color.\nCentered forward-facing head and short shoulders in a square, all hair and ears inside with margin, pleasant relaxed smile. Plain unbranded sports shirt in Cagliari red #a3213b and navy #17395c. No sponsor, badge or logo.\nGenuinely transparent RGBA background. No text, frame or watermark. Avoid all photorealism, pores, skin texture, realistic lighting, soft gradients, detailed hair and painterly rendering.",
+  "generated_at": "2026-12-04T08:43:09.250436+00:00",
+  "visual_review": "approved: reference traits, approved cartoon style, no branding"
+}

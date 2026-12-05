@@ -1,0 +1,30 @@
+{
+  "status": "installed_after_visual_review",
+  "ids": [
+    "279757",
+    "30561",
+    "263699",
+    "340700"
+  ],
+  "installed_count": 195,
+  "mode": "built-in image_gen; staged drafts need visual review before installation",
+  "started": "2026-12-04T08:10:51.958Z",
+  "results": [
+    {
+      "id": "279757",
+      "status": "installed"
+    },
+    {
+      "id": "30561",
+      "status": "installed"
+    },
+    {
+      "id": "263699",
+      "status": "installed"
+    },
+    {
+      "id": "340700",
+      "status": "installed"
+    }
+  ]
+}

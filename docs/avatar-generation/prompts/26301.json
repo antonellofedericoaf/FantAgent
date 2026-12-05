@@ -1,0 +1,24 @@
+{
+  "api_id": "26301",
+  "player_id": 153,
+  "name": "Kempf Marc Oliver",
+  "team": "Como",
+  "priority": 0,
+  "shirt_colors": [
+    "#174ba0",
+    "#e8e8e3"
+  ],
+  "photo_url": "https://media.api-sports.io/football/players/26301.png",
+  "reference": "data/runtime/player_avatars/references/26301.png",
+  "avatar_status": "ready",
+  "reference_status": "available",
+  "reference_hash": "c1332e53c05a0aa6f71997e79660d8dd515a4033bc507306b8deb3501edf90ad",
+  "generation_state": "ready",
+  "avatar_file": "app/web/static/player_avatars/cartoon-v2/26301.png",
+  "generation_method": "built-in image_gen",
+  "avatar_style": "cartoon-v2",
+  "generated_original": "/mnt/c/Users/antonello.federico/.codex/generated_images/01a231a9-3ae3-79a0-9413-4ecad0aee195/exec-f6162836-7452-40f0-ba3b-61e5eafc0ece.png",
+  "prompt": "Use case: stylized-concept. Asset type: original cartoon football player avatar for a dashboard, unmistakably drawn even at 72 pixels. Subject: Kempf Marc Oliver. Input images: image 1 is ONLY appearance reference. Preserve these observed broad traits: light warm skin, short dark brown hair brushed up, straight dark brows, faint moustache and small chin stubble, brown eyes. Image 2 is ONLY the approved cartoon STYLE reference; match the graphic proportions and outlines, never copy its face or complexion. Create an original friendly, respectful sports caricature: oversized head, compact shoulders, slightly oversized expressive eyes, simplified geometric nose and mouth, very thick dark navy outlines, large FLAT color areas, ONE hard-edged shadow tone per material. Hair and facial hair in simple graphic shapes without individual strands. Keep image 1 skin tone, hair color and eye color. Centered forward-facing head and short shoulders in a square, all hair and ears inside with margin, pleasant relaxed smile. Plain unbranded sports shirt in #174ba0,#e8e8e3. No sponsor, badge or logo. Genuinely transparent RGBA background. No text, frame or watermark. Avoid all photorealism, pores, skin texture, realistic lighting, soft gradients, detailed hair and painterly rendering.",
+  "generated_at": "2026-12-04T09:47:22.889046+00:00",
+  "visual_review": "approved: reference traits, approved cartoon style, no branding"
+}

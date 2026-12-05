@@ -60,8 +60,19 @@ def test_live_archive_team_scope_roster_and_own_match_statistics(season):
     with pytest.raises(ValueError):service.catalog('2026-2028')
 
 
+@pytest.fixture
+def isolated_page_policy():
+    from app.services.site_access_service import SiteAccessService
+    pages=SiteAccessService.defaults()
+    for permissions in pages.values():permissions["guest"]=False
+    config={"pages":pages,"revision":1,"guest_profile_limit":0,"trial_enabled":False,"trial_days":7}
+    # The test describes registered reads, independently of live admin settings or Clerk.
+    with patch.object(SiteAccessService,"get",return_value=config),patch.object(main.AuthService,"provider",return_value="local"):
+        yield
+
+
 @pytest.mark.parametrize('url',['/api/football/teams?season=2026-2027','/api/football/season?season=2026-2027','/api/football/teams/489/profile?season=2026-2027'])
-def test_new_endpoints_keep_auth_and_basic_read_access(url):
+def test_new_endpoints_keep_auth_and_basic_read_access(url, isolated_page_policy):
     assert request(url,user=None)[0]==401
     for user in [BASIC,PREMIUM,{**PREMIUM,'role':'admin'}]:
         status,data=request(url,user=user)

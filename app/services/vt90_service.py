@@ -9,6 +9,8 @@ from sqlalchemy import text
 from sqlalchemy.exc import SQLAlchemyError
 from app.analysis.voto_tattica90 import DatiPartita, MODEL_VERSION, BASE, calcola_vt90, conteggio
 from app.analysis.vt90_advanced import from_source
+from app.analysis.vt90_involvement import make_input
+from app.services.vt90_involvement_context_service import Vt90InvolvementContextService
 from app.services.sofascore_advanced_service import SofascoreAdvancedService
 from app.analysis.fantacalcio_form import BonusRules
 from app.database.connection import engine as default_engine
@@ -17,6 +19,7 @@ from app.services.fantasy_fixture_service import FantasyFixtureService
 from app.services.football_display_service import player_statistics
 from app.services.rating_comparison_service import RatingComparisonService
 from app.services.response_cache import ResponseCache
+from app.services.vt90_policy import single_rating
 from app.services.vt90_context_service import Vt90ContextService
 
 ROLE_MAP={'g':'PORTIERE','p':'PORTIERE','goalkeeper':'PORTIERE','portiere':'PORTIERE',
@@ -54,7 +57,7 @@ def fantasy_adjustment(dati):
     return {'delta':total if not missing else None,'delta_noto':total,'voci':contributions,'mancanti':missing,'regole':asdict(rules)}
 
 
-def match_input(row, bonus, context, canonical_pid, api_player_id, diretta_rating):
+def match_input(row, bonus, context, canonical_pid, api_player_id, diretta_rating, sofa_metrics=None):
     raw=(row.get('raw_stats') or {}).get('api_football') or {}
     metrics=player_statistics(raw,row)
     values={target:metrics.get(source) for target,source in STAT_MAP.items()}
@@ -87,6 +90,12 @@ def match_input(row, bonus, context, canonical_pid, api_player_id, diretta_ratin
     if values['rigori_procurati'] is None and side is not None and side in no_awards:
         values['rigori_procurati']=0
     opponents={team for team in (context.get('player_teams') or {}).values() if team is not None and team!=side}
+    # An explicit keeper statistic is evidence of a save; a missed penalty alone is not.
+    if role=='PORTIERE' and values['rigori_parati'] is None:
+        saved=conteggio((sofa_metrics or {}).get('penaltySave'))
+        faced=conteggio((sofa_metrics or {}).get('penaltyFaced'))
+        if saved is not None and (faced is None or saved<=faced):
+            values['rigori_parati']=saved
     if role=='PORTIERE' and values['rigori_parati'] is None and side is not None and len(opponents)==1 and next(iter(opponents)) in no_awards:
         values['rigori_parati']=0
     on_pitch=values['gol_subiti_in_campo']
@@ -128,24 +137,29 @@ class Vt90Service:
             while pid in aliases and pid not in seen:seen.add(pid);pid=aliases[pid]
             return pid
         try:
-            advanced={(r['player_id'],r['match_id']):r['metrics'] for r in
+            advanced={(r['player_id'],r['match_id']):r for r in
                 SofascoreAdvancedService(self.engine).records(season,{canonical(r['player_id']) for r in rows})}
         except SQLAlchemyError:
             # An unavailable optional archive cannot block the API-Football engine.
             advanced={}
+        try:
+            involvement_roles=Vt90InvolvementContextService(self.engine).load({r['match_id'] for r in advanced.values()})
+        except SQLAlchemyError:
+            involvement_roles={}
         fantasy=FantasyFixtureService(self.engine).load(season)
         contexts=Vt90ContextService(self.engine).load(season)
-        ratings=RatingComparisonService(self.engine).load(season)
+        ratings={}  # VT90 computation does not need external editorial ratings.
         output=[];scored=0
         for row in rows:
             pid=canonical(row['player_id']);external=identities.get(pid) or identities.get(row['player_id'])
             context=contexts.get(str(row['api_fixture_id']),{})
             bonus=fantasy.get((pid,row['match_id']),{})
             direct=ratings.get(RatingComparisonService.key(pid,row['date'],row['home_team'],row['away_team']))
-            data=match_input(row,bonus,context,pid,external,direct)
             source=advanced.get((pid,row['match_id']))
+            data=match_input(row,bonus,context,pid,external,direct,source['metrics'] if source else None)
             data=replace(data,eventi_manuali=manuals.get((pid,row['match_id']),[]),
-                statistiche_sofascore=from_source(source) if source else None,
+                statistiche_sofascore=from_source(source['metrics']) if source else None,
+                coinvolgimento=make_input(source,involvement_roles.get((row['match_id'],external))),
                 grandi_occasioni_mancate=missed_chances.get((pid,row['match_id'])))
             result=calcola_vt90(data)
             result.breakdown['presenza_in_campo']=(context.get('on_pitch') or {}).get(external,{})
@@ -153,8 +167,11 @@ class Vt90Service:
                 result.breakdown['rigori_procurati_fonte']='nessun_rigore_assegnato_alla_squadra_nel_tabellino_completo'
             if data.ruolo=='PORTIERE' and data.rigori_parati==0 and conteggio((((row.get('raw_stats') or {}).get('api_football') or {}).get('penalty') or {}).get('saved')) is None:
                 result.breakdown['rigori_parati_fonte']='conteggio_eventi_o_nessun_rigore_avversario_nel_tabellino'
+            if data.ruolo=='PORTIERE' and source and data.rigori_parati is not None and bonus.get('penalties_saved') is None and conteggio((((row.get('raw_stats') or {}).get('api_football') or {}).get('penalty') or {}).get('saved')) is None and conteggio(source['metrics'].get('penaltySave'))==data.rigori_parati:
+                result.breakdown['rigori_parati_fonte']='sofascore:penaltySave'
             adjustment=fantasy_adjustment(data);delta=adjustment['delta']
-            pure,calibrated=result.vt90,result.vt90_calibrato
+            pure=result.vt90
+            calibrated=pure  # Compatibility storage; a single statistical vote is published.
             team_id=(context.get('player_teams') or {}).get(external)
             meta={'player_id':pid,'api_player_id':external,'api_fixture_id':row['api_fixture_id'],
                 'team_id':team_id,'team':(context.get('team_names') or {}).get(external),
@@ -187,25 +204,28 @@ class Vt90Service:
         return {'season':season,'model_version':MODEL_VERSION,'appearances':len(output),'rated':scored,
             'sv':len(output)-scored,'data_version':version,'generated_at':datetime.now(timezone.utc).isoformat()}
 
-    def load(self,season):
+    def load(self,season,*,allow_stale=False):
         if getattr(getattr(self.engine,'dialect',None),'name',None)!='postgresql':return {}
         with self.engine.connect() as c:
             version=self.version(c)
             from app.services.vt90_manual_event_service import revision
-            key=f'vt90:lookup:{season}:{MODEL_VERSION}:{version}:{revision(c)}'
+            key=f'vt90:lookup:single:{season}:{MODEL_VERSION}:{version}:{revision(c)}:{allow_stale}'
             cached=ResponseCache.get(key)
             if cached is not None:return cached
             records=c.execute(text("""SELECT a.player_id,a.match_id,m.date,m.home_team,m.away_team,
                 v.context->>'player_id' AS canonical_id,v.context->>'league_id' AS league_id,
                 v.context->>'team_id' AS team_api_id,v.context->>'round' AS round,v.vt90,v.vt90_calibrated,v.coverage AS vt90_coverage,
+                v.data_version AS rating_data_version,v.updated_at AS vt90_calculated_at,
                 v.breakdown->>'motivo_sv' AS vt90_reason
                 FROM vt90_ratings v JOIN appearances a ON a.id=v.appearance_id JOIN matches m ON m.id=a.match_id
-                WHERE m.football_season=:season AND v.model_version=:model AND v.data_version=:version"""),
-                {'season':season,'model':MODEL_VERSION,'version':version}).mappings().all()
+                WHERE m.football_season=:season AND v.model_version=:model AND (v.data_version=:version OR :allow_stale)"""),
+                {'season':season,'model':MODEL_VERSION,'version':version,'allow_stale':allow_stale}).mappings().all()
         result={}
         for record in records:
-            row=dict(record);pid=int(row['canonical_id']) if row['canonical_id'] else row['player_id']
+            row=single_rating(record);pid=int(row['canonical_id']) if row['canonical_id'] else row['player_id']
             row['vt90_model_version']=MODEL_VERSION
+            row['vt90_is_stale']=row.pop('rating_data_version')!=version
+            row['vt90_calculated_at']=row['vt90_calculated_at'].isoformat() if row['vt90_calculated_at'] else None
             row['vt90_status']='rated' if row['vt90'] is not None else 'sv' if row['vt90_reason']=='meno_di_15_minuti_senza_eventi_decisivi' else 'not_available'
             for local in {pid,row['player_id']}:
                 for lookup_key in [(local,row['match_id']),RatingComparisonService.key(local,row['date'],row['home_team'],row['away_team'])]:
@@ -218,15 +238,17 @@ class Vt90Service:
         for row in rows:
             pid=player_id or row.get('player_id')
             value=lookup.get((pid,row.get('match_id'))) or lookup.get(RatingComparisonService.key(pid,row.get('date'),row.get('home_team'),row.get('away_team')),{})
-            row.update({key:value.get(key) for key in ['vt90','vt90_calibrated','vt90_coverage','vt90_model_version','vt90_status']})
+            row.update({key:value.get(key) for key in ['vt90','vt90_calibrated','vt90_coverage','vt90_model_version','vt90_status','vt90_is_stale','vt90_calculated_at']})
+            row['vt90_calibrated']=row.get('vt90')
             if value.get('round') is not None:row['round']=value['round']
         return rows
 
     @staticmethod
     def averages(rows):
-        result={}
+        result={"vt90_is_stale":any(r.get("vt90_is_stale",False) for r in rows),
+                "vt90_calculated_at":max((r["vt90_calculated_at"] for r in rows if r.get("vt90_calculated_at")),default=None)}
         for field in ['vt90','vt90_calibrated']:
-            values=[r[field] for r in rows if r.get(field) is not None]
+            values=[r['vt90'] for r in rows if r.get('vt90') is not None]
             result[field]=round(sum(values)/len(values),2) if values else None
             result[field+'_sample_size']=len(values)
         return result
@@ -237,29 +259,36 @@ class Vt90Service:
                 WHERE a.source='api_football' AND m.football_season=:season) AND EXISTS(SELECT 1 FROM api_football_datasets
                 WHERE season=:season AND kind='fixture_detail' AND league_id=135)"""),{'season':season}).scalar())
 
-    def records(self,season,league_id=135):
+    def records(self,season,league_id=135,*,allow_stale=False):
         with self.engine.connect() as c:
             version=self.version(c)
             from app.services.vt90_manual_event_service import revision
-            cache_key=f'vt90:records:{season}:{league_id}:{MODEL_VERSION}:{version}:{revision(c)}'
+            cache_key=f'vt90:records:single:{season}:{league_id}:{MODEL_VERSION}:{version}:{revision(c)}:{allow_stale}'
             cached=ResponseCache.get(cache_key)
             if cached is not None:return cached
             rows=c.execute(text("""SELECT a.player_id,a.match_id,a.minutes,a.played,m.date,m.kickoff_at,m.home_team,m.away_team,m.competition,
                 p.name AS player,v.vt90,v.vt90_calibrated,v.fvt90,v.fvt90_calibrated,v.coverage,
-                v.context,v.input_data AS inputs,v.fantasy_breakdown->'mancanti' AS fantasy_missing,
+                v.context,v.data_version AS rating_data_version,v.updated_at AS calculated_at,
+                v.input_data AS inputs,v.fantasy_breakdown->'mancanti' AS fantasy_missing,
                 v.breakdown->>'motivo_sv' AS sv_reason,
                 q.external_player_id AS listone_id,q.player_name AS listone_name,q.classic_role,q.team_code
                 FROM vt90_ratings v JOIN appearances a ON a.id=v.appearance_id JOIN matches m ON m.id=a.match_id JOIN players p ON p.id=a.player_id
                 LEFT JOIN LATERAL (SELECT q.external_player_id,q.player_name,q.classic_role,q.team_code FROM fantacalcio_quotation_snapshots q
                     JOIN fantacalcio_import_runs r ON r.id=q.run_id WHERE q.player_id=COALESCE((v.context->>'player_id')::int,a.player_id)
                     AND r.season=m.football_season ORDER BY q.captured_at DESC,q.id DESC LIMIT 1) q ON TRUE
-                WHERE m.football_season=:season AND v.model_version=:model AND v.data_version=:version
+                WHERE m.football_season=:season AND v.model_version=:model AND (v.data_version=:version OR :allow_stale)
                 AND (:league IS NULL OR (v.context->>'league_id')::int=:league)
-                ORDER BY m.kickoff_at DESC NULLS LAST,a.id"""),{'season':season,'model':MODEL_VERSION,'version':version,'league':league_id}).mappings().all()
+                ORDER BY m.kickoff_at DESC NULLS LAST,a.id"""),{'season':season,'model':MODEL_VERSION,'version':version,'league':league_id,'allow_stale':allow_stale}).mappings().all()
+            from app.services.player_name_service import PlayerNameService
+            display_names=PlayerNameService.load(c,{r['context'].get('player_id',r['player_id']):r['player'] for r in rows})
         unique={}
         for raw in rows:
             from app.services.vt90_manual_event_service import public_rating
-            row=public_rating(raw);context=row.pop('context');row['player_id']=context.get('player_id',row['player_id'])
+            row=public_rating(raw)
+            row['is_stale']=row.pop('rating_data_version')!=version
+            row['calculated_at']=row['calculated_at'].isoformat() if row['calculated_at'] else None
+            context=row.pop('context');row['player_id']=context.get('player_id',row['player_id'])
+            row['player']=display_names.get(row['player_id'],row['player'])
             row['team']=context.get('team');row['api_player_id']=context.get('api_player_id');row['api_team_id']=context.get('team_id');row['league_id']=context.get('league_id')
             match=re.search(r'(\d+)$',context.get('round') or '')
             row['round']=int(match.group(1)) if match else None
@@ -269,27 +298,49 @@ class Vt90Service:
             if key not in unique or row['coverage']>unique[key]['coverage']:unique[key]=row
         return ResponseCache.set(cache_key,list(unique.values()),45)
 
-    def detail(self,season,player_id,match_id):
+    def detail(self,season,player_id,match_id,*,allow_stale=False):
         with self.engine.connect() as c:
             version=self.version(c)
             row=c.execute(text("""SELECT v.*,a.match_id,a.player_id,m.date,m.home_team,m.away_team,p.name AS player
                 FROM vt90_ratings v JOIN appearances a ON a.id=v.appearance_id JOIN matches m ON m.id=a.match_id JOIN players p ON p.id=a.player_id
                 WHERE m.football_season=:season AND a.match_id=:match AND COALESCE((v.context->>'player_id')::int,a.player_id)=:player
-                AND v.model_version=:model AND v.data_version=:version ORDER BY v.coverage DESC LIMIT 1"""),
-                {'season':season,'match':match_id,'player':player_id,'model':MODEL_VERSION,'version':version}).mappings().first()
+                AND v.model_version=:model AND (v.data_version=:version OR :allow_stale) ORDER BY v.coverage DESC LIMIT 1"""),
+                {'season':season,'match':match_id,'player':player_id,'model':MODEL_VERSION,'version':version,'allow_stale':allow_stale}).mappings().first()
         if row is None:raise ValueError('Voto Tattica90 non disponibile per questa partita.')
-        return dict(row)
+        result=single_rating(row)
+        result["is_stale"]=result["data_version"]!=version
+        result["calculated_at"]=result["updated_at"].isoformat() if result.get("updated_at") else None
+        return result
+
+    def archive_status(self,season,records):
+        stale=any(r.get("is_stale",False) for r in records)
+        generated=max((r["calculated_at"] for r in records if r.get("calculated_at")),default=None)
+        result={"status":"updating" if stale else "ready","is_stale":stale,"calculated_at":generated}
+        if not stale:
+            return result
+        with self.engine.connect() as c:
+            importing=bool(c.execute(text("""SELECT EXISTS(SELECT 1 FROM import_workflow_runs
+                WHERE status IN ('queued','running'))""")).scalar())
+            version=self.version(c)
+        # Imports change the global source revision repeatedly: prepare once they finish.
+        if not importing and self.has_source_data(season):
+            DerivedResultService.enqueue('vt90-ratings',{'season':season},version)
+        result["message"]=("Importazione in corso. Visualizzi i voti già salvati; il nuovo calcolo sarà disponibile dopo l’aggiornamento."
+            if importing else "Visualizzi i voti già salvati. L’aggiornamento dei voti è in preparazione.")
+        return result
 
     @staticmethod
     def aggregate(rows):
         groups=defaultdict(list)
         for row in rows:
-            if row.get('played') or (row.get('minutes') or 0)>0:groups[row['player_id']].append(row)
+            if row.get('played') or (row.get('minutes') or 0)>0:groups[row['player_id']].append(single_rating(row))
         result=[]
         for pid,games in groups.items():
             first=games[0]
             row={k:first.get(k) for k in ['player_id','player','team','classic_role','role','position','listone_id','listone_name','team_code']}
-            row.update(matches=len(games),minutes=sum(g['minutes'] or 0 for g in games),
+            row.update(is_stale=any(g.get("is_stale",False) for g in games),
+                calculated_at=max((g["calculated_at"] for g in games if g.get("calculated_at")),default=None),
+                matches=len(games),minutes=sum(g['minutes'] or 0 for g in games),
                 teams=list(dict.fromkeys(g['team'] for g in games if g.get('team'))),
                 coverage=round(sum(g['coverage'] for g in games)/len(games),4))
             for field in ['vt90','vt90_calibrated','fvt90','fvt90_calibrated']:
@@ -306,17 +357,13 @@ class Vt90Service:
     @staticmethod
     def metadata():
         from app.analysis.voto_tattica90 import PESI_RUOLO,TARGET_PASSAGGI
-        return {'version':MODEL_VERSION,'base':BASE,'pure_name':'VT90','calibrated_name':'VT90 calibrato',
-            'manual_benchmark_maximum':.10,
-            'automatic_import':{'state':'AUTO_OPTA','external_minimum':.15,'external_maximum':.45,
-                'absolute_disagreement':True,'one_event_per_type':True,
+        return {'version':MODEL_VERSION,'base':BASE,'pure_name':'VT90','canonical_vote':'vt90','external_rating_required':False,
+            'automatic_import':{'state':'AUTO_OPTA','one_event_per_type':True,
                 'fields':['errorLeadToAGoal','penaltyConceded'],'missed_chance_fallback_floor':-.30},
             'advanced':{'modes':['ADVANCED','BASE_FALLBACK'],'fallback':'per_block',
                 'goalkeeper':'base_unchanged','physical_metrics':'display_only',
                 'creativity_cap':.65,'progression_cap':.15,'control_floor':-.12,
                 'defense_caps':{'DIFENSORE':.85,'CENTROCAMPISTA':.65,'ATTACCANTE':.40}},
-            'benchmark_weights':{'both':[.80,.12,.08],'one':[.80,.20],'maximum_external':.45,
-                'disagreement_start':.8,'disagreement_full':1.2,'reference_weights':[.60,.40]},
             'missing_metric_policy':'observed_only_no_uplift',
             'safeguards':{'goalkeeper':[6.5,6.0],'penalty_save_ceiling_extra':.5,
                 'defender_thresholds':[7.6,7.1,6.6,6.0],'midfielder_thresholds':[7.6,6.8],

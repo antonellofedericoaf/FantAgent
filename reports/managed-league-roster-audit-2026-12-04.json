@@ -1,0 +1,1511 @@
+{
+  "teams": 10,
+  "players": 250,
+  "matched": 250,
+  "unmatched": [],
+  "duplicates": [],
+  "user_confirmed_terracciano": 401,
+  "rows": [
+    {
+      "file": "Vicario",
+      "role": "P",
+      "id": 1439,
+      "duplicate": false
+    },
+    {
+      "file": "Skorupski",
+      "role": "P",
+      "id": 759,
+      "duplicate": false
+    },
+    {
+      "file": "Bijlow",
+      "role": "P",
+      "id": 237,
+      "duplicate": false
+    },
+    {
+      "file": "Gila",
+      "role": "D",
+      "id": 409,
+      "duplicate": false
+    },
+    {
+      "file": "Pavlovic",
+      "role": "D",
+      "id": 411,
+      "duplicate": false
+    },
+    {
+      "file": "Vojvoda",
+      "role": "D",
+      "id": 600,
+      "duplicate": false
+    },
+    {
+      "file": "Mangas",
+      "role": "D",
+      "id": 448,
+      "duplicate": false
+    },
+    {
+      "file": "Sutalo J.",
+      "role": "D",
+      "id": 1464,
+      "duplicate": false
+    },
+    {
+      "file": "Kaiki",
+      "role": "D",
+      "id": 152,
+      "duplicate": false
+    },
+    {
+      "file": "Gabbia",
+      "role": "D",
+      "id": 408,
+      "duplicate": false
+    },
+    {
+      "file": "Zappacosta",
+      "role": "D",
+      "id": 60,
+      "duplicate": false
+    },
+    {
+      "file": "Orsolini",
+      "role": "C",
+      "id": 110,
+      "duplicate": false
+    },
+    {
+      "file": "Goncalves P.",
+      "role": "C",
+      "id": 1513,
+      "duplicate": false
+    },
+    {
+      "file": "Atta",
+      "role": "C",
+      "id": 193,
+      "duplicate": false
+    },
+    {
+      "file": "Politano",
+      "role": "C",
+      "id": 44,
+      "duplicate": false
+    },
+    {
+      "file": "Bernardeschi",
+      "role": "C",
+      "id": 103,
+      "duplicate": false
+    },
+    {
+      "file": "Cambiaghi",
+      "role": "C",
+      "id": 104,
+      "duplicate": false
+    },
+    {
+      "file": "Isaksen",
+      "role": "C",
+      "id": 367,
+      "duplicate": false
+    },
+    {
+      "file": "Thorstvedt",
+      "role": "C",
+      "id": 547,
+      "duplicate": false
+    },
+    {
+      "file": "Ramos G.",
+      "role": "A",
+      "id": 436,
+      "duplicate": false
+    },
+    {
+      "file": "Davis K.",
+      "role": "A",
+      "id": 619,
+      "duplicate": false
+    },
+    {
+      "file": "Laurient\u00e8",
+      "role": "A",
+      "id": 542,
+      "duplicate": false
+    },
+    {
+      "file": "Romero D.",
+      "role": "A",
+      "id": 1423,
+      "duplicate": false
+    },
+    {
+      "file": "Lontani",
+      "role": "A",
+      "id": 667,
+      "duplicate": false
+    },
+    {
+      "file": "Camarda",
+      "role": "A",
+      "id": 428,
+      "duplicate": false
+    },
+    {
+      "file": "Martinez Jo.",
+      "role": "P",
+      "id": 274,
+      "duplicate": false
+    },
+    {
+      "file": "De Gea",
+      "role": "P",
+      "id": 180,
+      "duplicate": false
+    },
+    {
+      "file": "Provedel",
+      "role": "P",
+      "id": 275,
+      "duplicate": false
+    },
+    {
+      "file": "Mancini",
+      "role": "D",
+      "id": 503,
+      "duplicate": false
+    },
+    {
+      "file": "Bastoni",
+      "role": "D",
+      "id": 277,
+      "duplicate": false
+    },
+    {
+      "file": "Mina",
+      "role": "D",
+      "id": 118,
+      "duplicate": false
+    },
+    {
+      "file": "Chalobah T.",
+      "role": "D",
+      "id": 1410,
+      "duplicate": false
+    },
+    {
+      "file": "Comuzzo",
+      "role": "D",
+      "id": 182,
+      "duplicate": false
+    },
+    {
+      "file": "Doig",
+      "role": "D",
+      "id": 528,
+      "duplicate": false
+    },
+    {
+      "file": "Sagrado",
+      "role": "D",
+      "id": 629,
+      "duplicate": false
+    },
+    {
+      "file": "Cambiaso",
+      "role": "D",
+      "id": 311,
+      "duplicate": false
+    },
+    {
+      "file": "Frattesi",
+      "role": "C",
+      "id": 289,
+      "duplicate": false
+    },
+    {
+      "file": "Da Cunha",
+      "role": "C",
+      "id": 162,
+      "duplicate": false
+    },
+    {
+      "file": "Cancellieri",
+      "role": "C",
+      "id": 364,
+      "duplicate": false
+    },
+    {
+      "file": "Alajbegovic",
+      "role": "C",
+      "id": 679,
+      "duplicate": false
+    },
+    {
+      "file": "Kon\u00e8 M.",
+      "role": "C",
+      "id": 1876,
+      "duplicate": false
+    },
+    {
+      "file": "Romano",
+      "role": "C",
+      "id": 136,
+      "duplicate": false
+    },
+    {
+      "file": "Frendrup",
+      "role": "C",
+      "id": 258,
+      "duplicate": false
+    },
+    {
+      "file": "Pierotti",
+      "role": "C",
+      "id": 397,
+      "duplicate": false
+    },
+    {
+      "file": "Thuram",
+      "role": "A",
+      "id": 303,
+      "duplicate": false
+    },
+    {
+      "file": "Berardi",
+      "role": "A",
+      "id": 551,
+      "duplicate": false
+    },
+    {
+      "file": "Colombo",
+      "role": "A",
+      "id": 264,
+      "duplicate": false
+    },
+    {
+      "file": "Tour\u00e8 E.",
+      "role": "A",
+      "id": 80,
+      "duplicate": false
+    },
+    {
+      "file": "Mendy P.",
+      "role": "A",
+      "id": 144,
+      "duplicate": false
+    },
+    {
+      "file": "Woltemade",
+      "role": "A",
+      "id": 1518,
+      "duplicate": false
+    },
+    {
+      "file": "Maignan",
+      "role": "P",
+      "id": 399,
+      "duplicate": false
+    },
+    {
+      "file": "Torriani",
+      "role": "P",
+      "id": 402,
+      "duplicate": false
+    },
+    {
+      "file": "Terracciano",
+      "role": "P",
+      "id": 401,
+      "duplicate": false
+    },
+    {
+      "file": "Wesley",
+      "role": "D",
+      "id": 509,
+      "duplicate": false
+    },
+    {
+      "file": "Molina N.",
+      "role": "D",
+      "id": 1425,
+      "duplicate": false
+    },
+    {
+      "file": "Lulli",
+      "role": "D",
+      "id": 1882,
+      "duplicate": false
+    },
+    {
+      "file": "Bisseck",
+      "role": "D",
+      "id": 278,
+      "duplicate": false
+    },
+    {
+      "file": "Spence",
+      "role": "D",
+      "id": 1416,
+      "duplicate": false
+    },
+    {
+      "file": "De Winter",
+      "role": "D",
+      "id": 405,
+      "duplicate": false
+    },
+    {
+      "file": "Bracaglia",
+      "role": "D",
+      "id": 214,
+      "duplicate": false
+    },
+    {
+      "file": "Monterisi",
+      "role": "D",
+      "id": 220,
+      "duplicate": false
+    },
+    {
+      "file": "Mora",
+      "role": "C",
+      "id": 1441,
+      "duplicate": false
+    },
+    {
+      "file": "Moreira",
+      "role": "C",
+      "id": 1471,
+      "duplicate": false
+    },
+    {
+      "file": "Ciss\u00e8 A.",
+      "role": "C",
+      "id": 430,
+      "duplicate": false
+    },
+    {
+      "file": "Rowe",
+      "role": "C",
+      "id": 111,
+      "duplicate": false
+    },
+    {
+      "file": "Chukwueze",
+      "role": "C",
+      "id": 429,
+      "duplicate": false
+    },
+    {
+      "file": "Cal\u00f2",
+      "role": "C",
+      "id": 223,
+      "duplicate": false
+    },
+    {
+      "file": "Saelemaekers",
+      "role": "C",
+      "id": 423,
+      "duplicate": false
+    },
+    {
+      "file": "Sucic P.",
+      "role": "C",
+      "id": 293,
+      "duplicate": false
+    },
+    {
+      "file": "Douvikas",
+      "role": "A",
+      "id": 171,
+      "duplicate": false
+    },
+    {
+      "file": "Dybala",
+      "role": "A",
+      "id": 519,
+      "duplicate": false
+    },
+    {
+      "file": "Soul\u00e8",
+      "role": "A",
+      "id": 521,
+      "duplicate": false
+    },
+    {
+      "file": "Castro S.",
+      "role": "A",
+      "id": 106,
+      "duplicate": false
+    },
+    {
+      "file": "Santos A.",
+      "role": "A",
+      "id": 38,
+      "duplicate": false
+    },
+    {
+      "file": "Piccoli",
+      "role": "A",
+      "id": 208,
+      "duplicate": false
+    },
+    {
+      "file": "Svilar",
+      "role": "P",
+      "id": 496,
+      "duplicate": false
+    },
+    {
+      "file": "De Marzi",
+      "role": "P",
+      "id": 494,
+      "duplicate": false
+    },
+    {
+      "file": "Gollini",
+      "role": "P",
+      "id": 495,
+      "duplicate": false
+    },
+    {
+      "file": "Dimarco",
+      "role": "D",
+      "id": 279,
+      "duplicate": false
+    },
+    {
+      "file": "Carlos Augusto",
+      "role": "D",
+      "id": 287,
+      "duplicate": false
+    },
+    {
+      "file": "Hainaut",
+      "role": "D",
+      "id": 642,
+      "duplicate": false
+    },
+    {
+      "file": "Couto",
+      "role": "D",
+      "id": 1411,
+      "duplicate": false
+    },
+    {
+      "file": "Birindelli",
+      "role": "D",
+      "id": 442,
+      "duplicate": false
+    },
+    {
+      "file": "Rodriguez Ju.",
+      "role": "D",
+      "id": 121,
+      "duplicate": false
+    },
+    {
+      "file": "Theate",
+      "role": "D",
+      "id": 1482,
+      "duplicate": false
+    },
+    {
+      "file": "Miranda J.",
+      "role": "D",
+      "id": 95,
+      "duplicate": false
+    },
+    {
+      "file": "Zaccagni",
+      "role": "C",
+      "id": 362,
+      "duplicate": false
+    },
+    {
+      "file": "Vlasic",
+      "role": "C",
+      "id": 579,
+      "duplicate": false
+    },
+    {
+      "file": "Barella",
+      "role": "C",
+      "id": 283,
+      "duplicate": false
+    },
+    {
+      "file": "McKennie",
+      "role": "C",
+      "id": 326,
+      "duplicate": false
+    },
+    {
+      "file": "Jones C.",
+      "role": "C",
+      "id": 1456,
+      "duplicate": false
+    },
+    {
+      "file": "Kessi\u00e8",
+      "role": "C",
+      "id": 1481,
+      "duplicate": false
+    },
+    {
+      "file": "Cristante",
+      "role": "C",
+      "id": 512,
+      "duplicate": false
+    },
+    {
+      "file": "El Shaarawy",
+      "role": "C",
+      "id": 1517,
+      "duplicate": false
+    },
+    {
+      "file": "Raimondo",
+      "role": "A",
+      "id": 1418,
+      "duplicate": false
+    },
+    {
+      "file": "Simeone",
+      "role": "A",
+      "id": 585,
+      "duplicate": false
+    },
+    {
+      "file": "Varela G.",
+      "role": "A",
+      "id": 464,
+      "duplicate": false
+    },
+    {
+      "file": "Yildiz",
+      "role": "A",
+      "id": 1245,
+      "duplicate": false
+    },
+    {
+      "file": "Noslin",
+      "role": "A",
+      "id": 368,
+      "duplicate": false
+    },
+    {
+      "file": "Neres",
+      "role": "A",
+      "id": 1475,
+      "duplicate": false
+    },
+    {
+      "file": "Carnesecchi",
+      "role": "P",
+      "id": 47,
+      "duplicate": false
+    },
+    {
+      "file": "Palmisani",
+      "role": "P",
+      "id": 212,
+      "duplicate": false
+    },
+    {
+      "file": "Sportiello",
+      "role": "P",
+      "id": 50,
+      "duplicate": false
+    },
+    {
+      "file": "Favasuli",
+      "role": "D",
+      "id": 1474,
+      "duplicate": false
+    },
+    {
+      "file": "Ostigard",
+      "role": "D",
+      "id": 1219,
+      "duplicate": false
+    },
+    {
+      "file": "Balerdi",
+      "role": "D",
+      "id": 1497,
+      "duplicate": false
+    },
+    {
+      "file": "Dragusin",
+      "role": "D",
+      "id": 184,
+      "duplicate": false
+    },
+    {
+      "file": "Akanji",
+      "role": "D",
+      "id": 276,
+      "duplicate": false
+    },
+    {
+      "file": "Kristensen T.",
+      "role": "D",
+      "id": 597,
+      "duplicate": false
+    },
+    {
+      "file": "Fortini",
+      "role": "D",
+      "id": 185,
+      "duplicate": false
+    },
+    {
+      "file": "Britschgi",
+      "role": "D",
+      "id": 471,
+      "duplicate": false
+    },
+    {
+      "file": "Adzic",
+      "role": "C",
+      "id": 321,
+      "duplicate": false
+    },
+    {
+      "file": "Ederson D.S.",
+      "role": "C",
+      "id": 804,
+      "duplicate": false
+    },
+    {
+      "file": "Vergara",
+      "role": "C",
+      "id": 37,
+      "duplicate": false
+    },
+    {
+      "file": "Schmid",
+      "role": "C",
+      "id": 1414,
+      "duplicate": false
+    },
+    {
+      "file": "Rodriguez Je.",
+      "role": "C",
+      "id": 168,
+      "duplicate": false
+    },
+    {
+      "file": "Pisilli",
+      "role": "C",
+      "id": 516,
+      "duplicate": false
+    },
+    {
+      "file": "Gonzalez N.",
+      "role": "C",
+      "id": 1461,
+      "duplicate": false
+    },
+    {
+      "file": "Pasalic",
+      "role": "C",
+      "id": 69,
+      "duplicate": false
+    },
+    {
+      "file": "Malen",
+      "role": "A",
+      "id": 520,
+      "duplicate": false
+    },
+    {
+      "file": "Kean",
+      "role": "A",
+      "id": 206,
+      "duplicate": false
+    },
+    {
+      "file": "Dovbyk",
+      "role": "A",
+      "id": 518,
+      "duplicate": false
+    },
+    {
+      "file": "Bowie",
+      "role": "A",
+      "id": 1682,
+      "duplicate": false
+    },
+    {
+      "file": "Gueye",
+      "role": "A",
+      "id": 620,
+      "duplicate": false
+    },
+    {
+      "file": "Lang",
+      "role": "A",
+      "id": 1422,
+      "duplicate": false
+    },
+    {
+      "file": "Okoye",
+      "role": "P",
+      "id": 587,
+      "duplicate": false
+    },
+    {
+      "file": "Falcone",
+      "role": "P",
+      "id": 373,
+      "duplicate": false
+    },
+    {
+      "file": "Corvi",
+      "role": "P",
+      "id": 467,
+      "duplicate": false
+    },
+    {
+      "file": "Hermoso",
+      "role": "D",
+      "id": 501,
+      "duplicate": false
+    },
+    {
+      "file": "Tiago Gabriel",
+      "role": "D",
+      "id": 384,
+      "duplicate": false
+    },
+    {
+      "file": "Scalvini",
+      "role": "D",
+      "id": 59,
+      "duplicate": false
+    },
+    {
+      "file": "Valdepenas",
+      "role": "D",
+      "id": 677,
+      "duplicate": false
+    },
+    {
+      "file": "Lucum\u00ec",
+      "role": "D",
+      "id": 93,
+      "duplicate": false
+    },
+    {
+      "file": "Delprato",
+      "role": "D",
+      "id": 474,
+      "duplicate": false
+    },
+    {
+      "file": "Coco",
+      "role": "D",
+      "id": 565,
+      "duplicate": false
+    },
+    {
+      "file": "Estupinan",
+      "role": "D",
+      "id": 407,
+      "duplicate": false
+    },
+    {
+      "file": "Pulisic",
+      "role": "C",
+      "id": 435,
+      "duplicate": false
+    },
+    {
+      "file": "Zaniolo",
+      "role": "C",
+      "id": 615,
+      "duplicate": false
+    },
+    {
+      "file": "De Bruyne",
+      "role": "C",
+      "id": 29,
+      "duplicate": false
+    },
+    {
+      "file": "Diouf",
+      "role": "C",
+      "id": 288,
+      "duplicate": false
+    },
+    {
+      "file": "Colpani",
+      "role": "C",
+      "id": 451,
+      "duplicate": false
+    },
+    {
+      "file": "Mandragora",
+      "role": "C",
+      "id": 200,
+      "duplicate": false
+    },
+    {
+      "file": "Ndour",
+      "role": "C",
+      "id": 201,
+      "duplicate": false
+    },
+    {
+      "file": "Zhegrova",
+      "role": "C",
+      "id": 336,
+      "duplicate": false
+    },
+    {
+      "file": "Scamacca",
+      "role": "A",
+      "id": 78,
+      "duplicate": false
+    },
+    {
+      "file": "Pinamonti",
+      "role": "A",
+      "id": 557,
+      "duplicate": false
+    },
+    {
+      "file": "Kolo Muani",
+      "role": "A",
+      "id": 680,
+      "duplicate": false
+    },
+    {
+      "file": "Esposito Se.",
+      "role": "A",
+      "id": 142,
+      "duplicate": false
+    },
+    {
+      "file": "Geubbels",
+      "role": "A",
+      "id": 681,
+      "duplicate": false
+    },
+    {
+      "file": "Bobcek",
+      "role": "A",
+      "id": 1486,
+      "duplicate": false
+    },
+    {
+      "file": "Butez",
+      "role": "P",
+      "id": 147,
+      "duplicate": false
+    },
+    {
+      "file": "Sanchez Ro.",
+      "role": "P",
+      "id": 1510,
+      "duplicate": false
+    },
+    {
+      "file": "Stankovic F.",
+      "role": "P",
+      "id": 624,
+      "duplicate": false
+    },
+    {
+      "file": "Belghali",
+      "role": "D",
+      "id": 1526,
+      "duplicate": false
+    },
+    {
+      "file": "Valeri",
+      "role": "D",
+      "id": 479,
+      "duplicate": false
+    },
+    {
+      "file": "Spinazzola",
+      "role": "D",
+      "id": 26,
+      "duplicate": false
+    },
+    {
+      "file": "Ebosse",
+      "role": "D",
+      "id": 593,
+      "duplicate": false
+    },
+    {
+      "file": "Holm",
+      "role": "D",
+      "id": 99,
+      "duplicate": false
+    },
+    {
+      "file": "Z\u00e8 Pedro",
+      "role": "D",
+      "id": 120,
+      "duplicate": false
+    },
+    {
+      "file": "Jimenez A.",
+      "role": "D",
+      "id": 186,
+      "duplicate": false
+    },
+    {
+      "file": "Zortea",
+      "role": "D",
+      "id": 102,
+      "duplicate": false
+    },
+    {
+      "file": "Calhanoglu",
+      "role": "C",
+      "id": 286,
+      "duplicate": false
+    },
+    {
+      "file": "Rabiot",
+      "role": "C",
+      "id": 421,
+      "duplicate": false
+    },
+    {
+      "file": "Samardzic",
+      "role": "C",
+      "id": 70,
+      "duplicate": false
+    },
+    {
+      "file": "Taylor K.",
+      "role": "C",
+      "id": 361,
+      "duplicate": false
+    },
+    {
+      "file": "Njie",
+      "role": "C",
+      "id": 584,
+      "duplicate": false
+    },
+    {
+      "file": "Cacciamani",
+      "role": "C",
+      "id": 1405,
+      "duplicate": false
+    },
+    {
+      "file": "Karlstrom",
+      "role": "C",
+      "id": 608,
+      "duplicate": false
+    },
+    {
+      "file": "Volpato",
+      "role": "C",
+      "id": 548,
+      "duplicate": false
+    },
+    {
+      "file": "Esposito F.P.",
+      "role": "A",
+      "id": 297,
+      "duplicate": false
+    },
+    {
+      "file": "De Ketelaere",
+      "role": "A",
+      "id": 63,
+      "duplicate": false
+    },
+    {
+      "file": "Adams A.",
+      "role": "A",
+      "id": 650,
+      "duplicate": false
+    },
+    {
+      "file": "Kevin Carlos",
+      "role": "A",
+      "id": 1645,
+      "duplicate": false
+    },
+    {
+      "file": "Ghedjemis",
+      "role": "A",
+      "id": 233,
+      "duplicate": false
+    },
+    {
+      "file": "Boga",
+      "role": "A",
+      "id": 329,
+      "duplicate": false
+    },
+    {
+      "file": "Mandas",
+      "role": "P",
+      "id": 339,
+      "duplicate": false
+    },
+    {
+      "file": "Caprile",
+      "role": "P",
+      "id": 112,
+      "duplicate": false
+    },
+    {
+      "file": "Motta",
+      "role": "P",
+      "id": 340,
+      "duplicate": false
+    },
+    {
+      "file": "Solet",
+      "role": "D",
+      "id": 599,
+      "duplicate": false
+    },
+    {
+      "file": "Di Lorenzo",
+      "role": "D",
+      "id": 17,
+      "duplicate": false
+    },
+    {
+      "file": "Bernasconi",
+      "role": "D",
+      "id": 62,
+      "duplicate": false
+    },
+    {
+      "file": "Bellanova",
+      "role": "D",
+      "id": 61,
+      "duplicate": false
+    },
+    {
+      "file": "Kouadio",
+      "role": "D",
+      "id": 446,
+      "duplicate": false
+    },
+    {
+      "file": "Veiga D.",
+      "role": "D",
+      "id": 386,
+      "duplicate": false
+    },
+    {
+      "file": "Rodriguez R.",
+      "role": "D",
+      "id": 1538,
+      "duplicate": false
+    },
+    {
+      "file": "Juan Jesus",
+      "role": "D",
+      "id": 1534,
+      "duplicate": false
+    },
+    {
+      "file": "Baturina",
+      "role": "C",
+      "id": 158,
+      "duplicate": false
+    },
+    {
+      "file": "Mastantuono",
+      "role": "C",
+      "id": 1403,
+      "duplicate": false
+    },
+    {
+      "file": "Gudmundsson A.",
+      "role": "C",
+      "id": 1089,
+      "duplicate": false
+    },
+    {
+      "file": "Fazzini",
+      "role": "C",
+      "id": 129,
+      "duplicate": false
+    },
+    {
+      "file": "Zambo Anguissa",
+      "role": "C",
+      "id": 27,
+      "duplicate": false
+    },
+    {
+      "file": "Bernab\u00e8",
+      "role": "C",
+      "id": 481,
+      "duplicate": false
+    },
+    {
+      "file": "Sarr P.",
+      "role": "C",
+      "id": 1519,
+      "duplicate": false
+    },
+    {
+      "file": "Odgaard",
+      "role": "C",
+      "id": 109,
+      "duplicate": false
+    },
+    {
+      "file": "Hojlund",
+      "role": "A",
+      "id": 1603,
+      "duplicate": false
+    },
+    {
+      "file": "Beto",
+      "role": "A",
+      "id": 1511,
+      "duplicate": false
+    },
+    {
+      "file": "Osmajic",
+      "role": "A",
+      "id": 1487,
+      "duplicate": false
+    },
+    {
+      "file": "Yeboah J.",
+      "role": "A",
+      "id": 649,
+      "duplicate": false
+    },
+    {
+      "file": "Zeballos",
+      "role": "A",
+      "id": 1521,
+      "duplicate": false
+    },
+    {
+      "file": "Lucca",
+      "role": "A",
+      "id": 42,
+      "duplicate": false
+    },
+    {
+      "file": "Meret",
+      "role": "P",
+      "id": 12,
+      "duplicate": false
+    },
+    {
+      "file": "Milinkovic-Savic V.",
+      "role": "P",
+      "id": 13,
+      "duplicate": false
+    },
+    {
+      "file": "Muric",
+      "role": "P",
+      "id": 523,
+      "duplicate": false
+    },
+    {
+      "file": "Vasquez",
+      "role": "D",
+      "id": 1825,
+      "duplicate": false
+    },
+    {
+      "file": "Kalulu",
+      "role": "D",
+      "id": 316,
+      "duplicate": false
+    },
+    {
+      "file": "Rrahmani",
+      "role": "D",
+      "id": 25,
+      "duplicate": false
+    },
+    {
+      "file": "Cinquegrano",
+      "role": "D",
+      "id": 527,
+      "duplicate": false
+    },
+    {
+      "file": "Calvani",
+      "role": "D",
+      "id": 215,
+      "duplicate": false
+    },
+    {
+      "file": "Celik",
+      "role": "D",
+      "id": 312,
+      "duplicate": false
+    },
+    {
+      "file": "Leysen F.",
+      "role": "D",
+      "id": 1478,
+      "duplicate": false
+    },
+    {
+      "file": "Stones",
+      "role": "D",
+      "id": 661,
+      "duplicate": false
+    },
+    {
+      "file": "Paz N.",
+      "role": "C",
+      "id": 166,
+      "duplicate": false
+    },
+    {
+      "file": "Busio",
+      "role": "C",
+      "id": 637,
+      "duplicate": false
+    },
+    {
+      "file": "Liberali",
+      "role": "C",
+      "id": 164,
+      "duplicate": false
+    },
+    {
+      "file": "Perrone",
+      "role": "C",
+      "id": 167,
+      "duplicate": false
+    },
+    {
+      "file": "Gilmour",
+      "role": "C",
+      "id": 32,
+      "duplicate": false
+    },
+    {
+      "file": "Fagioli",
+      "role": "C",
+      "id": 198,
+      "duplicate": false
+    },
+    {
+      "file": "Lobotka",
+      "role": "C",
+      "id": 34,
+      "duplicate": false
+    },
+    {
+      "file": "Matic",
+      "role": "C",
+      "id": 545,
+      "duplicate": false
+    },
+    {
+      "file": "Martinez L.",
+      "role": "A",
+      "id": 300,
+      "duplicate": false
+    },
+    {
+      "file": "Maldini",
+      "role": "A",
+      "id": 67,
+      "duplicate": false
+    },
+    {
+      "file": "Stulic",
+      "role": "A",
+      "id": 398,
+      "duplicate": false
+    },
+    {
+      "file": "Krstovic",
+      "role": "A",
+      "id": 76,
+      "duplicate": false
+    },
+    {
+      "file": "Robinson J.",
+      "role": "A",
+      "id": 1421,
+      "duplicate": false
+    },
+    {
+      "file": "Mota",
+      "role": "A",
+      "id": 461,
+      "duplicate": false
+    },
+    {
+      "file": "Mascardi",
+      "role": "P",
+      "id": 560,
+      "duplicate": false
+    },
+    {
+      "file": "Siviero",
+      "role": "P",
+      "id": 562,
+      "duplicate": false
+    },
+    {
+      "file": "Perri",
+      "role": "P",
+      "id": 1499,
+      "duplicate": false
+    },
+    {
+      "file": "Bremer",
+      "role": "D",
+      "id": 1248,
+      "duplicate": false
+    },
+    {
+      "file": "Ramon",
+      "role": "D",
+      "id": 154,
+      "duplicate": false
+    },
+    {
+      "file": "Kamara H.",
+      "role": "D",
+      "id": 596,
+      "duplicate": false
+    },
+    {
+      "file": "Tavares N.",
+      "role": "D",
+      "id": 353,
+      "duplicate": false
+    },
+    {
+      "file": "Ndicka",
+      "role": "D",
+      "id": 506,
+      "duplicate": false
+    },
+    {
+      "file": "Valle",
+      "role": "D",
+      "id": 156,
+      "duplicate": false
+    },
+    {
+      "file": "Provstgaard",
+      "role": "D",
+      "id": 351,
+      "duplicate": false
+    },
+    {
+      "file": "Smolcic I.",
+      "role": "D",
+      "id": 155,
+      "duplicate": false
+    },
+    {
+      "file": "Zielinski",
+      "role": "C",
+      "id": 295,
+      "duplicate": false
+    },
+    {
+      "file": "Conceicao",
+      "role": "C",
+      "id": 330,
+      "duplicate": false
+    },
+    {
+      "file": "McTominay",
+      "role": "C",
+      "id": 35,
+      "duplicate": false
+    },
+    {
+      "file": "Ekkelenkamp",
+      "role": "C",
+      "id": 606,
+      "duplicate": false
+    },
+    {
+      "file": "Baldanzi",
+      "role": "C",
+      "id": 1373,
+      "duplicate": false
+    },
+    {
+      "file": "Ferguson",
+      "role": "C",
+      "id": 98,
+      "duplicate": false
+    },
+    {
+      "file": "Coulibaly L.",
+      "role": "C",
+      "id": 387,
+      "duplicate": false
+    },
+    {
+      "file": "Modric",
+      "role": "C",
+      "id": 419,
+      "duplicate": false
+    },
+    {
+      "file": "Pellegrino M.",
+      "role": "A",
+      "id": 493,
+      "duplicate": false
+    },
+    {
+      "file": "Diao",
+      "role": "A",
+      "id": 170,
+      "duplicate": false
+    },
+    {
+      "file": "Kvernadze",
+      "role": "A",
+      "id": 235,
+      "duplicate": false
+    },
+    {
+      "file": "Raspadori",
+      "role": "A",
+      "id": 77,
+      "duplicate": false
+    },
+    {
+      "file": "Adams C.",
+      "role": "A",
+      "id": 581,
+      "duplicate": false
+    },
+    {
+      "file": "Bonny",
+      "role": "A",
+      "id": 296,
+      "duplicate": false
+    }
+  ],
+  "production_import_performed": false
+}

@@ -1,0 +1,17 @@
+{
+  "browser": {
+    "1440": {
+      "status": "passed",
+      "errors": []
+    },
+    "390": {
+      "status": "passed",
+      "errors": []
+    }
+  },
+  "screenshots": [
+    "reports/admin-users-trials-1440-2026-12-04.png",
+    "reports/admin-users-trials-390-2026-12-04.png"
+  ],
+  "status": "passed"
+}

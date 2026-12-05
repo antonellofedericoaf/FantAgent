@@ -1,0 +1,5334 @@
+{
+  "generated_at": "2026-12-01T17:15:28.267900+01:00",
+  "provider_requests": 0,
+  "scope": {
+    "2026-2027": {
+      "teams": 20,
+      "roster_players": 635,
+      "abbreviated": 67,
+      "abbreviated_with_played_statistics": 21
+    },
+    "2025-2026": {
+      "teams": 20,
+      "roster_players": 628,
+      "abbreviated": 112,
+      "abbreviated_with_played_statistics": 51
+    }
+  },
+  "summary": {
+    "abbreviations": 119,
+    "expanded": 55,
+    "unresolved": 61,
+    "profiles_to_review": 3,
+    "nordic_names": 10,
+    "nordic_display_changed": 6,
+    "baltic_names": 23,
+    "baltic_display_changed": 20,
+    "encoding_cases": 3,
+    "orthography_conflicts": 1,
+    "balkan_names": 41,
+    "balkan_display_changed": 39
+  },
+  "abbreviations": [
+    {
+      "player_id": 2054,
+      "api_id": "558617",
+      "team": "Atalanta",
+      "original": "D. K. Pounga",
+      "display": "D. K. Pounga",
+      "seasons": [
+        "2026-2027",
+        "2025-2026"
+      ],
+      "played_statistics": {
+        "2026-2027": 0,
+        "2025-2026": 0
+      },
+      "official_name": "",
+      "profile_name": "D. K. Pounga",
+      "status": "unresolved",
+      "possible_other_identities": [
+        {
+          "player_id": 1570,
+          "name": "Pounga Digne Kaelas",
+          "source": "diretta",
+          "external_id": "x0KglOAJ",
+          "compatible_role": true,
+          "matching_appearances": 0
+        }
+      ]
+    },
+    {
+      "player_id": 2052,
+      "api_id": "558690",
+      "team": "Atalanta",
+      "original": "M. Plaia",
+      "display": "M. Plaia",
+      "seasons": [
+        "2026-2027",
+        "2025-2026"
+      ],
+      "played_statistics": {
+        "2026-2027": 0,
+        "2025-2026": 0
+      },
+      "official_name": "",
+      "profile_name": "M. Plaia",
+      "status": "unresolved",
+      "possible_other_identities": [
+        {
+          "player_id": 1569,
+          "name": "Plaia Matteo",
+          "source": "diretta",
+          "external_id": "GKKlQ6ME",
+          "compatible_role": true,
+          "matching_appearances": 0
+        }
+      ]
+    },
+    {
+      "player_id": 2051,
+      "api_id": "568271",
+      "team": "Atalanta",
+      "original": "M. Sonzogni",
+      "display": "M. Sonzogni",
+      "seasons": [
+        "2026-2027",
+        "2025-2026"
+      ],
+      "played_statistics": {
+        "2026-2027": 0,
+        "2025-2026": 0
+      },
+      "official_name": "",
+      "profile_name": "M. Sonzogni",
+      "status": "unresolved",
+      "possible_other_identities": [
+        {
+          "player_id": 1561,
+          "name": "Sonzogni Mattia",
+          "source": "diretta",
+          "external_id": "0vHf6Lj3",
+          "compatible_role": true,
+          "matching_appearances": 0
+        }
+      ]
+    },
+    {
+      "player_id": 2101,
+      "api_id": "558758",
+      "team": "Atalanta",
+      "original": "T. Pompei",
+      "display": "T. Pompei",
+      "seasons": [
+        "2026-2027",
+        "2025-2026"
+      ],
+      "played_statistics": {
+        "2026-2027": 0,
+        "2025-2026": 0
+      },
+      "official_name": "",
+      "profile_name": "T. Pompei",
+      "status": "unresolved",
+      "possible_other_identities": [
+        {
+          "player_id": 1502,
+          "name": "Pompei Thomas",
+          "source": "diretta",
+          "external_id": "MTLJSxhg",
+          "compatible_role": true,
+          "matching_appearances": 0
+        }
+      ]
+    },
+    {
+      "player_id": 2593,
+      "api_id": "559263",
+      "team": "Bologna",
+      "original": "K. Badori",
+      "display": "K. Badori",
+      "seasons": [
+        "2026-2027"
+      ],
+      "played_statistics": {
+        "2026-2027": 0,
+        "2025-2026": 0
+      },
+      "official_name": "",
+      "profile_name": "K. Badori",
+      "status": "unresolved",
+      "possible_other_identities": [
+        {
+          "player_id": 1448,
+          "name": "Badori Kwesi",
+          "source": "diretta",
+          "external_id": "EsL5XCQ4",
+          "compatible_role": true,
+          "matching_appearances": 0
+        },
+        {
+          "player_id": 4820,
+          "name": "Kwesi Sorotu Badori",
+          "source": "api_football",
+          "external_id": null,
+          "compatible_role": true,
+          "matching_appearances": 0
+        }
+      ]
+    },
+    {
+      "player_id": 1867,
+      "api_id": "606953",
+      "team": "Bologna",
+      "original": "M. Libra",
+      "display": "M. Libra",
+      "seasons": [
+        "2026-2027",
+        "2025-2026"
+      ],
+      "played_statistics": {
+        "2026-2027": 4,
+        "2025-2026": 0
+      },
+      "official_name": "",
+      "profile_name": "M. Libra",
+      "status": "unresolved",
+      "possible_other_identities": [
+        {
+          "player_id": 1447,
+          "name": "Libra Marco",
+          "source": "diretta",
+          "external_id": "QTxkQB0t",
+          "compatible_role": false,
+          "matching_appearances": 0
+        }
+      ]
+    },
+    {
+      "player_id": 2092,
+      "api_id": "570129",
+      "team": "Cagliari",
+      "original": "A. Akarakiri",
+      "display": "A. Akarakiri",
+      "seasons": [
+        "2026-2027",
+        "2025-2026"
+      ],
+      "played_statistics": {
+        "2026-2027": 0,
+        "2025-2026": 0
+      },
+      "official_name": "",
+      "profile_name": "A. Akarakiri",
+      "status": "unresolved",
+      "possible_other_identities": []
+    },
+    {
+      "player_id": 1655,
+      "api_id": "584116",
+      "team": "Cagliari",
+      "original": "Y. Trepy",
+      "display": "Y. Trepy",
+      "seasons": [
+        "2026-2027",
+        "2025-2026"
+      ],
+      "played_statistics": {
+        "2026-2027": 6,
+        "2025-2026": 8
+      },
+      "official_name": "",
+      "profile_name": "Y. Trepy",
+      "status": "unresolved",
+      "possible_other_identities": [
+        {
+          "player_id": 146,
+          "name": "Trepy Yael",
+          "source": "diretta",
+          "external_id": "EuMkHut7",
+          "compatible_role": true,
+          "matching_appearances": 0
+        },
+        {
+          "player_id": 701,
+          "name": "Yael Trepy",
+          "source": "sofascore",
+          "external_id": "1615784",
+          "compatible_role": true,
+          "matching_appearances": 0
+        }
+      ]
+    },
+    {
+      "player_id": 2445,
+      "api_id": "562612",
+      "team": "Como",
+      "original": "A. Le Borgne",
+      "display": "A. Le Borgne",
+      "seasons": [
+        "2025-2026"
+      ],
+      "played_statistics": {
+        "2026-2027": 1,
+        "2025-2026": 1
+      },
+      "official_name": "",
+      "profile_name": "A. Le Borgne",
+      "status": "unresolved",
+      "possible_other_identities": [
+        {
+          "player_id": 1078,
+          "name": "Andrea Le Borgne",
+          "source": "sofascore",
+          "external_id": "2199322",
+          "compatible_role": true,
+          "matching_appearances": 0
+        }
+      ]
+    },
+    {
+      "player_id": 4649,
+      "api_id": "625123",
+      "team": "Como",
+      "original": "F. Grilli",
+      "display": "F. Grilli",
+      "seasons": [
+        "2026-2027",
+        "2025-2026"
+      ],
+      "played_statistics": {
+        "2026-2027": 0,
+        "2025-2026": 0
+      },
+      "official_name": "",
+      "profile_name": "F. Grilli",
+      "status": "unresolved",
+      "possible_other_identities": [
+        {
+          "player_id": 1579,
+          "name": "Grilli Federico",
+          "source": "diretta",
+          "external_id": "0U3cZJrS",
+          "compatible_role": true,
+          "matching_appearances": 0
+        }
+      ]
+    },
+    {
+      "player_id": 4280,
+      "api_id": "681919",
+      "team": "Como",
+      "original": "L. Ginelli",
+      "display": "L. Ginelli",
+      "seasons": [
+        "2026-2027",
+        "2025-2026"
+      ],
+      "played_statistics": {
+        "2026-2027": 0,
+        "2025-2026": 0
+      },
+      "official_name": "",
+      "profile_name": "L. Ginelli",
+      "status": "unresolved",
+      "possible_other_identities": [
+        {
+          "player_id": 1544,
+          "name": "Ginelli Lorenzo",
+          "source": "diretta",
+          "external_id": "ny7OWqfL",
+          "compatible_role": true,
+          "matching_appearances": 0
+        }
+      ]
+    },
+    {
+      "player_id": 2164,
+      "api_id": "662278",
+      "team": "Como",
+      "original": "R. Cassano",
+      "display": "R. Cassano",
+      "seasons": [
+        "2026-2027"
+      ],
+      "played_statistics": {
+        "2026-2027": 0,
+        "2025-2026": 0
+      },
+      "official_name": "",
+      "profile_name": "R. Cassano",
+      "status": "unresolved",
+      "possible_other_identities": [
+        {
+          "player_id": 161,
+          "name": "Cassano Riccardo",
+          "source": "diretta",
+          "external_id": "zNQQsfQ1",
+          "compatible_role": true,
+          "matching_appearances": 0
+        },
+        {
+          "player_id": 1072,
+          "name": "Riccardo Cassano",
+          "source": "sofascore",
+          "external_id": "2598583",
+          "compatible_role": true,
+          "matching_appearances": 0
+        }
+      ]
+    },
+    {
+      "player_id": 2310,
+      "api_id": "31021",
+      "team": "Cremonese",
+      "original": "A. Grassi",
+      "display": "Alberto Grassi",
+      "seasons": [
+        "2025-2026"
+      ],
+      "played_statistics": {
+        "2026-2027": 1,
+        "2025-2026": 30
+      },
+      "official_name": "Alberto Grassi",
+      "profile_name": "A. Grassi",
+      "status": "expanded",
+      "possible_other_identities": []
+    },
+    {
+      "player_id": 2446,
+      "api_id": "368785",
+      "team": "Cremonese",
+      "original": "A. Lickunas",
+      "display": "A. Lickunas",
+      "seasons": [
+        "2025-2026"
+      ],
+      "played_statistics": {
+        "2026-2027": 0,
+        "2025-2026": 0
+      },
+      "official_name": "",
+      "profile_name": "A. Lickunas",
+      "status": "unresolved",
+      "possible_other_identities": []
+    },
+    {
+      "player_id": 2323,
+      "api_id": "361412",
+      "team": "Cremonese",
+      "original": "D. Lordkipanidze",
+      "display": "Dachi Lordkipanidze",
+      "seasons": [
+        "2025-2026"
+      ],
+      "played_statistics": {
+        "2026-2027": 0,
+        "2025-2026": 1
+      },
+      "official_name": "Dachi Lordkipanidze",
+      "profile_name": "D. Lordkipanidze",
+      "status": "expanded",
+      "possible_other_identities": []
+    },
+    {
+      "player_id": 4213,
+      "api_id": "563931",
+      "team": "Cremonese",
+      "original": "F. Agazzi",
+      "display": "F. Agazzi",
+      "seasons": [
+        "2025-2026"
+      ],
+      "played_statistics": {
+        "2026-2027": 0,
+        "2025-2026": 0
+      },
+      "official_name": "",
+      "profile_name": "F. Agazzi",
+      "status": "unresolved",
+      "possible_other_identities": []
+    },
+    {
+      "player_id": 2312,
+      "api_id": "31436",
+      "team": "Cremonese",
+      "original": "F. Bonazzoli",
+      "display": "Federico Bonazzoli",
+      "seasons": [
+        "2025-2026"
+      ],
+      "played_statistics": {
+        "2026-2027": 0,
+        "2025-2026": 35
+      },
+      "official_name": "Federico Bonazzoli",
+      "profile_name": "F. Bonazzoli",
+      "status": "expanded",
+      "possible_other_identities": []
+    },
+    {
+      "player_id": 4448,
+      "api_id": "616188",
+      "team": "Cremonese",
+      "original": "G. Herzuah",
+      "display": "Gabriel Herzuah",
+      "seasons": [
+        "2025-2026"
+      ],
+      "played_statistics": {
+        "2026-2027": 0,
+        "2025-2026": 0
+      },
+      "official_name": "",
+      "profile_name": "Gabriel Herzuah",
+      "status": "expanded",
+      "possible_other_identities": []
+    },
+    {
+      "player_id": 2308,
+      "api_id": "30775",
+      "team": "Cremonese",
+      "original": "G. Pezzella",
+      "display": "Giuseppe Pezzella",
+      "seasons": [
+        "2025-2026"
+      ],
+      "played_statistics": {
+        "2026-2027": 0,
+        "2025-2026": 31
+      },
+      "official_name": "Giuseppe Pezzella",
+      "profile_name": "G. Pezzella",
+      "status": "expanded",
+      "possible_other_identities": []
+    },
+    {
+      "player_id": 2309,
+      "api_id": "31211",
+      "team": "Cremonese",
+      "original": "J. Vandeputte",
+      "display": "Jari Vandeputte",
+      "seasons": [
+        "2025-2026"
+      ],
+      "played_statistics": {
+        "2026-2027": 1,
+        "2025-2026": 32
+      },
+      "official_name": "Jari Vandeputte",
+      "profile_name": "J. Vandeputte",
+      "status": "expanded",
+      "possible_other_identities": []
+    },
+    {
+      "player_id": 2306,
+      "api_id": "30919",
+      "team": "Cremonese",
+      "original": "M. Bianchetti",
+      "display": "Matteo Bianchetti",
+      "seasons": [
+        "2025-2026"
+      ],
+      "played_statistics": {
+        "2026-2027": 1,
+        "2025-2026": 27
+      },
+      "official_name": "Matteo Bianchetti",
+      "profile_name": "M. Bianchetti",
+      "status": "expanded",
+      "possible_other_identities": []
+    },
+    {
+      "player_id": 2311,
+      "api_id": "126889",
+      "team": "Cremonese",
+      "original": "M. Collocolo",
+      "display": "Michele Collocolo",
+      "seasons": [
+        "2025-2026"
+      ],
+      "played_statistics": {
+        "2026-2027": 0,
+        "2025-2026": 8
+      },
+      "official_name": "Michele Collocolo",
+      "profile_name": "M. Collocolo",
+      "status": "expanded",
+      "possible_other_identities": []
+    },
+    {
+      "player_id": 2316,
+      "api_id": "31853",
+      "team": "Cremonese",
+      "original": "M. De Luca",
+      "display": "Manuel De Luca",
+      "seasons": [
+        "2025-2026"
+      ],
+      "played_statistics": {
+        "2026-2027": 1,
+        "2025-2026": 2
+      },
+      "official_name": "Manuel De Luca",
+      "profile_name": "M. De Luca",
+      "status": "expanded",
+      "possible_other_identities": []
+    },
+    {
+      "player_id": 4220,
+      "api_id": "616165",
+      "team": "Cremonese",
+      "original": "R. Liberali",
+      "display": "Riccardo Liberali",
+      "seasons": [
+        "2025-2026"
+      ],
+      "played_statistics": {
+        "2026-2027": 0,
+        "2025-2026": 0
+      },
+      "official_name": "",
+      "profile_name": "Riccardo Liberali",
+      "status": "expanded",
+      "possible_other_identities": []
+    },
+    {
+      "player_id": 2533,
+      "api_id": "616178",
+      "team": "Cremonese",
+      "original": "S. Lottici Tessadri",
+      "display": "Simone Lottici Tessadri",
+      "seasons": [
+        "2025-2026"
+      ],
+      "played_statistics": {
+        "2026-2027": 1,
+        "2025-2026": 1
+      },
+      "official_name": "",
+      "profile_name": "Simone Lottici Tessadri",
+      "status": "expanded",
+      "possible_other_identities": []
+    },
+    {
+      "player_id": 4447,
+      "api_id": "616168",
+      "team": "Cremonese",
+      "original": "S. Marsi",
+      "display": "Simone Marsi",
+      "seasons": [
+        "2025-2026"
+      ],
+      "played_statistics": {
+        "2026-2027": 0,
+        "2025-2026": 0
+      },
+      "official_name": "",
+      "profile_name": "Simone Marsi",
+      "status": "expanded",
+      "possible_other_identities": []
+    },
+    {
+      "player_id": 2423,
+      "api_id": "126980",
+      "team": "Cremonese",
+      "original": "T. Barbieri",
+      "display": "Tommaso Barbieri",
+      "seasons": [
+        "2025-2026"
+      ],
+      "played_statistics": {
+        "2026-2027": 0,
+        "2025-2026": 29
+      },
+      "official_name": "Tommaso Barbieri",
+      "profile_name": "T. Barbieri",
+      "status": "expanded",
+      "possible_other_identities": []
+    },
+    {
+      "player_id": 2193,
+      "api_id": "631204",
+      "team": "Fiorentina",
+      "original": "A. Pirro",
+      "display": "A. Pirro",
+      "seasons": [
+        "2026-2027",
+        "2025-2026"
+      ],
+      "played_statistics": {
+        "2026-2027": 0,
+        "2025-2026": 0
+      },
+      "official_name": "",
+      "profile_name": "Pirro",
+      "status": "unresolved",
+      "possible_other_identities": [
+        {
+          "player_id": 202,
+          "name": "Pirro Antonio",
+          "source": "diretta",
+          "external_id": "UBhwKjlo",
+          "compatible_role": true,
+          "matching_appearances": 0
+        }
+      ]
+    },
+    {
+      "player_id": 2137,
+      "api_id": "610532",
+      "team": "Fiorentina",
+      "original": "B. Mazzeo",
+      "display": "B. Mazzeo",
+      "seasons": [
+        "2026-2027",
+        "2025-2026"
+      ],
+      "played_statistics": {
+        "2026-2027": 0,
+        "2025-2026": 0
+      },
+      "official_name": "",
+      "profile_name": "B. Mazzeo",
+      "status": "unresolved",
+      "possible_other_identities": [
+        {
+          "player_id": 1450,
+          "name": "Mazzeo Brando",
+          "source": "diretta",
+          "external_id": "lSRVgi7e",
+          "compatible_role": false,
+          "matching_appearances": 0
+        }
+      ]
+    },
+    {
+      "player_id": 1904,
+      "api_id": "675863",
+      "team": "Fiorentina",
+      "original": "D. Beldenti",
+      "display": "D. Beldenti",
+      "seasons": [
+        "2026-2027",
+        "2025-2026"
+      ],
+      "played_statistics": {
+        "2026-2027": 0,
+        "2025-2026": 0
+      },
+      "official_name": "",
+      "profile_name": "D. Beldenti",
+      "status": "unresolved",
+      "possible_other_identities": [
+        {
+          "player_id": 1582,
+          "name": "Beldenti Dennis",
+          "source": "diretta",
+          "external_id": "06JywrH7",
+          "compatible_role": true,
+          "matching_appearances": 0
+        }
+      ]
+    },
+    {
+      "player_id": 1902,
+      "api_id": "639656",
+      "team": "Fiorentina",
+      "original": "F. Croci",
+      "display": "F. Croci",
+      "seasons": [
+        "2026-2027",
+        "2025-2026"
+      ],
+      "played_statistics": {
+        "2026-2027": 1,
+        "2025-2026": 0
+      },
+      "official_name": "",
+      "profile_name": "F. Croci",
+      "status": "unresolved",
+      "possible_other_identities": [
+        {
+          "player_id": 1427,
+          "name": "Croci Federico",
+          "source": "diretta",
+          "external_id": "UTJbS8cL",
+          "compatible_role": true,
+          "matching_appearances": 0
+        }
+      ]
+    },
+    {
+      "player_id": 2534,
+      "api_id": "610955",
+      "team": "Fiorentina",
+      "original": "S. Cianciulli",
+      "display": "S. Cianciulli",
+      "seasons": [
+        "2026-2027",
+        "2025-2026"
+      ],
+      "played_statistics": {
+        "2026-2027": 0,
+        "2025-2026": 0
+      },
+      "official_name": "",
+      "profile_name": "S. Cianciulli",
+      "status": "unresolved",
+      "possible_other_identities": [
+        {
+          "player_id": 1178,
+          "name": "Salvatore Cianciulli",
+          "source": "sofascore",
+          "external_id": "2322699",
+          "compatible_role": true,
+          "matching_appearances": 0
+        },
+        {
+          "player_id": 1583,
+          "name": "Cianciulli Salvatore",
+          "source": "diretta",
+          "external_id": "rc99ex7l",
+          "compatible_role": true,
+          "matching_appearances": 0
+        },
+        {
+          "player_id": 4817,
+          "name": "Salvatore Cianciulli",
+          "source": "api_football",
+          "external_id": null,
+          "compatible_role": true,
+          "matching_appearances": 0
+        }
+      ]
+    },
+    {
+      "player_id": 4485,
+      "api_id": "567646",
+      "team": "Genoa",
+      "original": "G. Lauricella",
+      "display": "G. Lauricella",
+      "seasons": [
+        "2026-2027",
+        "2025-2026"
+      ],
+      "played_statistics": {
+        "2026-2027": 0,
+        "2025-2026": 0
+      },
+      "official_name": "",
+      "profile_name": "G. Lauricella",
+      "status": "unresolved",
+      "possible_other_identities": [
+        {
+          "player_id": 1453,
+          "name": "Lauricella Giovanni",
+          "source": "diretta",
+          "external_id": "6Xeo9WEJ",
+          "compatible_role": true,
+          "matching_appearances": 0
+        }
+      ]
+    },
+    {
+      "player_id": 1825,
+      "api_id": "35544",
+      "team": "Genoa",
+      "original": "J. Vasquez",
+      "display": "J. Vasquez",
+      "seasons": [
+        "2026-2027",
+        "2025-2026"
+      ],
+      "played_statistics": {
+        "2026-2027": 14,
+        "2025-2026": 36
+      },
+      "official_name": "Johan Felipe Vázquez Ibarra",
+      "profile_name": "J. Vásquez",
+      "status": "needs_review",
+      "possible_other_identities": [
+        {
+          "player_id": 252,
+          "name": "Vasquez Johan",
+          "source": "diretta",
+          "external_id": "Qydfoeer",
+          "compatible_role": true,
+          "matching_appearances": 0
+        },
+        {
+          "player_id": 1189,
+          "name": "Johan Vásquez",
+          "source": "sofascore",
+          "external_id": "889785",
+          "compatible_role": true,
+          "matching_appearances": 0
+        }
+      ]
+    },
+    {
+      "player_id": 2168,
+      "api_id": "616219",
+      "team": "Genoa",
+      "original": "L. Klisys",
+      "display": "L. Klisys",
+      "seasons": [
+        "2026-2027",
+        "2025-2026"
+      ],
+      "played_statistics": {
+        "2026-2027": 0,
+        "2025-2026": 0
+      },
+      "official_name": "",
+      "profile_name": "Klisys",
+      "status": "unresolved",
+      "possible_other_identities": [
+        {
+          "player_id": 1220,
+          "name": "Lukas Klisys",
+          "source": "sofascore",
+          "external_id": "1913428",
+          "compatible_role": true,
+          "matching_appearances": 0
+        }
+      ]
+    },
+    {
+      "player_id": 1837,
+      "api_id": "441134",
+      "team": "Genoa",
+      "original": "M. Doucoure",
+      "display": "Mamedi Doucouré",
+      "seasons": [
+        "2026-2027",
+        "2025-2026"
+      ],
+      "played_statistics": {
+        "2026-2027": 0,
+        "2025-2026": 1
+      },
+      "official_name": "Mamedi Doucouré",
+      "profile_name": "M. Doucoure",
+      "status": "expanded",
+      "possible_other_identities": [
+        {
+          "player_id": 240,
+          "name": "Doucoure Mamedi",
+          "source": "diretta",
+          "external_id": "4S1y0H6r",
+          "compatible_role": true,
+          "matching_appearances": 0
+        },
+        {
+          "player_id": 241,
+          "name": "Doucoure Mamedi",
+          "source": "diretta",
+          "external_id": "tzUyp8Pj",
+          "compatible_role": true,
+          "matching_appearances": 0
+        },
+        {
+          "player_id": 1216,
+          "name": "Mamedi Doucoure",
+          "source": "sofascore",
+          "external_id": "1526308",
+          "compatible_role": true,
+          "matching_appearances": 0
+        }
+      ]
+    },
+    {
+      "player_id": 1836,
+      "api_id": "626523",
+      "team": "Genoa",
+      "original": "M. Vaz",
+      "display": "M. Vaz",
+      "seasons": [
+        "2026-2027",
+        "2025-2026"
+      ],
+      "played_statistics": {
+        "2026-2027": 0,
+        "2025-2026": 0
+      },
+      "official_name": "",
+      "profile_name": "M. Vaz",
+      "status": "unresolved",
+      "possible_other_identities": [
+        {
+          "player_id": 253,
+          "name": "Vaz Marcelo",
+          "source": "diretta",
+          "external_id": "6Xe7ftLf",
+          "compatible_role": true,
+          "matching_appearances": 0
+        }
+      ]
+    },
+    {
+      "player_id": 1846,
+      "api_id": "611384",
+      "team": "Genoa",
+      "original": "S. Wiafe",
+      "display": "S. Wiafe",
+      "seasons": [
+        "2026-2027",
+        "2025-2026"
+      ],
+      "played_statistics": {
+        "2026-2027": 10,
+        "2025-2026": 0
+      },
+      "official_name": "",
+      "profile_name": "S. Wiafe",
+      "status": "unresolved",
+      "possible_other_identities": [
+        {
+          "player_id": 271,
+          "name": "Wiafe Samuel",
+          "source": "diretta",
+          "external_id": "tz6yQYVG",
+          "compatible_role": false,
+          "matching_appearances": 0
+        }
+      ]
+    },
+    {
+      "player_id": 2357,
+      "api_id": "1090",
+      "team": "Hellas Verona",
+      "original": "A. Bernede",
+      "display": "Antoine Joseph Emmanuel Bernede",
+      "seasons": [
+        "2025-2026"
+      ],
+      "played_statistics": {
+        "2026-2027": 1,
+        "2025-2026": 32
+      },
+      "official_name": "Antoine Joseph Emmanuel Bernede",
+      "profile_name": "A. Bernede",
+      "status": "expanded",
+      "possible_other_identities": []
+    },
+    {
+      "player_id": 2507,
+      "api_id": "169297",
+      "team": "Hellas Verona",
+      "original": "A. Edmundsson",
+      "display": "Andrias Edmundsson",
+      "seasons": [
+        "2025-2026"
+      ],
+      "played_statistics": {
+        "2026-2027": 1,
+        "2025-2026": 15
+      },
+      "official_name": "Andrias Edmundsson",
+      "profile_name": "A. Edmundsson",
+      "status": "expanded",
+      "possible_other_identities": []
+    },
+    {
+      "player_id": 2368,
+      "api_id": "37437",
+      "team": "Hellas Verona",
+      "original": "A. Harroui",
+      "display": "Abdoulrahmane Harroui",
+      "seasons": [
+        "2025-2026"
+      ],
+      "played_statistics": {
+        "2026-2027": 1,
+        "2025-2026": 23
+      },
+      "official_name": "Abdoulrahmane Harroui",
+      "profile_name": "A. Harroui",
+      "status": "expanded",
+      "possible_other_identities": []
+    },
+    {
+      "player_id": 2360,
+      "api_id": "236955",
+      "team": "Hellas Verona",
+      "original": "A. Sarr",
+      "display": "Amin Sarr",
+      "seasons": [
+        "2025-2026"
+      ],
+      "played_statistics": {
+        "2026-2027": 1,
+        "2025-2026": 34
+      },
+      "official_name": "Amin Sarr",
+      "profile_name": "A. Sarr",
+      "status": "expanded",
+      "possible_other_identities": []
+    },
+    {
+      "player_id": 2355,
+      "api_id": "14327",
+      "team": "Hellas Verona",
+      "original": "D. Bradaric",
+      "display": "Domagoj Bradarić",
+      "seasons": [
+        "2025-2026"
+      ],
+      "played_statistics": {
+        "2026-2027": 0,
+        "2025-2026": 29
+      },
+      "official_name": "Domagoj Bradarić",
+      "profile_name": "D. Bradarić",
+      "status": "expanded",
+      "possible_other_identities": []
+    },
+    {
+      "player_id": 2428,
+      "api_id": "418846",
+      "team": "Hellas Verona",
+      "original": "D. De Battisti",
+      "display": "Davide De Battisti",
+      "seasons": [
+        "2025-2026"
+      ],
+      "played_statistics": {
+        "2026-2027": 1,
+        "2025-2026": 0
+      },
+      "official_name": "Davide De Battisti",
+      "profile_name": "D. De Battisti",
+      "status": "expanded",
+      "possible_other_identities": []
+    },
+    {
+      "player_id": 2370,
+      "api_id": "59421",
+      "team": "Hellas Verona",
+      "original": "D. Mosquera",
+      "display": "Daniel Fernando Mosquera Bonilla",
+      "seasons": [
+        "2025-2026"
+      ],
+      "played_statistics": {
+        "2026-2027": 0,
+        "2025-2026": 22
+      },
+      "official_name": "Daniel Fernando Mosquera Bonilla",
+      "profile_name": "D. Mosquera",
+      "status": "expanded",
+      "possible_other_identities": []
+    },
+    {
+      "player_id": 2364,
+      "api_id": "343287",
+      "team": "Hellas Verona",
+      "original": "D. Rocha Livramento",
+      "display": "Dailon Rocha Livramento do Rosario",
+      "seasons": [
+        "2025-2026"
+      ],
+      "played_statistics": {
+        "2026-2027": 1,
+        "2025-2026": 0
+      },
+      "official_name": "Dailon Rocha Livramento do Rosario",
+      "profile_name": "D. Livramento",
+      "status": "expanded",
+      "possible_other_identities": []
+    },
+    {
+      "player_id": 2359,
+      "api_id": "527234",
+      "team": "Hellas Verona",
+      "original": "F. Cham",
+      "display": "Fallou Cham",
+      "seasons": [
+        "2025-2026"
+      ],
+      "played_statistics": {
+        "2026-2027": 0,
+        "2025-2026": 6
+      },
+      "official_name": "Fallou Cham",
+      "profile_name": "F. Cham",
+      "status": "expanded",
+      "possible_other_identities": []
+    },
+    {
+      "player_id": 2367,
+      "api_id": "867",
+      "team": "Hellas Verona",
+      "original": "G. Kastanos",
+      "display": "Grigoris Kastanos",
+      "seasons": [
+        "2025-2026"
+      ],
+      "played_statistics": {
+        "2026-2027": 1,
+        "2025-2026": 6
+      },
+      "official_name": "Grigoris Kastanos",
+      "profile_name": "G. Kastanos",
+      "status": "expanded",
+      "possible_other_identities": []
+    },
+    {
+      "player_id": 2363,
+      "api_id": "350539",
+      "team": "Hellas Verona",
+      "original": "G. Toniolo",
+      "display": "Giacomo Toniolo",
+      "seasons": [
+        "2025-2026"
+      ],
+      "played_statistics": {
+        "2026-2027": 0,
+        "2025-2026": 0
+      },
+      "official_name": "Giacomo Toniolo",
+      "profile_name": "G. Toniolo",
+      "status": "expanded",
+      "possible_other_identities": []
+    },
+    {
+      "player_id": 2352,
+      "api_id": "15909",
+      "team": "Hellas Verona",
+      "original": "M. Frese",
+      "display": "Martin Sønder Frese",
+      "seasons": [
+        "2025-2026"
+      ],
+      "played_statistics": {
+        "2026-2027": 0,
+        "2025-2026": 31
+      },
+      "official_name": "Martin Sønder Frese",
+      "profile_name": "M. Frese",
+      "status": "expanded",
+      "possible_other_identities": []
+    },
+    {
+      "player_id": 4210,
+      "api_id": "626663",
+      "team": "Hellas Verona",
+      "original": "N. Tagne",
+      "display": "N. Tagne",
+      "seasons": [
+        "2025-2026"
+      ],
+      "played_statistics": {
+        "2026-2027": 0,
+        "2025-2026": 0
+      },
+      "official_name": "",
+      "profile_name": "N. Tagne",
+      "status": "unresolved",
+      "possible_other_identities": []
+    },
+    {
+      "player_id": 4212,
+      "api_id": "558681",
+      "team": "Hellas Verona",
+      "original": "S. Cerbone",
+      "display": "S. Cerbone",
+      "seasons": [
+        "2025-2026"
+      ],
+      "played_statistics": {
+        "2026-2027": 0,
+        "2025-2026": 0
+      },
+      "official_name": "",
+      "profile_name": "S. Cerbone",
+      "status": "unresolved",
+      "possible_other_identities": []
+    },
+    {
+      "player_id": 2362,
+      "api_id": "31383",
+      "team": "Hellas Verona",
+      "original": "S. Perilli",
+      "display": "Simone Perilli",
+      "seasons": [
+        "2025-2026"
+      ],
+      "played_statistics": {
+        "2026-2027": 1,
+        "2025-2026": 3
+      },
+      "official_name": "Simone Perilli",
+      "profile_name": "S. Perilli",
+      "status": "expanded",
+      "possible_other_identities": []
+    },
+    {
+      "player_id": 2366,
+      "api_id": "368129",
+      "team": "Hellas Verona",
+      "original": "T. Slotsager",
+      "display": "Tobias Slotsager",
+      "seasons": [
+        "2025-2026"
+      ],
+      "played_statistics": {
+        "2026-2027": 0,
+        "2025-2026": 8
+      },
+      "official_name": "Tobias Slotsager",
+      "profile_name": "T. Slotsager",
+      "status": "expanded",
+      "possible_other_identities": []
+    },
+    {
+      "player_id": 2518,
+      "api_id": "194837",
+      "team": "Hellas Verona",
+      "original": "T. Suslov",
+      "display": "Tomáš Suslov",
+      "seasons": [
+        "2025-2026"
+      ],
+      "played_statistics": {
+        "2026-2027": 0,
+        "2025-2026": 11
+      },
+      "official_name": "Tomáš Suslov",
+      "profile_name": "T. Suslov",
+      "status": "expanded",
+      "possible_other_identities": []
+    },
+    {
+      "player_id": 2039,
+      "api_id": "568287",
+      "team": "Inter",
+      "original": "L. Bovio",
+      "display": "L. Bovio",
+      "seasons": [
+        "2026-2027",
+        "2025-2026"
+      ],
+      "played_statistics": {
+        "2026-2027": 0,
+        "2025-2026": 0
+      },
+      "official_name": "",
+      "profile_name": "L. Bovio",
+      "status": "unresolved",
+      "possible_other_identities": [
+        {
+          "player_id": 1419,
+          "name": "Bovio Leonardo",
+          "source": "diretta",
+          "external_id": "GbZBumGM",
+          "compatible_role": true,
+          "matching_appearances": 0
+        }
+      ]
+    },
+    {
+      "player_id": 2167,
+      "api_id": "445447",
+      "team": "Juventus",
+      "original": "A. Durmiši",
+      "display": "A. Durmiši",
+      "seasons": [
+        "2026-2027",
+        "2025-2026"
+      ],
+      "played_statistics": {
+        "2026-2027": 0,
+        "2025-2026": 0
+      },
+      "official_name": "",
+      "profile_name": "A. Durmiši",
+      "status": "unresolved",
+      "possible_other_identities": [
+        {
+          "player_id": 1460,
+          "name": "Durmisi Arman",
+          "source": "diretta",
+          "external_id": "x693LBkM",
+          "compatible_role": true,
+          "matching_appearances": 0
+        }
+      ]
+    },
+    {
+      "player_id": 2917,
+      "api_id": "561568",
+      "team": "Juventus",
+      "original": "D. Elimoghale",
+      "display": "D. Elimoghale",
+      "seasons": [
+        "2026-2027",
+        "2025-2026"
+      ],
+      "played_statistics": {
+        "2026-2027": 0,
+        "2025-2026": 0
+      },
+      "official_name": "",
+      "profile_name": "D. Elimoghale",
+      "status": "unresolved",
+      "possible_other_identities": [
+        {
+          "player_id": 333,
+          "name": "Elimoghale Destiny",
+          "source": "diretta",
+          "external_id": "jLX8uXxH",
+          "compatible_role": true,
+          "matching_appearances": 0
+        }
+      ]
+    },
+    {
+      "player_id": 2098,
+      "api_id": "597936",
+      "team": "Juventus",
+      "original": "R. Radu",
+      "display": "R. Radu",
+      "seasons": [
+        "2026-2027",
+        "2025-2026"
+      ],
+      "played_statistics": {
+        "2026-2027": 0,
+        "2025-2026": 0
+      },
+      "official_name": "",
+      "profile_name": "R. Radu",
+      "status": "unresolved",
+      "possible_other_identities": [
+        {
+          "player_id": 307,
+          "name": "Radu Riccardo",
+          "source": "diretta",
+          "external_id": "M70rhhBr",
+          "compatible_role": true,
+          "matching_appearances": 0
+        },
+        {
+          "player_id": 1382,
+          "name": "Riccardo Radu",
+          "source": "sofascore",
+          "external_id": "1486464",
+          "compatible_role": true,
+          "matching_appearances": 0
+        }
+      ]
+    },
+    {
+      "player_id": 3402,
+      "api_id": "568028",
+      "team": "Lazio",
+      "original": "B. Galassi",
+      "display": "B. Galassi",
+      "seasons": [
+        "2026-2027",
+        "2025-2026"
+      ],
+      "played_statistics": {
+        "2026-2027": 0,
+        "2025-2026": 0
+      },
+      "official_name": "",
+      "profile_name": "B. Galassi",
+      "status": "unresolved",
+      "possible_other_identities": [
+        {
+          "player_id": 358,
+          "name": "Galassi Bruno",
+          "source": "diretta",
+          "external_id": "pKKeEzzH",
+          "compatible_role": true,
+          "matching_appearances": 0
+        }
+      ]
+    },
+    {
+      "player_id": 4456,
+      "api_id": "684560",
+      "team": "Lazio",
+      "original": "M. Morelli",
+      "display": "M. Morelli",
+      "seasons": [
+        "2026-2027",
+        "2025-2026"
+      ],
+      "played_statistics": {
+        "2026-2027": 0,
+        "2025-2026": 0
+      },
+      "official_name": "",
+      "profile_name": "M. Morelli",
+      "status": "unresolved",
+      "possible_other_identities": [
+        {
+          "player_id": 1556,
+          "name": "Morelli Manuel",
+          "source": "diretta",
+          "external_id": "h4YfPN0b",
+          "compatible_role": true,
+          "matching_appearances": 0
+        }
+      ]
+    },
+    {
+      "player_id": 4160,
+      "api_id": "650552",
+      "team": "Lecce",
+      "original": "C. Lupo",
+      "display": "C. Lupo",
+      "seasons": [
+        "2026-2027",
+        "2025-2026"
+      ],
+      "played_statistics": {
+        "2026-2027": 0,
+        "2025-2026": 0
+      },
+      "official_name": "",
+      "profile_name": "C. Lupo",
+      "status": "unresolved",
+      "possible_other_identities": [
+        {
+          "player_id": 1434,
+          "name": "Lupo Christian",
+          "source": "diretta",
+          "external_id": "08QJW9s9",
+          "compatible_role": true,
+          "matching_appearances": 0
+        }
+      ]
+    },
+    {
+      "player_id": 2185,
+      "api_id": "479776",
+      "team": "Lecce",
+      "original": "H. Laerke",
+      "display": "Hjalte Morel Lærke",
+      "seasons": [
+        "2026-2027",
+        "2025-2026"
+      ],
+      "played_statistics": {
+        "2026-2027": 1,
+        "2025-2026": 0
+      },
+      "official_name": "Hjalte Morel Lærke",
+      "profile_name": "H. Lærke",
+      "status": "expanded",
+      "possible_other_identities": [
+        {
+          "player_id": 391,
+          "name": "Laerke Hjalte",
+          "source": "diretta",
+          "external_id": "vuej9KP6",
+          "compatible_role": true,
+          "matching_appearances": 0
+        }
+      ]
+    },
+    {
+      "player_id": 2073,
+      "api_id": "8643",
+      "team": "Lecce",
+      "original": "K. Ndri",
+      "display": "Konan Ignace Jocelyn N’Dri",
+      "seasons": [
+        "2026-2027",
+        "2025-2026"
+      ],
+      "played_statistics": {
+        "2026-2027": 14,
+        "2025-2026": 27
+      },
+      "official_name": "Konan Ignace Jocelyn N’Dri",
+      "profile_name": "K. N’Dri",
+      "status": "expanded",
+      "possible_other_identities": [
+        {
+          "player_id": 1314,
+          "name": "N'Dri Konan",
+          "source": "sofascore",
+          "external_id": "978327",
+          "compatible_role": true,
+          "matching_appearances": 0
+        },
+        {
+          "player_id": 1436,
+          "name": "Ndri Konan",
+          "source": "diretta",
+          "external_id": "EZa7BaCe",
+          "compatible_role": false,
+          "matching_appearances": 0
+        },
+        {
+          "player_id": 1420,
+          "name": "Ndri Konan Ignace",
+          "source": "diretta",
+          "external_id": "OUpcotQd",
+          "compatible_role": true,
+          "matching_appearances": 0
+        }
+      ]
+    },
+    {
+      "player_id": 3125,
+      "api_id": "558590",
+      "team": "Lecce",
+      "original": "M. Ubani",
+      "display": "M. Ubani",
+      "seasons": [
+        "2026-2027",
+        "2025-2026"
+      ],
+      "played_statistics": {
+        "2026-2027": 0,
+        "2025-2026": 0
+      },
+      "official_name": "",
+      "profile_name": "M. Ubani",
+      "status": "unresolved",
+      "possible_other_identities": [
+        {
+          "player_id": 385,
+          "name": "Ubani Marlon",
+          "source": "diretta",
+          "external_id": "bBlgVJJk",
+          "compatible_role": true,
+          "matching_appearances": 0
+        }
+      ]
+    },
+    {
+      "player_id": 2385,
+      "api_id": "336928",
+      "team": "Milan",
+      "original": "C. Balentien",
+      "display": "C. Balentien",
+      "seasons": [
+        "2026-2027",
+        "2025-2026"
+      ],
+      "played_statistics": {
+        "2026-2027": 0,
+        "2025-2026": 2
+      },
+      "official_name": "Manuel Valletta",
+      "profile_name": "M. Valletta",
+      "status": "needs_review",
+      "possible_other_identities": [
+        {
+          "player_id": 426,
+          "name": "Balentien Cheveyo",
+          "source": "diretta",
+          "external_id": "0Mm4KK1t",
+          "compatible_role": true,
+          "matching_appearances": 0
+        },
+        {
+          "player_id": 962,
+          "name": "Cheveyo Mul-Balentien",
+          "source": "sofascore",
+          "external_id": "2205650",
+          "compatible_role": true,
+          "matching_appearances": 0
+        }
+      ]
+    },
+    {
+      "player_id": 2047,
+      "api_id": "606813",
+      "team": "Milan",
+      "original": "E. Cisse",
+      "display": "E. Cisse",
+      "seasons": [
+        "2026-2027",
+        "2025-2026"
+      ],
+      "played_statistics": {
+        "2026-2027": 0,
+        "2025-2026": 0
+      },
+      "official_name": "",
+      "profile_name": "E. Cisse",
+      "status": "unresolved",
+      "possible_other_identities": [
+        {
+          "player_id": 1587,
+          "name": "Cisse El Hadji",
+          "source": "diretta",
+          "external_id": "bmdrpouC",
+          "compatible_role": true,
+          "matching_appearances": 0
+        },
+        {
+          "player_id": 4809,
+          "name": "El Hadji Malick Cissé",
+          "source": "api_football",
+          "external_id": null,
+          "compatible_role": true,
+          "matching_appearances": 0
+        }
+      ]
+    },
+    {
+      "player_id": 1786,
+      "api_id": "19209",
+      "team": "Milan",
+      "original": "F. Tomori",
+      "display": "F. Tomori",
+      "seasons": [
+        "2026-2027",
+        "2025-2026"
+      ],
+      "played_statistics": {
+        "2026-2027": 7,
+        "2025-2026": 33
+      },
+      "official_name": "Oluwafikayomi Oluwadamilola Tomori",
+      "profile_name": "F. Tomori",
+      "status": "needs_review",
+      "possible_other_identities": [
+        {
+          "player_id": 412,
+          "name": "Tomori Fikayo",
+          "source": "diretta",
+          "external_id": "AZn3ZNeI",
+          "compatible_role": true,
+          "matching_appearances": 0
+        },
+        {
+          "player_id": 937,
+          "name": "Fikayo Tomori",
+          "source": "sofascore",
+          "external_id": "788255",
+          "compatible_role": true,
+          "matching_appearances": 0
+        }
+      ]
+    },
+    {
+      "player_id": 2049,
+      "api_id": "647613",
+      "team": "Milan",
+      "original": "L. Menon",
+      "display": "L. Menon",
+      "seasons": [
+        "2026-2027",
+        "2025-2026"
+      ],
+      "played_statistics": {
+        "2026-2027": 0,
+        "2025-2026": 0
+      },
+      "official_name": "",
+      "profile_name": "L. Menon",
+      "status": "unresolved",
+      "possible_other_identities": [
+        {
+          "player_id": 1589,
+          "name": "Menon Luca",
+          "source": "diretta",
+          "external_id": "C6UHyXJr",
+          "compatible_role": true,
+          "matching_appearances": 0
+        },
+        {
+          "player_id": 2017,
+          "name": "Luka Menon",
+          "source": "api_football",
+          "external_id": null,
+          "compatible_role": true,
+          "matching_appearances": 0
+        }
+      ]
+    },
+    {
+      "player_id": 1953,
+      "api_id": "626719",
+      "team": "Milan",
+      "original": "L. P. Bouyer",
+      "display": "L. P. Bouyer",
+      "seasons": [
+        "2026-2027",
+        "2025-2026"
+      ],
+      "played_statistics": {
+        "2026-2027": 0,
+        "2025-2026": 0
+      },
+      "official_name": "",
+      "profile_name": "L. P. Bouyer",
+      "status": "unresolved",
+      "possible_other_identities": [
+        {
+          "player_id": 1562,
+          "name": "Bouyer Leo Paul",
+          "source": "diretta",
+          "external_id": "8rHli6tm",
+          "compatible_role": true,
+          "matching_appearances": 0
+        }
+      ]
+    },
+    {
+      "player_id": 2019,
+      "api_id": "626721",
+      "team": "Milan",
+      "original": "N. Perera",
+      "display": "N. Perera",
+      "seasons": [
+        "2026-2027",
+        "2025-2026"
+      ],
+      "played_statistics": {
+        "2026-2027": 0,
+        "2025-2026": 0
+      },
+      "official_name": "",
+      "profile_name": "N. Perera",
+      "status": "unresolved",
+      "possible_other_identities": [
+        {
+          "player_id": 1588,
+          "name": "Perera Nirash",
+          "source": "diretta",
+          "external_id": "Mc1kzFIe",
+          "compatible_role": true,
+          "matching_appearances": 0
+        }
+      ]
+    },
+    {
+      "player_id": 1744,
+      "api_id": "421859",
+      "team": "Monza",
+      "original": "F. Ondoa",
+      "display": "Manga Foe Ondoa",
+      "seasons": [
+        "2026-2027"
+      ],
+      "played_statistics": {
+        "2026-2027": 11,
+        "2025-2026": 0
+      },
+      "official_name": "Manga Foe Ondoa",
+      "profile_name": "M. Ondoa",
+      "status": "expanded",
+      "possible_other_identities": [
+        {
+          "player_id": 454,
+          "name": "Ondoa Foe",
+          "source": "diretta",
+          "external_id": "hGEv3TTu",
+          "compatible_role": true,
+          "matching_appearances": 10
+        }
+      ]
+    },
+    {
+      "player_id": 1746,
+      "api_id": "613450",
+      "team": "Monza",
+      "original": "M. Mout",
+      "display": "M. Mout",
+      "seasons": [
+        "2026-2027"
+      ],
+      "played_statistics": {
+        "2026-2027": 9,
+        "2025-2026": 0
+      },
+      "official_name": "",
+      "profile_name": "M. Mout",
+      "status": "unresolved",
+      "possible_other_identities": [
+        {
+          "player_id": 462,
+          "name": "Mout Mathis",
+          "source": "diretta",
+          "external_id": "zw59OPM7",
+          "compatible_role": true,
+          "matching_appearances": 0
+        }
+      ]
+    },
+    {
+      "player_id": 2720,
+      "api_id": "579153",
+      "team": "Monza",
+      "original": "N. Ballabio",
+      "display": "N. Ballabio",
+      "seasons": [
+        "2026-2027"
+      ],
+      "played_statistics": {
+        "2026-2027": 0,
+        "2025-2026": 0
+      },
+      "official_name": "",
+      "profile_name": "N. Ballabio",
+      "status": "unresolved",
+      "possible_other_identities": [
+        {
+          "player_id": 449,
+          "name": "Ballabio Nicolo",
+          "source": "diretta",
+          "external_id": "U3SQfVGa",
+          "compatible_role": true,
+          "matching_appearances": 0
+        }
+      ]
+    },
+    {
+      "player_id": 1610,
+      "api_id": "610910",
+      "team": "Napoli",
+      "original": "A. Chiummariello",
+      "display": "A. Chiummariello",
+      "seasons": [
+        "2026-2027",
+        "2025-2026"
+      ],
+      "played_statistics": {
+        "2026-2027": 0,
+        "2025-2026": 0
+      },
+      "official_name": "",
+      "profile_name": "A. Chiummariello",
+      "status": "unresolved",
+      "possible_other_identities": [
+        {
+          "player_id": 1592,
+          "name": "Chiummariello Andrea",
+          "source": "diretta",
+          "external_id": "6FSl0l8d",
+          "compatible_role": true,
+          "matching_appearances": 0
+        }
+      ]
+    },
+    {
+      "player_id": 4599,
+      "api_id": "680579",
+      "team": "Napoli",
+      "original": "C. Lieto",
+      "display": "C. Lieto",
+      "seasons": [
+        "2026-2027",
+        "2025-2026"
+      ],
+      "played_statistics": {
+        "2026-2027": 0,
+        "2025-2026": 0
+      },
+      "official_name": "",
+      "profile_name": "C. Lieto",
+      "status": "unresolved",
+      "possible_other_identities": [
+        {
+          "player_id": 1590,
+          "name": "Lieto Claudio",
+          "source": "diretta",
+          "external_id": "OIZnDT0D",
+          "compatible_role": true,
+          "matching_appearances": 0
+        }
+      ]
+    },
+    {
+      "player_id": 2138,
+      "api_id": "568114",
+      "team": "Napoli",
+      "original": "C. Pugliese",
+      "display": "C. Pugliese",
+      "seasons": [
+        "2026-2027",
+        "2025-2026"
+      ],
+      "played_statistics": {
+        "2026-2027": 0,
+        "2025-2026": 0
+      },
+      "official_name": "",
+      "profile_name": "C. Pugliese",
+      "status": "unresolved",
+      "possible_other_identities": [
+        {
+          "player_id": 1547,
+          "name": "Pugliese Claudio",
+          "source": "diretta",
+          "external_id": "nRghQYfU",
+          "compatible_role": true,
+          "matching_appearances": 0
+        }
+      ]
+    },
+    {
+      "player_id": 2124,
+      "api_id": "568115",
+      "team": "Napoli",
+      "original": "D. Spinelli",
+      "display": "D. Spinelli",
+      "seasons": [
+        "2026-2027",
+        "2025-2026"
+      ],
+      "played_statistics": {
+        "2026-2027": 0,
+        "2025-2026": 0
+      },
+      "official_name": "",
+      "profile_name": "D. Spinelli",
+      "status": "unresolved",
+      "possible_other_identities": [
+        {
+          "player_id": 14,
+          "name": "Spinelli David",
+          "source": "diretta",
+          "external_id": "CUE7q6F8",
+          "compatible_role": true,
+          "matching_appearances": 0
+        }
+      ]
+    },
+    {
+      "player_id": 1609,
+      "api_id": "579077",
+      "team": "Napoli",
+      "original": "F. Barido",
+      "display": "F. Barido",
+      "seasons": [
+        "2026-2027",
+        "2025-2026"
+      ],
+      "played_statistics": {
+        "2026-2027": 0,
+        "2025-2026": 0
+      },
+      "official_name": "",
+      "profile_name": "F. Barido",
+      "status": "unresolved",
+      "possible_other_identities": [
+        {
+          "player_id": 28,
+          "name": "Barido Francisco",
+          "source": "diretta",
+          "external_id": "OWQwOJlR",
+          "compatible_role": false,
+          "matching_appearances": 0
+        }
+      ]
+    },
+    {
+      "player_id": 2133,
+      "api_id": "643876",
+      "team": "Napoli",
+      "original": "M. Pereyra",
+      "display": "M. Pereyra",
+      "seasons": [
+        "2026-2027",
+        "2025-2026"
+      ],
+      "played_statistics": {
+        "2026-2027": 0,
+        "2025-2026": 0
+      },
+      "official_name": "",
+      "profile_name": "M. Pereyra",
+      "status": "unresolved",
+      "possible_other_identities": [
+        {
+          "player_id": 1565,
+          "name": "Pereyra Milton",
+          "source": "diretta",
+          "external_id": "rXPRAcsH",
+          "compatible_role": true,
+          "matching_appearances": 0
+        },
+        {
+          "player_id": 4816,
+          "name": "Milton Agustín Pereyra",
+          "source": "api_football",
+          "external_id": null,
+          "compatible_role": true,
+          "matching_appearances": 0
+        }
+      ]
+    },
+    {
+      "player_id": 1603,
+      "api_id": "288006",
+      "team": "Napoli",
+      "original": "R. Højlund",
+      "display": "Rasmus Winther Højlund",
+      "seasons": [
+        "2026-2027",
+        "2025-2026"
+      ],
+      "played_statistics": {
+        "2026-2027": 17,
+        "2025-2026": 33
+      },
+      "official_name": "Rasmus Winther Højlund",
+      "profile_name": "R. Højlund",
+      "status": "expanded",
+      "possible_other_identities": [
+        {
+          "player_id": 41,
+          "name": "Hojlund Rasmus",
+          "source": "diretta",
+          "external_id": "0lk9Mt7D",
+          "compatible_role": true,
+          "matching_appearances": 0
+        }
+      ]
+    },
+    {
+      "player_id": 1701,
+      "api_id": "595817",
+      "team": "Parma",
+      "original": "A. Konate",
+      "display": "Abdou Konate",
+      "seasons": [
+        "2026-2027",
+        "2025-2026"
+      ],
+      "played_statistics": {
+        "2026-2027": 4,
+        "2025-2026": 0
+      },
+      "official_name": "",
+      "profile_name": "Abdou Konate",
+      "status": "expanded",
+      "possible_other_identities": [
+        {
+          "player_id": 663,
+          "name": "Konate Abdou-Salam",
+          "source": "diretta",
+          "external_id": "GlEk6dW4",
+          "compatible_role": true,
+          "matching_appearances": 0
+        }
+      ]
+    },
+    {
+      "player_id": 2113,
+      "api_id": "637969",
+      "team": "Parma",
+      "original": "A. Mazzocchi",
+      "display": "A. Mazzocchi",
+      "seasons": [
+        "2026-2027",
+        "2025-2026"
+      ],
+      "played_statistics": {
+        "2026-2027": 0,
+        "2025-2026": 0
+      },
+      "official_name": "",
+      "profile_name": "A. Mazzocchi",
+      "status": "unresolved",
+      "possible_other_identities": [
+        {
+          "player_id": 469,
+          "name": "Mazzocchi Alessandro",
+          "source": "diretta",
+          "external_id": "O6m0bbj5",
+          "compatible_role": true,
+          "matching_appearances": 0
+        }
+      ]
+    },
+    {
+      "player_id": 1695,
+      "api_id": "203483",
+      "team": "Parma",
+      "original": "A. Ndiaye",
+      "display": "Abdoulaye Niakhate N'Diaye",
+      "seasons": [
+        "2026-2027",
+        "2025-2026"
+      ],
+      "played_statistics": {
+        "2026-2027": 4,
+        "2025-2026": 11
+      },
+      "official_name": "Abdoulaye Niakhate N'Diaye",
+      "profile_name": "A. N&apos;Diaye",
+      "status": "expanded",
+      "possible_other_identities": [
+        {
+          "player_id": 476,
+          "name": "Ndiaye Abdoulaye",
+          "source": "diretta",
+          "external_id": "jgQdIv76",
+          "compatible_role": true,
+          "matching_appearances": 0
+        }
+      ]
+    },
+    {
+      "player_id": 2196,
+      "api_id": "552828",
+      "team": "Parma",
+      "original": "D. Diallo",
+      "display": "D. Diallo",
+      "seasons": [
+        "2026-2027",
+        "2025-2026"
+      ],
+      "played_statistics": {
+        "2026-2027": 1,
+        "2025-2026": 0
+      },
+      "official_name": "",
+      "profile_name": "D. Diallo",
+      "status": "unresolved",
+      "possible_other_identities": [
+        {
+          "player_id": 1566,
+          "name": "Diallo Djibril",
+          "source": "diretta",
+          "external_id": "t0RzVuzB",
+          "compatible_role": true,
+          "matching_appearances": 0
+        }
+      ]
+    },
+    {
+      "player_id": 1685,
+      "api_id": "576948",
+      "team": "Parma",
+      "original": "D. Drobnic",
+      "display": "D. Drobnic",
+      "seasons": [
+        "2026-2027",
+        "2025-2026"
+      ],
+      "played_statistics": {
+        "2026-2027": 7,
+        "2025-2026": 0
+      },
+      "official_name": "",
+      "profile_name": "D. Drobnic",
+      "status": "unresolved",
+      "possible_other_identities": [
+        {
+          "player_id": 475,
+          "name": "Drobnic Dominik",
+          "source": "diretta",
+          "external_id": "OSUx279i",
+          "compatible_role": true,
+          "matching_appearances": 0
+        }
+      ]
+    },
+    {
+      "player_id": 2300,
+      "api_id": "31692",
+      "team": "Parma",
+      "original": "M. Djuric",
+      "display": "Milan Đurić",
+      "seasons": [
+        "2025-2026"
+      ],
+      "played_statistics": {
+        "2026-2027": 1,
+        "2025-2026": 23
+      },
+      "official_name": "Milan Đurić",
+      "profile_name": "M. Đurić",
+      "status": "expanded",
+      "possible_other_identities": []
+    },
+    {
+      "player_id": 2220,
+      "api_id": "30469",
+      "team": "Pisa",
+      "original": "A. Calabresi",
+      "display": "Arturo Calabresi",
+      "seasons": [
+        "2025-2026"
+      ],
+      "played_statistics": {
+        "2026-2027": 0,
+        "2025-2026": 26
+      },
+      "official_name": "Arturo Calabresi",
+      "profile_name": "A. Calabresi",
+      "status": "expanded",
+      "possible_other_identities": []
+    },
+    {
+      "player_id": 2209,
+      "api_id": "31604",
+      "team": "Pisa",
+      "original": "A. Caracciolo",
+      "display": "Antonio Aldo Caracciolo",
+      "seasons": [
+        "2025-2026"
+      ],
+      "played_statistics": {
+        "2026-2027": 1,
+        "2025-2026": 35
+      },
+      "official_name": "Antonio Aldo Caracciolo",
+      "profile_name": "A. Caracciolo",
+      "status": "expanded",
+      "possible_other_identities": []
+    },
+    {
+      "player_id": 2460,
+      "api_id": "545975",
+      "team": "Pisa",
+      "original": "B. Bettazzi",
+      "display": "B. Bettazzi",
+      "seasons": [
+        "2025-2026"
+      ],
+      "played_statistics": {
+        "2026-2027": 0,
+        "2025-2026": 1
+      },
+      "official_name": "",
+      "profile_name": "B. Bettazzi",
+      "status": "unresolved",
+      "possible_other_identities": []
+    },
+    {
+      "player_id": 2210,
+      "api_id": "485960",
+      "team": "Pisa",
+      "original": "D. Denoon",
+      "display": "Daniel Denoon",
+      "seasons": [
+        "2025-2026"
+      ],
+      "played_statistics": {
+        "2026-2027": 1,
+        "2025-2026": 2
+      },
+      "official_name": "Daniel Denoon",
+      "profile_name": "D. Denoon",
+      "status": "expanded",
+      "possible_other_identities": []
+    },
+    {
+      "player_id": 2441,
+      "api_id": "419603",
+      "team": "Pisa",
+      "original": "F. Coppola",
+      "display": "Francesco Coppola",
+      "seasons": [
+        "2025-2026"
+      ],
+      "played_statistics": {
+        "2026-2027": 1,
+        "2025-2026": 7
+      },
+      "official_name": "Francesco Coppola",
+      "profile_name": "F. Coppola",
+      "status": "expanded",
+      "possible_other_identities": []
+    },
+    {
+      "player_id": 2495,
+      "api_id": "298165",
+      "team": "Pisa",
+      "original": "F. Loyola",
+      "display": "Felipe Ignacio Loyola Olea",
+      "seasons": [
+        "2025-2026"
+      ],
+      "played_statistics": {
+        "2026-2027": 1,
+        "2025-2026": 11
+      },
+      "official_name": "Felipe Ignacio Loyola Olea",
+      "profile_name": "F. Loyola",
+      "status": "expanded",
+      "possible_other_identities": []
+    },
+    {
+      "player_id": 2224,
+      "api_id": "325387",
+      "team": "Pisa",
+      "original": "G. Piccinini",
+      "display": "Gabriele Piccinini",
+      "seasons": [
+        "2025-2026"
+      ],
+      "played_statistics": {
+        "2026-2027": 1,
+        "2025-2026": 25
+      },
+      "official_name": "Gabriele Piccinini",
+      "profile_name": "G. Piccinini",
+      "status": "expanded",
+      "possible_other_identities": []
+    },
+    {
+      "player_id": 2409,
+      "api_id": "364600",
+      "team": "Pisa",
+      "original": "I. Vural",
+      "display": "İsak Vural",
+      "seasons": [
+        "2025-2026"
+      ],
+      "played_statistics": {
+        "2026-2027": 0,
+        "2025-2026": 15
+      },
+      "official_name": "İsak Vural",
+      "profile_name": "İ. Vural",
+      "status": "expanded",
+      "possible_other_identities": []
+    },
+    {
+      "player_id": 3696,
+      "api_id": "558797",
+      "team": "Pisa",
+      "original": "J. Frosali",
+      "display": "J. Frosali",
+      "seasons": [
+        "2025-2026"
+      ],
+      "played_statistics": {
+        "2026-2027": 0,
+        "2025-2026": 0
+      },
+      "official_name": "",
+      "profile_name": "J. Frosali",
+      "status": "unresolved",
+      "possible_other_identities": []
+    },
+    {
+      "player_id": 2227,
+      "api_id": "510473",
+      "team": "Pisa",
+      "original": "L. Buffon",
+      "display": "Louis Buffon",
+      "seasons": [
+        "2025-2026"
+      ],
+      "played_statistics": {
+        "2026-2027": 0,
+        "2025-2026": 4
+      },
+      "official_name": "Louis Buffon",
+      "profile_name": "Louis Buffon",
+      "status": "expanded",
+      "possible_other_identities": []
+    },
+    {
+      "player_id": 2222,
+      "api_id": "30753",
+      "team": "Pisa",
+      "original": "M. Leris",
+      "display": "Mehdi Pascal Marcel Léris",
+      "seasons": [
+        "2025-2026"
+      ],
+      "played_statistics": {
+        "2026-2027": 1,
+        "2025-2026": 34
+      },
+      "official_name": "Mehdi Pascal Marcel Léris",
+      "profile_name": "M. Léris",
+      "status": "expanded",
+      "possible_other_identities": []
+    },
+    {
+      "player_id": 2214,
+      "api_id": "20959",
+      "team": "Pisa",
+      "original": "M. Tramoni",
+      "display": "Mattéo Tramoni",
+      "seasons": [
+        "2025-2026"
+      ],
+      "played_statistics": {
+        "2026-2027": 0,
+        "2025-2026": 27
+      },
+      "official_name": "Mattéo Tramoni",
+      "profile_name": "M. Tramoni",
+      "status": "expanded",
+      "possible_other_identities": []
+    },
+    {
+      "player_id": 2487,
+      "api_id": "342310",
+      "team": "Pisa",
+      "original": "R. Bozhinov",
+      "display": "Rosen Petkov Bozhinov",
+      "seasons": [
+        "2025-2026"
+      ],
+      "played_statistics": {
+        "2026-2027": 0,
+        "2025-2026": 9
+      },
+      "official_name": "Rosen Petkov Bozhinov",
+      "profile_name": "R. Bozhinov",
+      "status": "expanded",
+      "possible_other_identities": []
+    },
+    {
+      "player_id": 2211,
+      "api_id": "302069",
+      "team": "Pisa",
+      "original": "S. Angori",
+      "display": "Samuele Angori",
+      "seasons": [
+        "2025-2026"
+      ],
+      "played_statistics": {
+        "2026-2027": 1,
+        "2025-2026": 35
+      },
+      "official_name": "Samuele Angori",
+      "profile_name": "S. Angori",
+      "status": "expanded",
+      "possible_other_identities": []
+    },
+    {
+      "player_id": 2208,
+      "api_id": "91503",
+      "team": "Pisa",
+      "original": "S. Canestrelli",
+      "display": "Simone Canestrelli",
+      "seasons": [
+        "2025-2026"
+      ],
+      "played_statistics": {
+        "2026-2027": 1,
+        "2025-2026": 37
+      },
+      "official_name": "Simone Canestrelli",
+      "profile_name": "S. Canestrelli",
+      "status": "expanded",
+      "possible_other_identities": []
+    },
+    {
+      "player_id": 2215,
+      "api_id": "31560",
+      "team": "Pisa",
+      "original": "S. Moreo",
+      "display": "Stefano Moreo",
+      "seasons": [
+        "2025-2026"
+      ],
+      "played_statistics": {
+        "2026-2027": 1,
+        "2025-2026": 37
+      },
+      "official_name": "Stefano Moreo",
+      "profile_name": "S. Moreo",
+      "status": "expanded",
+      "possible_other_identities": []
+    },
+    {
+      "player_id": 2218,
+      "api_id": "50054",
+      "team": "Pisa",
+      "original": "S. Scuffet",
+      "display": "Simone Scuffet",
+      "seasons": [
+        "2025-2026"
+      ],
+      "played_statistics": {
+        "2026-2027": 1,
+        "2025-2026": 7
+      },
+      "official_name": "Simone Scuffet",
+      "profile_name": "S. Scuffet",
+      "status": "expanded",
+      "possible_other_identities": []
+    },
+    {
+      "player_id": 2407,
+      "api_id": "129790",
+      "team": "Pisa",
+      "original": "T. Esteves",
+      "display": "Tomás do Lago Pontes Esteves",
+      "seasons": [
+        "2025-2026"
+      ],
+      "played_statistics": {
+        "2026-2027": 0,
+        "2025-2026": 1
+      },
+      "official_name": "Tomás do Lago Pontes Esteves",
+      "profile_name": "Tomás Esteves",
+      "status": "expanded",
+      "possible_other_identities": []
+    },
+    {
+      "player_id": 1882,
+      "api_id": "598615",
+      "team": "Roma",
+      "original": "E. Lulli",
+      "display": "Emanuele Lulli",
+      "seasons": [
+        "2026-2027",
+        "2025-2026"
+      ],
+      "played_statistics": {
+        "2026-2027": 11,
+        "2025-2026": 0
+      },
+      "official_name": "",
+      "profile_name": "E. Lulli",
+      "status": "expanded",
+      "possible_other_identities": [
+        {
+          "player_id": 502,
+          "name": "Lulli Emanuele",
+          "source": "diretta",
+          "external_id": "2NVk7LPo",
+          "compatible_role": true,
+          "matching_appearances": 0
+        },
+        {
+          "player_id": 924,
+          "name": "Emanuele Lulli",
+          "source": "sofascore",
+          "external_id": "1955992",
+          "compatible_role": true,
+          "matching_appearances": 0
+        }
+      ]
+    },
+    {
+      "player_id": 3058,
+      "api_id": "552679",
+      "team": "Roma",
+      "original": "G. Giammattei",
+      "display": "G. Giammattei",
+      "seasons": [
+        "2026-2027",
+        "2025-2026"
+      ],
+      "played_statistics": {
+        "2026-2027": 0,
+        "2025-2026": 0
+      },
+      "official_name": "",
+      "profile_name": "G. Giammattei",
+      "status": "unresolved",
+      "possible_other_identities": [
+        {
+          "player_id": 1541,
+          "name": "Giammattei Gioele",
+          "source": "diretta",
+          "external_id": "fDOfXdee",
+          "compatible_role": true,
+          "matching_appearances": 0
+        }
+      ]
+    },
+    {
+      "player_id": 2463,
+      "api_id": "626686",
+      "team": "Roma",
+      "original": "M. Bah",
+      "display": "M. Bah",
+      "seasons": [
+        "2026-2027",
+        "2025-2026"
+      ],
+      "played_statistics": {
+        "2026-2027": 0,
+        "2025-2026": 0
+      },
+      "official_name": "",
+      "profile_name": "M. Bah",
+      "status": "unresolved",
+      "possible_other_identities": [
+        {
+          "player_id": 511,
+          "name": "Bah Muhammed",
+          "source": "diretta",
+          "external_id": "lWaQWh3N",
+          "compatible_role": true,
+          "matching_appearances": 0
+        }
+      ]
+    },
+    {
+      "player_id": 2131,
+      "api_id": "675841",
+      "team": "Roma",
+      "original": "M. Camara",
+      "display": "M. Camara",
+      "seasons": [
+        "2026-2027",
+        "2025-2026"
+      ],
+      "played_statistics": {
+        "2026-2027": 0,
+        "2025-2026": 0
+      },
+      "official_name": "",
+      "profile_name": "M. Camara",
+      "status": "unresolved",
+      "possible_other_identities": [
+        {
+          "player_id": 1477,
+          "name": "Camara Mandjou",
+          "source": "diretta",
+          "external_id": "CEfS0nBE",
+          "compatible_role": true,
+          "matching_appearances": 0
+        }
+      ]
+    },
+    {
+      "player_id": 1876,
+      "api_id": "22147",
+      "team": "Roma",
+      "original": "M. Koné",
+      "display": "Manu Koné",
+      "seasons": [
+        "2026-2027",
+        "2025-2026"
+      ],
+      "played_statistics": {
+        "2026-2027": 12,
+        "2025-2026": 29
+      },
+      "official_name": "Kouadio Emmanuel Koné",
+      "profile_name": "M. Koné",
+      "status": "expanded",
+      "possible_other_identities": [
+        {
+          "player_id": 515,
+          "name": "Kone Manu",
+          "source": "diretta",
+          "external_id": "YDaoYZBS",
+          "compatible_role": true,
+          "matching_appearances": 0
+        },
+        {
+          "player_id": 911,
+          "name": "Manu Koné",
+          "source": "sofascore",
+          "external_id": "974087",
+          "compatible_role": true,
+          "matching_appearances": 0
+        }
+      ]
+    },
+    {
+      "player_id": 2536,
+      "api_id": "626713",
+      "team": "Roma",
+      "original": "M. Seck",
+      "display": "M. Seck",
+      "seasons": [
+        "2026-2027",
+        "2025-2026"
+      ],
+      "played_statistics": {
+        "2026-2027": 0,
+        "2025-2026": 0
+      },
+      "official_name": "",
+      "profile_name": "M. Seck",
+      "status": "unresolved",
+      "possible_other_identities": [
+        {
+          "player_id": 508,
+          "name": "Seck Mohamed",
+          "source": "diretta",
+          "external_id": "YHEChXfb",
+          "compatible_role": true,
+          "matching_appearances": 0
+        },
+        {
+          "player_id": 921,
+          "name": "Mohamed Seck",
+          "source": "sofascore",
+          "external_id": "1515897",
+          "compatible_role": true,
+          "matching_appearances": 0
+        }
+      ]
+    },
+    {
+      "player_id": 1891,
+      "api_id": "494325",
+      "team": "Sassuolo",
+      "original": "G. Kulla",
+      "display": "G. Kulla",
+      "seasons": [
+        "2026-2027",
+        "2025-2026"
+      ],
+      "played_statistics": {
+        "2026-2027": 2,
+        "2025-2026": 0
+      },
+      "official_name": "",
+      "profile_name": "G. Kulla",
+      "status": "unresolved",
+      "possible_other_identities": [
+        {
+          "player_id": 1442,
+          "name": "Kulla Gabriel",
+          "source": "diretta",
+          "external_id": "ILWS3XK4",
+          "compatible_role": true,
+          "matching_appearances": 0
+        }
+      ]
+    },
+    {
+      "player_id": 2552,
+      "api_id": "626711",
+      "team": "Sassuolo",
+      "original": "G. Vezzosi",
+      "display": "G. Vezzosi",
+      "seasons": [
+        "2026-2027",
+        "2025-2026"
+      ],
+      "played_statistics": {
+        "2026-2027": 0,
+        "2025-2026": 0
+      },
+      "official_name": "",
+      "profile_name": "G. Vezzosi",
+      "status": "unresolved",
+      "possible_other_identities": [
+        {
+          "player_id": 533,
+          "name": "Vezzosi Giorgio",
+          "source": "diretta",
+          "external_id": "tbIF7392",
+          "compatible_role": true,
+          "matching_appearances": 0
+        }
+      ]
+    },
+    {
+      "player_id": 1682,
+      "api_id": "126690",
+      "team": "Sassuolo",
+      "original": "K. Bowie",
+      "display": "Kieran Bowie",
+      "seasons": [
+        "2026-2027",
+        "2025-2026"
+      ],
+      "played_statistics": {
+        "2026-2027": 15,
+        "2025-2026": 14
+      },
+      "official_name": "Kieran Bowie",
+      "profile_name": "K. Bowie",
+      "status": "expanded",
+      "possible_other_identities": [
+        {
+          "player_id": 676,
+          "name": "Bowie Kieron",
+          "source": "diretta",
+          "external_id": "QwufU6cU",
+          "compatible_role": true,
+          "matching_appearances": 0
+        }
+      ]
+    },
+    {
+      "player_id": 1955,
+      "api_id": "613213",
+      "team": "Sassuolo",
+      "original": "L. Nyarko",
+      "display": "L. Nyarko",
+      "seasons": [
+        "2026-2027",
+        "2025-2026"
+      ],
+      "played_statistics": {
+        "2026-2027": 0,
+        "2025-2026": 0
+      },
+      "official_name": "",
+      "profile_name": "L. Nyarko",
+      "status": "unresolved",
+      "possible_other_identities": [
+        {
+          "player_id": 524,
+          "name": "Nyarko Lorenzo",
+          "source": "diretta",
+          "external_id": "AVmbgBVA",
+          "compatible_role": true,
+          "matching_appearances": 0
+        }
+      ]
+    },
+    {
+      "player_id": 1984,
+      "api_id": "579118",
+      "team": "Torino",
+      "original": "A. Luongo",
+      "display": "A. Luongo",
+      "seasons": [
+        "2026-2027",
+        "2025-2026"
+      ],
+      "played_statistics": {
+        "2026-2027": 2,
+        "2025-2026": 0
+      },
+      "official_name": "",
+      "profile_name": "A. Luongo",
+      "status": "unresolved",
+      "possible_other_identities": [
+        {
+          "player_id": 1437,
+          "name": "Luongo Andrea",
+          "source": "diretta",
+          "external_id": "Q1v21HRq",
+          "compatible_role": false,
+          "matching_appearances": 0
+        }
+      ]
+    },
+    {
+      "player_id": 1976,
+      "api_id": "565709",
+      "team": "Torino",
+      "original": "L. Siviero",
+      "display": "L. Siviero",
+      "seasons": [
+        "2026-2027",
+        "2025-2026"
+      ],
+      "played_statistics": {
+        "2026-2027": 0,
+        "2025-2026": 0
+      },
+      "official_name": "",
+      "profile_name": "L. Siviero",
+      "status": "unresolved",
+      "possible_other_identities": [
+        {
+          "player_id": 562,
+          "name": "Siviero Lapo",
+          "source": "diretta",
+          "external_id": "xdhHRCAt",
+          "compatible_role": true,
+          "matching_appearances": 0
+        }
+      ]
+    },
+    {
+      "player_id": 1764,
+      "api_id": "610145",
+      "team": "Venezia",
+      "original": "A. Gomes",
+      "display": "A. Gomes",
+      "seasons": [
+        "2026-2027"
+      ],
+      "played_statistics": {
+        "2026-2027": 1,
+        "2025-2026": 0
+      },
+      "official_name": "",
+      "profile_name": "A. Gomes",
+      "status": "unresolved",
+      "possible_other_identities": [
+        {
+          "player_id": 626,
+          "name": "Gomes Ale",
+          "source": "diretta",
+          "external_id": "EHsVPUHP",
+          "compatible_role": true,
+          "matching_appearances": 0
+        }
+      ]
+    },
+    {
+      "player_id": 3065,
+      "api_id": "557120",
+      "team": "Venezia",
+      "original": "A. Pozzi",
+      "display": "A. Pozzi",
+      "seasons": [
+        "2026-2027"
+      ],
+      "played_statistics": {
+        "2026-2027": 0,
+        "2025-2026": 0
+      },
+      "official_name": "",
+      "profile_name": "A. Pozzi",
+      "status": "unresolved",
+      "possible_other_identities": [
+        {
+          "player_id": 623,
+          "name": "Pozzi Alessio",
+          "source": "diretta",
+          "external_id": "QP93wWhB",
+          "compatible_role": true,
+          "matching_appearances": 0
+        }
+      ]
+    }
+  ],
+  "nordic": [
+    {
+      "player_id": 757,
+      "api_id": "39254",
+      "team": "Bologna",
+      "original": "Torbjørn Heggem",
+      "display": "Torbjørn Heggem",
+      "seasons": [
+        "2026-2027",
+        "2025-2026"
+      ],
+      "played_statistics": {
+        "2026-2027": 7,
+        "2025-2026": 27
+      },
+      "official_name": "Torbjørn Lysaker Heggem",
+      "profile_name": "T. Heggem",
+      "variants": [
+        {
+          "original": "Torbjørn Heggem",
+          "comparison": "torbjorn heggem"
+        },
+        {
+          "original": "Torbjørn Lysaker Heggem",
+          "comparison": "torbjorn lysaker heggem"
+        }
+      ],
+      "display_changed": false
+    },
+    {
+      "player_id": 1219,
+      "api_id": "18967",
+      "team": "Genoa",
+      "original": "Leo Østigård",
+      "display": "Leo Østigård",
+      "seasons": [
+        "2026-2027",
+        "2025-2026"
+      ],
+      "played_statistics": {
+        "2026-2027": 13,
+        "2025-2026": 30
+      },
+      "official_name": "Leo Skiri Østigård",
+      "profile_name": "L. Østigård",
+      "variants": [
+        {
+          "original": "L. Østigård",
+          "comparison": "l ostigard"
+        },
+        {
+          "original": "Leo Skiri Østigård",
+          "comparison": "leo skiri ostigard"
+        },
+        {
+          "original": "Leo Østigård",
+          "comparison": "leo ostigard"
+        }
+      ],
+      "display_changed": false
+    },
+    {
+      "player_id": 2352,
+      "api_id": "15909",
+      "team": "Hellas Verona",
+      "original": "M. Frese",
+      "display": "Martin Sønder Frese",
+      "seasons": [
+        "2025-2026"
+      ],
+      "played_statistics": {
+        "2026-2027": 0,
+        "2025-2026": 31
+      },
+      "official_name": "Martin Sønder Frese",
+      "profile_name": "M. Frese",
+      "variants": [
+        {
+          "original": "Martin Sønder Frese",
+          "comparison": "martin sonder frese"
+        }
+      ],
+      "display_changed": true
+    },
+    {
+      "player_id": 1089,
+      "api_id": "2799",
+      "team": "Lazio",
+      "original": "Albert Guðmundsson",
+      "display": "Albert Guðmundsson",
+      "seasons": [
+        "2026-2027",
+        "2025-2026"
+      ],
+      "played_statistics": {
+        "2026-2027": 7,
+        "2025-2026": 33
+      },
+      "official_name": "Albert Guðmundsson",
+      "profile_name": "A. Guðmundsson",
+      "variants": [
+        {
+          "original": "A. Guðmundsson",
+          "comparison": "a gudmundsson"
+        },
+        {
+          "original": "Albert Guðmundsson",
+          "comparison": "albert gudmundsson"
+        }
+      ],
+      "display_changed": false
+    },
+    {
+      "player_id": 2185,
+      "api_id": "479776",
+      "team": "Lecce",
+      "original": "H. Laerke",
+      "display": "Hjalte Morel Lærke",
+      "seasons": [
+        "2026-2027",
+        "2025-2026"
+      ],
+      "played_statistics": {
+        "2026-2027": 1,
+        "2025-2026": 0
+      },
+      "official_name": "Hjalte Morel Lærke",
+      "profile_name": "H. Lærke",
+      "variants": [
+        {
+          "original": "H. Lærke",
+          "comparison": "h laerke"
+        },
+        {
+          "original": "Hjalte Morel Lærke",
+          "comparison": "hjalte morel laerke"
+        }
+      ],
+      "display_changed": true
+    },
+    {
+      "player_id": 148,
+      "api_id": "193328",
+      "team": "Monza",
+      "original": "Tornqvist Noel",
+      "display": "Törnqvist Noel",
+      "seasons": [
+        "2026-2027"
+      ],
+      "played_statistics": {
+        "2026-2027": 7,
+        "2025-2026": 0
+      },
+      "official_name": "Noel Max Joachim Törnqvist",
+      "profile_name": "N. Törnqvist",
+      "variants": [
+        {
+          "original": "N. Törnqvist",
+          "comparison": "n tornqvist"
+        },
+        {
+          "original": "Noel Max Joachim Törnqvist",
+          "comparison": "noel max joachim tornqvist"
+        },
+        {
+          "original": "Törnqvist Noel",
+          "comparison": "tornqvist noel"
+        }
+      ],
+      "display_changed": true
+    },
+    {
+      "player_id": 1603,
+      "api_id": "288006",
+      "team": "Napoli",
+      "original": "R. Højlund",
+      "display": "Rasmus Winther Højlund",
+      "seasons": [
+        "2026-2027",
+        "2025-2026"
+      ],
+      "played_statistics": {
+        "2026-2027": 17,
+        "2025-2026": 33
+      },
+      "official_name": "Rasmus Winther Højlund",
+      "profile_name": "R. Højlund",
+      "variants": [
+        {
+          "original": "R. Højlund",
+          "comparison": "r hojlund"
+        },
+        {
+          "original": "Rasmus Winther Højlund",
+          "comparison": "rasmus winther hojlund"
+        }
+      ],
+      "display_changed": true
+    },
+    {
+      "player_id": 668,
+      "api_id": "48372",
+      "team": "Torino",
+      "original": "Comert Eray",
+      "display": "Cömert Eray",
+      "seasons": [
+        "2026-2027",
+        "2025-2026"
+      ],
+      "played_statistics": {
+        "2026-2027": 6,
+        "2025-2026": 0
+      },
+      "official_name": "Eray Ervin Cömert",
+      "profile_name": "E. Cömert",
+      "variants": [
+        {
+          "original": "Cömert Eray",
+          "comparison": "comert eray"
+        },
+        {
+          "original": "E. Cömert",
+          "comparison": "e comert"
+        },
+        {
+          "original": "Eray Ervin Cömert",
+          "comparison": "eray ervin comert"
+        }
+      ],
+      "display_changed": true
+    },
+    {
+      "player_id": 608,
+      "api_id": "48047",
+      "team": "Udinese",
+      "original": "Karlstrom Jesper",
+      "display": "Karlström Jesper",
+      "seasons": [
+        "2026-2027",
+        "2025-2026"
+      ],
+      "played_statistics": {
+        "2026-2027": 15,
+        "2025-2026": 36
+      },
+      "official_name": "Jesper Kewe Karlström",
+      "profile_name": "J. Karlström",
+      "variants": [
+        {
+          "original": "J. Karlström",
+          "comparison": "j karlstrom"
+        },
+        {
+          "original": "Jesper Kewe Karlström",
+          "comparison": "jesper kewe karlstrom"
+        },
+        {
+          "original": "Karlström Jesper",
+          "comparison": "karlstrom jesper"
+        }
+      ],
+      "display_changed": true
+    },
+    {
+      "player_id": 1311,
+      "api_id": "28744",
+      "team": "Venezia",
+      "original": "Þórir Jóhann Helgason",
+      "display": "Þórir Jóhann Helgason",
+      "seasons": [
+        "2026-2027"
+      ],
+      "played_statistics": {
+        "2026-2027": 9,
+        "2025-2026": 8
+      },
+      "official_name": "Þórir Jóhann Helgason",
+      "profile_name": "Þ. Helgason",
+      "variants": [
+        {
+          "original": "Þ. Helgason",
+          "comparison": "th helgason"
+        },
+        {
+          "original": "Þórir Jóhann Helgason",
+          "comparison": "thorir johann helgason"
+        }
+      ],
+      "display_changed": false
+    }
+  ],
+  "baltic": [
+    {
+      "player_id": 56,
+      "api_id": "1442",
+      "team": "Atalanta",
+      "original": "Kolasinac Sead",
+      "display": "Kolašinac Sead",
+      "seasons": [
+        "2026-2027",
+        "2025-2026"
+      ],
+      "played_statistics": {
+        "2026-2027": 12,
+        "2025-2026": 19
+      },
+      "official_name": "Sead Kolašinac",
+      "profile_name": "S. Kolašinac",
+      "variants": [
+        {
+          "original": "Kolašinac Sead",
+          "comparison": "kolasinac sead"
+        },
+        {
+          "original": "S. Kolašinac",
+          "comparison": "s kolasinac"
+        },
+        {
+          "original": "Sead Kolašinac",
+          "comparison": "sead kolasinac"
+        }
+      ],
+      "display_changed": true
+    },
+    {
+      "player_id": 70,
+      "api_id": "178749",
+      "team": "Atalanta",
+      "original": "Samardzic Lazar",
+      "display": "Samardžić Lazar",
+      "seasons": [
+        "2026-2027",
+        "2025-2026"
+      ],
+      "played_statistics": {
+        "2026-2027": 14,
+        "2025-2026": 26
+      },
+      "official_name": "Lazar Vujadin Samardžić",
+      "profile_name": "L. Samardžić",
+      "variants": [
+        {
+          "original": "L. Samardžić",
+          "comparison": "l samardzic"
+        },
+        {
+          "original": "Lazar Vujadin Samardžić",
+          "comparison": "lazar vujadin samardzic"
+        },
+        {
+          "original": "Samardžić Lazar",
+          "comparison": "samardzic lazar"
+        }
+      ],
+      "display_changed": true
+    },
+    {
+      "player_id": 155,
+      "api_id": "14266",
+      "team": "Como",
+      "original": "Smolcic Ivan",
+      "display": "Smolčić Ivan",
+      "seasons": [
+        "2026-2027",
+        "2025-2026"
+      ],
+      "played_statistics": {
+        "2026-2027": 12,
+        "2025-2026": 28
+      },
+      "official_name": "Ivan Smolčić",
+      "profile_name": "I. Smolčić",
+      "variants": [
+        {
+          "original": "I. Smolčić",
+          "comparison": "i smolcic"
+        },
+        {
+          "original": "Ivan Smolčić",
+          "comparison": "ivan smolcic"
+        },
+        {
+          "original": "Smolčić Ivan",
+          "comparison": "smolcic ivan"
+        }
+      ],
+      "display_changed": true
+    },
+    {
+      "player_id": 4504,
+      "api_id": "470717",
+      "team": "Cremonese",
+      "original": "David Stückler",
+      "display": "David Stückler",
+      "seasons": [
+        "2025-2026"
+      ],
+      "played_statistics": {
+        "2026-2027": 0,
+        "2025-2026": 0
+      },
+      "official_name": "David Stückler",
+      "profile_name": "D. Stückler",
+      "variants": [
+        {
+          "original": "D. Stückler",
+          "comparison": "d stuckler"
+        },
+        {
+          "original": "David Stückler",
+          "comparison": "david stuckler"
+        }
+      ],
+      "display_changed": false
+    },
+    {
+      "player_id": 189,
+      "api_id": "1084",
+      "team": "Fiorentina",
+      "original": "Pongracic Marin",
+      "display": "Pongračić Marin",
+      "seasons": [
+        "2026-2027",
+        "2025-2026"
+      ],
+      "played_statistics": {
+        "2026-2027": 7,
+        "2025-2026": 35
+      },
+      "official_name": "Marin Pongračić",
+      "profile_name": "M. Pongračić",
+      "variants": [
+        {
+          "original": "M. Pongračić",
+          "comparison": "m pongracic"
+        },
+        {
+          "original": "Marin Pongračić",
+          "comparison": "marin pongracic"
+        },
+        {
+          "original": "Pongračić Marin",
+          "comparison": "pongracic marin"
+        }
+      ],
+      "display_changed": true
+    },
+    {
+      "player_id": 1486,
+      "api_id": "61211",
+      "team": "Frosinone",
+      "original": "Bobcek Tomas",
+      "display": "Bobček Tomáš",
+      "seasons": [
+        "2026-2027"
+      ],
+      "played_statistics": {
+        "2026-2027": 5,
+        "2025-2026": 0
+      },
+      "official_name": "Tomáš Bobček",
+      "profile_name": "T. Bobček",
+      "variants": [
+        {
+          "original": "Bobček Tomáš",
+          "comparison": "bobcek tomas"
+        },
+        {
+          "original": "T. Bobček",
+          "comparison": "t bobcek"
+        },
+        {
+          "original": "Tomáš Bobček",
+          "comparison": "tomas bobcek"
+        }
+      ],
+      "display_changed": true
+    },
+    {
+      "player_id": 2518,
+      "api_id": "194837",
+      "team": "Hellas Verona",
+      "original": "T. Suslov",
+      "display": "Tomáš Suslov",
+      "seasons": [
+        "2025-2026"
+      ],
+      "played_statistics": {
+        "2026-2027": 0,
+        "2025-2026": 11
+      },
+      "official_name": "Tomáš Suslov",
+      "profile_name": "T. Suslov",
+      "variants": [
+        {
+          "original": "Tomáš Suslov",
+          "comparison": "tomas suslov"
+        }
+      ],
+      "display_changed": true
+    },
+    {
+      "player_id": 293,
+      "api_id": "348205",
+      "team": "Inter",
+      "original": "Sucic Petar",
+      "display": "Sučić Petar",
+      "seasons": [
+        "2026-2027",
+        "2025-2026"
+      ],
+      "played_statistics": {
+        "2026-2027": 17,
+        "2025-2026": 34
+      },
+      "official_name": "Petar Sučić",
+      "profile_name": "P. Sučić",
+      "variants": [
+        {
+          "original": "P. Sučić",
+          "comparison": "p sucic"
+        },
+        {
+          "original": "Petar Sučić",
+          "comparison": "petar sucic"
+        },
+        {
+          "original": "Sučić Petar",
+          "comparison": "sucic petar"
+        }
+      ],
+      "display_changed": true
+    },
+    {
+      "player_id": 2167,
+      "api_id": "445447",
+      "team": "Juventus",
+      "original": "A. Durmiši",
+      "display": "A. Durmiši",
+      "seasons": [
+        "2026-2027",
+        "2025-2026"
+      ],
+      "played_statistics": {
+        "2026-2027": 0,
+        "2025-2026": 0
+      },
+      "official_name": "",
+      "profile_name": "A. Durmiši",
+      "variants": [
+        {
+          "original": "A. Durmiši",
+          "comparison": "a durmisi"
+        }
+      ],
+      "display_changed": false
+    },
+    {
+      "player_id": 1463,
+      "api_id": "431919",
+      "team": "Juventus",
+      "original": "Licina Adin",
+      "display": "Ličina Adin",
+      "seasons": [
+        "2025-2026"
+      ],
+      "played_statistics": {
+        "2026-2027": 1,
+        "2025-2026": 0
+      },
+      "official_name": "Adin Ličina",
+      "profile_name": "Adin Ličina",
+      "variants": [
+        {
+          "original": "Adin Ličina",
+          "comparison": "adin licina"
+        },
+        {
+          "original": "Ličina Adin",
+          "comparison": "licina adin"
+        }
+      ],
+      "display_changed": true
+    },
+    {
+      "player_id": 347,
+      "api_id": "1844",
+      "team": "Lazio",
+      "original": "Marusic Adam",
+      "display": "Marušić Adam",
+      "seasons": [
+        "2026-2027",
+        "2025-2026"
+      ],
+      "played_statistics": {
+        "2026-2027": 2,
+        "2025-2026": 33
+      },
+      "official_name": "Adam Marušić",
+      "profile_name": "A. Marušić",
+      "variants": [
+        {
+          "original": "A. Marušić",
+          "comparison": "a marusic"
+        },
+        {
+          "original": "Adam Marušić",
+          "comparison": "adam marusic"
+        },
+        {
+          "original": "Marušić Adam",
+          "comparison": "marusic adam"
+        }
+      ],
+      "display_changed": true
+    },
+    {
+      "player_id": 1464,
+      "api_id": "14701",
+      "team": "Lazio",
+      "original": "Sutalo Josip",
+      "display": "Šutalo Josip",
+      "seasons": [
+        "2026-2027",
+        "2025-2026"
+      ],
+      "played_statistics": {
+        "2026-2027": 8,
+        "2025-2026": 0
+      },
+      "official_name": "Josip Šutalo",
+      "profile_name": "J. Šutalo",
+      "variants": [
+        {
+          "original": "J. Šutalo",
+          "comparison": "j sutalo"
+        },
+        {
+          "original": "Josip Šutalo",
+          "comparison": "josip sutalo"
+        },
+        {
+          "original": "Šutalo Josip",
+          "comparison": "sutalo josip"
+        }
+      ],
+      "display_changed": true
+    },
+    {
+      "player_id": 390,
+      "api_id": "340179",
+      "team": "Lecce",
+      "original": "Kovac Niko",
+      "display": "Kovač Niko",
+      "seasons": [
+        "2026-2027",
+        "2025-2026"
+      ],
+      "played_statistics": {
+        "2026-2027": 0,
+        "2025-2026": 0
+      },
+      "official_name": "Niko Kovač",
+      "profile_name": "N. Kovač ",
+      "variants": [
+        {
+          "original": "Kovač Niko",
+          "comparison": "kovac niko"
+        },
+        {
+          "original": "N. Kovač ",
+          "comparison": "n kovac"
+        },
+        {
+          "original": "Niko Kovač",
+          "comparison": "niko kovac"
+        }
+      ],
+      "display_changed": true
+    },
+    {
+      "player_id": 398,
+      "api_id": "264122",
+      "team": "Lecce",
+      "original": "Stulic Nikola",
+      "display": "Štulić Nikola",
+      "seasons": [
+        "2026-2027",
+        "2025-2026"
+      ],
+      "played_statistics": {
+        "2026-2027": 12,
+        "2025-2026": 34
+      },
+      "official_name": "Nikola Štulić",
+      "profile_name": "N. Štulić",
+      "variants": [
+        {
+          "original": "N. Štulić",
+          "comparison": "n stulic"
+        },
+        {
+          "original": "Nikola Štulić",
+          "comparison": "nikola stulic"
+        },
+        {
+          "original": "Štulić Nikola",
+          "comparison": "stulic nikola"
+        }
+      ],
+      "display_changed": true
+    },
+    {
+      "player_id": 435,
+      "api_id": "17",
+      "team": "Milan",
+      "original": "Pulisic Christian",
+      "display": "Pulišić Christian",
+      "seasons": [
+        "2026-2027",
+        "2025-2026"
+      ],
+      "played_statistics": {
+        "2026-2027": 14,
+        "2025-2026": 30
+      },
+      "official_name": "Christian Mate Pulišić",
+      "profile_name": "C. Pulišić",
+      "variants": [
+        {
+          "original": "C. Pulišić",
+          "comparison": "c pulisic"
+        },
+        {
+          "original": "Christian Mate Pulišić",
+          "comparison": "christian mate pulisic"
+        },
+        {
+          "original": "Pulišić Christian",
+          "comparison": "pulisic christian"
+        }
+      ],
+      "display_changed": true
+    },
+    {
+      "player_id": 438,
+      "api_id": "388883",
+      "team": "Monza",
+      "original": "Strajnar Aljaz",
+      "display": "Strajnar Aljaž",
+      "seasons": [
+        "2026-2027"
+      ],
+      "played_statistics": {
+        "2026-2027": 0,
+        "2025-2026": 0
+      },
+      "official_name": "Aljaž Strajnar",
+      "profile_name": "A. Strajnar",
+      "variants": [
+        {
+          "original": "Aljaž Strajnar",
+          "comparison": "aljaz strajnar"
+        },
+        {
+          "original": "Strajnar Aljaž",
+          "comparison": "strajnar aljaz"
+        }
+      ],
+      "display_changed": true
+    },
+    {
+      "player_id": 148,
+      "api_id": "193328",
+      "team": "Monza",
+      "original": "Tornqvist Noel",
+      "display": "Törnqvist Noel",
+      "seasons": [
+        "2026-2027"
+      ],
+      "played_statistics": {
+        "2026-2027": 7,
+        "2025-2026": 0
+      },
+      "official_name": "Noel Max Joachim Törnqvist",
+      "profile_name": "N. Törnqvist",
+      "variants": [
+        {
+          "original": "N. Törnqvist",
+          "comparison": "n tornqvist"
+        },
+        {
+          "original": "Noel Max Joachim Törnqvist",
+          "comparison": "noel max joachim tornqvist"
+        },
+        {
+          "original": "Törnqvist Noel",
+          "comparison": "tornqvist noel"
+        }
+      ],
+      "display_changed": true
+    },
+    {
+      "player_id": 321,
+      "api_id": "339872",
+      "team": "Sassuolo",
+      "original": "Adzic Vasilije",
+      "display": "Adžić Vasilije",
+      "seasons": [
+        "2026-2027",
+        "2025-2026"
+      ],
+      "played_statistics": {
+        "2026-2027": 10,
+        "2025-2026": 10
+      },
+      "official_name": "Vasilije Adžić",
+      "profile_name": "Vasilije Adžić",
+      "variants": [
+        {
+          "original": "Adžić Vasilije",
+          "comparison": "adzic vasilije"
+        },
+        {
+          "original": "Vasilije Adžić",
+          "comparison": "vasilije adzic"
+        }
+      ],
+      "display_changed": true
+    },
+    {
+      "player_id": 668,
+      "api_id": "48372",
+      "team": "Torino",
+      "original": "Comert Eray",
+      "display": "Cömert Eray",
+      "seasons": [
+        "2026-2027",
+        "2025-2026"
+      ],
+      "played_statistics": {
+        "2026-2027": 6,
+        "2025-2026": 0
+      },
+      "official_name": "Eray Ervin Cömert",
+      "profile_name": "E. Cömert",
+      "variants": [
+        {
+          "original": "Cömert Eray",
+          "comparison": "comert eray"
+        },
+        {
+          "original": "E. Cömert",
+          "comparison": "e comert"
+        },
+        {
+          "original": "Eray Ervin Cömert",
+          "comparison": "eray ervin comert"
+        }
+      ],
+      "display_changed": true
+    },
+    {
+      "player_id": 579,
+      "api_id": "842",
+      "team": "Torino",
+      "original": "Vlasic Nikola",
+      "display": "Vlašić Nikola",
+      "seasons": [
+        "2026-2027",
+        "2025-2026"
+      ],
+      "played_statistics": {
+        "2026-2027": 15,
+        "2025-2026": 37
+      },
+      "official_name": "Nikola Vlašić",
+      "profile_name": "N. Vlašić",
+      "variants": [
+        {
+          "original": "N. Vlašić",
+          "comparison": "n vlasic"
+        },
+        {
+          "original": "Nikola Vlašić",
+          "comparison": "nikola vlasic"
+        },
+        {
+          "original": "Vlašić Nikola",
+          "comparison": "vlasic nikola"
+        }
+      ],
+      "display_changed": true
+    },
+    {
+      "player_id": 608,
+      "api_id": "48047",
+      "team": "Udinese",
+      "original": "Karlstrom Jesper",
+      "display": "Karlström Jesper",
+      "seasons": [
+        "2026-2027",
+        "2025-2026"
+      ],
+      "played_statistics": {
+        "2026-2027": 15,
+        "2025-2026": 36
+      },
+      "official_name": "Jesper Kewe Karlström",
+      "profile_name": "J. Karlström",
+      "variants": [
+        {
+          "original": "J. Karlström",
+          "comparison": "j karlstrom"
+        },
+        {
+          "original": "Jesper Kewe Karlström",
+          "comparison": "jesper kewe karlstrom"
+        },
+        {
+          "original": "Karlström Jesper",
+          "comparison": "karlstrom jesper"
+        }
+      ],
+      "display_changed": true
+    },
+    {
+      "player_id": 633,
+      "api_id": "1266",
+      "team": "Venezia",
+      "original": "Basic Toma",
+      "display": "Bašić Toma",
+      "seasons": [
+        "2026-2027"
+      ],
+      "played_statistics": {
+        "2026-2027": 8,
+        "2025-2026": 23
+      },
+      "official_name": "Toma Bašić",
+      "profile_name": "T. Bašić",
+      "variants": [
+        {
+          "original": "Bašić Toma",
+          "comparison": "basic toma"
+        },
+        {
+          "original": "T. Bašić",
+          "comparison": "t basic"
+        },
+        {
+          "original": "Toma Bašić",
+          "comparison": "toma basic"
+        }
+      ],
+      "display_changed": true
+    },
+    {
+      "player_id": 1336,
+      "api_id": "70362",
+      "team": "Venezia",
+      "original": "Seid Korać",
+      "display": "Seid Korać",
+      "seasons": [
+        "2025-2026"
+      ],
+      "played_statistics": {
+        "2026-2027": 1,
+        "2025-2026": 0
+      },
+      "official_name": "Seid Korač",
+      "profile_name": "S. Korač",
+      "variants": [
+        {
+          "original": "S. Korač",
+          "comparison": "s korac"
+        },
+        {
+          "original": "Seid Korač",
+          "comparison": "seid korac"
+        }
+      ],
+      "display_changed": false
+    }
+  ],
+  "balkan": [
+    {
+      "player_id": 56,
+      "api_id": "1442",
+      "team": "Atalanta",
+      "original": "Kolasinac Sead",
+      "display": "Kolašinac Sead",
+      "seasons": [
+        "2026-2027",
+        "2025-2026"
+      ],
+      "played_statistics": {
+        "2026-2027": 12,
+        "2025-2026": 19
+      },
+      "official_name": "Sead Kolašinac",
+      "profile_name": "S. Kolašinac",
+      "variants": [
+        {
+          "original": "Kolašinac Sead",
+          "comparison": "kolasinac sead"
+        },
+        {
+          "original": "S. Kolašinac",
+          "comparison": "s kolasinac"
+        },
+        {
+          "original": "Sead Kolašinac",
+          "comparison": "sead kolasinac"
+        }
+      ],
+      "display_changed": true
+    },
+    {
+      "player_id": 76,
+      "api_id": "66817",
+      "team": "Atalanta",
+      "original": "Krstovic Nikola",
+      "display": "Krstović Nikola",
+      "seasons": [
+        "2026-2027",
+        "2025-2026"
+      ],
+      "played_statistics": {
+        "2026-2027": 18,
+        "2025-2026": 33
+      },
+      "official_name": "Nikola Krstović",
+      "profile_name": "N. Krstović",
+      "variants": [
+        {
+          "original": "Krstović Nikola",
+          "comparison": "krstovic nikola"
+        },
+        {
+          "original": "N. Krstović",
+          "comparison": "n krstovic"
+        },
+        {
+          "original": "Nikola Krstović",
+          "comparison": "nikola krstovic"
+        }
+      ],
+      "display_changed": true
+    },
+    {
+      "player_id": 58,
+      "api_id": "400530",
+      "team": "Atalanta",
+      "original": "Obric Relja",
+      "display": "Obrić Relja",
+      "seasons": [
+        "2026-2027",
+        "2025-2026"
+      ],
+      "played_statistics": {
+        "2026-2027": 7,
+        "2025-2026": 0
+      },
+      "official_name": "Relja Obrić",
+      "profile_name": "R. ObriÄ",
+      "variants": [
+        {
+          "original": "Obrić Relja",
+          "comparison": "obric relja"
+        },
+        {
+          "original": "R. Obrić",
+          "comparison": "r obric"
+        },
+        {
+          "original": "Relja Obrić",
+          "comparison": "relja obric"
+        }
+      ],
+      "display_changed": true
+    },
+    {
+      "player_id": 70,
+      "api_id": "178749",
+      "team": "Atalanta",
+      "original": "Samardzic Lazar",
+      "display": "Samardžić Lazar",
+      "seasons": [
+        "2026-2027",
+        "2025-2026"
+      ],
+      "played_statistics": {
+        "2026-2027": 14,
+        "2025-2026": 26
+      },
+      "official_name": "Lazar Vujadin Samardžić",
+      "profile_name": "L. Samardžić",
+      "variants": [
+        {
+          "original": "L. Samardžić",
+          "comparison": "l samardzic"
+        },
+        {
+          "original": "Lazar Vujadin Samardžić",
+          "comparison": "lazar vujadin samardzic"
+        },
+        {
+          "original": "Samardžić Lazar",
+          "comparison": "samardzic lazar"
+        }
+      ],
+      "display_changed": true
+    },
+    {
+      "player_id": 114,
+      "api_id": "31601",
+      "team": "Cagliari",
+      "original": "Radunovic Boris",
+      "display": "Radunović Boris",
+      "seasons": [
+        "2026-2027",
+        "2025-2026"
+      ],
+      "played_statistics": {
+        "2026-2027": 1,
+        "2025-2026": 0
+      },
+      "official_name": "Boris Radunović",
+      "profile_name": "B. Radunović",
+      "variants": [
+        {
+          "original": "B. Radunović",
+          "comparison": "b radunovic"
+        },
+        {
+          "original": "Boris Radunović",
+          "comparison": "boris radunovic"
+        },
+        {
+          "original": "Radunović Boris",
+          "comparison": "radunovic boris"
+        }
+      ],
+      "display_changed": true
+    },
+    {
+      "player_id": 155,
+      "api_id": "14266",
+      "team": "Como",
+      "original": "Smolcic Ivan",
+      "display": "Smolčić Ivan",
+      "seasons": [
+        "2026-2027",
+        "2025-2026"
+      ],
+      "played_statistics": {
+        "2026-2027": 12,
+        "2025-2026": 28
+      },
+      "official_name": "Ivan Smolčić",
+      "profile_name": "I. Smolčić",
+      "variants": [
+        {
+          "original": "I. Smolčić",
+          "comparison": "i smolcic"
+        },
+        {
+          "original": "Ivan Smolčić",
+          "comparison": "ivan smolcic"
+        },
+        {
+          "original": "Smolčić Ivan",
+          "comparison": "smolcic ivan"
+        }
+      ],
+      "display_changed": true
+    },
+    {
+      "player_id": 189,
+      "api_id": "1084",
+      "team": "Fiorentina",
+      "original": "Pongracic Marin",
+      "display": "Pongračić Marin",
+      "seasons": [
+        "2026-2027",
+        "2025-2026"
+      ],
+      "played_statistics": {
+        "2026-2027": 7,
+        "2025-2026": 35
+      },
+      "official_name": "Marin Pongračić",
+      "profile_name": "M. Pongračić",
+      "variants": [
+        {
+          "original": "M. Pongračić",
+          "comparison": "m pongracic"
+        },
+        {
+          "original": "Marin Pongračić",
+          "comparison": "marin pongracic"
+        },
+        {
+          "original": "Pongračić Marin",
+          "comparison": "pongracic marin"
+        }
+      ],
+      "display_changed": true
+    },
+    {
+      "player_id": 1486,
+      "api_id": "61211",
+      "team": "Frosinone",
+      "original": "Bobcek Tomas",
+      "display": "Bobček Tomáš",
+      "seasons": [
+        "2026-2027"
+      ],
+      "played_statistics": {
+        "2026-2027": 5,
+        "2025-2026": 0
+      },
+      "official_name": "Tomáš Bobček",
+      "profile_name": "T. Bobček",
+      "variants": [
+        {
+          "original": "Bobček Tomáš",
+          "comparison": "bobcek tomas"
+        },
+        {
+          "original": "T. Bobček",
+          "comparison": "t bobcek"
+        },
+        {
+          "original": "Tomáš Bobček",
+          "comparison": "tomas bobcek"
+        }
+      ],
+      "display_changed": true
+    },
+    {
+      "player_id": 1412,
+      "api_id": "349",
+      "team": "Frosinone",
+      "original": "Terzic Aleksa",
+      "display": "Terzić Aleksa",
+      "seasons": [
+        "2026-2027"
+      ],
+      "played_statistics": {
+        "2026-2027": 8,
+        "2025-2026": 0
+      },
+      "official_name": "Aleksa Terzić",
+      "profile_name": "A. Terzić",
+      "variants": [
+        {
+          "original": "A. Terzić",
+          "comparison": "a terzic"
+        },
+        {
+          "original": "Aleksa Terzić",
+          "comparison": "aleksa terzic"
+        },
+        {
+          "original": "Terzić Aleksa",
+          "comparison": "terzic aleksa"
+        }
+      ],
+      "display_changed": true
+    },
+    {
+      "player_id": 1487,
+      "api_id": "66761",
+      "team": "Genoa",
+      "original": "Osmajic Milutin",
+      "display": "Osmajić Milutin",
+      "seasons": [
+        "2026-2027",
+        "2025-2026"
+      ],
+      "played_statistics": {
+        "2026-2027": 12,
+        "2025-2026": 0
+      },
+      "official_name": "Milutin Osmajić",
+      "profile_name": "M. Osmajić",
+      "variants": [
+        {
+          "original": "M. Osmajić",
+          "comparison": "m osmajic"
+        },
+        {
+          "original": "Milutin Osmajić",
+          "comparison": "milutin osmajic"
+        },
+        {
+          "original": "Osmajić Milutin",
+          "comparison": "osmajic milutin"
+        }
+      ],
+      "display_changed": true
+    },
+    {
+      "player_id": 2355,
+      "api_id": "14327",
+      "team": "Hellas Verona",
+      "original": "D. Bradaric",
+      "display": "Domagoj Bradarić",
+      "seasons": [
+        "2025-2026"
+      ],
+      "played_statistics": {
+        "2026-2027": 0,
+        "2025-2026": 29
+      },
+      "official_name": "Domagoj Bradarić",
+      "profile_name": "D. Bradarić",
+      "variants": [
+        {
+          "original": "D. Bradarić",
+          "comparison": "d bradaric"
+        },
+        {
+          "original": "Domagoj Bradarić",
+          "comparison": "domagoj bradaric"
+        }
+      ],
+      "display_changed": true
+    },
+    {
+      "player_id": 2518,
+      "api_id": "194837",
+      "team": "Hellas Verona",
+      "original": "T. Suslov",
+      "display": "Tomáš Suslov",
+      "seasons": [
+        "2025-2026"
+      ],
+      "played_statistics": {
+        "2026-2027": 0,
+        "2025-2026": 11
+      },
+      "official_name": "Tomáš Suslov",
+      "profile_name": "T. Suslov",
+      "variants": [
+        {
+          "original": "Tomáš Suslov",
+          "comparison": "tomas suslov"
+        }
+      ],
+      "display_changed": true
+    },
+    {
+      "player_id": 1585,
+      "api_id": "454294",
+      "team": "Inter",
+      "original": "Jakirovic Leon",
+      "display": "Jakirović Leon",
+      "seasons": [
+        "2026-2027",
+        "2025-2026"
+      ],
+      "played_statistics": {
+        "2026-2027": 0,
+        "2025-2026": 0
+      },
+      "official_name": "Leon Jakirović",
+      "profile_name": "L. Jakirović",
+      "variants": [
+        {
+          "original": "Jakirović Leon",
+          "comparison": "jakirovic leon"
+        },
+        {
+          "original": "L. Jakirović",
+          "comparison": "l jakirovic"
+        },
+        {
+          "original": "Leon Jakirović",
+          "comparison": "leon jakirovic"
+        }
+      ],
+      "display_changed": true
+    },
+    {
+      "player_id": 292,
+      "api_id": "342230",
+      "team": "Inter",
+      "original": "Stankovic Aleksandar",
+      "display": "Stanković Aleksandar",
+      "seasons": [
+        "2026-2027",
+        "2025-2026"
+      ],
+      "played_statistics": {
+        "2026-2027": 8,
+        "2025-2026": 0
+      },
+      "official_name": "Aleksandar Stanković",
+      "profile_name": "A. Stanković",
+      "variants": [
+        {
+          "original": "A. Stanković",
+          "comparison": "a stankovic"
+        },
+        {
+          "original": "Aleksandar Stanković",
+          "comparison": "aleksandar stankovic"
+        },
+        {
+          "original": "Stanković Aleksandar",
+          "comparison": "stankovic aleksandar"
+        }
+      ],
+      "display_changed": true
+    },
+    {
+      "player_id": 293,
+      "api_id": "348205",
+      "team": "Inter",
+      "original": "Sucic Petar",
+      "display": "Sučić Petar",
+      "seasons": [
+        "2026-2027",
+        "2025-2026"
+      ],
+      "played_statistics": {
+        "2026-2027": 17,
+        "2025-2026": 34
+      },
+      "official_name": "Petar Sučić",
+      "profile_name": "P. Sučić",
+      "variants": [
+        {
+          "original": "P. Sučić",
+          "comparison": "p sucic"
+        },
+        {
+          "original": "Petar Sučić",
+          "comparison": "petar sucic"
+        },
+        {
+          "original": "Sučić Petar",
+          "comparison": "sucic petar"
+        }
+      ],
+      "display_changed": true
+    },
+    {
+      "player_id": 2167,
+      "api_id": "445447",
+      "team": "Juventus",
+      "original": "A. Durmiši",
+      "display": "A. Durmiši",
+      "seasons": [
+        "2026-2027",
+        "2025-2026"
+      ],
+      "played_statistics": {
+        "2026-2027": 0,
+        "2025-2026": 0
+      },
+      "official_name": "",
+      "profile_name": "A. Durmiši",
+      "variants": [
+        {
+          "original": "A. Durmiši",
+          "comparison": "a durmisi"
+        }
+      ],
+      "display_changed": false
+    },
+    {
+      "player_id": 679,
+      "api_id": "395559",
+      "team": "Juventus",
+      "original": "Alajbegovic Kerim",
+      "display": "Alajbegović Kerim",
+      "seasons": [
+        "2026-2027",
+        "2025-2026"
+      ],
+      "played_statistics": {
+        "2026-2027": 16,
+        "2025-2026": 0
+      },
+      "official_name": "Kerim-Sam Alajbegović",
+      "profile_name": "Kerim-Sam Alajbegović",
+      "variants": [
+        {
+          "original": "Alajbegović Kerim",
+          "comparison": "alajbegovic kerim"
+        },
+        {
+          "original": "Kerim-Sam Alajbegović",
+          "comparison": "kerim sam alajbegovic"
+        }
+      ],
+      "display_changed": true
+    },
+    {
+      "player_id": 1463,
+      "api_id": "431919",
+      "team": "Juventus",
+      "original": "Licina Adin",
+      "display": "Ličina Adin",
+      "seasons": [
+        "2025-2026"
+      ],
+      "played_statistics": {
+        "2026-2027": 1,
+        "2025-2026": 0
+      },
+      "official_name": "Adin Ličina",
+      "profile_name": "Adin Ličina",
+      "variants": [
+        {
+          "original": "Adin Ličina",
+          "comparison": "adin licina"
+        },
+        {
+          "original": "Ličina Adin",
+          "comparison": "licina adin"
+        }
+      ],
+      "display_changed": true
+    },
+    {
+      "player_id": 347,
+      "api_id": "1844",
+      "team": "Lazio",
+      "original": "Marusic Adam",
+      "display": "Marušić Adam",
+      "seasons": [
+        "2026-2027",
+        "2025-2026"
+      ],
+      "played_statistics": {
+        "2026-2027": 2,
+        "2025-2026": 33
+      },
+      "official_name": "Adam Marušić",
+      "profile_name": "A. Marušić",
+      "variants": [
+        {
+          "original": "A. Marušić",
+          "comparison": "a marusic"
+        },
+        {
+          "original": "Adam Marušić",
+          "comparison": "adam marusic"
+        },
+        {
+          "original": "Marušić Adam",
+          "comparison": "marusic adam"
+        }
+      ],
+      "display_changed": true
+    },
+    {
+      "player_id": 1464,
+      "api_id": "14701",
+      "team": "Lazio",
+      "original": "Sutalo Josip",
+      "display": "Šutalo Josip",
+      "seasons": [
+        "2026-2027",
+        "2025-2026"
+      ],
+      "played_statistics": {
+        "2026-2027": 8,
+        "2025-2026": 0
+      },
+      "official_name": "Josip Šutalo",
+      "profile_name": "J. Šutalo",
+      "variants": [
+        {
+          "original": "J. Šutalo",
+          "comparison": "j sutalo"
+        },
+        {
+          "original": "Josip Šutalo",
+          "comparison": "josip sutalo"
+        },
+        {
+          "original": "Šutalo Josip",
+          "comparison": "sutalo josip"
+        }
+      ],
+      "display_changed": true
+    },
+    {
+      "player_id": 576,
+      "api_id": "46170",
+      "team": "Lecce",
+      "original": "Ilic Ivan",
+      "display": "Ilić Ivan",
+      "seasons": [
+        "2026-2027",
+        "2025-2026"
+      ],
+      "played_statistics": {
+        "2026-2027": 5,
+        "2025-2026": 8
+      },
+      "official_name": "Ivan Ilić",
+      "profile_name": "I. Ilić",
+      "variants": [
+        {
+          "original": "I. Ilić",
+          "comparison": "i ilic"
+        },
+        {
+          "original": "Ilić Ivan",
+          "comparison": "ilic ivan"
+        },
+        {
+          "original": "Ivan Ilić",
+          "comparison": "ivan ilic"
+        }
+      ],
+      "display_changed": true
+    },
+    {
+      "player_id": 390,
+      "api_id": "340179",
+      "team": "Lecce",
+      "original": "Kovac Niko",
+      "display": "Kovač Niko",
+      "seasons": [
+        "2026-2027",
+        "2025-2026"
+      ],
+      "played_statistics": {
+        "2026-2027": 0,
+        "2025-2026": 0
+      },
+      "official_name": "Niko Kovač",
+      "profile_name": "N. Kovač ",
+      "variants": [
+        {
+          "original": "Kovač Niko",
+          "comparison": "kovac niko"
+        },
+        {
+          "original": "N. Kovač ",
+          "comparison": "n kovac"
+        },
+        {
+          "original": "Niko Kovač",
+          "comparison": "niko kovac"
+        }
+      ],
+      "display_changed": true
+    },
+    {
+      "player_id": 398,
+      "api_id": "264122",
+      "team": "Lecce",
+      "original": "Stulic Nikola",
+      "display": "Štulić Nikola",
+      "seasons": [
+        "2026-2027",
+        "2025-2026"
+      ],
+      "played_statistics": {
+        "2026-2027": 12,
+        "2025-2026": 34
+      },
+      "official_name": "Nikola Štulić",
+      "profile_name": "N. Štulić",
+      "variants": [
+        {
+          "original": "N. Štulić",
+          "comparison": "n stulic"
+        },
+        {
+          "original": "Nikola Štulić",
+          "comparison": "nikola stulic"
+        },
+        {
+          "original": "Štulić Nikola",
+          "comparison": "stulic nikola"
+        }
+      ],
+      "display_changed": true
+    },
+    {
+      "player_id": 419,
+      "api_id": "754",
+      "team": "Milan",
+      "original": "Modric Luka",
+      "display": "Modrić Luka",
+      "seasons": [
+        "2026-2027",
+        "2025-2026"
+      ],
+      "played_statistics": {
+        "2026-2027": 14,
+        "2025-2026": 34
+      },
+      "official_name": "Luka Modrić",
+      "profile_name": "L. Modrić",
+      "variants": [
+        {
+          "original": "L. Modrić",
+          "comparison": "l modric"
+        },
+        {
+          "original": "Luka Modrić",
+          "comparison": "luka modric"
+        },
+        {
+          "original": "Modrić Luka",
+          "comparison": "modric luka"
+        }
+      ],
+      "display_changed": true
+    },
+    {
+      "player_id": 411,
+      "api_id": "45826",
+      "team": "Milan",
+      "original": "Pavlovic Strahinja",
+      "display": "Pavlović Strahinja",
+      "seasons": [
+        "2026-2027",
+        "2025-2026"
+      ],
+      "played_statistics": {
+        "2026-2027": 14,
+        "2025-2026": 34
+      },
+      "official_name": "Strahinja Pavlović",
+      "profile_name": "S. Pavlović",
+      "variants": [
+        {
+          "original": "Pavlović Strahinja",
+          "comparison": "pavlovic strahinja"
+        },
+        {
+          "original": "S. Pavlović",
+          "comparison": "s pavlovic"
+        },
+        {
+          "original": "Strahinja Pavlović",
+          "comparison": "strahinja pavlovic"
+        }
+      ],
+      "display_changed": true
+    },
+    {
+      "player_id": 435,
+      "api_id": "17",
+      "team": "Milan",
+      "original": "Pulisic Christian",
+      "display": "Pulišić Christian",
+      "seasons": [
+        "2026-2027",
+        "2025-2026"
+      ],
+      "played_statistics": {
+        "2026-2027": 14,
+        "2025-2026": 30
+      },
+      "official_name": "Christian Mate Pulišić",
+      "profile_name": "C. Pulišić",
+      "variants": [
+        {
+          "original": "C. Pulišić",
+          "comparison": "c pulisic"
+        },
+        {
+          "original": "Christian Mate Pulišić",
+          "comparison": "christian mate pulisic"
+        },
+        {
+          "original": "Pulišić Christian",
+          "comparison": "pulisic christian"
+        }
+      ],
+      "display_changed": true
+    },
+    {
+      "player_id": 438,
+      "api_id": "388883",
+      "team": "Monza",
+      "original": "Strajnar Aljaz",
+      "display": "Strajnar Aljaž",
+      "seasons": [
+        "2026-2027"
+      ],
+      "played_statistics": {
+        "2026-2027": 0,
+        "2025-2026": 0
+      },
+      "official_name": "Aljaž Strajnar",
+      "profile_name": "A. Strajnar",
+      "variants": [
+        {
+          "original": "Aljaž Strajnar",
+          "comparison": "aljaz strajnar"
+        },
+        {
+          "original": "Strajnar Aljaž",
+          "comparison": "strajnar aljaz"
+        }
+      ],
+      "display_changed": true
+    },
+    {
+      "player_id": 13,
+      "api_id": "31156",
+      "team": "Napoli",
+      "original": "Milinkovic-Savic Vanja",
+      "display": "Milinković-Savić Vanja",
+      "seasons": [
+        "2026-2027",
+        "2025-2026"
+      ],
+      "played_statistics": {
+        "2026-2027": 9,
+        "2025-2026": 27
+      },
+      "official_name": "Vanja Milinković-Savić",
+      "profile_name": "V. Milinković-Savić",
+      "variants": [
+        {
+          "original": "Milinković-Savić Vanja",
+          "comparison": "milinkovic savic vanja"
+        },
+        {
+          "original": "V. Milinković-Savić",
+          "comparison": "v milinkovic savic"
+        },
+        {
+          "original": "Vanja Milinković-Savić",
+          "comparison": "vanja milinkovic savic"
+        }
+      ],
+      "display_changed": true
+    },
+    {
+      "player_id": 2300,
+      "api_id": "31692",
+      "team": "Parma",
+      "original": "M. Djuric",
+      "display": "Milan Đurić",
+      "seasons": [
+        "2025-2026"
+      ],
+      "played_statistics": {
+        "2026-2027": 1,
+        "2025-2026": 23
+      },
+      "official_name": "Milan Đurić",
+      "profile_name": "M. Đurić",
+      "variants": [
+        {
+          "original": "M. Đurić",
+          "comparison": "m djuric"
+        },
+        {
+          "original": "Milan Đurić",
+          "comparison": "milan djuric"
+        }
+      ],
+      "display_changed": true
+    },
+    {
+      "player_id": 321,
+      "api_id": "339872",
+      "team": "Sassuolo",
+      "original": "Adzic Vasilije",
+      "display": "Adžić Vasilije",
+      "seasons": [
+        "2026-2027",
+        "2025-2026"
+      ],
+      "played_statistics": {
+        "2026-2027": 10,
+        "2025-2026": 10
+      },
+      "official_name": "Vasilije Adžić",
+      "profile_name": "Vasilije Adžić",
+      "variants": [
+        {
+          "original": "Adžić Vasilije",
+          "comparison": "adzic vasilije"
+        },
+        {
+          "original": "Vasilije Adžić",
+          "comparison": "vasilije adzic"
+        }
+      ],
+      "display_changed": true
+    },
+    {
+      "player_id": 1525,
+      "api_id": "1902",
+      "team": "Sassuolo",
+      "original": "Caleta-Car Duje",
+      "display": "Ćaleta-Car Duje",
+      "seasons": [
+        "2026-2027",
+        "2025-2026"
+      ],
+      "played_statistics": {
+        "2026-2027": 8,
+        "2025-2026": 0
+      },
+      "official_name": "Duje Ćaleta-Car",
+      "profile_name": "D. Ćaleta-Car",
+      "variants": [
+        {
+          "original": "D. Ćaleta-Car",
+          "comparison": "d caleta car"
+        },
+        {
+          "original": "Duje Ćaleta-Car",
+          "comparison": "duje caleta car"
+        },
+        {
+          "original": "Ćaleta-Car Duje",
+          "comparison": "caleta car duje"
+        }
+      ],
+      "display_changed": true
+    },
+    {
+      "player_id": 545,
+      "api_id": "902",
+      "team": "Sassuolo",
+      "original": "Matic Nemanja",
+      "display": "Matić Nemanja",
+      "seasons": [
+        "2026-2027",
+        "2025-2026"
+      ],
+      "played_statistics": {
+        "2026-2027": 13,
+        "2025-2026": 34
+      },
+      "official_name": "Nemanja Matić",
+      "profile_name": "N. Matić",
+      "variants": [
+        {
+          "original": "Matić Nemanja",
+          "comparison": "matic nemanja"
+        },
+        {
+          "original": "N. Matić",
+          "comparison": "n matic"
+        },
+        {
+          "original": "Nemanja Matić",
+          "comparison": "nemanja matic"
+        }
+      ],
+      "display_changed": true
+    },
+    {
+      "player_id": 523,
+      "api_id": "616",
+      "team": "Sassuolo",
+      "original": "Muric Arijanet",
+      "display": "Murić Arijanet",
+      "seasons": [
+        "2026-2027",
+        "2025-2026"
+      ],
+      "played_statistics": {
+        "2026-2027": 11,
+        "2025-2026": 32
+      },
+      "official_name": "Arijanet Murić",
+      "profile_name": "A. Murić",
+      "variants": [
+        {
+          "original": "A. Murić",
+          "comparison": "a muric"
+        },
+        {
+          "original": "Arijanet Murić",
+          "comparison": "arijanet muric"
+        },
+        {
+          "original": "Murić Arijanet",
+          "comparison": "muric arijanet"
+        }
+      ],
+      "display_changed": true
+    },
+    {
+      "player_id": 583,
+      "api_id": "40405",
+      "team": "Torino",
+      "original": "Kulenovic Sandro",
+      "display": "Kulenović Sandro",
+      "seasons": [
+        "2026-2027",
+        "2025-2026"
+      ],
+      "played_statistics": {
+        "2026-2027": 11,
+        "2025-2026": 13
+      },
+      "official_name": "Sandro Kulenović",
+      "profile_name": "S. Kulenović",
+      "variants": [
+        {
+          "original": "Kulenović Sandro",
+          "comparison": "kulenovic sandro"
+        },
+        {
+          "original": "S. Kulenović",
+          "comparison": "s kulenovic"
+        },
+        {
+          "original": "Sandro Kulenović",
+          "comparison": "sandro kulenovic"
+        }
+      ],
+      "display_changed": true
+    },
+    {
+      "player_id": 579,
+      "api_id": "842",
+      "team": "Torino",
+      "original": "Vlasic Nikola",
+      "display": "Vlašić Nikola",
+      "seasons": [
+        "2026-2027",
+        "2025-2026"
+      ],
+      "played_statistics": {
+        "2026-2027": 15,
+        "2025-2026": 37
+      },
+      "official_name": "Nikola Vlašić",
+      "profile_name": "N. Vlašić",
+      "variants": [
+        {
+          "original": "N. Vlašić",
+          "comparison": "n vlasic"
+        },
+        {
+          "original": "Nikola Vlašić",
+          "comparison": "nikola vlasic"
+        },
+        {
+          "original": "Vlašić Nikola",
+          "comparison": "vlasic nikola"
+        }
+      ],
+      "display_changed": true
+    },
+    {
+      "player_id": 1532,
+      "api_id": "398194",
+      "team": "Udinese",
+      "original": "Jovanovic Lazar",
+      "display": "Jovanović Lazar",
+      "seasons": [
+        "2026-2027",
+        "2025-2026"
+      ],
+      "played_statistics": {
+        "2026-2027": 2,
+        "2025-2026": 0
+      },
+      "official_name": "Lazar Jovanović",
+      "profile_name": "L. JovanoviÄ",
+      "variants": [
+        {
+          "original": "Jovanović Lazar",
+          "comparison": "jovanovic lazar"
+        },
+        {
+          "original": "L. Jovanović",
+          "comparison": "l jovanovic"
+        },
+        {
+          "original": "Lazar Jovanović",
+          "comparison": "lazar jovanovic"
+        }
+      ],
+      "display_changed": true
+    },
+    {
+      "player_id": 609,
+      "api_id": "7591",
+      "team": "Udinese",
+      "original": "Lovric Sandi",
+      "display": "Lovrić Sandi",
+      "seasons": [
+        "2026-2027",
+        "2025-2026"
+      ],
+      "played_statistics": {
+        "2026-2027": 4,
+        "2025-2026": 14
+      },
+      "official_name": "Sandi Lovrić",
+      "profile_name": "S. Lovrić",
+      "variants": [
+        {
+          "original": "Lovrić Sandi",
+          "comparison": "lovric sandi"
+        },
+        {
+          "original": "S. Lovrić",
+          "comparison": "s lovric"
+        },
+        {
+          "original": "Sandi Lovrić",
+          "comparison": "sandi lovric"
+        }
+      ],
+      "display_changed": true
+    },
+    {
+      "player_id": 633,
+      "api_id": "1266",
+      "team": "Venezia",
+      "original": "Basic Toma",
+      "display": "Bašić Toma",
+      "seasons": [
+        "2026-2027"
+      ],
+      "played_statistics": {
+        "2026-2027": 8,
+        "2025-2026": 23
+      },
+      "official_name": "Toma Bašić",
+      "profile_name": "T. Bašić",
+      "variants": [
+        {
+          "original": "Bašić Toma",
+          "comparison": "basic toma"
+        },
+        {
+          "original": "T. Bašić",
+          "comparison": "t basic"
+        },
+        {
+          "original": "Toma Bašić",
+          "comparison": "toma basic"
+        }
+      ],
+      "display_changed": true
+    },
+    {
+      "player_id": 641,
+      "api_id": "14704",
+      "team": "Venezia",
+      "original": "Franjic Bartol",
+      "display": "Franjić Bartol",
+      "seasons": [
+        "2026-2027"
+      ],
+      "played_statistics": {
+        "2026-2027": 2,
+        "2025-2026": 0
+      },
+      "official_name": "Bartol Franjić",
+      "profile_name": "B. Franjić",
+      "variants": [
+        {
+          "original": "B. Franjić",
+          "comparison": "b franjic"
+        },
+        {
+          "original": "Bartol Franjić",
+          "comparison": "bartol franjic"
+        },
+        {
+          "original": "Franjić Bartol",
+          "comparison": "franjic bartol"
+        }
+      ],
+      "display_changed": true
+    },
+    {
+      "player_id": 1336,
+      "api_id": "70362",
+      "team": "Venezia",
+      "original": "Seid Korać",
+      "display": "Seid Korać",
+      "seasons": [
+        "2025-2026"
+      ],
+      "played_statistics": {
+        "2026-2027": 1,
+        "2025-2026": 0
+      },
+      "official_name": "Seid Korač",
+      "profile_name": "S. Korač",
+      "variants": [
+        {
+          "original": "S. Korač",
+          "comparison": "s korac"
+        },
+        {
+          "original": "Seid Korać",
+          "comparison": "seid korac"
+        },
+        {
+          "original": "Seid Korač",
+          "comparison": "seid korac"
+        }
+      ],
+      "display_changed": false
+    },
+    {
+      "player_id": 624,
+      "api_id": "162445",
+      "team": "Venezia",
+      "original": "Stankovic Filip",
+      "display": "Stanković Filip",
+      "seasons": [
+        "2026-2027"
+      ],
+      "played_statistics": {
+        "2026-2027": 14,
+        "2025-2026": 0
+      },
+      "official_name": "Filip Stanković",
+      "profile_name": "F. Stanković",
+      "variants": [
+        {
+          "original": "F. Stanković",
+          "comparison": "f stankovic"
+        },
+        {
+          "original": "Filip Stanković",
+          "comparison": "filip stankovic"
+        },
+        {
+          "original": "Stanković Filip",
+          "comparison": "stankovic filip"
+        }
+      ],
+      "display_changed": true
+    }
+  ],
+  "encoding_issues": [
+    {
+      "player_id": 1532,
+      "api_id": "398194",
+      "team": "Udinese",
+      "original": "Jovanovic Lazar",
+      "display": "Jovanović Lazar",
+      "seasons": [
+        "2026-2027",
+        "2025-2026"
+      ],
+      "played_statistics": {
+        "2026-2027": 2,
+        "2025-2026": 0
+      },
+      "official_name": "Lazar Jovanović",
+      "profile_name": "L. JovanoviÄ",
+      "repairs": [
+        {
+          "original": "L. JovanoviÄ",
+          "corrected": "L. Jovanović"
+        }
+      ]
+    },
+    {
+      "player_id": 58,
+      "api_id": "400530",
+      "team": "Atalanta",
+      "original": "Obric Relja",
+      "display": "Obrić Relja",
+      "seasons": [
+        "2026-2027",
+        "2025-2026"
+      ],
+      "played_statistics": {
+        "2026-2027": 7,
+        "2025-2026": 0
+      },
+      "official_name": "Relja Obrić",
+      "profile_name": "R. ObriÄ",
+      "repairs": [
+        {
+          "original": "R. ObriÄ",
+          "corrected": "R. Obrić"
+        }
+      ]
+    },
+    {
+      "player_id": 199,
+      "api_id": "474591",
+      "team": "Fiorentina",
+      "original": "Inao Oulai Christ",
+      "display": "Inao Oulai Christ",
+      "seasons": [
+        "2026-2027",
+        "2025-2026"
+      ],
+      "played_statistics": {
+        "2026-2027": 10,
+        "2025-2026": 0
+      },
+      "official_name": "Christ Ravynel Inao Oulaï",
+      "profile_name": "C. Inao OulaÃ¯",
+      "repairs": [
+        {
+          "original": "C. Inao OulaÃ¯",
+          "corrected": "C. Inao Oulaï"
+        }
+      ]
+    }
+  ],
+  "orthography_conflicts": [
+    {
+      "player_id": 1336,
+      "api_id": "70362",
+      "team": "Venezia",
+      "original": "Seid Korać",
+      "display": "Seid Korać",
+      "seasons": [
+        "2025-2026"
+      ],
+      "played_statistics": {
+        "2026-2027": 1,
+        "2025-2026": 0
+      },
+      "official_name": "Seid Korač",
+      "profile_name": "S. Korač",
+      "conflicts": [
+        {
+          "original": "Korać",
+          "profile": "Korač"
+        }
+      ]
+    }
+  ]
+}

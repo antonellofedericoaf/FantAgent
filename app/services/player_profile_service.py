@@ -48,7 +48,7 @@ def summarize(rows):
     from app.services.vt90_service import Vt90Service
     vt90_summary=Vt90Service.averages(played)
     ratings = [float(r['rating']) for r in played if r.get('rating') is not None]
-    return {'absence_summary': absence_summary(rows), 'appearances': len(played), 'starts': sum(bool(r.get('starter')) for r in played),
+    return {**vt90_summary, 'absence_summary': absence_summary(rows), 'appearances': len(played), 'starts': sum(bool(r.get('starter')) for r in played),
             'minutes': known_sum('minutes'), 'goals': known_sum('goals'),
             'assists': known_sum('assists'), 'rating': round(sum(ratings) / len(ratings), 2) if ratings else None,
             'rating_samples': len(ratings), 'minutes_samples': sum(r.get('minutes') is not None for r in played)}
@@ -66,11 +66,15 @@ class PlayerProfileService:
             elif external_id is not None:
                 player_id = c.execute(text("SELECT player_id FROM player_external_identities WHERE source='api_football' AND external_id=:id"), {'id': str(external_id)}).scalar()
             player = c.execute(text('SELECT p.id,p.name,p.position,p.role,p.status,t.name AS team FROM players p LEFT JOIN teams t ON t.id=p.team_id WHERE p.id=:id'), {'id': player_id}).mappings().first() if player_id else None
+            original_player_name = player['name'] if player else None
             if player:
                 external_id = c.execute(text("SELECT external_id FROM player_external_identities WHERE player_id=:id AND source='api_football'"), {'id': player_id}).scalar()
             params = {'id': player_id, 'external': int(external_id) if external_id else None, 'season': season}
             profile = c.execute(text("""SELECT payload FROM api_football_datasets WHERE kind='player_profile'
                 AND external_player_id=:external ORDER BY imported_at DESC,id DESC LIMIT 1"""), params).scalar() or {}
+            if player:
+                from app.services.player_name_service import PlayerNameService
+                player = {**dict(player), "name":PlayerNameService.choose(player["name"],profile,external_id)}
             datasets = c.execute(text('''SELECT d.kind,d.payload,d.temporal_scope,d.league_id,d.external_team_id,COALESCE(r.fetched_at,d.imported_at) AS updated_at,external_fixture_id AS fixture_id
                 FROM api_football_datasets d LEFT JOIN api_football_responses r ON r.request_key=d.request_key WHERE (local_player_id=:id OR external_player_id=:external)
                 AND season=:season ORDER BY kind,external_id'''), params).mappings().all()
@@ -113,13 +117,13 @@ class PlayerProfileService:
         from app.services.rating_comparison_service import RatingComparisonService
         direct_ratings = RatingComparisonService(self.engine).load(season)
         from app.services.vt90_service import Vt90Service
-        vt90=Vt90Service(self.engine);vt90_lookup=vt90.load(season)
+        vt90=Vt90Service(self.engine);vt90_lookup=vt90.load(season,allow_stale=True)
         vt90.enrich(matches+legacy,season,player_id=player_id,lookup=vt90_lookup)
         for match in matches:
             match['diretta_rating'] = direct_ratings.get(RatingComparisonService.key(player_id, match.get('date'), match.get('home_team'), match.get('away_team')))
             match['performance_metrics'] = player_statistics((match.get('raw_stats') or {}).get('api_football') or {}, match)
             match['performance_metrics']['diretta_rating'] = match['diretta_rating']
-            for key in ['vt90','vt90_calibrated','vt90_coverage','vt90_status']:
+            for key in ['vt90','vt90_calibrated','vt90_coverage','vt90_status','vt90_is_stale','vt90_calculated_at']:
                 match['performance_metrics'][key]=match.get(key)
             for field in ['yellow_cards','red_cards']:
                 if match['performance_metrics'].get(field) is not None:match[field]=int(match['performance_metrics'][field])
@@ -134,8 +138,20 @@ class PlayerProfileService:
         from app.services.sofascore_advanced_service import SofascoreAdvancedService
         SofascoreAdvancedService(self.engine).enrich_profile(season,player_id,matches,datasets)
         # Full season aggregates and individual matches have different coverage; never add them together.
+        snapshot=vt90.archive_status(season,[{"is_stale":r.get("vt90_is_stale",False),
+            "calculated_at":r.get("vt90_calculated_at")} for r in matches+legacy])
+        identity = profile_identity(profile, (player or {}).get('name'))
+        from app.normalization.player_names import is_abbreviated
+        if original_player_name and is_abbreviated(original_player_name):
+            from app.services.player_name_service import PlayerNameService
+            identity['name'] = PlayerNameService.choose(original_player_name,profile,external_id)
+        from app.services.player_avatar_service import PlayerAvatarService
+        avatar=PlayerAvatarService.for_player(external_id)
+        identity['photo']=avatar['url']
         return {'id': player_id, 'api_player_id': external_id, 'season': season, 'seasons': list(seasons),
-                'player': {**dict(player or {}), **profile_identity(profile, (player or {}).get('name')), 'id': player_id},
+                'avatar':avatar,
+                'vt90_snapshot':snapshot,
+                'player': {**dict(player or {}), **identity, 'id': player_id},
                 'summary': summarize(matches),
                 'competition_summaries': {name: summarize([r for r in matches if r['competition']==name]) for name in sorted({r['competition'] for r in matches if r['competition']})},
                 'matches': matches, 'legacy_matches': legacy,

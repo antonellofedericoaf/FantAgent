@@ -1,0 +1,23 @@
+{
+  "api_id": "204043",
+  "player_id": 1482,
+  "name": "Theate Arthur",
+  "team": "Bologna",
+  "priority": 0,
+  "shirt_colors": [
+    "#b5243e",
+    "#153b67"
+  ],
+  "photo_url": "https://media.api-sports.io/football/players/204043.png",
+  "reference": "data/runtime/player_avatars/references/204043.png",
+  "avatar_status": "ready",
+  "reference_status": "available",
+  "reference_hash": "46138b8e41dfe5159295ad7d23cd8169b841f3e2477cd4c756958befe1e013b3",
+  "generation_state": "ready",
+  "avatar_file": "app/web/static/player_avatars/cartoon-v2/204043.png",
+  "generation_method": "built-in image_gen",
+  "avatar_style": "cartoon-v2",
+  "generated_original": "/mnt/c/Users/antonello.federico/.codex/generated_images/01a231a9-3ae3-79a0-9413-4ecad0aee195/exec-b499083f-6d97-4c26-b541-6116443b31ae.png",
+  "prompt": "Use case: stylized-concept. Create an original, unmistakably CARTOON football avatar of Theate Arthur. Image 1 is ONLY the person's appearance reference: preserve the observed light skin, dark brown ear-length curly hair swept back with a high forehead, light green-gray eyes, thin dark moustache and small chin beard. Reinterpret the person as a bold hand-drawn comic character, visibly cartoon even at 72 pixels: oversized head, compact narrow shoulders, slightly oversized expressive eyes and simplified geometric nose and mouth, thick dark navy ink outlines, broad flat color areas and just ONE hard-edged shadow tone per material. Hair and facial hair are graphic solid shapes with a few broad strokes; do not draw individual hairs. Skin is a smooth flat color with zero pores, no realistic texture, no gradients, no photographic or painterly rendering, no realistic lighting, no detailed anatomical shading. Preserve the observed complexion without lightening or darkening it. Cheerful, stylish, respectful sports caricature. Centered head and short upper-shoulders bust, square composition, all hair and ears inside frame with margin. Plain unbranded shirt in #b5243e and #153b67, no sponsor, badge or logo. Transparent background, no text, no frame, no watermark. A clearly drawn cartoon character is the overriding priority. Image 2 is ONLY the approved cartoon STYLE reference: match its bold outlines, shape simplification and proportions, while retaining the first person's own observed complexion and distinctive features. Do not copy image 2's skin, face or hair.",
+  "method": "built-in image_gen"
+}

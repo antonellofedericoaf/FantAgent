@@ -3,6 +3,7 @@ import os
 from copy import deepcopy
 from contextlib import contextmanager
 from app.services.plan_settings_service import PlanSettingsService
+from app.services.premium_trial_service import PremiumTrialService
 from datetime import date, datetime
 from zoneinfo import ZoneInfo
 
@@ -53,12 +54,12 @@ class EntitlementService:
         ))
 
     @classmethod
-    def effective_plan(cls, user):
+    def premium_source(cls, user):
         if user.get("role") == "admin":
-            return "premium"
+            return "admin"
         # pro/premium are explicit legacy/admin grants; billing never changes these.
-        if user.get("plan") in {"pro", "premium"}:
-            return "premium"
+        if user.get("stored_plan", user.get("plan")) in {"pro", "premium"}:
+            return "grant"
         mode = os.getenv("BILLING_MODE", "test")
         account = os.getenv("STRIPE_ACCOUNT_ID", "")
         scope = mode + ":" + (account or "%")
@@ -71,7 +72,11 @@ class EntitlementService:
                        (:account = '' AND provider_scope LIKE :scope))
             """), {"id": user["id"], "scope": scope,
                     "account": account}).first()
-        return "premium" if active else "basic"
+        return "subscription" if active else "trial" if PremiumTrialService.active(user["id"]) else "basic"
+
+    @classmethod
+    def effective_plan(cls, user):
+        return "basic" if cls.premium_source(user) == "basic" else "premium"
 
     @staticmethod
     def require_user(user):
@@ -166,6 +171,14 @@ class EntitlementService:
         premium = cls.is_premium(user)
         with engine.connect() as connection:
             trial_used = dict(connection.execute(text("SELECT feature,used FROM entitlement_lifetime_usage WHERE user_id=:id"), {"id":user["id"]}).all())
+        with engine.connect() as connection:
+            simulation_used = connection.execute(text(
+                "SELECT count(*) FROM league_simulation_trial_uses WHERE user_id=:id"),
+                {"id":user["id"]}).scalar() or 0
+        simulation_limit = cls.limits()["league_simulation"]
+        simulation_usage = {"used":simulation_used,"limit":None if premium else simulation_limit,
+                            "remaining":None if premium else max(0,simulation_limit-simulation_used),
+                            "period":"account"}
         trials = {name:{"used":trial_used.get(name,0),"limit":None if premium else cap,
                        "remaining":None if premium else max(0,cap-trial_used.get(name,0)),"period":"account"}
                   for name,cap in cls.limits().items() if name.startswith("squad_")}
@@ -174,7 +187,8 @@ class EntitlementService:
                 "analysis": {"used": used, "limit": None if premium else cls.limits()["analysis"],
                              "remaining": None if premium else max(0, cls.limits()["analysis"] - used),
                              "timezone": "Europe/Rome", "day": day.isoformat()},
-                "upgrade_url": "/premium", "squad_trials":trials}
+                "upgrade_url": "/premium", "squad_trials":trials, "league_simulation":simulation_usage,
+                "trial": PremiumTrialService.status(user)}
 
     @classmethod
     def preview(cls, user, payload, feature, rows_key="rows"):

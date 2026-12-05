@@ -1,0 +1,24 @@
+{
+  "api_id": "459029",
+  "player_id": 163,
+  "name": "Lahdo Adrian",
+  "team": "Como",
+  "priority": 0,
+  "shirt_colors": [
+    "#174ba0",
+    "#e8e8e3"
+  ],
+  "photo_url": "https://media.api-sports.io/football/players/459029.png",
+  "reference": "data/runtime/player_avatars/references/459029.png",
+  "avatar_status": "ready",
+  "reference_status": "available",
+  "reference_hash": "f80a6a1fc3ef3e0ac7b6019e0a34ef4dae5380ff2e4dbcf5efeabebe9f646ffb",
+  "generation_state": "ready",
+  "avatar_file": "app/web/static/player_avatars/cartoon-v2/459029.png",
+  "generation_method": "built-in image_gen",
+  "avatar_style": "cartoon-v2",
+  "generated_original": "/mnt/c/Users/antonello.federico/.codex/generated_images/01a231a9-3ae3-79a0-9413-4ecad0aee195/exec-11d5c4a9-20f5-443a-9aed-371835a24c76.png",
+  "prompt": "Use case: stylized-concept. Asset type: original cartoon football player avatar for a dashboard, unmistakably drawn even at 72 pixels. Subject: Lahdo Adrian. Input images: image 1 is ONLY appearance reference. Preserve these observed broad traits: light warm skin, short dark brown side swept hair, thick eyebrows, youthful clean shaven face and brown eyes. Image 2 is ONLY the approved cartoon STYLE reference; match the graphic proportions and outlines, never copy its face or complexion. Create an original friendly, respectful sports caricature: oversized head, compact shoulders, slightly oversized expressive eyes, simplified geometric nose and mouth, very thick dark navy outlines, large FLAT color areas, ONE hard-edged shadow tone per material. Hair and facial hair in simple graphic shapes without individual strands. Keep image 1 skin tone, hair color and eye color. Centered forward-facing head and short shoulders in a square, all hair and ears inside with margin, pleasant relaxed smile. Plain unbranded sports shirt in #174ba0,#e8e8e3. No sponsor, badge or logo. Genuinely transparent RGBA background. No text, frame or watermark. Avoid all photorealism, pores, skin texture, realistic lighting, soft gradients, detailed hair and painterly rendering.",
+  "generated_at": "2026-12-04T09:47:23.167011+00:00",
+  "visual_review": "approved: reference traits, approved cartoon style, no branding"
+}

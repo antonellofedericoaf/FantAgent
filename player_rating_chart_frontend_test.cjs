@@ -24,3 +24,8 @@ html=chart.svg([{...rows[0],home_team:'<img onerror=x>'}],only);
 assert(!html.includes('<img onerror'));assert(html.includes('&lt;img onerror=x&gt;'));assert(!html.includes('NaN'));
 assert(chart.svg([],only).includes('Nessuna presenza'));
 console.log('PASS: chart windows, visibility, missing-data gaps, matchdays, bonuses, keyboard targets and escaping');
+
+html=chart.svg(five);
+assert.equal((html.match(/data-chart-series="vt90"/g)||[]).length,1);
+assert(!html.includes('vt90_calibrated'));
+assert(!chart.description(rows[0]).includes('calibrato'));

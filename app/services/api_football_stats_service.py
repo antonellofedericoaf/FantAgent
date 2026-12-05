@@ -482,7 +482,11 @@ class ApiFootballStatsService:
         duel_won = stats.duels_won
         duel_valid = duel_total is not None and duel_won is not None and 0 <= duel_won <= duel_total
 
+        games = (raw.get("api_football") or {}).get("games") or {}
+        explicit_sv = ("rating" in games and games["rating"] is None
+                       and (appearance.minutes or 0) > 0 and stats.rating is None)
         result = {
+            "api_vote_status": "sv" if explicit_sv else "rated" if stats.rating is not None else "missing",
             "match_id": match.id,
             "source": getattr(appearance, "source", None),
             "home_team": match.home_team,

@@ -106,7 +106,9 @@ class ClerkAuthService:
     @staticmethod
     def public_user(row):
         from app.services.auth_service import AuthService
-        return AuthService._public_user(row) if row and row['status'] == 'active' else None
+        if row and row['status'] != 'active':
+            raise HTTPException(403, 'Account sospeso.')
+        return AuthService._public_user(row) if row else None
 
     def user_from_request(self, request):
         subject = self.principal(request)

@@ -1,0 +1,16 @@
+const fs=require('fs'),vm=require('vm'),assert=require('node:assert/strict');
+const context={window:{ManagedLeagues:{e:String},LeagueSimulatorRules:{slots:{'3-4-3':['POR','DC','DC','DC/B','E','M/C','C','E','W/A','A/PC','W/A']}}}};
+vm.runInNewContext(fs.readFileSync('app/web/static/managed_league_pitch.js','utf8'),context);
+const P=context.window.ManagedLeaguePitch;
+const classic=['P','D','D','D','C','C','C','C','A','A','A'].map((role,i)=>({player_id:i+1,role}));
+assert.deepEqual(Array.from(P.assign(classic.map(p=>p.player_id),classic,'3-4-3','classic')),classic.map(p=>p.player_id),'saved slot order must survive reload');
+const roles=['POR','DC','DC','DC','E','M/C','M','E','W','PC','A'];
+const mantra=roles.map((mantra_roles,i)=>({player_id:i+1,mantra_roles}));
+const assigned=Array.from(P.assign(mantra.map(p=>p.player_id),mantra,'3-4-3','mantra'));
+assert.equal(assigned.filter(Boolean).length,11,'multi-role matching must avoid stranding an M-only player');
+assert.equal(assigned[5],7);assert.equal(assigned[6],6);
+mantra[1].mantra_slot=3;
+assert.equal(P.assign(mantra.map(p=>p.player_id),mantra,'3-4-3','mantra')[3],2,'official Mantra allocation must be retained');
+assert.match(P.avatar({photo:'https://untrusted.example/photo.jpg'}),/neutral\.png/);
+assert.match(P.avatar({avatar:{url:'/static/player_avatars/cartoon-v2/123.png'}}),/cartoon-v2\/123\.png/);
+console.log('Pitch checks passed: stable order, Mantra matching, fixed slots and local illustration fallback.');

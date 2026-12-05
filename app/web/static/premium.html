@@ -7,9 +7,9 @@
   <title>Basic e Premium · Tattica 90</title>
   <link rel="stylesheet" href="/static/styles.css">
   <link rel="stylesheet" href="/static/plans.css?v=20261123-billing-offers">
-  <script src="/static/auth_provider.js?v=20261123-clerk5-brand"></script>
-  <script defer src="/static/premium.js?v=20261123-stripe-test"></script>
-</head>
+  <script src="/static/auth_provider.js?v=20261130-simulator-1"></script>
+  <script defer src="/static/premium.js?v=20261130-trial-20261123-stripe-test"></script>
+<link rel="stylesheet" href="/static/access_control.css?v=20261130-1"></head>
 <body class="premium-page">
   <a class="plan-skip" href="#plans-main">Vai ai piani</a>
   <main class="premium-shell" id="plans-main">
@@ -62,6 +62,7 @@
       </article>
     </div>
 
+    <section class="premium-subscription" id="premium-trial" aria-labelledby="trial-heading"><p class="plan-kicker">PROVA PRIMA DI SCEGLIERE</p><h2 id="trial-heading">Prova Premium gratis</h2><p id="trial-info">Verifica della disponibilità della prova…</p><p class="premium-note">Una sola attivazione per account, senza carta e senza rinnovo automatico. Alla scadenza torni Basic; per continuare con Premium puoi abbonarti.</p><div class="access-actions"><button id="start-trial" class="plan-upgrade" type="button" hidden>Attiva la prova</button><a id="trial-signup" class="plan-manage" href="/?signup=1" hidden>Crea account gratuito</a></div><p id="trial-message" role="status"></p></section>
     <section class="premium-comparison" aria-labelledby="comparison-title">
       <p class="plan-kicker">A COLPO D’OCCHIO</p><h2 id="comparison-title">Cosa cambia per le tue scelte</h2>
       <table>

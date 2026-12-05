@@ -21,12 +21,12 @@ RUN_LOCK = 90417241
 
 
 def validate_config(value):
-    sources = value.get("sources", ["api_football", "sofascore", "diretta", "probable_lineups"])
+    sources = value.get("sources", ["api_football", "sofascore", "diretta", "fantacalcio", "probable_lineups"])
     if not isinstance(sources, list) or not sources or any(s not in SOURCES for s in sources):
         raise ValueError("Seleziona almeno una fonte valida.")
     result = {"sources": list(dict.fromkeys(sources))}
     for name, default, lower, upper in (("days", 7, 1, 30), ("event_limit", 3, 1, 10),
-                                       ("max_requests", 120, 10, 500), ("delay", 2, 1, 30),
+                                       ("max_requests", 7500, 10, 7500), ("delay", 2, 1, 30),
                                        ("team_delay", 3, 1, 60), ("team_limit", None, 1, 20),
                                        ("player_limit", None, 1, 100)):
         item = value.get(name, default)
@@ -36,6 +36,8 @@ def validate_config(value):
             raise ValueError(f"{name}: scegli un intero tra {lower} e {upper}.")
         else:
             result[name] = item
+    # Legacy schedules may contain 120/300: the shared daily guard replaces that per-run ceiling.
+    result["max_requests"]=7500
     include_cups = value.get("include_cups", True)
     if not isinstance(include_cups, bool):
         raise ValueError("Opzione coppe non valida.")

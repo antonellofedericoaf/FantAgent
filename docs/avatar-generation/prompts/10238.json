@@ -1,0 +1,24 @@
+{
+  "api_id": "10238",
+  "player_id": 287,
+  "name": "Carlos Augusto",
+  "team": "Inter",
+  "priority": 0,
+  "shirt_colors": [
+    "#1763a2",
+    "#101a2a"
+  ],
+  "photo_url": "https://media.api-sports.io/football/players/10238.png",
+  "reference": "data/runtime/player_avatars/references/10238.png",
+  "avatar_status": "ready",
+  "reference_status": "available",
+  "reference_hash": "f10b33dcb855617d4778a04ec6999f01417debc1b28fe0edaf81161d4db27660",
+  "generation_state": "ready",
+  "avatar_file": "app/web/static/player_avatars/cartoon-v2/10238.png",
+  "generation_method": "built-in image_gen",
+  "avatar_style": "cartoon-v2",
+  "generated_original": "/mnt/c/Users/antonello.federico/.codex/generated_images/01a231a9-3ae3-79a0-9413-4ecad0aee195/exec-f1f63cb3-6e7a-4c5b-bf27-acae9d58685f.png",
+  "prompt": "Use case: stylized-concept. Asset type: original cartoon football player avatar for a dashboard, unmistakably drawn even at 72 pixels. Subject: Carlos Augusto. Input images: image 1 is ONLY appearance reference. Preserve these observed broad traits: fair lightly warm skin, short dark brown side brushed hair, light brown eyes, neat short dark beard and moustache, smiling. Image 2 is ONLY the approved cartoon STYLE reference; match the graphic proportions and outlines, never copy its face or complexion. Create an original friendly, respectful sports caricature: oversized head, compact shoulders, slightly oversized expressive eyes, simplified geometric nose and mouth, very thick dark navy outlines, large FLAT color areas, ONE hard-edged shadow tone per material. Hair and facial hair in simple graphic shapes without individual strands. Keep image 1 skin tone, hair color and eye color. Centered forward-facing head and short shoulders in a square, all hair and ears inside with margin, pleasant relaxed smile. Plain unbranded sports shirt in #1763a2,#101a2a. No sponsor, badge or logo. Genuinely transparent RGBA background. No text, frame or watermark. Avoid all photorealism, pores, skin texture, realistic lighting, soft gradients, detailed hair and painterly rendering.",
+  "generated_at": "2026-12-04T10:54:38.909133+00:00",
+  "visual_review": "approved: reference traits, approved cartoon style, no branding"
+}

@@ -1,3 +1,4 @@
+from app.normalization.player_names import TRANSLITERATION
 import unicodedata
 from collections import defaultdict
 from datetime import date
@@ -309,7 +310,7 @@ class StarterPredictionService:
     @staticmethod
     def _name_tokens(name):
 
-        value = (name or "").translate(str.maketrans({
+        value = (name or "").translate(TRANSLITERATION).translate(str.maketrans({
             248: "o", 216: "O", 322: "l", 321: "L",
             273: "d", 272: "D", 240: "d", 208: "D",
             254: "th", 222: "Th", 305: "i",

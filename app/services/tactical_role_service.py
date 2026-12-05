@@ -1,3 +1,4 @@
+from app.normalization.player_names import TRANSLITERATION
 from collections import defaultdict
 import unicodedata
 from datetime import datetime, timedelta
@@ -434,7 +435,7 @@ class TacticalRoleService:
 
     @staticmethod
     def _tokens(value):
-        value = value.translate(str.maketrans({
+        value = value.translate(TRANSLITERATION).translate(str.maketrans({
             "ø": "o",
             "Ø": "O",
             "ł": "l",

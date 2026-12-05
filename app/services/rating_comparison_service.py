@@ -8,11 +8,12 @@ from sqlalchemy import text
 from app.database.connection import engine as default_engine
 from app.normalization.season import parse_diretta_date
 from app.normalization.team_names import canonical_team_name
+from app.normalization.player_names import TRANSLITERATION
 
 
 @lru_cache(maxsize=8192)
 def tokens(value):
-    plain=unescape(value or "").replace("'", "").replace("\u2019", "")
+    plain=unescape(value or "").translate(TRANSLITERATION).replace("'", "").replace("\u2019", "")
     plain="".join(c for c in unicodedata.normalize("NFKD",plain).casefold() if not unicodedata.combining(c))
     return tuple(re.findall(r"[a-z0-9]+",plain))
 
@@ -22,10 +23,12 @@ def compatible_names(first,second):
     a,b=tokens(first),tokens(second)
     if not a or not b:return False
     if Counter(a)==Counter(b):return True
-    if all(len(t)>1 for t in a+b):
-        return min(len(a),len(b))>=2 and (Counter(a)<=Counter(b) or Counter(b)<=Counter(a))
-    for short,full in ((a,b),(b,a)):
-        initials=[t for t in short if len(t)==1];family=[t for t in short if len(t)>1]
+    if all(len(t)>1 for t in a+b) and min(len(a),len(b))>=2 and (Counter(a)<=Counter(b) or Counter(b)<=Counter(a)):
+        return True
+    for short,full,original in ((a,b,first),(b,a,second)):
+        prefixes = {tokens(value)[0] for value in re.findall(r"(?<!\w)([^\W\d_])\.",unescape(original or ""),re.UNICODE) if tokens(value)}
+        initials=[t for t in short if len(t)==1 or t in prefixes]
+        family=[t for t in short if len(t)>1 and t not in prefixes]
         if len(initials)!=1 or not family or any(len(t)<4 for t in family):continue
         if any(len(t)<2 for t in full) or not Counter(family)<=Counter(full):continue
         given=list((Counter(full)-Counter(family)).elements())

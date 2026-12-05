@@ -21,7 +21,8 @@ class ScheduleRequest(WorkflowRequest):
 
 @router.get("")
 def status():
-    return {"sources": SOURCES, "timezone": "Europe/Rome", "schedules": service.schedules(),
+    from app.services.api_football_quota_service import ApiFootballQuotaService
+    return {"api_quota":ApiFootballQuotaService().status(),"sources": SOURCES, "timezone": "Europe/Rome", "schedules": service.schedules(),
             "runs": service.history(), "source_activity":service.source_activity(), "requires_running_service": True}
 
 

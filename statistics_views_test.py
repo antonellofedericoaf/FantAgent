@@ -117,3 +117,18 @@ def test_calendar_ignores_retired_unlinked_fixtures_but_keeps_api_identities(mon
         assert next(row for row in rows if row["match_id"] == 3)["api_fixture_id"] == "99"
     finally:
         local_engine.dispose()
+
+
+def test_italian_competition_suffix_does_not_duplicate_calendar():
+    from app.services.statistics_match_service import fixture_key
+    base={**fixture(),"status":"completed"}
+    decorated={**fixture(2),"competition":"Serie A (Italia)","status":"completed"}
+    assert len(deduplicate_fixtures([base,decorated]))==1
+    assert fixture_key(base)==fixture_key(decorated)
+
+
+def test_same_api_identifier_does_not_merge_other_countries_or_opponents():
+    rows=[fixture(api_fixture_id="same"),
+          {**fixture(2,api_fixture_id="same"),"competition":"Serie A (Brasile)"},
+          {**fixture(3,api_fixture_id="same"),"away_team":"Genoa"}]
+    assert len(deduplicate_fixtures(rows))==3

@@ -28,14 +28,18 @@ def execute_workflow(service, run_id):
                 raise KeyboardInterrupt()
             signal.signal(signal.SIGTERM, interrupted)
             try:
-                for key in SOURCES:
-                    if key not in config["sources"]:
+                order = [*SOURCES]
+                if any(key in config["sources"] for key in ("api_football","sofascore","diretta","fantacalcio")):
+                    order.append("vt90")
+                labels = {**SOURCES,"vt90":"Ricalcolo VT90 e aggiornamento viste"}
+                for key in order:
+                    if key!="vt90" and key not in config["sources"]:
                         continue
-                    stage = {"source": key, "label": SOURCES[key], "status": "running",
+                    stage = {"source": key, "label": labels[key], "status": "running",
                              "started_at": datetime.now(timezone.utc).isoformat()}
                     stages.append(stage)
                     service.update(run_id, stages=stages)
-                    print("\n=== " + SOURCES[key] + " ===", flush=True)
+                    print("\n=== " + labels[key] + " ===", flush=True)
                     try:
                         result = run_stage(key, config, season)
                         stage.update(status=result.get("status", "completed"), result=result)
@@ -44,7 +48,7 @@ def execute_workflow(service, run_id):
                     except Exception as error:
                         # Provider exception messages can contain request URLs; keep only the type.
                         stage.update(status="failed", message=type(error).__name__)
-                        print(SOURCES[key] + ": fase non riuscita (" + type(error).__name__ + ").", flush=True)
+                        print(labels[key] + ": fase non riuscita (" + type(error).__name__ + ").", flush=True)
                     stage["finished_at"] = datetime.now(timezone.utc).isoformat()
                     service.update(run_id, stages=stages)
             except KeyboardInterrupt:
@@ -57,6 +61,9 @@ def execute_workflow(service, run_id):
             ResponseCache.clear_prefix("fantacalcio:")
             ResponseCache.clear_prefix("player-form:")
             ResponseCache.clear_prefix("serie-a-form:")
+            ResponseCache.clear_prefix("stats-view:")
+            ResponseCache.clear_prefix("fixture-identities:")
+            ResponseCache.clear_prefix("vt90:")
             service.update(run_id, status=status, stages=stages, finished_at=datetime.now(timezone.utc))
             print("\nAggiornamento " + status + ": " + str(good) + "/" + str(len(stages)) + " fasi concluse.", flush=True)
             return 0 if status == "completed" else 1
@@ -67,6 +74,10 @@ def execute_workflow(service, run_id):
 
 
 def run_stage(key, config, season):
+    if key == "vt90":
+        from app.services.vt90_service import Vt90Service
+        result = Vt90Service().recompute(season)
+        return {"status":"completed","result":result}
     if key == "api_football":
         from app.collectors.api_football.client import ApiFootballClient
         from app.services.api_football_recent_service import ApiFootballRecentService

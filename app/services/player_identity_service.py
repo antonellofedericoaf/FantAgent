@@ -1,4 +1,5 @@
 """Canonical football identities; source IDs stay independent from internal IDs."""
+from app.normalization.player_names import TRANSLITERATION
 import re
 import unicodedata
 from collections import Counter,defaultdict
@@ -7,7 +8,7 @@ from app.database.connection import engine as default_engine
 
 
 def name_tokens(value):
-    plain="".join(c for c in unicodedata.normalize("NFKD",value or "").casefold() if not unicodedata.combining(c))
+    plain="".join(c for c in unicodedata.normalize("NFKD",(value or "").translate(TRANSLITERATION)).casefold() if not unicodedata.combining(c))
     return re.findall(r"[a-z0-9]+",plain)
 
 

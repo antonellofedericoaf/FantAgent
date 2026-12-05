@@ -1,3 +1,4 @@
+from app.normalization.player_names import TRANSLITERATION
 import json
 import re
 import unicodedata
@@ -300,12 +301,17 @@ class FantacalcioService:
         if selected is None:
             raise ValueError("Calciatore non trovato nelle ultime quotazioni.")
         runs, snapshots = self._quotation_dataset(season, external_player_id)
+        from copy import deepcopy
+        selected=deepcopy(selected)
+        selected["model_version"]=self.MODEL_VERSION
         selected["quotation_history"] = [self._serialize(row) for row in snapshots]
         transitions = QuotationForecastService.transitions(runs, snapshots)
         selected["quotation_transitions"] = [
             self._serialize(row) for row in transitions
         ]
         selected["quotation_backtest"] = QuotationForecastService.backtest(transitions)
+        from app.services.fantacalcio_insights_service import explain_value
+        selected["value_explanation"]=explain_value(selected)
         return selected
 
     def _assessment(self, quote, fc_stat, metrics):
@@ -492,10 +498,21 @@ class FantacalcioService:
                 "season": season, "sources": list(self.APPEARANCE_SOURCE_PRIORITY),
             }).mappings().all()
             output=self._evidence_metrics(rows, matches, player_teams, season, as_of=as_of)
-            if as_of is None and season:
+            if season:
                 from app.services.vt90_service import Vt90Service
-                store=Vt90Service(db.get_bind());index=store.summary_index(store.load(season))
-                for pid,metrics in output.items():metrics.update(index.get(pid,{}))
+                store=Vt90Service(db.get_bind())
+                lookup=store.load(season)
+                if as_of is not None:
+                    cutoff=QuotationForecastService.timestamp(as_of) or datetime.now(timezone.utc)
+                    eligible_ids={m['id'] for m in matches if self._fixture_time(m) is not None
+                                  and self._fixture_time(m)<=cutoff
+                                  and (m.get('kickoff_at') or self._fixture_time(m).date()<cutoff.date())}
+                    lookup={key:value for key,value in lookup.items() if value.get('match_id') in eligible_ids}
+                index=store.summary_index(lookup)
+                for pid,metrics in output.items():
+                    metrics.update(index.get(pid,{}))
+                    metrics['vt90_as_of']=str(as_of) if as_of else None
+                    metrics['vt90_model_version']=store.MODEL_VERSION
             return output
         finally:
             db.close()
@@ -854,7 +871,7 @@ class FantacalcioService:
 
     @staticmethod
     def _normal(value):
-        plain = unicodedata.normalize("NFKD", (value or "").casefold())
+        plain = unicodedata.normalize("NFKD", (value or "").translate(TRANSLITERATION).casefold())
         return " ".join(
             re.sub(
                 r"[^a-z0-9]+",

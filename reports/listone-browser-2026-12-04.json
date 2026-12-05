@@ -1,0 +1,12 @@
+{
+  "status": "passed",
+  "created_team": true,
+  "initial_roster_25": true,
+  "initial_credit_balance": 25,
+  "first_roster_free_changes": true,
+  "weekly_change_saved": true,
+  "match_window_blocks_controls": true,
+  "mobile_overflow": false,
+  "errors": [],
+  "production_leagues_modified": false
+}

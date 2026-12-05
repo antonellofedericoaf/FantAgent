@@ -5,7 +5,7 @@ from app.database.connection import engine
 
 class PlanSettingsService:
     DEFAULT_LIMITS = dict(analysis=3,player_form=7,deals=7,probable_lineups=1,
-                          squad_create=1,squad_save=1,squad_evaluate=1,squad_advice=1)
+                          league_simulation=3,managed_leagues=1,squad_create=1,squad_save=1,squad_evaluate=1,squad_advice=1)
 
     @staticmethod
     def offers(config):

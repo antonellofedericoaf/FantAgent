@@ -6,7 +6,10 @@
   <title>Tattica 90 · Football intelligence</title>
   <link rel="stylesheet" href="/static/styles.css?v=20261127-probable-alignment">
   <link rel="stylesheet" href="/static/plans.css?v=20261123-billing-offers">
-  <link rel="stylesheet" href="/static/football_data.css?v=20261126-chart-2">
+  <link rel="stylesheet" href="/static/football_data.css?v=20261203-dashboard-3">
+  <link rel="stylesheet" href="/static/fantacalcio_insights.css?v=20261203-dashboard-3">
+<link rel="stylesheet" href="/static/access_control.css?v=20261130-1"><link rel="stylesheet" href="/static/league_simulator.css?v=20261202-mantra-modifiers-1"><link rel="stylesheet" href="/static/managed_leagues.css?v=20261205-partials-time3">
+<link rel="stylesheet" href="/static/admin_users.css?v=20261204-trials-2">
 </head>
 <body>
   <aside class="sidebar">
@@ -14,13 +17,16 @@
     <nav>
       <button class="nav active" data-view="overview" data-admin-only>Panoramica</button>
       <button class="nav" data-view="imports" data-admin-only>Importazioni</button>
+      <button class="nav" data-view="managed-leagues">Le mie leghe</button>
+      <button class="nav" data-view="league-simulator">Simulatore lega VT90</button>
       <button class="nav" data-view="teams">Squadre</button>
       <button class="nav" data-view="statistics">Statistiche</button>
-      <button class="nav" data-view="analysis">Analisi</button>
-      <button class="nav" data-view="tactical-roles" data-admin-only>Ruoli Tattici</button>
+      <button class="nav" data-view="analysis">Analisi Tattica90</button>
+
       <button class="nav" data-view="probable-lineups">Probabili formazioni</button>
       <button class="nav" data-view="transfers">Trasferimenti Serie A</button>
-      <button class="nav" data-view="tools" data-admin-only>Strumenti</button><button class="nav" data-view="account-settings">Impostazioni</button><button class="nav" data-view="admin-analytics" data-admin-only>Analytics</button><button class="nav" data-view="admin-users" data-admin-only>Utenti</button>
+      <button class="nav" data-view="tools" data-admin-only>Strumenti</button><button class="nav" data-view="account-settings">Impostazioni</button><button class="nav" data-view="admin-analytics" data-admin-only>Analytics</button><button class="nav" data-admin-only data-view="vt90-publication">Pubblicazione VT90</button>
+      <button class="nav" data-view="admin-users" data-admin-only>Utenti</button>
     </nav>
     <div class="side-status" data-admin-only><span class="pulse"></span><div><strong>Database collegato</strong><small id="last-update">Caricamento…</small></div></div>
   </aside>
@@ -64,7 +70,7 @@
         <div class="daily-options">
           <label>Periodo recente<select id="daily-days"><option value="3">Ultimi 3 giorni</option><option value="7" selected>Ultimi 7 giorni</option><option value="14">Ultimi 14 giorni</option><option value="30">Ultimi 30 giorni</option></select></label>
           <label>Partite per squadra<input id="daily-events" type="number" min="1" max="10" value="3"></label>
-          <label>Budget richieste API<input id="daily-budget" type="number" min="10" max="500" value="120"></label>
+          <label>Limite giornaliero API-Football<input id="daily-budget" type="number" value="7500" readonly aria-describedby="api-daily-status"></label><p id="api-daily-status" class="hint" role="status">Massimo 7.500 richieste al giorno per API-Football, condivise tra tutti gli aggiornamenti.</p>
         </div>
         <details><summary>Altri limiti e competizioni</summary><div class="daily-options">
           <label>Squadre (vuoto = tutte)<input id="daily-teams" type="number" min="1" max="20"></label>
@@ -74,8 +80,10 @@
           <label class="check-label"><input id="daily-cups" type="checkbox" checked>Includi coppe e amichevoli in API-Football</label>
         </div></details>
         <p id="daily-summary" class="import-summary"></p>
-        <p class="hint">Periodo e partite limitano API-Football e SofaScore. Diretta usa il proprio aggiornamento incrementale: può richiedere più tempo e non applica il periodo. Fantacalcio.it salva nuove istantanee. Le probabili riguardano le prossime gare della stagione corrente.</p>
+        <p class="hint">Periodo e partite limitano API-Football e SofaScore. Diretta usa il proprio aggiornamento incrementale: può richiedere più tempo e non applica il periodo. Tattica Listone salva nuove istantanee. Le probabili riguardano le prossime gare della stagione corrente.</p>
         <button id="daily-start" class="primary">Avvia aggiornamento selezionato</button>
+        <button id="import-open-vt90" type="button" class="secondary">Apri Voti Tattica90</button>
+        <p class="hint">Puoi consultare i voti già salvati anche durante un import. Nella pagina Voti Tattica90 scegli stagione e giornata; un avviso indica se i nuovi dati sono ancora in aggiornamento.</p>
       </article>
       <article class="panel">
         <div class="panel-head"><div><p class="eyebrow">AUTOMAZIONE · EUROPE/ROME</p><h2>Quando aggiornare</h2></div><button class="secondary" id="schedule-new">Nuovo programma</button></div>
@@ -204,7 +212,7 @@
       <article class="panel">
         <div class="analysis-controls">
           <div><p class="eyebrow">SQUADRA</p><select id="analysis-team"></select></div>
-          <div class="analysis-run"><small>Consulta impiego, disponibilità e probabile formazione della rosa.</small><div class="analysis-buttons"><button class="secondary job-start" data-admin-only data-kind="update-tactical-missing">Aggiorna ruoli mancanti</button><button class="primary" id="run-analysis">Genera analisi</button></div></div>
+          <div class="analysis-run"><small>Consulta impiego, disponibilità e probabile formazione della rosa.</small><div class="analysis-buttons"><button class="primary" id="run-analysis">Genera analisi</button></div></div>
         </div>
       </article>
       <div id="analysis-result" class="analysis-empty">Seleziona una squadra per vedere rosa, freschezza e probabile formazione.</div>
@@ -234,35 +242,22 @@
 
     <section id="account-settings" class="view"><article class="panel"><p class="eyebrow">IL TUO ACCOUNT</p><h2>Impostazioni personali</h2><p class="hint">Personalizza il nome del workspace e la squadra che vuoi usare come punto di partenza nella dashboard.</p><form id="account-preferences-form" class="filters"><label>Nome workspace<input id="workspace-name" maxlength="120" placeholder="Es. Lega Antonello"></label><label>Squadra preferita<select id="favorite-team"><option value="">Nessuna squadra preferita</option></select></label><button class="primary" type="submit">Salva preferenze</button></form><p id="preferences-message" class="hint"></p></article></section>
 
-    <section id="admin-users" class="view" data-admin-only><article class="panel"><p class="eyebrow">AMMINISTRAZIONE</p><h2>Utenti registrati</h2><p class="hint">Account, ruolo e piano commerciale. Le password non vengono mai mostrate.</p></article><article class="panel table-scroll"><div id="admin-users-table">Caricamento utenti...</div></article></section>
+    <section id="admin-users" class="view" data-admin-only><article class="panel"><p class="eyebrow">AMMINISTRAZIONE</p><h2>Utenti registrati</h2><p class="hint">Piano base, accesso effettivo e stato della prova gratuita. Gestisci durata, revoca e ripristino con storico delle operazioni.</p></article><article class="panel table-scroll"><div id="admin-users-table">Caricamento utenti...</div></article></section>
 
-    <section id="tactical-roles" class="view" data-admin-only>
-      <article class="panel">
-        <p class="eyebrow">SERIE A</p>
-        <h2>Ruoli tattici dei calciatori</h2>
-        <p>FotMob resta separato dalle correzioni manuali. Il ruolo manuale ha precedenza nell'Analisi e non viene sovrascritto dagli aggiornamenti.</p>
-        <div class="filters">
-          <label>Calciatore<input id="tactical-player-filter" placeholder="Cerca per nome"></label>
-          <label>Squadra<select id="tactical-team-filter"><option value="">Tutte</option></select></label>
-          <label>Copertura ruolo<select id="tactical-role-filter"><option value="">Tutti i calciatori</option><option value="missing">Senza alcun ruolo tattico</option></select></label>
-        </div>
-      </article>
-      <article class="panel table-scroll"><div id="tactical-roles-table"></div></article>
-    </section>
-
-    <section id="fantacalcio" class="view">
+<section id="fantacalcio" class="view">
       <article class="panel fc-intro">
         <div>
           <p class="eyebrow">FONTE ESTERNA · STORICO SETTIMANALE</p>
-          <h2>Fantacalcio.it</h2>
+          <h2>Tattica Listone</h2>
           <p>Quotazioni e statistiche vengono salvate come nuove istantanee: ogni import conserva lo storico precedente. Le analisi sono orientative e non replicano l'algoritmo proprietario ufficiale.</p>
         </div>
         <div id="fc-import-status" class="fc-import-status"></div>
       </article>
       <div class="tabs fc-tabs">
         <button class="tab active" data-fc-tab="quotations">Quotazioni</button>
-        <button class="tab" data-fc-tab="statistics">Statistiche Fantacalcio</button>
+        <button class="tab" data-fc-tab="statistics">Statistiche listone</button>
         <button class="tab" data-fc-tab="deals">Affari e plusvalenze</button>
+        <button class="tab" data-fc-tab="elevens">Undici e rendimento</button>
         <button class="tab" data-fc-tab="forecast">Previsione calciatore</button>
       </div>
       <section class="fc-tab-panel active" data-fc-panel="quotations">
@@ -284,7 +279,7 @@
       </section>
       <section class="fc-tab-panel" data-fc-panel="statistics">
         <article class="panel">
-          <div class="fc-panel-head"><div><p class="eyebrow">RENDIMENTO UFFICIALE</p><h2>Statistiche Fantacalcio.it</h2></div><button class="primary" id="fc-import-statistics" data-admin-only>Importa nuova settimana</button></div>
+          <div class="fc-panel-head"><div><p class="eyebrow">RENDIMENTO UFFICIALE</p><h2>Statistiche Tattica Listone</h2></div><button class="primary" id="fc-import-statistics" data-admin-only>Importa nuova settimana</button></div>
           <div class="filters">
             <label>Calciatore<input id="fc-stat-search" placeholder="Cerca per nome"></label>
             <label>Squadra<select id="fc-stat-team"><option value="">Tutte</option></select></label>
@@ -303,7 +298,7 @@
         <article class="panel table-scroll"><div id="fc-statistics-table"></div></article>
       </section>
       <section class="fc-tab-panel" data-fc-panel="deals">
-        <article class="panel"><p class="eyebrow">RAPPORTO PREZZO / RENDIMENTO</p><h2>Possibili affari e plusvalenze</h2><p class="hint">La classifica combina titolarità recente, voti e statistiche globali presenti in Tattica 90, media voto e fantamedia Fantacalcio.it, rapportandoli alla QA. La confidenza cresce con il campione disponibile.</p>
+        <article class="panel"><p class="eyebrow">RAPPORTO PREZZO / RENDIMENTO</p><h2>Possibili affari e plusvalenze</h2><p class="hint">Caccia alla plusvalenza: quotazioni ancora accessibili, spazio in squadra e rendimento. I giocatori emergenti possono avere poche presenze: il dettaglio mostra segnali positivi e copertura dei dati.</p>
           <div class="filters">
             <label>Calciatore<input id="fc-deal-search" placeholder="Cerca per nome"></label>
             <label>Titolarità maggiore di (%)<input id="fc-deal-starter-min" type="number" min="0" max="100" step="1" placeholder="Nessun limite"></label>
@@ -311,7 +306,7 @@
             <label>Ruolo<select id="fc-deal-role"><option value="">Tutti</option></select></label>
             <label>Ordina per<select id="fc-deal-sort">
               <option value="deal_score">Score affare</option><option value="classic_current">QA</option><option value="recent_starter_rate">Titolarità recente</option>
-              <option value="average_rating">Voto medio</option><option value="fantasy_average">Fantamedia</option>
+              <option value="average_rating">Voto medio</option><option value="vt90">VT90</option><option value="fantasy_average">Fantamedia</option>
               <option value="forecast">Previsione</option><option value="increase_probability">Probabilità rialzo</option>
               <option value="confidence">Confidenza</option>
             </select></label>
@@ -320,6 +315,7 @@
         </article>
         <article class="panel table-scroll"><div id="fc-deals-table"></div></article>
       </section>
+      <section class="fc-tab-panel" data-fc-panel="elevens"></section>
       <section class="fc-tab-panel" data-fc-panel="forecast">
         <article class="panel">
           <p class="eyebrow">PREVISIONE INDIVIDUALE</p><h2>Aumento, stabilità o rischio diminuzione</h2>
@@ -376,46 +372,64 @@
     </section>
 
     <section id="tools" class="view" data-admin-only>
-      <article class="panel"><p class="eyebrow">TUTTO FANTAGENT</p><h2>Strumenti e flussi</h2><p>Le funzionalità della CLI sono organizzate per attività. Le viste dati aprono i pannelli dedicati; le operazioni lunghe vengono eseguite come job controllati.</p></article>
+      <article class="panel"><p class="eyebrow">GESTIONE TECNICA</p><h2>Strumenti amministrativi</h2><p>Accessi rapidi per verificare aggiornamenti, revisionare i voti e controllare l’utilizzo del sito. La console avanzata resta disponibile per le operazioni tecniche.</p></article>
       <article class="panel">
-        <p class="eyebrow">CONSOLE COMPLETA</p><h2>Esegui qualsiasi comando Tattica 90</h2>
+        <details class="tools-console"><summary>Console avanzata · comandi autorizzati</summary>
         <div class="command-runner">
           <label>Comando<select id="cli-command"></select></label>
           <label>Argomenti e opzioni<input id="cli-arguments" placeholder='Napoli --season 2026-2027'></label>
           <button class="primary" id="run-command">Esegui come job</button>
         </div>
-        <p class="hint">Il comando viene eseguito senza shell e soltanto se presente nella lista autorizzata. Output e avanzamento compariranno in Importazioni.</p>
+        <p class="hint">Il comando viene eseguito senza shell e soltanto se presente nella lista autorizzata. Output e avanzamento compariranno in Importazioni.</p></details>
       </article>
       <div id="tool-grid" class="tool-grid"></div>
     </section>
   </main>
   <div id="player-modal" class="modal"><div class="modal-card"><button id="close-player" class="modal-close">×</button><div id="player-content"></div></div></div>
   <div id="toast"></div>
-  <script src="/static/auth_provider.js?v=20261123-clerk5-brand"></script>
-  <script src="/static/app.js?v=20261127-probable-choices"></script>
+  <script src="/static/auth_provider.js?v=20261130-simulator-1"></script>
+  <script src="/static/app.js?v=20261204-leagues-1"></script>
     <script src="/static/pagination.js?v=20261116-pages1"></script>
     <script src="/static/analysis_filters.js?v=20261013-3"></script>
-  <script src="/static/statistics_views.js?v=20261126-statistics-2"></script>
-  <script src="/static/statistics_extensions.js?v=20261126-statistics-2"></script>
+  <script src="/static/statistics_views.js?v=20261202-single-vt90-1"></script>
+  <script src="/static/match_detail.js?v=20261202-complete-refresh-1"></script>
+  <script src="/static/statistics_extensions.js?v=20261202-complete-refresh-1"></script>
   <script src="/static/summary_multisort.js?v=20260817-3"></script>
   <script src="/static/other_sources.js"></script>
-  <script src="/static/player_form.js?v=20261125-vt90-1"></script>
+  <script src="/static/player_form.js?v=20261203-dashboard-3"></script>
   <script src="/static/stop_jobs.js"></script>
-  <script src="/static/tactical_roles.js?v=20261117-canonical-fixes-1"></script>
-  <script src="/static/fantacalcio.js?v=20261125-vt90-1"></script>
-  <script src="/static/fantacalcio_squad.js?v=20261125-vt90-1"></script>
 
-  <script src="/static/plans.js?v=20261117-basic-metrics-1"></script>
-<script src="/static/football_data.js?v=20261125-vt90-1"></script>
-<script src="/static/football_presentation.js?v=20261126-advanced-1"></script>
+  <script src="/static/fantacalcio.js?v=20261203-dashboard-3"></script>
+  <script src="/static/fantacalcio_insights.js?v=20261203-dashboard-3"></script>
+  <script src="/static/fantacalcio_squad.js?v=20261203-dashboard-3"></script>
+
+  <script src="/static/plans.js?v=20261130-access-1"></script>
+<script src="/static/football_data.js?v=20261203-dashboard-3"></script>
+<script src="/static/football_presentation.js?v=20261202-single-vt90-1"></script>
 <script src="/static/advanced_statistics.js?v=20261126-advanced-1"></script>
-<script src="/static/player_rating_chart.js?v=20261126-interactive-2"></script>
-<script src="/static/player_profile.js?v=20261126-interactive-1"></script>
-<script src="/static/admin_plans.js?v=20261123-billing-offers"></script>
-<script src="/static/team_season.js?v=20261125-vt90-1"></script>
-<script src="/static/vt90.js?v=20261126-import-policy-1"></script>
-<script src="/static/vt90_review.js?v=20261126-import-policy-1"></script>
+<script src="/static/player_rating_chart.js?v=20261202-single-vt90-1"></script>
+<script src="/static/player_profile.js?v=20261202-single-vt90-1"></script>
+<script src="/static/admin_users.js?v=20261204-trials-2"></script>
+<script src="/static/admin_plans.js?v=20261204-leagues-1"></script>
+<script src="/static/team_season.js?v=20261202-single-vt90-1"></script>
+<script src="/static/vt90.js?v=20261205-admin-archive1"></script>
+<script src="/static/vt90_review.js?v=20261202-single-vt90-1"></script>
 <script src="/static/vt90_drafts.js?v=20261126-import-policy-2"></script>
-<script src="/static/import_center.js?v=20261127-2"></script>
+<script src="/static/import_center.js?v=20261205-daily7500"></script>
+<script src="/static/league_simulator_common.js?v=20261202-sv-lineups-2"></script>
+<script src="/static/league_screenshot_review.js?v=20261201-substitutions-3"></script>
+<script src="/static/league_simulator_rules.js?v=20261202-mantra-modifiers-1"></script>
+<script src="/static/league_simulator.js?v=20261203-dashboard-3"></script>
+<script src="/static/managed_leagues.js?v=20261205-partials1"></script>
+<script src="/static/managed_league_pitch.js?v=20261204-editor3"></script>
+<script src="/static/managed_league_calendar.js?v=20261204-editor3"></script>
+<script src="/static/managed_league_scorecards.js?v=20261205-partials-time3"></script>
+<script src="/static/managed_league_lineups.js?v=20261205-available1"></script>
+<script src="/static/league_listone.js?v=20261204-listone1"></script>
+    <script src="/static/managed_league_settings.js?v=20261204-admin-lineups1"></script>
+<script src="/static/managed_league_assignments.js?v=20261204-invitations-1"></script>
+<script src="/static/vt90_publication.js?v=20261204-leagues-1"></script>
+<script src="/static/access_control.js?v=20261204-leagues-1"></script>
+<script src="/static/admin_access.js?v=20261203-dashboard-3"></script>
 </body>
 </html>

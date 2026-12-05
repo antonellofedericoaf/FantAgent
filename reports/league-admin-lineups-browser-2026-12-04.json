@@ -1,0 +1,12 @@
+{
+  "status": "passed",
+  "exclusive_market_hidden": true,
+  "exclusive_market_settings_hidden": true,
+  "commissioner_without_team_saved_other_lineup": true,
+  "submitted_by": 501,
+  "team_selection_keeps_rosters_separate": true,
+  "participant_only_own_team": true,
+  "mobile_overflow": false,
+  "errors": [],
+  "production_lineups_modified": false
+}

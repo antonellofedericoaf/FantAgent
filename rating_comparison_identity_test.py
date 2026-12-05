@@ -58,3 +58,16 @@ def test_unknown_fixture_date_cannot_create_an_inferred_link():
     rows=[{**appearance(1,'diretta','Lulli Emanuele'),'date':None},
           {**appearance(2,'api_football','E. Lulli'),'date':None}]
     assert Service.key(2,None,'Roma','Sassuolo') not in Service.associate(rows)
+
+
+@pytest.mark.parametrize("full,ascii_name",[
+    ("Leo Skiri Østigård","Ostigard Leo"),("Rasmus Højlund","Hojlund Rasmus"),
+    ("Sørloth Alexander","Alexander Sorloth"),("Þór Jónsson","Thor Jonsson"),
+    ("Ægir Örn","Aegir Orn"),("Ðaniel Ås","Daniel As"),
+    ("Kristaps Ķīķeris","Kristaps Kikeris"),("Černý Václav","Cerny Vaclav"),
+    ("Janis Žukovskis","Janis Zukovskis"),("Ģirts Ābele","Girts Abele")])
+def test_nordic_and_baltic_letters_preserve_fixture_and_participation_guards(full,ascii_name):
+    assert compatible_names(full,ascii_name)
+    assert lookup([appearance(1,"diretta",ascii_name),appearance(2,"api_football",full)])==7
+    changed={**appearance(1,"diretta",ascii_name),"minutes":10}
+    assert lookup([changed,appearance(2,"api_football",full)]) is None

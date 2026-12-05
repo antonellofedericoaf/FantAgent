@@ -110,7 +110,7 @@ def test_provider_rejection_is_actionable_without_echoing_credentials(errors, ex
     response.status_code = 200
     response.headers = {}
     response.json.return_value = {"errors": errors, "response": []}
-    client = ApiFootballClient(api_key="private-test-key", session=session)
+    client = ApiFootballClient(api_key="private-test-key", session=session,quota=Mock())
     with pytest.raises(ApiFootballError) as raised:
         client.get("leagues", id=135, season=2026)
     assert expected in str(raised.value)

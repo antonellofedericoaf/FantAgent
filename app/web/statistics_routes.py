@@ -4,6 +4,7 @@ from app.services.statistics_cache_service import StatisticsCacheService
 from app.services.statistics_match_service import StatisticsMatchService
 from app.services.result_page_service import role_group
 from app.services.entitlement_service import EntitlementService
+from app.normalization.player_names import name_tokens
 
 router=APIRouter(prefix='/api/statistics',tags=['Statistics'])
 
@@ -22,7 +23,7 @@ def fixtures(season:str=Query(pattern=r'^\d{4}-\d{4}$'),team:str|None=Query(None
     try:
         params=dict(season=season,team=team,scope=scope,competition=competition,friendlies_only=friendlies_only,
             official_only=official_only,from_date=from_date,to_date=to_date,upcoming=upcoming)
-        rows=StatisticsCacheService.get('fixtures-v2',params,lambda:StatisticsMatchService().rows(**params))
+        rows=StatisticsCacheService.get('fixtures-v3-competition-aliases',params,lambda:StatisticsMatchService().rows(**params))
         return match_page(rows,page,page_size)
     except ValueError as error:raise HTTPException(400,str(error)) from error
 
@@ -45,7 +46,7 @@ def advanced_matches(season:str=Query(pattern=r'^\d{4}-\d{4}$'),team:str|None=Qu
             if (row.get('minutes') or 0)<=0:continue
             if start and (not day or day<start):continue
             if end and (not day or day>end):continue
-            if player_name and player_name.casefold() not in row.get('player','').casefold():continue
+            if player_name and ' '.join(name_tokens(player_name)) not in ' '.join(name_tokens(row.get('player',''))):continue
             if position and role_group(row.get('position'))!=position:continue
             key=row.get('match_id')
             if key is None:continue
@@ -62,11 +63,13 @@ def advanced_matches(season:str=Query(pattern=r'^\d{4}-\d{4}$'),team:str|None=Qu
 def fixture_preview(match_id:int,request:Request,season:str=Query(pattern=r'^\d{4}-\d{4}$')):
     from app.services.fixture_preview_service import FixturePreviewService
     from app.services.probable_lineup_consensus_service import ProbableLineupConsensusService
-    EntitlementService.require_user(getattr(request.state,'user',None))
+    if not getattr(request.state,'guest_authorized',False):
+        EntitlementService.require_user(getattr(request.state,'user',None))
     params=dict(season=season,upcoming=True)
-    rows=StatisticsCacheService.get('fixtures-v2',params,lambda:StatisticsMatchService().rows(**params))
+    rows=StatisticsCacheService.get('fixtures-v3-competition-aliases',params,lambda:StatisticsMatchService().rows(**params))
     fixture=next((row for row in rows if row['match_id']==match_id),None)
     if fixture is None:raise HTTPException(404,'Partita non presente nel calendario della stagione selezionata.')
-    allowed=EntitlementService.preview(request.state.user,
+    from app.services.site_access_service import SiteAccessService
+    allowed=EntitlementService.preview(SiteAccessService.reader(request.state.user),
         ProbableLineupConsensusService().get_cached(),'probable_lineups','fixtures')
     return FixturePreviewService.build({**fixture,'season':season},allowed)

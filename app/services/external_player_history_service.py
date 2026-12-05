@@ -3,6 +3,7 @@
 GET readers never construct a network client. Imports must be invoked explicitly.
 Endpoint reference: https://www.api-football.com/documentation-v3
 """
+from app.normalization.player_names import TRANSLITERATION
 import json
 import math
 import re
@@ -271,7 +272,7 @@ class ExternalPlayerHistoryService:
 
     @staticmethod
     def _normal_name(value):
-        value = unicodedata.normalize("NFKD", str(value or ""))
+        value = unicodedata.normalize("NFKD", str(value or "").translate(TRANSLITERATION))
         value = "".join(char for char in value if not unicodedata.combining(char))
         return " ".join(re.findall(r"[a-z0-9]+", value.casefold()))
 

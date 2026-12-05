@@ -1,0 +1,27 @@
+{
+  "date": "2026-12-04",
+  "status": "passed",
+  "tests": 59,
+  "server_pid": 110463,
+  "market_policy": "only_shared_listone_rosters",
+  "exclusive_classic_and_mantra_market_disabled_frontend_and_backend": true,
+  "admin_lineups": {
+    "league_commissioner": true,
+    "site_admin": true,
+    "unassigned_teams": true,
+    "deadline_bypass": false,
+    "submitted_by_and_history_record_actor": true,
+    "participant_can_only_edit_own_team": true
+  },
+  "browser_reports": [
+    "reports/league-admin-lineups-browser-2026-12-04.json",
+    "reports/listone-browser-2026-12-04.json"
+  ],
+  "live_static_checks": {
+    "managed_leagues.js": 200,
+    "managed_league_lineups.js": 200,
+    "managed_league_settings.js": 200
+  },
+  "production_lineups_modified": false,
+  "migrations_added": false
+}

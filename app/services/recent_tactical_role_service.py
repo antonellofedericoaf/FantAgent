@@ -1,3 +1,4 @@
+from app.normalization.player_names import TRANSLITERATION
 from app.core.data_sources import ADVANCED_SOURCES, source_priority
 from collections import defaultdict
 from datetime import datetime
@@ -135,7 +136,7 @@ class RecentTacticalRoleService:
 
     @staticmethod
     def normalize_name(value):
-        plain = unicodedata.normalize("NFKD", value or "")
+        plain = unicodedata.normalize("NFKD", (value or "").translate(TRANSLITERATION))
         plain = "".join(
             char for char in plain
             if not unicodedata.combining(char)

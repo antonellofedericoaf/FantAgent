@@ -16,8 +16,8 @@ class SnapshotPending(Exception):
 
 
 class DerivedResultService:
-    MODEL_VERSION = 'algorithms_v6_2_diretta_fixture_identity'
-    FORM_MODEL_VERSION = 'form_v7_2_iff_vt90_columns'
+    MODEL_VERSION = 'algorithms_v6_3_vt90_involvement'
+    FORM_MODEL_VERSION = 'form_v7_3_explicit_sv'
     ANALYSIS_MODEL_VERSION = 'api_lineup_v2_incremental_two_views'
     STATIC_NAMESPACES = {'player-form-v2-sources', 'serie-a-form', 'deals-v2', 'vt90-ratings'}
     CORE_NAMESPACES = STATIC_NAMESPACES | {'analysis'}
@@ -30,6 +30,7 @@ class DerivedResultService:
         if namespace in {'vt90-ratings','deals-v2','player-form-v2-sources','serie-a-form'}:
             from app.analysis.voto_tattica90 import MODEL_VERSION
             version.append(MODEL_VERSION)
+        if namespace=='deals-v2':version.append('deals_view_v3_vt90_asof_insights')
         if namespace=='analysis':version.append(cls.ANALYSIS_MODEL_VERSION)
         if namespace in {'player-form-v2-sources','serie-a-form'}:version.append(cls.FORM_MODEL_VERSION)
         return hashlib.sha256(json.dumps(version, sort_keys=True).encode()).hexdigest()

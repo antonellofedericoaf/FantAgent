@@ -1,0 +1,24 @@
+{
+  "api_id": "31009",
+  "player_id": 277,
+  "name": "Bastoni Alessandro",
+  "team": "Inter",
+  "priority": 0,
+  "shirt_colors": [
+    "#1763a2",
+    "#101a2a"
+  ],
+  "photo_url": "https://media.api-sports.io/football/players/31009.png",
+  "reference": "data/runtime/player_avatars/references/31009.png",
+  "avatar_status": "ready",
+  "reference_status": "available",
+  "reference_hash": "06e17ce53afe6dbe4ad6f9af12d88c6094a9b25b905d0354dce7d51028cfd4f2",
+  "generation_state": "ready",
+  "avatar_file": "app/web/static/player_avatars/cartoon-v2/31009.png",
+  "generation_method": "built-in image_gen",
+  "avatar_style": "cartoon-v2",
+  "generated_original": "/mnt/c/Users/antonello.federico/.codex/generated_images/01a231a9-3ae3-79a0-9413-4ecad0aee195/exec-668f3cd7-2f59-4d10-a14a-51ed3fa0401b.png",
+  "prompt": "Use case: stylized-concept. Asset type: original cartoon football player avatar for a dashboard, unmistakably drawn even at 72 pixels. Subject: Bastoni Alessandro. Input images: image 1 is ONLY appearance reference. Preserve these observed broad traits: fair rosy skin, dark brown wavy hair with short curly fringe, strong dark eyebrows, brown eyes, tiny moustache and chin stubble. Image 2 is ONLY the approved cartoon STYLE reference; match the graphic proportions and outlines, never copy its face or complexion. Create an original friendly, respectful sports caricature: oversized head, compact shoulders, slightly oversized expressive eyes, simplified geometric nose and mouth, very thick dark navy outlines, large FLAT color areas, ONE hard-edged shadow tone per material. Hair and facial hair in simple graphic shapes without individual strands. Keep image 1 skin tone, hair color and eye color. Centered forward-facing head and short shoulders in a square, all hair and ears inside with margin, pleasant relaxed smile. Plain unbranded sports shirt in #1763a2,#101a2a. No sponsor, badge or logo. Genuinely transparent RGBA background. No text, frame or watermark. Avoid all photorealism, pores, skin texture, realistic lighting, soft gradients, detailed hair and painterly rendering.",
+  "generated_at": "2026-12-04T09:47:24.057161+00:00",
+  "visual_review": "approved: reference traits, approved cartoon style, no branding"
+}

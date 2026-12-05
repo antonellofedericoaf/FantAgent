@@ -52,14 +52,14 @@ def test_optional_availability_fails_closed_without_breaking_base_statistics():
         assert 'advanced_statistics' not in matches[0]
 
 
-@pytest.mark.parametrize('user,status',[(None,401),({'id':82,'role':'user','plan':'basic','status':'active'},200),({'id':83,'role':'user','plan':'premium','status':'active'},200),({'id':84,'role':'admin','plan':'premium','status':'active'},200),({'id':84,'role':'admin','plan':'premium','status':'suspended'},401)])
+@pytest.mark.parametrize('user,status',[(None,401),({'id':82,'role':'user','plan':'basic','status':'active'},200),({'id':83,'role':'user','plan':'premium','status':'active'},200),({'id':84,'role':'admin','plan':'premium','status':'active'},200),({'id':84,'role':'admin','plan':'premium','status':'suspended'},403)])
 def test_read_endpoints_follow_authenticated_active_access(user,status):
     from fastapi.testclient import TestClient
     from app.web import main
     client=TestClient(main.app)
     with patch.object(main.AuthService,'user_from_request',return_value=user),patch.object(main.AnalyticsService,'record'),patch.object(SofascoreAdvancedService,'availability',return_value={'matches':[],'players':{}}),patch.object(SofascoreAdvancedService,'detail',return_value={'groups':[]}):
         for path in ['/api/football/advanced/availability?season=2026-2027&player_ids=7','/api/football/advanced/players/7?season=2026-2027']:
-            response=client.get(path);assert response.status_code==status
+            response=client.get(path,headers={'Authorization':'Bearer test-only'});assert response.status_code==status
             if status==200:assert response.headers['cache-control']=='private, no-store'
 
 

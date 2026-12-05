@@ -9,6 +9,12 @@ from app.services.vt90_manual_event_service import public_rating
 from vt90_algorithm_test import complete
 
 
+@pytest.fixture(autouse=True)
+def mocked_auth_uses_local_provider(monkeypatch):
+    # These tests mock AuthService, so use its local path regardless of live Clerk configuration.
+    monkeypatch.setenv("AUTH_PROVIDER","local")
+
+
 def episode(code='ERR_MOVIMENTO_GOL',severity='GRAVE',note=None):
     return EventoManualeGiocatore(4430,477,code,severity,note)
 

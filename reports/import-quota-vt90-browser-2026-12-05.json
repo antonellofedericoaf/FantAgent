@@ -1,0 +1,12 @@
+{
+  "status": "passed",
+  "daily_limit": 7500,
+  "remaining": 7380,
+  "busy_job_prevents_second_run": true,
+  "relaunch_api_only_with_daily_budget": true,
+  "admin_preview_rounds_selectable": true,
+  "admin_saved_votes_visible_during_import": true,
+  "errors": [],
+  "real_provider_calls": 0,
+  "production_jobs_modified": false
+}

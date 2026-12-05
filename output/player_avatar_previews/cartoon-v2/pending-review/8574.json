@@ -1,0 +1,9 @@
+{
+  "id": "8574",
+  "name": "Jean Butez",
+  "traits": "fair pale warm skin, short sandy-blond hair tousled upwards, light blue-grey eyes, light eyebrows, clean-shaven long face",
+  "colors": "Como blue #174ba0 and warm white #e8e8e3",
+  "prompt": "Use case: stylized-concept. Asset type: original cartoon football player avatar for a dashboard, unmistakably drawn even at 72 pixels. Subject: Jean Butez. Input images: image 1 is ONLY appearance reference. Preserve these observed broad traits: fair pale warm skin, short sandy-blond hair tousled upwards, light blue-grey eyes, light eyebrows, clean-shaven long face. Image 2 is ONLY the approved cartoon STYLE reference; match the graphic proportions and outlines, never copy its face or complexion. Create an original friendly, respectful sports caricature: oversized head, compact shoulders, slightly oversized expressive eyes, simplified geometric nose and mouth, very thick dark navy outlines, large FLAT color areas, ONE hard-edged shadow tone per material. Hair and facial hair in simple graphic shapes without individual strands. Keep image 1 skin tone, hair color and eye color. Centered forward-facing head and short shoulders in a square, all hair and ears inside with margin, pleasant relaxed smile. Plain unbranded sports shirt in Como blue #174ba0 and warm white #e8e8e3. No sponsor, badge or logo. Genuinely transparent RGBA background. No text, frame or watermark. Avoid all photorealism, pores, skin texture, realistic lighting, soft gradients, detailed hair and painterly rendering.",
+  "source": "/mnt/c/Users/antonello.federico/.codex/generated_images/01a231a9-3ae3-79a0-9413-4ecad0aee195/exec-3abd955e-c4b0-4b41-aa53-c480cfaa0616.png",
+  "status": "pending_visual_review"
+}

@@ -1,10 +1,11 @@
 """Conservative aliases confined to one team's published candidates."""
+from app.normalization.player_names import TRANSLITERATION
 import re
 import unicodedata
 
 
 def normal(value):
-    value = ''.join(c for c in unicodedata.normalize('NFKD',value.casefold()) if not unicodedata.combining(c))
+    value = ''.join(c for c in unicodedata.normalize('NFKD',value.translate(TRANSLITERATION).casefold()) if not unicodedata.combining(c))
     return ' '.join(re.findall('[a-z0-9]+',value))
 
 

@@ -1,0 +1,24 @@
+{
+  "api_id": "659",
+  "player_id": 160,
+  "name": "Caqueret Maxence",
+  "team": "Como",
+  "priority": 0,
+  "shirt_colors": [
+    "#174ba0",
+    "#e8e8e3"
+  ],
+  "photo_url": "https://media.api-sports.io/football/players/659.png",
+  "reference": "data/runtime/player_avatars/references/659.png",
+  "avatar_status": "ready",
+  "reference_status": "available",
+  "reference_hash": "4ff3840e7c51e47e3f3661875f46d1b3524ec8d5fde28e0bd439492826df04f4",
+  "generation_state": "ready",
+  "avatar_file": "app/web/static/player_avatars/cartoon-v2/659.png",
+  "generation_method": "built-in image_gen",
+  "avatar_style": "cartoon-v2",
+  "generated_original": "/mnt/c/Users/antonello.federico/.codex/generated_images/01a231a9-3ae3-79a0-9413-4ecad0aee195/exec-8de8cc34-1633-4ddc-aa5c-d2417ab49409.png",
+  "prompt": "Use case: stylized-concept. Asset type: original cartoon football player avatar for a dashboard, unmistakably drawn even at 72 pixels. Subject: Maxence Caqueret. Input images: image 1 is ONLY appearance reference. Preserve these observed broad traits: fair lightly olive skin, long dark brown hair slicked straight back, brown eyes, thin dark moustache and small goatee on chin, high forehead and long narrow face. Image 2 is ONLY the approved cartoon STYLE reference; match the graphic proportions and outlines, never copy its face or complexion. Create an original friendly, respectful sports caricature: oversized head, compact shoulders, slightly oversized expressive eyes, simplified geometric nose and mouth, very thick dark navy outlines, large FLAT color areas, ONE hard-edged shadow tone per material. Hair and facial hair in simple graphic shapes without individual strands. Keep image 1 skin tone, hair color and eye color. Centered forward-facing head and short shoulders in a square, all hair and ears inside with margin, pleasant relaxed smile. Plain unbranded sports shirt in Como blue #174ba0 and warm white #e8e8e3. No sponsor, badge or logo. Genuinely transparent RGBA background. No text, frame or watermark. Avoid all photorealism, pores, skin texture, realistic lighting, soft gradients, detailed hair and painterly rendering.",
+  "generated_at": "2026-12-04T09:00:41.172762+00:00",
+  "visual_review": "approved: reference traits, approved cartoon style, no branding"
+}

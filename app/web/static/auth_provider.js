@@ -41,7 +41,7 @@
     }
   };
   const nativeFetch = window.fetch.bind(window);
-  const publicPaths = new Set(['/api/auth/config', '/api/health', '/api/plans']);
+  const publicPaths = new Set(['/api/auth/config', '/api/health', '/api/plans', '/api/access']);
   const loadScript = (src, publishableKey) => new Promise((resolve, reject) => {
     const script = document.createElement('script');
     script.src = src; script.async = true; script.crossOrigin = 'anonymous';
@@ -76,8 +76,7 @@
     await window.Clerk.load({
       ui: {ClerkUI: window.__internal_ClerkUICtor}, appearance: authAppearance, localization
     });
-    if (location.pathname === '/app' && !window.Clerk.isSignedIn)
-      location.replace('/?login=1');
+    window.dispatchEvent(new CustomEvent('auth:ready'));
     return {...config, clerk: window.Clerk};
   })();
   window.fantagentAuthReady = ready;
@@ -86,7 +85,11 @@
     const url = new URL(resource instanceof Request ? resource.url : resource, location.href);
     if (url.origin !== location.origin || !url.pathname.startsWith('/api/') || publicPaths.has(url.pathname))
       return nativeFetch(resource, options);
-    const auth = await ready;
+    const method = options?.method || (resource instanceof Request ? resource.method : 'GET');
+    if (location.pathname === '/app' && !window.Clerk?.session &&
+        (method === 'GET' || (method === 'POST' && url.pathname.startsWith('/api/league-simulator/'))))
+      return nativeFetch(resource, options);
+    const auth = await ready.catch(() => ({clerk:null}));
     if (auth.clerk?.session) {
       const headers = new Headers(options?.headers || (resource instanceof Request ? resource.headers : undefined));
       if (!headers.has('Authorization')) {

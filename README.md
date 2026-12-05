@@ -311,3 +311,78 @@ La suite che non effettua richieste di rete si esegue con:
 ```bash
 python offline_test_suite.py
 ```
+
+
+## Consultare i voti durante gli import
+
+Da **Importazioni → Apri Voti Tattica90** si apre direttamente **Voti della giornata**.
+Scegli una giornata già salvata della stagione corrente dal selettore; non serve
+cambiare stagione per consultare i turni precedenti. **Aggiorna elenco** rilegge i dati
+conservando i filtri. I voti restano consultabili durante un nuovo import con
+indicazione dello stato di aggiornamento e della data del calcolo.
+Anche le schede calciatore mantengono voti, medie e dettagli delle presenze salvate;
+i nuovi dati vengono mostrati dopo il ricalcolo. CSV/Excel indicano lo stato dei voti.
+
+## Screenshot nel Simulatore Lega VT90
+
+Il simulatore accetta Excel/CSV e screenshot verticali PNG/JPEG di una singola partita
+Leghe Classico a due colonne, con ruoli colorati. Le immagini sono lette sul server con
+Tesseract, senza API Vision esterne; il file originale resta in memoria durante
+l'elaborazione e non viene conservato. Dimensione massima 4 MB e 12 megapixel.
+
+In Ubuntu installare il motore e le lingue prima di usare gli screenshot:
+
+    sudo apt-get install tesseract-ocr tesseract-ocr-ita tesseract-ocr-eng
+    tesseract --list-langs
+
+Il Python continua a usare le dipendenze in requirements.txt; non serve pytesseract.
+TESSERACT_BIN e TESSDATA_PREFIX sono facoltativi per installazioni personalizzate.
+Se il motore o le lingue non sono disponibili, gli screenshot restituiscono 503
+mentre Excel e CSV continuano a funzionare.
+
+Prima del caricamento scegliere le regole Classico:
+**Cambio modulo** No (Traditional), Sì/Hybrid (prima pari ruolo) o Sì/Dynamic
+(ordine panchina), moduli standard consentiti e massimo 1–11 sostituzioni.
+La **Riserva d'ufficio** è inizialmente disattivata; attivandola si scelgono modalità
+Standard, Unlimited, Unica o Unica Extra e voto politico per portiere/movimento.
+I voti proposti 3/4 sono modificabili. Le riserve sono etichettate R.U. e non hanno
+un VT90 statistico inventato. Senza copertura, si calcola normalmente in 10, 9
+o meno: non serve alcuna conferma. Un VT90 mancante per chi ha un voto nel file
+resta un problema di dati, non una ragione per cambiare giocatore.
+
+Premere **Carica e confronta**: il simulatore sceglie l'ultima giornata trascorsa
+nel calendario Serie A, abbina i nomi e mostra direttamente le due formazioni con
+i voti VT90. Per una partita precedente aprire **Cambia giornata o regole della lega**.
+La giornata indicata nel file di lega può essere diversa dalla giornata Serie A.
+
+Vengono mostrate da correggere solo le righe dubbie che possono influire sul risultato.
+Le associazioni confermate sono ricordate per questa funzionalità e per l'account;
+quelle degli ospiti restano legate al browser per 90 giorni. Gli alias vengono anche
+dai profili ufficiali: per esempio Goncalves P. viene riconosciuto come Pote.
+I collegamenti provider verificati nel simulatore risolvono anche le identità
+separate di Østigård, Ederson D.S., Bowie e Højlund. Un singolo VT90 assente
+compare nei dubbi con il motivo e le opzioni di associazione disponibili.
+La sezione **Correggi altri dati letti dal file** è facoltativa.
+
+Quando lo screenshot mostra solo FV, si usano i bonus standard locali VT90 per
+ricavare il voto base, se i dati sono completi. Questa assunzione compare nel
+riepilogo e sulla card; i bonus si possono modificare secondo le regole della lega.
+Nessuno zero viene inventato in assenza di dati. Letture numeriche discordanti e
+presenze incerte restano da correggere. I CSV/Excel con V e FV conservano FV−V.
+
+Se manca l'intera giornata viene mostrato un avviso unico: aggiornare calendario,
+statistiche e VT90 dalle Importazioni oppure selezionare una giornata precedente.
+Non vengono usati voti di altre stagioni o giornate per colmare i dati mancanti.
+Le PNG Feed e Storia includono entrambe le formazioni effettive affiancate con
+ruoli, voti VT90, fantavoti comprensivi di bonus/malus e totali.
+Le API di revisione completa restano disponibili per compatibilità; il flusso
+automatico non richiede la spunta generale. Card e link usano lo snapshot esatto
+del confronto; i link già pubblicati conservano il risultato originale.
+
+Letture OCR limitate a due contemporaneamente e a circa 26 secondi per immagine;
+valgono le quote di caricamento del simulatore, inclusi i tentativi OCR elaborati
+senza successo. Le associazioni ricordate richiedono la migrazione 059.
+
+Verifica mirata, inclusi test OCR nativi quando Tesseract è disponibile:
+
+    .venv/bin/python -m unittest test_league_screenshot test_league_automatic test_league_simulator test_public_access test_import_automation test_probable_source_choices -v

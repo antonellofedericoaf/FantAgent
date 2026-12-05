@@ -1,3 +1,4 @@
+from app.normalization.player_names import TRANSLITERATION
 from datetime import datetime, timezone
 import unicodedata
 from sqlalchemy import text
@@ -603,7 +604,7 @@ class ApiFootballImportService:
     def _name(value):
         normalized = unicodedata.normalize(
             "NFKD",
-            (value or "").casefold(),
+            (value or "").translate(TRANSLITERATION).casefold(),
         )
         plain = "".join(
                 char
@@ -620,7 +621,7 @@ class ApiFootballImportService:
     def _plain_name(value):
         normalized = unicodedata.normalize(
             "NFKD",
-            (value or "").casefold(),
+            (value or "").translate(TRANSLITERATION).casefold(),
         )
         plain = "".join(
             char

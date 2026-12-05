@@ -1,0 +1,18 @@
+{
+  "status": "passed",
+  "click_slot_filters_role": true,
+  "valid_drag_accepted": true,
+  "wrong_role_drag_rejected": true,
+  "bench_starts_empty_14_slots": true,
+  "bench_drag_order_saved": true,
+  "recommendation_does_not_fill_bench": true,
+  "captain_vice_badges_removed": true,
+  "avatars_rendered": true,
+  "calendar_table": true,
+  "calculation_hidden_before_refresh": true,
+  "calculation_enabled_after_complete_tuesday_refresh": true,
+  "both_scorecard_views": true,
+  "mobile_overflow": false,
+  "errors": [],
+  "production_lineups_modified": false
+}

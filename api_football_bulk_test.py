@@ -17,7 +17,7 @@ def client_response(response):
     session=Mock();session.get.return_value.status_code=200
     session.get.return_value.headers={}
     session.get.return_value.json.return_value={"response":response,"paging":{"current":1,"total":1},"errors":[]}
-    return ApiFootballClient(api_key="test-only",session=session)
+    return ApiFootballClient(api_key="test-only",session=session,quota=Mock())
 
 
 def test_single_object_statistics_are_not_discarded():

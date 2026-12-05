@@ -1,0 +1,33 @@
+{
+  "tool": "built-in image_gen",
+  "assets": {
+    "336580": {
+      "api_id": "336580",
+      "name": "Cliff Robbie Vos Silvano",
+      "prompt": "Create one original illustrated football avatar of Cliff Robbie Vos Silvano for Tattica 90. Image 1 is the person's identity reference: preserve the observed skin tone, facial shape, hair color and hairstyle, facial hair, eyes and distinguishing features. Image 2 is ONLY the approved illustration-style reference: match its clean editorial cartoon outlines, restrained cel shading and natural proportions; never copy the second person's facial features, skin tone or hairstyle. Redraw from scratch as a recognizable premium 2D illustrated portrait, no photographic texture or retained photo pixels. Centered head and upper shoulders, all hair and ears visible, square crop with transparent margin. Plain unbranded football shirt in #b72432 and #151b23, no crest or sponsor. No text, logo, watermark, frame or added accessories. Genuine transparent background.",
+      "asset": "app/web/static/player_avatars/336580.png",
+      "reference": "data/runtime/player_avatars/references/336580.png"
+    },
+    "452330": {
+      "api_id": "452330",
+      "name": "Comotto Christian",
+      "prompt": "Create one original illustrated football avatar of Comotto Christian for Tattica 90. Image 1 is the person's identity reference: preserve the observed skin tone, facial shape, hair color and hairstyle, facial hair, eyes and distinguishing features. Image 2 is ONLY the approved illustration-style reference: match its clean editorial cartoon outlines, restrained cel shading and natural proportions; never copy the second person's facial features, skin tone or hairstyle. Redraw from scratch as a recognizable premium 2D illustrated portrait, no photographic texture or retained photo pixels. Centered head and upper shoulders, all hair and ears visible, square crop with transparent margin. Plain unbranded football shirt in #b72432 and #151b23, no crest or sponsor. No text, logo, watermark, frame or added accessories. Genuine transparent background.",
+      "asset": "app/web/static/player_avatars/452330.png",
+      "reference": "data/runtime/player_avatars/references/452330.png"
+    },
+    "162141": {
+      "api_id": "162141",
+      "name": "De Winter Koni",
+      "prompt": "Create one original illustrated football avatar of De Winter Koni for Tattica 90. Image 1 is the person's identity reference: preserve the observed skin tone, facial shape, hair color and hairstyle, facial hair, eyes and distinguishing features. Image 2 is ONLY the approved illustration-style reference: match its clean editorial cartoon outlines, restrained cel shading and natural proportions; never copy the second person's facial features, skin tone or hairstyle. Redraw from scratch as a recognizable premium 2D illustrated portrait, no photographic texture or retained photo pixels. Centered head and upper shoulders, all hair and ears visible, square crop with transparent margin. Plain unbranded football shirt in #b72432 and #151b23, no crest or sponsor. No text, logo, watermark, frame or added accessories. Genuine transparent background.",
+      "asset": "app/web/static/player_avatars/162141.png",
+      "reference": "data/runtime/player_avatars/references/162141.png"
+    },
+    "46731": {
+      "api_id": "46731",
+      "name": "Estupinan Pervis",
+      "prompt": "Create one original illustrated football avatar of Estupinan Pervis for Tattica 90. Image 1 is the person's identity reference: preserve the observed skin tone, facial shape, hair color and hairstyle, facial hair, eyes and distinguishing features. Image 2 is ONLY the approved illustration-style reference: match its clean editorial cartoon outlines, restrained cel shading and natural proportions; never copy the second person's facial features, skin tone or hairstyle. Redraw from scratch as a recognizable premium 2D illustrated portrait, no photographic texture or retained photo pixels. Centered head and upper shoulders, all hair and ears visible, square crop with transparent margin. Plain unbranded football shirt in #b72432 and #151b23, no crest or sponsor. No text, logo, watermark, frame or added accessories. Genuine transparent background.",
+      "asset": "app/web/static/player_avatars/46731.png",
+      "reference": "data/runtime/player_avatars/references/46731.png"
+    }
+  }
+}

@@ -45,7 +45,8 @@ class AuthService:
         user = dict(row)
         user["created_at"] = row["created_at"].isoformat()
         user["stored_plan"] = user["plan"]
-        user["plan"] = EntitlementService.effective_plan(user)
+        user["premium_source"] = EntitlementService.premium_source(user)
+        user["plan"] = "basic" if user["premium_source"] == "basic" else "premium"
         return user
 
     @staticmethod
@@ -90,7 +91,10 @@ class AuthService:
                 text("SELECT id, email, display_name, plan, role, status, workspace_name, favorite_team, created_at FROM saas_users WHERE id = :id"),
                 {"id": int(user_id)},
             ).mappings().first()
-        return self._public_user(row) if row and row["status"] == "active" else None
+        if row and row["status"] != "active":
+            from fastapi import HTTPException
+            raise HTTPException(403, "Account sospeso.")
+        return self._public_user(row) if row else None
 
     def register(self, email: str, password: str, display_name: str):
         email = email.strip().lower()

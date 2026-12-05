@@ -83,11 +83,12 @@ def test_defense_replaces_group_once_and_is_bounded():
     assert all(stats[k]['contributo']==0 for k in ['interventi_difensivi','intercetti','respinte_spazzate'])
 
 
-def test_loss_total_is_informative_and_controls_guard_severe_error():
+def test_loss_total_is_informative_and_controls_survive_separate_error():
     data=sample(statistiche_sofascore={'possessi_persi':100,'controlli_sbagliati':6})
     stats=calcola_vt90(data).breakdown['statistiche'];assert stats['av_controlli']['contributo']==-.12
     guarded=calcola_vt90(replace(data,eventi_manuali=[event('ERR_MOVIMENTO_GOL')]))
-    assert guarded.breakdown['statistiche']['av_controlli']['contributo']==0
+    assert guarded.breakdown['statistiche']['av_controlli']['contributo']==-.12
+    assert guarded.breakdown['malus_individuali']['components']['controlli']==pytest.approx(-.13)
     assert not any('persi' in k for k in stats)
 
 

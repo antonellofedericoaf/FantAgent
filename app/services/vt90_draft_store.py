@@ -1,4 +1,5 @@
 """Persistent SofaScore suggestions; this module never changes a rating."""
+from app.normalization.player_names import TRANSLITERATION
 import json,re,unicodedata
 from datetime import datetime
 from sqlalchemy import text
@@ -6,7 +7,7 @@ from app.normalization.team_names import same_team
 
 
 def normalized_name(value):
-    value=''.join(c for c in unicodedata.normalize('NFKD',value.casefold()) if not unicodedata.combining(c))
+    value=''.join(c for c in unicodedata.normalize('NFKD',value.translate(TRANSLITERATION).casefold()) if not unicodedata.combining(c))
     # Unicode punctuation and hyphenated surnames must compare consistently.
     return sorted(re.findall(r"[^\W_]+",value,flags=re.UNICODE))
 

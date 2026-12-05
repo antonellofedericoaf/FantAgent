@@ -1,6 +1,6 @@
 """VT90: voto individuale trasparente, indipendente da database e servizi esterni.
 
-Il modello restituisce sia il voto puro sia quello calibrato. Nessun termine
+Il voto pubblicato VT90 usa la componente statistica indipendente. Nessun termine
 premia il risultato finale della squadra. I pesi sono euristici, versionati e
 ispezionabili: non sono coefficienti validati su un campione di riferimento.
 Esempi eseguibili: python -m app.analysis.voto_tattica90
@@ -12,7 +12,7 @@ from typing import Any, Mapping
 from app.analysis.vt90_manual_events import EventoManualeGiocatore, manual_breakdown
 from app.analysis.vt90_advanced import StatisticheSofaScore,replacements
 
-MODEL_VERSION = 'vt90_v4.1'
+MODEL_VERSION = 'vt90_v4.2'
 BASE = 6.0
 RUOLI = ('PORTIERE', 'DIFENSORE', 'CENTROCAMPISTA', 'ATTACCANTE')
 
@@ -73,6 +73,7 @@ class DatiPartita:
     voto_diretta: float | None = None
     statistiche_sofascore: StatisticheSofaScore | Mapping[str, Any] | None = None
     grandi_occasioni_mancate: int | None = None
+    coinvolgimento: Mapping[str, Any] | None = None
 
 
 @dataclass(frozen=True)
@@ -228,7 +229,7 @@ def calcola_vt90(dati: DatiPartita | Mapping[str, Any]) -> RisultatoVoto:
     if any(not e['contesto_disponibile'] for e in goal_details + assist_details):
         breakdown['avvisi'].append('Parziale di alcuni gol/assist assente: usato clutch 1.0.')
     observed = {f.name: numero(getattr(dati, f.name)) for f in fields(dati)
-                if f.name not in {'ruolo', 'ruolo_tattico', 'lista_gol', 'lista_assist','eventi_manuali','statistiche_sofascore'}}
+                if f.name not in {'ruolo', 'ruolo_tattico', 'lista_gol', 'lista_assist','eventi_manuali','statistiche_sofascore','coinvolgimento'}}
     shots, on = observed['tiri_totali'], observed['tiri_in_porta']
     if shots is not None and on is not None and on > shots:
         on = None
@@ -271,7 +272,7 @@ def calcola_vt90(dati: DatiPartita | Mapping[str, Any]) -> RisultatoVoto:
     breakdown['sterilita']={'applicabile':sterile,'rigori_procurati_noti':observed['rigori_procurati'] is not None,
         'riduzione_positivi':.60 if sterile and minutes>=60 and shots is not None and shots>=4 else 1.}
     baseline_stats={key:{'contributo':values.get(key)*weight if values.get(key) is not None else None} for key,weight in weights.items()}
-    plans,advanced_info=replacements(dati,baseline_stats,breakdown['sterilita'])
+    plans,advanced_info=replacements(dati,baseline_stats,breakdown['sterilita'],preserve_controls=True)
     replaced={}
     for plan in plans:
         for key in plan['sostituisce']:
@@ -286,6 +287,18 @@ def calcola_vt90(dati: DatiPartita | Mapping[str, Any]) -> RisultatoVoto:
         values['occasioni_mancate_fallback']=-min(.30,.10*missed)
     breakdown['avanzate']=advanced_info
     if plans:breakdown['modalita_calcolo']='ADVANCED'
+    from app.analysis.vt90_involvement import involvement
+    from app.analysis.vt90_adjustments import selective_malus
+    participation_value,participation_info=involvement(dati)
+    extra_malus,malus_info=selective_malus(dati,baseline_stats,breakdown['sterilita'],plans,values['dribbling_falliti'])
+    breakdown['coinvolgimento']=participation_info
+    breakdown['malus_individuali']=malus_info
+    if participation_value is not None:
+        weights['coinvolgimento_gioco']=1.
+        values['coinvolgimento_gioco']=participation_value
+    if extra_malus is not None:
+        weights['malus_individuali_aggiuntivi']=1.
+        values['malus_individuali_aggiuntivi']=extra_malus
     available_weight = sum(abs(weight) for key, weight in weights.items() if values.get(key) is not None)
     full_weight = sum(abs(weight) for weight in weights.values())
     coverage = available_weight / full_weight if full_weight else 0.0
@@ -385,4 +398,4 @@ if __name__ == '__main__':
     for nome, dati in examples.items():
         result = calcola_vt90(dati)
         print(json.dumps({'profilo': nome, 'VT90': result.vt90,
-            'VT90_calibrato': result.vt90_calibrato, 'breakdown': result.breakdown}, ensure_ascii=False, indent=2))
+            'breakdown': {k:v for k,v in result.breakdown.items() if k!='calibrazione'}}, ensure_ascii=False, indent=2))

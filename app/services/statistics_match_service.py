@@ -1,5 +1,6 @@
 """Local calendar for one team or the league, deduplicated before paging."""
 from datetime import datetime,date,timezone
+import re,unicodedata
 from zoneinfo import ZoneInfo
 from sqlalchemy import func,or_
 from app.database.connection import SessionLocal
@@ -10,9 +11,17 @@ from app.normalization.season import parse_diretta_date
 from app.services.team_match_service import TeamMatchService
 
 
+def competition_key(value):
+    value = unicodedata.normalize("NFKC",str(value or "")).casefold().replace("-"," ")
+    value = re.sub(r"\s*\(italia\)\s*$","",value)
+    return " ".join(value.split())
+
+
 def fixture_key(row):
-    return (canonical_team_name(row['home_team']).casefold(),canonical_team_name(row['away_team']).casefold(),
-        str(row.get('date') or ''),str(row.get('competition') or '').casefold().replace('-',' '))
+    day = parse_diretta_date(str(row.get("date") or ""))
+    return (canonical_team_name(row["home_team"]).casefold(),canonical_team_name(row["away_team"]).casefold(),
+            str(day or row.get("date") or ""),competition_key(row.get("competition")),
+            row.get("season"))
 
 
 def deduplicate_fixtures(rows):
@@ -25,7 +34,7 @@ def deduplicate_fixtures(rows):
     for row in rows:
         key=('calendar',*fixture_key(row));identity=row.get('api_fixture_id')
         if identity is not None:
-            first,second=root(key),root(('api',str(identity)))
+            first,second=root(key),root(('api',str(identity),*fixture_key(row)[:2],*fixture_key(row)[3:]))
             parents[second]=first
     selected={}
     for row in rows:

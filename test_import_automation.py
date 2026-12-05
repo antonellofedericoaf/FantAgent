@@ -11,11 +11,11 @@ from app.services.probable_player_names import player_aliases
 
 class ImportConfigTests(unittest.TestCase):
     def test_rejects_unbounded_or_unknown_work(self):
-        for value in ({"sources":[]},{"sources":["shell"]},{"max_requests":501},{"days":0},{"days":True},{"event_limit":99}):
+        for value in ({"sources":[]},{"sources":["shell"]},{"max_requests":7501},{"days":0},{"days":True},{"event_limit":99}):
             with self.subTest(value=value), self.assertRaises(ValueError):
                 validate_config(value)
         config=validate_config({"sources":["probable_lineups"]})
-        self.assertEqual(config["max_requests"],120)
+        self.assertEqual(config["max_requests"],7500)
         self.assertEqual(config["sources"],["probable_lineups"])
 
     def test_next_slot_skips_nonexistent_dst_time(self):
@@ -71,7 +71,7 @@ class AdminImportBoundaryTests(unittest.TestCase):
         fake.history.return_value=[]
         fake.source_activity.return_value=[]
         fake.launch.return_value={"id":"test","status":"queued"}
-        with patch("app.web.import_automation_routes.service",fake), patch("app.web.main.AnalyticsService.record"):
+        with patch("app.web.import_automation_routes.service",fake), patch("app.web.main.AnalyticsService.record"), patch.object(AuthService,"provider",return_value="local"):
             client=TestClient(app)
             for role,plan,expected in [(None,None,401),("user","basic",403),("user","premium",403),("admin","premium",200)]:
                 user={"id":1,"role":role,"plan":plan} if role else None
@@ -99,12 +99,12 @@ class WorkflowResultTests(unittest.TestCase):
         with patch("app.services.import_workflow_executor.engine.connect",side_effect=[first,second]), \
              patch("app.services.import_workflow_executor.signal.signal"), \
              patch("app.services.import_workflow_executor.ResponseCache.clear_prefix"), \
-             patch("app.services.import_workflow_executor.run_stage",side_effect=[RuntimeError("provider"),{"status":"completed"}]):
+             patch("app.services.import_workflow_executor.run_stage",side_effect=[RuntimeError("provider"),{"status":"completed"},{"status":"completed"}]):
             code=execute_workflow(storage,"run")
         final=storage.update.call_args.kwargs
         self.assertEqual(code,1)
         self.assertEqual(final["status"],"partial")
-        self.assertEqual([s["status"] for s in final["stages"]],["failed","completed"])
+        self.assertEqual([s["status"] for s in final["stages"]],["failed","completed","completed"])
 
 
 class RecentApiScopeTests(unittest.TestCase):
@@ -128,6 +128,7 @@ class RecentApiScopeTests(unittest.TestCase):
         service.fetch=MagicMock(side_effect=[(teams,"teams"),(fixtures,"fixtures")])
         service.simple=MagicMock()
         service.standings=MagicMock()
+        service.players=MagicMock()
         service.emit=MagicMock()
         selected=[]
         service.fixture_details=lambda season,ids,**kwargs:selected.extend(ids)

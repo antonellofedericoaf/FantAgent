@@ -67,7 +67,7 @@ class AnalyticsService:
                 WHERE (method = 'VIEW' OR (method = 'GET' AND path IN ('/', '/app')))
                   AND status_code < 400
                   AND created_at >= CURRENT_TIMESTAMP - (:days * INTERVAL '1 day')
-                GROUP BY path ORDER BY views DESC LIMIT 12
+                GROUP BY path ORDER BY views DESC LIMIT 60
             '''), {'days': days}).mappings().all()
             recent = connection.execute(text('''
                 SELECT e.path, e.method, e.status_code, e.duration_ms, e.created_at,
@@ -75,6 +75,9 @@ class AnalyticsService:
                 FROM saas_activity_events e LEFT JOIN saas_users u ON u.id = e.user_id
                 ORDER BY e.created_at DESC LIMIT 20
             ''')).mappings().all()
+        from app.services.site_access_service import PAGES, ADMIN_LABELS
+        labels = {key: label for key, label, _ in PAGES} | ADMIN_LABELS | {"account-settings":"Impostazioni"}
+        pages = [{**dict(row), "label": labels.get(row["path"].removeprefix("/view/"), row["path"])} for row in pages]
         def serialize(row):
             return {key: (value.isoformat() if hasattr(value, 'isoformat') else value) for key, value in dict(row).items()}
         return {

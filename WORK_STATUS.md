@@ -1,3 +1,602 @@
+# Aggiornamento 5 dicembre 2026 — Goal attivo, salvataggio Git e ripresa14:45
+
+Utente ha chiesto esplicitamente di continuare gli avatar autonomamente, senza dover sollecitare ogni lotto, fino a esaurimento quota; di salvare tutto e Git; e di riprendere automaticamente alle14:45 quando torna la quota. Attivato goal persistente per tutti gli avatar con riferimenti validi (create_goal, thread01a231a9-3ae3-79a0-9413-4ecad0aee195, statoactive). Non va marcato completo a fine lotto. I messaggi di stato non interrompono l'obiettivo.
+
+Ultimo stato immagini:276 pronti,2311 pendenti con foto, Juventus2 concluso; prossimo gruppo Juventus3:21104KoloMuani,36899Koopmeiners,30533Locatelli,1929Lucumi,498792Makiobo,415McKennie,333Milik,912Neto.8 foto già ispezionate in questa sessione ma generazione non ancora avviata.
+Backup Git riprendibile in docs/avatar-generation/: checkpoint, catalogo pubblico, prompt e manifest. Copie helper sotto tools/avatar-generation/. I runtime data restano ignorati; non committare credenziali/DB/sessioni auth. Scan file versionabili eseguito senza riscontri di segreti configurati o token letterali.
+
+Timer locale one-off pronto e avviato dopo autorizzazione fuori sandbox Windows (tentativo sandbox AccessDenied). tools/resume_avatars_at.ps1; processoPowerShell nascostoPID41696. Stato waiting verificato in data/runtime/avatar_resume_20261205_1445.json, target2026-12-05T14:45:00+01:00=13:45UTC. Alle14:45 esegue codex queue --thread <questoID> --message <riprendi avatar dal checkpoint> --resume, con modello della stessa attività, senza APIkey/fallback a pagamento. Log runtime avatar_resume_20261205_1445.log e timer stdout/stderr. Nessun avvio ripresa già dichiarato riuscito: pianificato tentativo; dipende da PC sveglio/connesso, daemon raggiungibile e quota disponibile. Non avviare un secondo timer senza controllare il primo. Goal va avanti nel frattempo. Comando ufficiale verificato tramite codex queue --help e docs https://learn.chatgpt.com/docs/cli/reference#codex-queue .
+
+Branchdevelop, ultimo commit precedente10a3a56, origin configurato, grandi modifiche precedenti autorizzate dall'utente da salvare con i nuovi asset. Nessun reset/checkout distruttivo. Conservare lavori esistenti. Ambiente appPID124946 e backend funzionale invariati durante salvataggio/goal.
+
+# Aggiornamento 5 dicembre 2026 — Avatar276
+
+Completato lotto Juventus2 di8:47522DouglasLuiz,451504EkhatorJeff,268341GattiFederico,26315GonzalezNicolas,15573GrabaraKamil,162188KaluluPierre,19263KellyLloyd,339883KenanYildiz. Totale276 installati,2311 pendenti con foto disponibile. Solo builtin image_gen; una chiamata per persona, foto di riferimento e stile5.png controllati prima, ciascuna uscita controllata prima di installare. TrasparenzaRGBA e HTTP200PNG verificati per8. Nessun codice sito/algoritmo/DB modificato per questo lotto, nessun riavvio richiesto; backend restaPID124946.
+
+Manifest finale con prompt completi, source originali Codex, path asset e prompt sidecar: data/runtime/player_avatars/batch_20261205_juventus2.json. Assets app/web/static/player_avatars/cartoon-v2/{id}.png; sidecars data/runtime/player_avatars/prompts/cartoon-v2/{id}.json. Aggiornati catalogue.json, report/galleria e session_progress_20261203.json. Originali generati preservati. Nessun batch attivo. Utente autorizza prosecuzione autonoma a lotti; non dichiarare generazione daemon permanente. Riprendere dai next_ids del checkpoint, preservare avatar esistenti. Nessun fallback a CLI/API autorizzato.
+
+# Aggiornamento 5 dicembre 2026 — Avatar268, bonus testLega e tabellini con orari
+
+Avatar: completato e installato lotto Juventus1 di8 tramite builtin image_gen, controllati riferimenti e ciascuna uscita. Totale268,2319 pendenti con riferimento disponibile. IDs395559Alajbegovic,30531Boga,30497Bremer,125674Cabal,127011Cambiaso,22222Celik,161585Conceicao,379068Corradi. Assets app/web/static/player_avatars/cartoon-v2/{id}.png, prompt sidecars data/runtime/player_avatars/prompts/cartoon-v2/{id}.json, manifest completo data/runtime/player_avatars/batch_20261205_juventus1.json con prompt/source/asset/statusinstalled. Originali Codex preservati.8HTTP200PNG verificati. Nessun batch attivo. Ultimo checkpoint session_progress_20261203.json pronto268. Autorizzazione autonoma a lotti continua, ma nessun daemon in background.
+
+Utente ha chiesto bonus imbattibilità: verificato testLega clean_sheet0, minimo60min (default0 nelle LeagueSettings). In seguito l'utente ha modificato impostazioni future a clean_sheet1, revision2, ma G14 già locked manteneva0. Ha richiesto di correggere l'omissione anche nella giornata attuale. Applicata rettifica limitata a campi clean_sheet/clean_sheet_minutes della sola G14 testLega con transazione, lock stagione+giornata, controlli non calcolata/no league_results e audit REGOLE origin=assistenza_su_richiesta_utente/before/after. Nessuna riscrittura formazioni, risultati ufficiali o storico altre giornate. Rid fJzjanYpKrVdqg0ZDesYoAeF, sid W0TTU0biMzVCngxW40DIIpgs, lid jo88_b7iBKdfm1P5bvRpvdup. Verificato davvero Lineups.view squadra fvXEcsmWF6nh3BGCREA8CgzX: Skor player759 VT90=8.8, FV di lega=12.8 con rigore parato+3 e clean_sheet+1; parziale squadra25.8. FVT90 standard globale rimane11.8 secondo le regole fisse preesistenti (nessun nuovo clean_sheet globale). Report reports/testlega-clean-sheet-g14-2026-12-05.json. Impostazioni future restano1; comportamento normale save settings resta solo future, nessuna nuova API retroattiva aggiunta.
+
+Tabellini: punteggio spostato in alto sulla riga del nome di ogni squadra, con etichetta Parziale/Finale, nelle viste Elenco e In campo. Riquadro inferiore conserva conteggi e avvisi ma non ripete totale. Backend enrich_roster espone fixture_status/fixture_kickoff del match effettivo della giornata. Frontend per chi non ha voto e deve giocare (NS futuro) mostra giorno/data/ora in Europe/Rome con <time datetime>, anche panchina e in entrambe viste. Partite rinviate/annullate/sospese/orarioTBD/in corso distinte. Attesa validazione resta per FT senza voto. Nessun voto live.
+Nuove cache asset css e scorecards=20261205-partials-time3. Browser QA esteso a orari nelle2viste, punteggi parziali e finali in alto, refresh e mobile390 senza overflow/errori. reports/league-provisional-browser-2026-12-05.json statuspassed, screenshot league-provisional-list/pitch-1440/pitch-390 e league-final-score-top. Dati sintetici in schema isolato, nessuna modifica leghe reali dai test. Corretto testbrowser: dopo publish_fake serve ManagedLeagues.reload per readiness fresca.5test_provisional ripassati; suite52+5subtest precedente giàpassata. Node e Python compile OK. Web riavviato in assenza import attivi, PID124946 healthOK. Ultima query reale conferma12.8 e orari prossimi calciatori disponibili. Non servono migrazioni nuove.
+
+# Aggiornamento 5 dicembre 2026 — Skorupski e tabellini provvisori
+
+Skorupski G14 Bologna–Roma: player759/API2998/Sofa44906, match4631/API1550218/Sofa16285109, appearance103845. API penalty.saved=NULL pur con rigore Malen sbagliato53'. Verificati con 2 richieste SofaReviewClient lineups+incidents: penaltySave=1, penaltyFaced=1, incidente reason=goalkeeperSave con Skorupski identificato. Fonte completa archiviata data/runtime/skorupski-source-20261205.json. Nessuna chiamata API-Football e nessun dato inventato.
+
+SofascoreAdvancedService acquisisce ora penaltySave/penaltyFaced per soli portieri, contatori interi0..30. Vt90Service usa penaltySave come fallback solo se il conteggio API manca, con verifica saved<=faced se noto e provenienza breakdown rigori_parati_fonte=sofascore:penaltySave. Non inferisce parata da un generico rigore sbagliato. Contatori API espliciti preservati. Pesi VT90 invariati.
+Aggiornata la riga Sofa verificata e ricalcolata stagione. Risultato definitivo della correzione: **VT90 8.8 / FVT90 11.8 / rigori_parati1** (prima7.3/NULL). Il dato rigore influenza anche il VT90 secondo le regole già esistenti, oltre al bonus fantasportivo+3. Utente informato della correzione rispetto alla mia prima stima10.3 errata.
+Attenzione operativa: vecchio web/warmup con vecchio codice aveva riscritto7.3 dopo primo ricalcolo; riavviato soltanto dopo verifica nessun import attivo, poi ricalcolato/verificato stabilmente8.8/11.8. Web attuale PID123163 healthOK, pidfile data/runtime/web_import_center.pid. Nessun import rilanciato. Report reports/skorupski-fvt90-2026-12-05.json.
+
+Nuova richiesta utente autorizza voti provvisori e totali parziali nei tabellini. Implementato managed_league_provisional.py: lettura delimitata a giocatori della rosa e match della giornata effettivamente conclusi(FT/AET/PEN), voti salvati utilizzabili durante ricalcoli; SELECT espone soltanto8 contatori bonus, VT90/minuti/orario/motivoSV, nessuna nota manuale privata o benchmark. Fantasy vote usa regole congelate della lega, inclusa porta inviolata se configurata. Contatore mancante => FV in attesa, non zero/SV. Ambiguità tra match scartata. Nessuna scrittura league_results/classifica/pubblicazioni.
+ManagedLeagueLineups.view riusa autorizzazioni esistenti (avversari privati prima scadenza, membri dopo; admin/commissario prima), restituisce players.provisional e partial se manca risultato ufficiale. Parziale somma SOLO titolari con FV completo; espone conteggio/11, mancanti/SV e orario. Panchina visibile ma non sommata; sostituzioni/modificatori/fattorecampo al calcolo finale. Risultati ufficiali già calcolati preservati.
+
+UI elenco/campo: badge Provvisorio, VT90 e FV disponibili anche in panchina, riquadro parziale sotto ogni squadra, avviso aggiornabile dai ricalcoli fino al termine giornata e validazione definitiva, tasto Aggiorna voti e parziali. Voti provvisori sono testo, non aprono impropriamente popup pubblicazione ufficiale. Aggiornata anche nota globale lega per coerenza. Asset cache managed_leagues.js/css e managed_league_scorecards.js=20261205-partials1.
+Endpoint pubblico VT90 ordinario resta ufficiale: nessuna apertura generale di anteprime admin. Gate ufficiale martedì completo/validazione resta intatto.
+
+Verifiche:52 test passati +5 subtest (test_league_provisional.py, sofascore_advanced_test.py, vt90_integration_test.py, test_managed_leagues.py, test_vt90_publications.py); auth guest401/Basic/Premium/admin200/sospeso403/estraneo404; nessun risultato scritto da preview. Corretti vecchi test Sofa auth per includere Authorization fittizio necessario al middleware. Python compile, Node syntax, migrate nessuna migrazione nuova. Smoke query reale conferma8.8/1 e nessun eventi_manuali esposto. Browser Playwright in schema isolato, 2 squadre sintetiche/nessuna modifica leghe reali, entrambe viste/parziali/refresh/mobile390 senza overflow/errori. Script data/runtime/league_provisional_browser_20261205.py, report reports/league-provisional-browser-2026-12-05.json, screenshot reports/league-provisional-{pitch-1440,pitch-390,list}-2026-12-05.png.
+
+Avatar invariati:260 installati,2327 pendenti con foto. Nessun batch attivo. Continuare da Juventus quando richiesto; non dichiarare generazione daemon in background.
+
+# Aggiornamento 5 dicembre 2026 — API-Football7500/giorno, rilancio e anteprima VT90
+
+Utente ha avviato aggiornamento completo aa7f905ae6304862b78b201c999b62bc e chiesto “API-Football Budget esaurito”. Verificato limite locale del singolo avvio120 richieste, non quota provider:120usate/7380residue. Ha quindi esplicitamente autorizzato limite **giornaliero7500 soltanto API-Football**, chiesto come rilanciare e segnalato voti VT90/giornate vuoti durante import.
+
+Implementata migrazione067_api_football_daily_quota.sql, applicata. Contatore DB giornaliero condiviso tra processi/avvii/stagioni, prenotazione atomica prima di ogni tentativo HTTP, conservazione addebito su timeout, riconciliazione prudenziale con header provider, risposta tardiva non ripristina credito, reset a00UTC. Nessuna chiave/APIURL/token nel ledger. Quota iniziale di oggi ricostruita dai dati provider/run:120/7500,7380residue. Fonte primaria reset00UTC e header: https://www.api-football.com/terms e documentazione ufficiale. Contatore prudenziale può essere superiore a chiamate effettivamente ricevute in caso di richieste fallite/in volo.
+ApiFootballClient default7500 e guard globale; vecchio env API_FOOTBALL_MAX_REQUESTS non impone più90 al default. Per-run esplicito nei client resta distinguibile nei messaggi. Configurazioni centro/CLI/scheduler normalizzate a7500 (anche legacy120/300); massimo validato7500. UI limite giornaliero readonly7500 con uso/residuo/reset. Label distinta per quota giornaliera, vecchio limite avvio e minuto. Altri provider invariati. Storico vecchio avvio non riscritto e il suo limite120 resta correttamente etichettato.
+Codice principale app/services/api_football_quota_service.py, client.py, bulk service, import_automation service/routes, refresh_all CLI, import_center.js e index.
+
+VT90: causa del catalogo vuoto era official_only=True per tutti, con nessuna pubblicazione ufficiale, non la perdita dei voti. Ora catalogo/rating/export amministratore mostrano voti statistici già salvati con allow_stale=True e publication_mode=admin_preview. Banner esplicito anteprima e stato ricalcolo; export nominato AnteprimaAdmin. Basic/Premium/guest continuano a ricevere solo dati ufficiali pubblicati. Nessun bypass di validazione delle leghe, nessuna modifica algoritmo VT90. Consultazione durante import usa archivio, non avvia calcoli/attese inutili. Dettaglio admin raw resta già previsto dalla policy; dettaglio partecipanti ufficiale. Verificati dati reali:giornate1–14,6223presenze,3745con voto; G13totale471record.
+
+Import originale è TERMINATO spontaneamente prima del riavvio:
+API-Football quota_paused per vecchio120;SofaScore completed;Diretta completed;Fantacalcio completed;Probabili formazioni partial;VT90 completed.
+Nessun processo import interrotto e nessun rilancio effettuato dall’agente. Per rilancio utente: F5 -> Importazioni -> selezionare solo API-Football (eventualmente anche Probabili, pure parziale) -> Avvia aggiornamento. Il server impedisce avvii sovrapposti. Non dire che tutte le altre fonti erano completate: Probabili è parziale. Un rilancio recent refresh rilegge dati mutevoli, non promettere salto esatto delle prime120chiamate.
+Riavvio locale effettuato SOLO dopo aver verificato nessun import attivo, PID121609 healthOK. Vecchio worker118327 già terminato. Cache UI daily7500/admin-archive1. Migrazione rieseguibile; ultima067.
+
+Test:8nuovi quota (persistenza, concorrenza16 richiedenti/1posto, resetUTC, header fuoriordine, timeout, limiti provider inferiori, per-run vsdaily, default), più regressioni bulk/history/automation/VT90.53passati+1temporaneamente skipped perché fixture reale ancora in ricalcolo durante import; test saltato rieseguito dopo conclusione e passato, quindi54coperti.10subtest auth inclusi, guest/Basic/Premium/admin/sospesi. Vecchi test archivio adeguati alla distinzione anteprima admin/pubblicazione, non concessa anteprima ai nonadmin. Test client mocked iniettanoguard finto per non consumare ledger reale. Nessuna richiesta reale API-Football fatta dall’agente.
+Browser isolato desktop/mobile:7500readonly,7380residue, avvio disabilitato durantejob, vecchio badge “limite del singolo avvio”, voti amministratore/giornate selezionabili durante job, rilancio simulato soloAPI con7500.0erroriJS. Screenshot reports/import-daily-quota-2026-12-05.png, vt90-admin-preview-during-import-2026-12-05.png, vt90-admin-preview-390-2026-12-05.png.
+Report reports/api-quota-vt90-fix-2026-12-05.json e reports/import-quota-vt90-browser-2026-12-05.json. Smoke autenticato su dati locali con TestClient+identità mock, Clerk reale invariato. Nessuna modifica account, leghe, formazioni o avatar. Avatar restano260,2327pendenti,nessun lotto attivo.
+
+# Aggiornamento 5 dicembre 2026 — avatar ripresi, lotto Inter10 installato
+
+L’utente ha chiesto se la generazione stesse continuando. Risposto con chiarezza che il precedente lotto era concluso e non c’era un processo attivo, poi ripresa subito la generazione. Ispezionati5 riferimenti, usato solo builtin image_gen con prompt individuali e stile approvato. Generate e riviste visivamente le5 immagini:
+626 Stones John;348205 Sučić Petar;449683 Taho Alain;21509 Thuram Marcus;329 Zielinski Piotr.
+Installate tutte in app/web/static/player_avatars/cartoon-v2/ID.png, originali conservati in Codex generated_images e sidecar prompt in data/runtime/player_avatars/prompts/cartoon-v2/ID.json. Manifest completo con percorsi e prompt: data/runtime/player_avatars/batch_20261205_inter10.json.
+Tutte RGBA trasparenti, asset verificati HTTP200. Totale260 pronti,2327 pendenti con riferimento. Inter:27/52 profili pronti nel catalogo;42 riferimenti disponibili in totale, quindi15 ancora in coda e10placeholder. Il lotto prioritario corrente è concluso, non tutta la squadra storica del catalogo.
+Nessun lotto attivo dopo installazione; coda passa alla Juventus (primi8 sotto nel progress JSON). Continuazione graduale resta autorizzata; non dichiarare generazione permanente in background se nessun lotto è attivo. Nessuna modifica applicativa, migrazione, account, lega o formazione; server resta quello già attivo, nessun riavvio richiesto.
+
+# Aggiornamento 5 dicembre 2026 — disponibilità calciatori, panchina tabellino e avatar Inter9
+
+Correzione richiesta: nella scelta da slot compaiono solo calciatori non ancora schierati, anche per posti dello stesso ruolo. Nella rosa quelli già inseriti sono disabilitati e non trascinabili da quella lista; rimane possibile spostarli trascinando direttamente l’avatar dal campo o dalla panchina. Liberare un posto riabilita il giocatore. La regola resta attiva dopo salvataggio/consiglio11, anche nel finally che riabilita gli altri comandi. Messaggio chiaro quando nessun calciatore disponibile. Nessun cambiamento a rose, ordine o formazioni reali.
+
+Seconda richiesta arrivata durante il lavoro: tabellino Elenco diviso in gruppi Titolari e Panchina con intestazioni visibili e tbody separati; sotto Panchina restano14 giocatori nell’ordine consegnato. In campo ogni panchinaro ha badge ruolo, Classic P/D/C/A o ruoli Mantra completi. Aggiornata cache asset available1/bench1. Solo file statici: nessun riavvio richiesto; server ultima verifica PID116120, healthOK.
+
+Verifica browser isolata desktop1440/mobile390 passata: esclusione usati dallo slot successivo, disabled rosa, riabilitazione liberando posto, permanenza disabled dopo salvataggio, drag di panchina e relativo ordine, sezioni tabellino11/14,28 badge ruolo sui due team, nessun overflow o errore JS. Sintassi JS OK, smoke live asset/CSS/cache e healthOK. Nuovo script data/runtime/league_editor_browser_20261205.py, report reports/league-editor-browser-2026-12-05.json e reports/league-selection-and-bench-2026-12-05.json. Screenshot aggiornati con data2026-12-05. Nessun test69 dichiarato nuovamente: è il risultato backend precedente, la modifica corrente è verificata con browser e sintassi.
+
+Utente ha rinnovato autorizzazione a continuare avatar in background. Usata skill imagegen, SOLO builtin image_gen, nessun fallback API/CLI. Ispezionate8 foto e stile5.png, generate8 immagini distinte con prompt individuali, riviste visivamente e installate:
+10077 Luis Henrique;46988 Martinez Josep;217 Martinez Lautaro;1457 Mkhitaryan Henrikh;2725 Pavard Benjamin;31037 Provedel Ivan;19235 Spence Djed;342230 Stanković Aleksandar.
+Tutti trasparenti RGBA e presenti viaHTTP200. Totale **255** installati, **2332** pendenti con riferimento. Asset app/web/static/player_avatars/cartoon-v2/ID.png; originali conservati nella directory Codex generated_images. Prompt e metadati in data/runtime/player_avatars/prompts/cartoon-v2/ID.json. Manifest completo con percorsi e prompt data/runtime/player_avatars/batch_20261205_inter9.json. Gallery output/player_avatar_previews/cartoon-v2/index.html aggiornata.
+Rimosso vecchio generation_quota_block (generazione ora riuscita) e rimessi pending i riferimenti precedentemente waiting_quota. Nessun lotto attivo dopo installazione. Prossimi4:626 Stones John,348205 Sučić Petar,449683 Taho Alain,21509 Thuram Marcus. Continuare da coda catalogo, ispezionare ogni riferimento, builtin soltanto e revisione prima di installare. La prosecuzione graduale resta autorizzata; non dichiarare un processo autonomo in esecuzione quando non c’è un lotto attivo.
+
+# Aggiornamento 4 dicembre 2026 — editor con avatar, panchina manuale, calendario e tabellini
+
+Richiesta completata: rimossi badge C/V da calciatori e panchina e frecce di riordino. Gli eventuali modificatori capitano restano supportati con due selettori in un dettaglio separato, visibile solo se il modificatore è attivo. Avatar generati già installati mostrati al posto delle maglie su campo, rosa, panchina e tabellino; per quelli ancora pendenti si usa l’illustrazione neutra locale. Identità API ricavate da player_external_identities; sul primo team reale verificato9 avatar pronti/16 pendenti. Nessuna nuova immagine generata in questa richiesta, totale247 resta invariato.
+
+Nuove formazioni con11 slot vuoti e14 posti panchina vuoti e numerati. Clic su slot apre scelta per ruolo (Classic/Mantra), ricerca e possibilità di liberare il posto. Trascinamento nomi/avatar da rosa o slot per aggiungere, spostare o scambiare giocatori; verifica compatibilità e duplicati. Ordine panchina scelto manualmente e salvato. “Consiglia11” compila solo titolari, non la panchina. Selezione a clic come alternativa al drag su telefono/tastiera. Vecchie formazioni salvate vengono caricate senza cancellazione. Moduli Mantra riallocati con matching che evita di bloccare giocatori monoruolo dietro multiruolo; ordine Classic preservato al caricamento. Selettore amministratore delle squadre e scadenze restano operativi.
+
+Calendario tabellare con competizione/giornata e navigazione, risultati, totali punti e accesso al singolo incontro. Pulsante Calcola/Ricalcola solo al commissario per la giornata reale attuale e dopo conclusione gare + aggiornamento completo dal martedì + pubblicazioni ufficiali aggiornate. Controllo applicato anche al backend e ai calcoli automatici, non solo al pulsante. Prova di aggiornamento: import_workflow_runs stagione, ciclo con tutte le fonti statistiche API-Football/SofaScore/Diretta/Fantacalcio e faseVT90 completate, nessun limite team/player, nessun ciclo attivo; inizio dopo ultima gara e dal martedì successivo, niente nuovi import API successivi al ciclo. Se Sofa indica giornate, deve includere quella corrente. Pubblicazioni precedenti al ciclo ammesse solo se ancora pronte e identiche al fingerprint corrente, evitando repubblicazioni artificiali solo per cambiare timestamp. Rinvii rispettano le regole preesistenti (attesa recupero oppure ufficio48h); la loro esclusione dal solo blocco mercato listone rimane distinta. Il giorno reale corrente è quello con inizio più recente già trascorso; altre giornate possono essere consultate ma non calcolate con il pulsante.
+
+Tabellini con selettore incontro e toggle Elenco/Incampo. In campo due disposizioni affiancate e orientate in senso opposto, avatar, VT90/FV e indicatori subentri, panchina consegnata. Elenco riporta tutti25 per squadra. I partecipanti continuano a non vedere formazioni avversarie prima della scadenza; admin può gestirle. Storia risultati e popup voto restano presenti.
+
+Verifiche:69 test Python mirati passati, controlli frontend matching/ordine/Mantra/fallback immagini passati, sintassi Python e JS OK. Browser isolato desktop1440 e mobile390 prova selezione ruolo, drag valido/nonvalido,14 slot vuoti, ordine panchina salvato, nessun autofill panchina da consiglio, calendario, gate prima/dopo aggiornamento completo, entrambe viste tabellino. Nessun errore JS o overflow pagina. QA usa squadre/ruoli sintetici e avatar già presenti; nessuna formazione reale modificata dall’agente. Nessuna nuova migrazione, ultima066. Ultimo source refresh storico reale può essere parziale/interrotto: il gate non finge completamento.
+
+Servizio riavviato PID116120, healthOK; cache asset editor3. Smoke reale G14 corrente, calcolo bloccato perché gare non tutte concluse nei dati. L’utente ha anche creato autonomamente una nuova lega durante il lavoro: non attribuire questa creazione all’agente e non rimuoverla.
+Report reports/league-editor-delivery-2026-12-04.json e reports/league-editor-browser-2026-12-04.json. Screenshot league-editor-avatars-1440/390, league-calendar-table, league-scorecard-pitch-1440/390, league-scorecard-list. Script QA data/runtime/league_editor_browser_20261204.py; test funzionale frontend managed_league_pitch_frontend_test.cjs; nuovi test test_managed_league_readiness.py. Script QA precedenti dell’editor possono usare selettori obsoleti; il report nuovo li sostituisce per l’interazione campo/panchina.
+
+# Aggiornamento 4 dicembre 2026 — mercato solo listone e formazioni amministratore
+
+Correzione richiesta dall’utente: **Mercato visibile e utilizzabile solo per roster_mode=listone**. In leghe esclusive Classic e Mantra rimossi tab Mercato e campi mercato dalle impostazioni. Vecchi endpoint acquisto/svincolo/scambio/liberi restituiscono 409 dopo controllo accesso; non basta nascondere la UI. Modulo JS mercato esclusivo non più caricato. Rimangono correzioni amministrative dei crediti e storico già presente; nessuna cancellazione dati. Classic/Mantra restano sistemi di gioco indipendenti dalla scelta listone/esclusiva.
+
+Amministratore della lega e admin del sito possono leggere, inserire e modificare le formazioni delle altre squadre prima della scadenza, anche se la squadra non è assegnata o l’amministratore non ha squadra propria. Pagina Formazione: selettore Squadra per commissari, nome squadra e avviso gestione amministrativa. Il server mantiene verifica rosa/modulo, revisione concorrente e scadenza; nessun bypass per test. submitted_by e storico registrano l’attore, admin_submission nel payload e movimento FORMAZIONE_ADMIN per interventi su altri team. Il gestore può successivamente modificare la formazione usando la revisione aggiornata. Partecipanti normali continuano a gestire solo la propria squadra. Selettori disabilitati durante caricamento/salvataggio per evitare mismatch squadra visualizzata/salvata.
+
+59 test mirati passati (nuovi permessi, regressioni leghe, listone, assegnazioni, regole, pubblicazioni). Browser isolato desktop1440 e mobile390: commissario senza squadra salva Team1 ancora non assegnata, cambia team senza mischiare rosa/formazione; partecipante ordinario senza selettore. Mercato/campi nascosti in lega esclusiva, mercato listone verificato nuovamente e funzionante. Nessun overflow o errore JS. Test vecchi scambi/acquisti aggiornati alla nuova policy, mantenuta verifica storici pendenti in riassegnazione. Sintassi Python/JS OK. Nessuna nuova migrazione (ultima066). Nessuna formazione reale inserita o modificata dall’agente.
+
+Servizio riavviato PID110463, healthOK, asset con cache aggiornata. Report reports/league-admin-lineups-delivery-2026-12-04.json, reports/league-admin-lineups-browser-2026-12-04.json; screenshot league-admin-lineup-1440/390-2026-12-04.png. Aggiornare pagina con F5; Formazione -> Squadra. Avatar247 installati/2340 pendenti, nessun batch attivo, autorizzazione a proseguire resta valida.
+
+# Aggiornamento 4 dicembre 2026 — leghe a listone completate
+
+Aggiunta scelta alla creazione lega: rose esclusive/asta (predefinita per tutte le leghe esistenti) oppure **Lega a listone**. In listone il commissario crea squadre vuote con budget iniziale e le assegna tramite i due flussi già presenti (richiesta con approvazione oppure invito email/account). Gli utenti costruiscono e confermano esattamente 25 calciatori, 3P/8D/8C/6A in Classic, 3P+22 con ruoli in Mantra. Lo stesso giocatore è consentito in più squadre, mai due volte nella stessa. Nessuna conversione automatica di testLega.
+
+Prima rosa senza consumo cambi; cambi successivi atomici contati per giornata Serie A, limite iniziale 25 modificabile in Amministrazione. Vendita/acquisto alla quotazione corrente; se il venduto non ha più quotazione, rimborso al costo d'acquisto. Preview crediti, controllo prezzi/revisione, idempotenza e storico/ledger. Le formazioni future che contengono calciatori venduti vengono rimosse e vanno riconsegnate; le rose dei turni congelati restano intatte. Squadre creabili prima del calendario; non serve attendere tutte le assegnazioni o prime rose.
+
+Blocco mercato da 5 minuti prima della prima partita Serie A fino ad almeno 12 ore dalla conclusione confermata dell'ultima, attesa configurabile solo >=12. L'utente ha esplicitamente scelto di **non aspettare i recuperi**: PST/CANC/ABD esclusi dal blocco e la successiva riprogrammazione non riattiva il blocco della vecchia giornata. Il provider non fornisce un timestamp effettivo del fischio finale: si conserva la prima conferma finale/importazione osservata come riferimento prudenziale, senza stimare durata gara; aggiornamenti successivi non fanno ripartire le 12 ore. Calendario incompleto/conclusione sconosciuta impediscono la riapertura. La manutenzione acquisisce le osservazioni ogni 30 secondi per le stagioni a listone attive. Il blocco riguarda i cambi rosa; consegna formazione mantiene la scadenza esistente al calcio d'inizio.
+
+Migrazione 066 applicata. Introduce roster_status DRAFT/READY, roster_revision, esclusività condizionata con trigger e indici, richieste idempotenti, conteggio cambi e osservazioni finestre. Backfill posto dopo tutto il DDL per compatibilità con trigger differiti su DB popolato. Test upgrade su lega preesistente passato. Confronto dati reali prima/dopo: **10 squadre, 250 calciatori, 1 competizione e 1 formazione identici**, inclusi crediti e assegnazioni. L'utente ha quindi generato il calendario reale dopo il fix precedente; non ricrearlo automaticamente.
+
+53 test mirati passati (listone, vecchie leghe, regole, assegnazioni e pubblicazioni), sintassi Python/JS OK, migrazione rieseguita senza pending. Browser isolato desktop1440/mobile390: creazione squadra, prima rosa, cambio e blocco; nessun overflow o errore JS. Nessuna lega di test creata nel DB reale e nessuna email inviata. Servizio locale riavviato PID109232, health OK; smoke live guest401/static/OpenAPI200 e accesso servizio ai dati esistenti. Autenticazione HTTP completa verificata su schema isolato; provider Clerk in produzione invariato.
+Report: reports/listone-delivery-2026-12-04.json, reports/listone-browser-2026-12-04.json. Screenshot listone-admin, listone-roster-1440/390, listone-market-locked-390. Backup dati confrontati: data/runtime/listone-before-20261204.json.
+Al controllo calendario reale mercato aperto G14, prossimo blocco 4 dicembre ore20:40 Roma. Ultimo avvio non modifica l'algoritmo VT90 né Affari. Avatar ancora247 pronti,2340 pendenti, nessun batch attivo; generazione graduale resta autorizzata.
+
+# Aggiornamento 4 dicembre 2026 — creazione calendario chiarita
+
+L’utente conferma di aver importato testLega: verificati 10 team con rose, stagione ACTIVE, nessuna competizione creata. **Non servono tutte le associazioni agli utenti** per generare il calendario. Corretto lo stato vuoto Calendario: conferma rose importate e pulsante **Crea competizione e calendario**, che apre Amministrazione e porta al modulo. Il modulo propone le giornate future complete dai dati locali (al controllo G14–G38), senza valori iniziali fissati nel codice; l’admin sceglie formula e intervallo e preme Genera calendario.
+
+Nessun calendario reale creato automaticamente: manca la scelta esplicita dell’utente. Verifica browser su schema isolato: calendario generato con zero squadre assegnate, entrambe le rose presenti. 20 test mirati passati, sintassi Python/JS OK. Report reports/league-calendar-browser-2026-12-04.json, screenshot league-calendar-empty-2026-12-04.png. Server PID 106445, health OK.
+
+# Aggiornamento 4 dicembre 2026 — due flussi di assegnazione squadre
+
+Ultima correzione utente: **mantenere entrambe le modalità**, richiesta del partecipante con approvazione del commissario e invito del commissario tramite email con accettazione del destinatario. Aggiunti **Gestisci assegnazione**, rimozione associazione e invito di un nuovo gestore, nelle Rose e in Amministrazione. Rimosso soltanto il pulsante rapido di autoassociazione “Usa questa squadra”; “Richiedi questa squadra” resta.
+
+Migrazione 065 applicata: revisioni associazione e inviti con scadenza 7 giorni. Inviti vincolati all’email verificata, link firmato in frammento URL, revoca/rinnovo, inviti visibili in Le mie leghe anche senza appartenenza preesistente. I non registrati possono registrarsi con l’email invitata. Cambio gestore solo all’accettazione, con controlli concorrenti e una squadra per utente/stagione.
+
+L’invio SMTP **non è configurato** nel .env attuale: nessuna email reale spedita. L’interfaccia lo dichiara e offre link copiabile e notifica interna. Usa EmailService solo se SMTP_HOST è configurato; non dichiarare l’email consegnata in questa installazione.
+
+Su richiesta dell’utente annullata l’autoassociazione accidentale dell’account 3 ad ANTIJUVE (team y9Y01amkvBPrDzDj1AcvXbFm, testLega). Verificati 25 giocatori e crediti invariati. Backup associazione precedente data/runtime/antijuve-assignment-before-20261204.json. Non riassegnare automaticamente. La rimozione conserva rose, crediti, formazioni e risultati e annulla proposte mercato/inviti ancora pendenti.
+
+Server aggiornato PID 105726, health OK. 80 test mirati passati, browser desktop/mobile sui due flussi, rimozione e nuova assegnazione passati. Report reports/team-assignment-delivery-2026-12-04.json e team-assignment-browser-2026-12-04.json. Codice: league_team_assignment_service.py, managed_league_routes.py, managed_league_assignments.js. Avatar invariati: 247 pronti, nessun batch attivo. Nessuna credenziale salvata.
+
+# Aggiornamento 4 dicembre 2026 — leghe gestite, prove Premium e avatar
+
+Modulo persistente **Le mie leghe** implementato e attivo. Migrazioni 061–064 applicate. Server PID 101227, health OK; pidfile data/runtime/web_import_center.pid, log data/runtime/web_import_review.log.
+
+Rose sempre da 25 (Classic 3/8/8/6), numero squadre variabile, budget del commissario, anteprima XLSX/CSV e conferma saldi. File reale: 250/250 associati, zero duplicati; Terracciano distinto per ruolo. Nessuna importazione reale automatica: l’utente ha poi creato e importato testLega durante il collaudo.
+
+Disponibili formazioni Classic/Mantra, campo, 14 panchinari ordinati, capitano/vice, suggerimento con probabilità/IFF/VT90, blocco server, snapshot di rose/regole, calendario Berger e punti totali, tabellini/classifiche, mercato atomico con crediti/storico e nuove stagioni. I voti delle nuove leghe e il catalogo VT90 ufficiale richiedono pubblicazione esplicita dell’admin sito, senza live. Modello VT90 e algoritmo Affari invariati.
+
+Corretto il clic “Richiedi questa squadra”: richiesta idempotente, stato visibile e toast; il commissario vede **Usa questa squadra**, che richiede e approva la propria associazione dopo il clic esplicito. Approvando una squadra si chiudono le altre richieste pendenti dello stesso utente nella stagione. Non scegliere automaticamente fra le tre richieste reali fatte dall’utente per prova.
+
+Gestione **Utenti** ampliata: piano base/accesso effettivo, fonte Premium, stato e date prova, attivazione/riavvio 1–90 giorni, revoca, reset diritto, ricerca/filtri e storico minimo. Revisioni ottimistiche, controllo admin server, protezione admin corrente e nessuna modifica involontaria del piano. Le modifiche prova non interrompono un abbonamento valido o un Premium manuale. Test Basic reale ID 82 lasciato attivo; tutte le prove distruttive eseguite su schemi isolati.
+
+Verifiche: 99 test mirati più test aggiuntivo conservazione abbonamento (100 distinti), compilazione servizi Python, 10 JS syntax check, migrazioni e diff check. Browser leghe e utenti desktop/mobile passati. Report reports/managed-leagues-and-users-delivery-2026-12-04.json e screenshot collegati.
+
+Avatar: **247 pronti**, 2340 ancora con riferimento valido. Ultimo lotto inter8 revisionato/installato; nessun batch attivo. Galleria output/player_avatar_previews/cartoon-v2/index.html, prompt data/runtime/player_avatars/prompts/cartoon-v2. Generazione builtin image_gen; mantenere gli originali, niente CLI/API a pagamento senza autorizzazione. L’utente autorizza a continuare a lotti.
+
+Nessun commit/push/deploy esterno. Password dei profili test solo nel .env: mai copiarle nei checkpoint.
+
+# Correzioni Statistiche, Forma e accessi - 3 dicembre 2026
+
+ATTIVO sul server PID 89601. Applicata migrazione060_page_catalogue_and_simulation_trials.sql. Health e accessi pubblici verificati.
+
+Statistiche: contatore Milan13gareSerieA, Gila11presenze964min, Diawara6presenze396min. Corrette letture nomi dalle formazioni usando identità provider già presenti e alias dei profili; S.Bocoum API467860 è Diawara406. Nessuna riscrittura dell'archivio grezzo. Etichette Milan/ACMilan unificate in dettaglio. SerieA e SerieA(Italia) contano insieme. Riepilogo cache versionato.
+
+Forma: form_v7_3_explicit_sv. Gli S.V. espliciti del provider (games.rating:null in oggetto presente) sono esclusi dalle presenze con fantavoto e dalla relativa media, mantenendo presenze e minuti effettivi. I voti veramente mancanti continuano a bloccare la valutazione, senza inventare voti. Finestre e pesi IFF invariati. KoloMuani/Mbangula recente e Isaksen/EspositoFP/Ghilardi stagionale ora confrontabili; contatori SVvisibili. Snapshot recentall/recentSerieA/stagionale2026-2027 già preparati.
+
+Impostazioni: catalogo pagine principali e sottosezioni TatticaListone/Forma. Admin fissi Panoramica,Importazioni,RevisioneVT90,Analytics,Utenti,Strumenti,Daticompleti con righe non modificabili. Assoluti degli undici pubblici per intero senza anteprima7affari; prezzo/trend inizialmente admin ma configurabili. API filtrata perkind autorizzato; permessi anche nel frontend. Basic3simulazioni distinte per account configurabili, ricalcoli/correzioni/stessofile gratuiti, blocco concorrenza atomico. Premium/admin senza limite di prova; demoospiti preesistente conservata.
+
+UI: Tattica Listone e Analisi Tattica90; rimossi Ruolitattici e aggiornaruolimancanti; aggiornafonti admin. Strumenti6collegamenti, console richiusa e contrasto corretto. Daticompleti in fondo ad Amministrazione. Analytics registra sottopagine e mostra etichette leggibili.
+
+Verifiche:172test mirati passati più3testquote simulatore, inclusa concorrenza; sintassiPython/JS e migrazione verificate. Browser ospite/mobile390 e Basic/Premium/Admin1440 passati senzaerrori; sessioni sospese403. Report reports/dashboard-data-check-2026-12-03.json e dashboard-browser-2026-12-03.json. Snapshot/screenshot dashboard-settings,tools,public-eleven-mobile-2026-12-03.png. Un vecchio player_summary_test.py dipende da conteggi fissi del database reale Napoli ormai cambiati; non è un test isolato.
+
+Affari: formula _assessment e hash invariati; nessuna modifica al cacciatore di plusvalenze. Avatar restano191, nessun job di generazione attivo. Punto recupero/eccezioni sotto15 ancora precedente lavoro pendente, non incluso in v4.2.
+
+---
+
+# Aggiornamento verificato - 3 dicembre 2026
+
+Richiesta più recente completata: Affari e plusvalenze ora usa testi principali 15px e secondari 13px. Nella scheda separata Undici e rendimento tutti i sei undici sono 3-4-3: migliori/peggiori rispetto al prezzo iniziale, nel trend, e assoluti per VT90. Aggiunto il peggior undici assoluto; restano i minimi di 6 voti,450 minuti,60 minuti medi. 18 test mirati passati, browser desktop1440/mobile390 senza errori o scorrimento orizzontale, ruoli e permessi verificati. Screenshot reports/affari-*-2026-12-03.png.
+
+Algoritmo Affari invariato (fantacalcio_value_v1.1, hash _assessment salvato in data/runtime/affari_assessment_before_20261203.sha256). Obiettivo concordato: scovare economici emergenti prima della plusvalenza, anche con poche presenze; non applicare i minimi degli undici alla classifica affari. Pessina QA6 primo e Diawara QA4 secondo. Aggiunti VT90 e motivazioni nel dettaglio, storia QA e confronto descrittivo indipendente dalla previsione futura. Audit corretto in reports/affari-caccia-plusvalenze-2026-12-03.json/.xlsx/.html: pochi intervalli futuri, previsioni dal17nov quando Varela e Hainaut erano già saliti; non usare il vecchio confronto generico61.9/81.1per giudicare questa vista. Snapshot futuro salvato in data/runtime/deal_forecast_archive/20261203T190047Z.json.gz.
+
+Aggiornati davvero anche i riepiloghi Stagione in corso: 38richieste provider,647calciatori, zero errori, marcatori/assist/gol+assist aggiornati al3dic19:02. Report reports/season-summary-refresh-2026-12-03.json. VT90 v4.2 attivo,212test della suite precedente passati e breakdown browser verificato. Il punto recupero/eccezioni sotto15min resta precedente lavoro pendente, non incluso in v4.2.
+
+Avatar191 pronti,2396 con foto ancora da generare. Prossimi Skorupski2998, Adopo30505,Aurelio264477,Caprile30731. Nessuna generazione in background; rileggere foto prima di generare. Solo builtin image_gen, nessun fallback API/CLI a pagamento autorizzato. Galleria output/player_avatar_previews/cartoon-v2/index.html.
+
+Server PID 84204, health ok, pidfile data/runtime/web_import_center.pid. Stato completo data/runtime/session_progress_20261203.json. Le sezioni sotto sono cronologia e possono riportare vecchi numeri.
+
+---
+
+# Attività in corso — 3 dicembre 2026
+
+VT90 v4.2 ATTIVO, server PID79057 (data/runtime/web_import_center.pid, log data/runtime/web_import_review.log). Ricalcolate30488presenze nelle stagioni2025-2026/2026-2027,15955con voto;1741voti modificati (827/914). Golden292casi della simulazione perfettamente coincidenti. Zero variazioni portieri/S.V., episodi manuali identici; riproducibilità30488/30488.166test passati; Python/JS/migrazioni verificati. Nuovi moduli vt90_involvement, vt90_adjustments, vt90_involvement_context_service, riferimento JSON fisso G12; core v4.2, cache algorithms_v6_3_vt90_involvement. Vedere report vt90-v42-activation e -post-audit-2026-12-03.json. Non rieseguire attivazione senza motivo; backup indicato da data/runtime/vt90-v42-backup-path.txt. Browser UI ancora da completare.
+
+Avatar ripresi:183pronti,2404con foto ancora da generare. Nuovi Mbangula346866, Miranda134, Moro1322, Odgaard30542 installati con trasparenza e prompt salvati; galleria aggiornata. Prossimi8Bologna:30488,446089,30440,31273,204043,39254,287564,128461. Usare builtin image_gen, foto locale+stile5.png; skill imagegen già letta. Nessun fallback API/CLI a pagamento autorizzato.
+
+ULTIMA RICHIESTA UTENTE: aggiungere VT90 e compattare Possibili affari e plusvalenze; analizzare la qualità dell'algoritmo con le13giornate e la storia delle quotazioni realmente disponibile SENZA modificarlo; dettaglio motivazioni/convenienza/evoluzione quotazione; migliori11epeggiori11 rispetto alle aspettative con campione affidabile di presenze/minuti. Ancora da implementare. File individuati: fantacalcio_service.py,quotation_forecast_service.py,fantacalcio.js,index.html,main.py. Verificare date/campioni e previsioni storiche prima di chiamarlo backtest; evitare anticipazione dei dati futuri.
+
+Stato strutturato completo: data/runtime/session_progress_20261203.json. Il precedente punto1(recupero/deroghe sotto15) non è stato incluso in v4.2: non dichiararlo attivo.
+
+---
+
+# Partite compatte, g3 e aggiornamento completo attivi - 2 dicembre2026
+
+Aggiornato:2026-12-02T17:47:00.003308+01:00. Server PID66900; health/assetHTTP200; asset20261202-complete-refresh-1.
+Richieste completate nel codice: duplicati incontri, dettaglio compatto senza Fonte, errore g3FV0, aggiornamento di tutti i riepiloghi quando si lancia il workflow.
+4 gruppi duplicati per Serie A / Serie A (Italia) corretti nella vista: Inter-Genoa, Torino-Lazio, Como-Cagliari, Cagliari-Frosinone. Cache calendario versionata; nessun record sorgente cancellato.
+Dettaglio23->8colonne, squadre separate, dettagli individuali e statistiche della partita apribili. Collegati duelli/falli/dribbling/passaggi gia archiviati. Browser1280/390senzaoverflow, filtri/tastiera/null/zeroverificati.
+g3.xlsx:MuricV4-FV'-'-GS-4 = FV0; conversione solo se provata dai contributi. XLSX/CSV. Tutte5partite viaHTTPcomplete senza dubbi, SerieA7/lega3, Hybrid/max3.
+WorkflowAPIRecent prima ometteva player_season/team_season/topscorers etc. Ora tutte sezioni dashboard piu dati recenti, rose/allenatori/trasferimenti/infortuni/previsioni; ricalcoloVT90 finale ed errori/quota parziali documentati. Rispostevuoteplayers/standings non cancellano snapshot precedenti.
+Nuovi default:tutte5fonti e budget300 entrohardmax500; preferenze/programmi salvati preservati.
+NON E STATO AVVIATO UN UPDATE REMOTO: i ranking correnti restano allo snapshot23nov fino al prossimo aggiornamento completo lanciato dall'utente. Standings era1dicembre. Non dichiarare gia freschi i dati o concluso un import live. Workflow testato offline; UI/HTTPsuarchivio reale.
+127test+126subtest verdi; sintassiPython/JSverde; nessuna migrazione pendente.
+Report:reports/compact-matches-complete-refresh-2026-12-02.md. Artefatti:data/runtime/compact-matches-2026-12-02/.
+Nessun commit/push/deploy esterno. Avatar invariati dallo stato precedente.
+
+---
+
+# Tabellini senza duplicati e sostituzioni S.V. VT90 attivi - 2 dicembre 2026
+
+Aggiornato: 2026-12-02T17:12:36.065406+01:00. Server PID 64289, health OK, asset20261202-sv-lineups-2.
+Richieste completate: check completo nomi puntati/diacritici in Partite della stagione; Vasquez doppio; g4.xlsx; sostituzioni per TUTTI gli S.V. VT90 confermati, non soltanto meno di15min.
+Audit43234 presenze/1532 gruppi,333 duplicati delle presenze rimossi nella ricostruzione,24 collegamenti ripetuti. Casi insufficienti/noncoerenti non forzati globalmente: elencati nel reportHTML/JSON. Nessuna cancellazione o fusione globale dei profili.
+48 dettagli reali controllati incluse tutte22 partite Genoa2026-2027: nessun ID duplicato nella stessa squadra. Prevenuti anche duplicati sintetici da formazione (Sow/Paz).
+Vasquez252 risolto a1825 nel catalogo e nei tabellini; giornata8 VT90 6,2. Nomi completi mostrati quando documentati.
+Nuovo helper league_vt90_lineup_service.py: S.V. confermato/assenza accertata attiva cambio; dati insufficienti/identita mancante/partita provvisoria no. Originale e VT90 hanno XI distinti; panchina S.V. saltata, limite cambi e moduli rispettati. Modificatori e malus Mantra corretti nelle due formazioni.
+Il vero g4.xlsx corrisponde aSerieA8 e passa tutte5 partite senza dubbi usando Hybrid/max3. L'ultima partita richiede cambio modulo3-5-2 ->3-4-3; non modificato il default di tutte le leghe.
+202 test+47 subtest verdi, browser desktop/mobile390px, HTTP batch5 partite, card privata e vecchio abbinamento252 verificati. TuttiPython compilabili, JS syntax OK.
+Report: reports/season-match-sv-fixes-2026-12-02.md e reports/season-match-players-audit-2026-12-02.html/.json.
+Nota: reports VT90/Mantra precedenti descrivono lo stato anteriore a questa nuova richiesta; dove parlavano di stessi subentri o nessuna sostituzione perVT90 assente, la regola aggiornata distingue gli S.V. confermati dai dati mancanti.
+Nessun commit/push/deploy/migrazione nuova. Non ripristinare controller in data/runtime/league-rules-work/: LIVE contiene i cambi successivi.
+Avatar: stato precedente179 attivi/2408 mancanti, nessuna generazione in questo intervento. Quota tool indicata disponibile dal2dic16:36:26; non usare fallback a pagamento senza consenso esplicito.
+
+---
+
+# VT90 unico, Diretta e importazioni completati - 2 dicembre 2026
+
+Aggiornato: 2026-12-02T16:18:46.226362+01:00.
+Server attivo PID 60438 (verificare sempre data/runtime/web_import_center.pid); health HTTP 200.
+Policy pubblica unica: campo vt90, etichetta VT90, nessuna dipendenza dal voto Diretta per il calcolo. FVT90 resta la variante con bonus/malus. Versione matematica vt90_v4.1 invariata. Asset 20261202-single-vt90-1.
+Ostigard nel vero g7 (1).xlsx / incontro0 / SerieA11 ora ID1219 e VT90 6,7; calcolo completo e zero dubbi. Scheda con13 voti Diretta recuperati.
+Audit diacritici Diretta:166 voti esistenti collegati,7 giocatori distinti,86 righe giocatore-stagione controllate. Report HTML/JSON disponibili.
+Mantra e modificatori configurabili installati, inizialmente disattivati. Memoria nomi tra giornate; correzioni voti limitate a identico file/giornata nelle24h. MotaSV-Maldini e Milinkovic-Savic corretti.
+Verifiche finali189 test+32 subtest verdi;5 scenari browser simulatore e pagina VT90 desktop/mobile verdi; sintassi Python/JS e test grafici verdi. Nessuna migrazione pendente.
+Report dettagliati:
+- reports/vt90-single-diretta-fixes-2026-12-02.md
+- reports/mantra-modifiers-import-memory-2026-12-02.md
+- reports/diretta-name-associations-audit-2026-12-02.html
+Limiti test estranei preesistenti documentati nel report VT90; non affermare che tutta la suite storica e verde.
+Nessun commit/push/deploy esterno. Non ripristinare il controller STAGED in data/runtime/league-rules-work/league_simulator.js: il controller LIVE ha gli ulteriori aggiornamenti VT90.
+Avatar:179 cartoon-v2 attivi,2408 mancanti; nessuna nuova generazione in questo intervento. Quota tool indicata disponibile dal2 dicembre16:36:26 Europe/Rome; non attendere inutilmente e non usare fallback API/CLI a pagamento senza consenso esplicito. Checkpoint esistenti conservati.
+
+---
+
+# Guide GIF caricamento attive - 2 dicembre 2026
+
+Aggiornato: 2026-12-02T12:43:57.825253+01:00.
+Richiesta utente: usare le due GIF in ../esempi/guida_xls_jpeg per spiegare come ottenere immagine e XLSX.
+Aggiunte due guide apribili sopra il selettore del file nel simulatore, con istruzioni, GIF su richiesta, avvio/stop, stop alla chiusura e link alla GIF grande. Nessun download/autoplay iniziale; responsive desktop/mobile.
+Asset originali copiati byte per byte in app/web/static/league_guides/guida-immagine.gif e guida-excel.gif; esclusi ADS Windows. Nessuna modifica agli originali.
+Verifica node --check e browser (CSS/JS reali, GIF da server locale HTTP200): tastiera, riproduzione/stop/chiusura, nessun autoplay o errore JS, nessun overflow a 390px. Screenshot in data/runtime/upload-guide-review/.
+Asset versione 20261202-upload-guides-1, nessun riavvio backend necessario. Ricaricare la pagina per vedere le guide.
+Report reports/upload-guides-2026-12-02.md. Nessun commit/push/deploy, nessuna migrazione o modifica alle regole.
+Il controllo giornata precedente resta attivo anche su XLSX/CSV: verificato sul file originale per le partite indici 2 e 4, entrambe compatibili con Serie A 13 e giornata lega 9. Controllo sulla partita selezionata e al suo cambio.
+Avatar e altri lavori conservano lo stato sottostante; nessuna generazione in questo intervento.
+
+---
+
+# Riconoscimento giornata screenshot attivo - 2 dicembre 2026
+
+Aggiornato: 2026-12-02T11:58:37.854444+01:00.
+Richiesta: capire automaticamente se lo screenshot e' precedente all'ultima giornata.
+Implementato confronto prudente nella stagione selezionata tramite presenze esplicite e bonus/malus FV-V, mai voti editoriali contro VT90 o assenza dedotta da record mancanti. Numerazione lega e data file non sono Serie A.
+Nuovo POST /api/league-simulator/{key}/detect-round, con policy pagina/proprieta'/scadenza/limite partita ospiti/season preservate. Risultato euristico: se differente propone la giornata e attende scelta prima del calcolo; se incerto mostra messaggio e mantiene scelta manuale. UI verifica upload e cambio partita.
+I due screenshot originali riconosciuti entrambi come giornata Serie A 13 via HTTP isolato. Test sintetico vecchio turno propone 7 mentre selezionato 13. Suite 104 test +110 subtest passati; 18 test nuovi dedicati ricontrollati. Browser con API simulate verifica scelte/attesa/nessun errore/390px.
+Server locale PID 45815, health OK, versione asset 20261202-round-detection-1. Per provare ricaricare pagina e screenshot.
+Report reports/round-detection-2026-12-02.md; prove private in data/runtime/screenshot-2026-12-02/round-*.
+Nessuna migrazione, nessun commit/push/deploy. Avatar ancora 179/2408, reset quota indicato oggi 16:36:26 Europe/Rome; nessun fallback API autorizzato o riavvio automatico.
+
+---
+
+# Import immagini e review panchine completati - 2 dicembre 2026
+
+Aggiornato: 2026-12-02T11:34:39.107929+01:00.
+Cause comuni corrette: OCR colonne nomi/badge numerici/trattini effettivi, prefissi espliciti come Martinez Jo., identita' Kevin Carlos scoped al simulatore, dubbi limitati alle riserve che possono entrare. I voti realmente incerti restano da verificare; assenza VT90 non provoca sostituzioni.
+Nuova sezione privata Panchine e subentri per Excel e immagini, tutte le riserve in ordine e titolare sostituito evidenziato; nessun dettaglio panchina nuovo nei link pubblici.
+Due immagini WhatsApp del 2 dicembre confrontate con l'Excel: 89 righe coincidenti, 45 riserve, zero dubbi. Totali originali 66-77 e 70-77. Subentri: Provedel/Martinez Jo., Cambiaso/Mancini; Karlstrom/Samardzic, Ze Pedro/Belghali, Ndour/De Bruyne.
+Validazione: 73 test e 110 subtest passati, compilation Python/node, nessuna migrazione pendente, HTTP upload/calcolo su schema DB isolato e rendering browser desktop/mobile con CSS reale; nessun overflow/taglio panchine/errore JS.
+Server locale attivo PID 42546 (verificare pidfile e health prima di intervenire), asset 20261202-import-review-2. L'utente deve ricaricare la pagina e ricaricare i file: i vecchi import non sono stati sovrascritti.
+Report dettagliato reports/import-review-fixes-2026-12-02.md; prove private ignorate Git in data/runtime/screenshot-2026-12-02/.
+Avatar: tentativo in questa sessione ancora HTTP429 quota; restano 179 completati e 2408 mancanti. Reset indicato 2026-12-02 16:36:26 Europe/Rome. Primo Samuel Mbangula API346866. Nessun fallback API a pagamento autorizzato, nessuna ripresa automatica. Obiettivo avatar ancora incompleto.
+Nessun commit/push/deploy. Nessun dato account o import privato preesistente modificato.
+
+---
+
+# Tentativo di ripresa - 2 dicembre 2026
+
+Verifica 2026-12-02T03:49:27.884897+01:00: builtin image_gen ancora HTTP429 usage_limit_reached. Quota indicata in ripristino oggi 2 dicembre alle 16:36 Europe/Rome. Avatar presenti: 179; mancanti con foto: 2408. Checkpoint aggiornato, primo Samuel Mbangula API346866. Nessuna nuova immagine creata e nessun passaggio API a pagamento autorizzato.
+
+---
+
+# Ripresa avatar: quota esaurita, 179 completati - 1 dicembre 2026
+
+Ultima richiesta utente: riprendere da dove interrotto. Verifica eseguita nuovamente alle 2026-12-01T22:51:17.206661+01:00. Il tool built-in risponde ancora HTTP429 usage_limit_reached. Quota indicata in ripristino il 2026-12-02T16:36:26+01:00 (Europe/Rome). Nessuna scelta esplicita per API/CLI a pagamento: non interpretare il semplice riprendi come autorizzazione a fatturazione API separata.
+
+Stato verificato: 179 avatar cartoon-v2 salvati e attivi; 2408 con foto reale ancora da generare. 730 sagome e 1 conflitto restano con illustrazione neutra. Checkpoint esatto: data/runtime/player_avatars/resume-checkpoint.json, catalogo in catalogue.json. Primo mancante: 346866 Mbangula Samuel. Tutti i prompt individuali sono gia' persistiti. I file presenti prevalgono sugli stati della vecchia coda; non rigenerarli.
+
+Tutte le chiamate dei vecchi lotti sono concluse. Monitor periodico fermato al blocco quota. Non esiste una ripartenza automatica locale/schedulata. Alla prossima richiesta leggere prima checkpoint e quota, poi chiamare built-in image_gen solo per i mancanti, con lo stile gia' approvato. install_player_avatar.py --style cartoon-v2 copia e valida gli asset, senza sovrascrivere quelli presenti. Per exec_command con session_id attendere write_stdin fino all'exit effettivo.
+
+Audit caratteri gia' completato; controllate anche 107 righe di profili storici per le abbreviazioni non risolte: nessun altro nome completo verificabile. Conteggi del report invariati. Nessun aggiornamento dati/import globale avviato.
+
+---
+
+# Avatar cartoon v2 approvati e audit caratteri - 1 dicembre 2026
+
+Richiesta attiva: sostituire TUTTE le foto dei calciatori con avatar originali. L'utente ha chiesto un tratto piu' chiaramente cartoon anche nelle miniature; ha visto i due nuovi esempi e confermato: "ho visto le anteprime ok vanno bene cosi puoi farlo su tutti". Non chiedere un'altra approvazione dello stile. Conservare carnagione, capelli, barba e tratti principali dalle foto; nessun volto inventato per le sagome. Non usare subagenti.
+
+Stile attivo approvato: cartoon-v2, contorni marcati, colori piatti, testa grande e forme semplificate. Le prime illustrazioni illustrated-v1 sono state superate dalla richiesta successiva: NON continuare quella coda. Restano conservate separatamente; le nuove immagini hanno priorita' nelle schede.
+
+Implementazione gia' attiva:
+- PlayerAvatarService restituisce solo immagini locali: app/web/static/player_avatars/cartoon-v2/ID.png, poi la prima versione se presente, altrimenti neutral.png. Nessuna foto remota nel browser.
+- PlayerProfileService sostituisce identity.photo e restituisce i metadati avatar; frontend con sfondo adatto alla trasparenza e iniziali nascoste quando l'immagine e' caricata.
+- Ultimo PID web salvato in data/runtime/web_import_center.pid; verificare processo e /api/health. Per avviare Python usare il percorso .venv/bin/python SENZA risolvere il symlink con Path.resolve(), altrimenti si perde il virtualenv.
+- Browser reale mobile 390px verificato sul nuovo Kone': URL cartoon-v2, immagine caricata, iniziali nascoste, nessun overflow o errore JS, zero richieste alle foto remote. Screenshot data/runtime/player_avatars/browser/kone-cartoon-mobile.png. Verifica miniatura 72/96/180px in output/player_avatar_previews/cartoon-v2/thumbnail-check.png.
+- 20 test nomi/avatar e 21 subtest passati; suite piu' ampia precedente: 110 test e 36 subtest prima dell'ultimo test di priorita' stile. Compilazione e node --check eseguiti sulle modifiche precedenti.
+
+Generazione ANCORA IN CORSO, non dichiarare completato tutto il catalogo:
+- Inventario globale: 3318 profili, 2587 foto reali utilizzabili, 730 sagome generiche e 1 conflitto (C. Balentien API336928 vs profilo Manuel Valletta), escluso dalla generazione. Rose 2026-2027 prima, 2025-2026 poi, resto dell'archivio dopo.
+- Stato persistente: data/runtime/player_avatars/catalogue.json (ignorato Git). File presenti nella cartella cartoon-v2 sono la verita' sul completamento. generation_state running_cartoon_v2 / reserved_cartoon_v2 / queued_cartoon_v2 indica lotti in corso o in coda, non immagini completate. Una coda complessiva compatta e' salvata in data/runtime/player_avatars/queue-cartoon-v2.json; tutti i prompt individuali sono gia' persistiti. Una sessione interrotta richiede prima confrontare i file e poi liberare soltanto prenotazioni rimaste senza lavoro.
+- Prompt base e approvazione: output/player_avatar_previews/cartoon-v2/prompts.json. Prompt per persona: data/runtime/player_avatars/prompts/cartoon-v2/ID.json.
+- Built-in image_gen, UNA chiamata per persona. Foto identita' come immagine 1; cartoon-v2/22147.png come immagine 2 SOLO per lo stile, mai per carnagione o lineamenti. Sfondo realmente trasparente. Nessun filtro Python/CSS o sostituto SVG.
+- install_player_avatar.py --api-id ID --source /mnt/c/Users/antonello.federico/.codex/generated_images/.../exec-UUID.png --style cartoon-v2 valida RGBA/trasparenza, copia nel progetto e aggiorna il catalogo con flock; conserva l'originale. Non rigenerare un asset gia' presente.
+- prepare_player_avatars.py prepara riferimenti, senza chiamate AI/API a pagamento. Aggiornamenti dei riferimenti protetti da lock e merge per non sovrascrivere installazioni concorrenti. Tutti i riferimenti gia' scaricati.
+- .venv/bin/python report_player_avatars.py aggiorna galleria, progress.json e prompt-set.json in output/player_avatar_previews/cartoon-v2/. Rigenerarlo prima del resoconto finale. output/player_avatar_previews/index.html apre la nuova galleria.
+- Se il tool built-in fallisce davvero, la skill imagegen consente il fallback CLI SOLO dopo scelta esplicita dell'utente; necessita OPENAI_API_KEY. Non inventare un blocco e non passare silenziosamente a SDK/API.
+- Attenzione orchestrazione: exec_command puo' restituire session_id e output gia' stampato prima dell'exit definitivo. Attendere write_stdin fino a exit_code presente: undefined non e' un fallimento. Falso errore rilevato per Ranieri API31642: file RGBA valido e catalogo ready, conservato. Prima coda lunga conclusa dopo 37 invii (36 segnalati riusciti + quel falso errore), poi riavviata sui soli 2404 file ancora assenti.
+- Gli store JS di functions.exec di una cella ancora in esecuzione non sono disponibili alle altre celle fino al suo completamento. Non dipendere da prompt/metadata salvati in una cella in corso: leggere i file o uno store di una cella completata.
+
+Audit nomi COMPLETATO:
+- Estesi normalizzazione e ripristino verificato a lettere baltiche e balcaniche condivise; ricerca equivalente ASCII/diacritici. Correzioni SOLO in lettura; nessuna fusione globale, modifica a voti/presenze o riscrittura dei payload.
+- PlayerNameService.VERSION full_names_v3_baltic_balkan invalida le precedenti cache.
+- Report aggiornato reports/player-names-baltic-audit-2026-12-01.html e .json: 119 abbreviazioni, 55 espanse, 61 senza prova sufficiente, 3 da verificare; 10 nomi con caratteri nordici (6 visualizzazioni aggiornate); 23 con lettere presenti negli alfabeti baltici (20 aggiornate); 41 con lettere balcaniche condivise (39 aggiornate). Gruppi sovrapposti, non dedurre nazionalita' e non sommare.
+- Esempi: Kolašinac, Samardžić, Pulišić, Šutalo, Sučić, Modrić, Đurić. Un conflitto di grafia Seid Korać / Korač: conservato Korać. Tre errori di codifica distinti dalle grafie corrette.
+- La richiesta precedente su Koné/Lulli e sul modulo Excel e' gia' completata e collaudata (vedere sotto). Nessuna nuova modifica ai dati statistici nel lavoro avatar.
+
+
+---
+
+# Audit nomi, associazioni Koné/Lulli e anteprime avatar - 1 dicembre 2026
+
+Richieste utente: correggere Konè M. e Lulli nel simulatore, controllare tutti i nomi abbreviati nelle statistiche e le grafie con Å/Ø/Æ/Ö/Þ/Ð; riferire chi e' stato modificato. Richiesta successiva ancora in corso: sostituire tutte le foto con avatar illustrati originali, ispirati alle foto per lineamenti, capelli, barba e colore della pelle.
+
+Nomi e simulatore COMPLETATI e attivati:
+- Koné: listone 5589 / API 22147 / vecchia identita SofaScore 974087; Lulli: listone 7599 / API 598615 / SofaScore 1955992. Collegamenti solo nel simulatore tramite ID provider, senza fusioni globali. Risolti automaticamente anche i vecchi ID nelle associazioni private gia' salvate. Verificati ruolo e squadra nei dati locali; nel simulatore il ruolo del listone prevale sul ruolo statistico: Lulli resta D senza modificare il modello VT90.
+- Identita' Ondoa collegata tramite Diretta hGEv3TTu / API 421859, con dieci presenze informative coincidenti. Nessun altro collegamento dedotto dalla sola somiglianza del nome.
+- Il pulsante Applica correzioni comunica l'esito; nei dubbi la selezione segue l'ID canonico restituito dal server, evitando che un vecchio ID lasci il menu vuoto.
+- PlayerNameService ricava in lettura nomi completi dai profili della stessa identita' API e ripristina grafie nordiche verificabili. Statistiche, rose, VT90 e profili conservano gli ID e i dati originari. Nessuna modifica a players.name, presenze, voti o payload originali. Ricerche statistiche/VT90 e confronti nomi gestiscono varianti come Ostigard/Østigård, Laerke/Lærke, Thorir/Þórir e Gudmundsson/Guðmundsson.
+- Audit ripetibile: .venv/bin/python audit_player_names.py. 20 squadre per stagione: 635 giocatori 2026-2027 e 628 nel 2025-2026. 119 identita' abbreviate distinte nell'unione delle rose: 55 nomi completati, 61 senza dati sufficienti, 3 da verificare (J. Vasquez, C. Balentien, F. Tomori). Di questi, nella stagione attuale erano 67 abbreviati, 21 con statistiche giocate; 10 nomi ora espansi, 9 con statistiche giocate. Non presentare tutti i 119 come giocatori con presenze o duplicati accertati.
+- 10 nomi con caratteri nordici controllati. Sei visualizzazioni aggiornate: Frese -> Martin Sønder Frese; Laerke -> Hjalte Morel Lærke; Tornqvist Noel -> Törnqvist Noel; Højlund -> Rasmus Winther Højlund; Comert Eray -> Cömert Eray; Karlstrom Jesper -> Karlström Jesper. Il controllo riguarda i caratteri, non un'origine etnica/nazionale dedotta. Gli altri quattro mantengono gia' la grafia corretta. Tre casi di codifica corrotta distinti dalle lettere nordiche nel report.
+- Report completo dei nomi e degli eventuali candidati non confermati: reports/player-names-audit-2026-12-01.html e .json. Mostra cambi di visualizzazione, non unioni di identita'.
+
+Verifiche:
+96 test unittest passati e 54 pytest con 28 subtest; i gruppi possono sovrapporsi, non sommare come numero di test unici. Tre vecchi test di autorizzazione dipendevano dalle impostazioni reali/Clerk: isolati solo nei test con una policy esplicita, senza modifiche reali ad accessi o account. Warning di dipendenze presenti.
+Excel originale via HTTP in schema isolato, catalogo VT90 reale: cinque confronti completi, zero dubbi. Vecchi ID 502/515 risolti, associazioni canoniche ricordate e riutilizzate. VT90 calibrati 13a: Koné 7,3; Lulli 7,5 (puro 7,6). Statistiche HTTP: ricerca Manu Kone, Emanuele Lulli, Ostigard e Karlstrom restituisce i nomi corretti. Schede reali verificate anche direttamente.
+Browser desktop/mobile con frontend reale e risposte controllate: conferma correzioni, vecchio ID -> selezione canonica conservata, voto corretto, dubbi risolti, zero errori JS/overflow. Screenshot in data/runtime/name_review/, ignorati da Git.
+Compilazione Python, node --check e git diff --check validi. Nessuna migrazione pendente. Nessun import rilanciato o quota/account reale alterato.
+
+Server locale aggiornato dopo verifica dell'assenza di import attivi: health 200, PID in data/runtime/web_import_center.pid (ultimo 9505), log data/runtime/web_names_fix.log. Rileggere e verificare PID/processo prima di riavviare. Script simulatore versionato 20261201-names-5; Ctrl+F5 nel browser prima di aggiornare un confronto aperto.
+
+Avatar ANCORA DA COMPLETARE:
+L'utente ha scelto avatar originali, poi precisato di usare le foto per somiglianza e carnagione. Avvisato che un effetto/illustrazione derivata non garantisce da solo i diritti sulla foto di riferimento; nessuna licenza dichiarata risolta.
+Usata skill imagegen, strumento built-in (nessuna API key o API a pagamento separata). Create due anteprime, NON una sostituzione di tutto il catalogo:
+- output/player_avatar_previews/22147-kone.png
+- output/player_avatar_previews/18967-ostigard.png
+Trasparenza RGBA verificata, 1254x1254. Foto di riferimento lette e conservate soltanto in data/runtime/avatar_references/ (ignorate). Il riferimento Lulli 598615 e' una sagoma generica: non inventare carnagione/lineamenti.
+Galleria: output/player_avatar_previews/index.html; prompt esatti e provenienza: prompts.json. Copie nel progetto, originali generati lasciati sotto C:/Users/antonello.federico/.codex/generated_images/01a231a9-3ae3-79a0-9413-4ecad0aee195/.
+Domanda di preferenza stile inviata tramite input asincrono: stile illustrato attuale o cartone piu' semplice. Nessuna risposta ancora registrata al checkpoint. L'utente aveva delegato inizialmente la scelta dell'effetto: non trasformare questa preferenza facoltativa in un requisito di approvazione imposto dalla skill. Nessuna regola della skill impone approvazione per le altre immagini.
+Le foto nell'app restano quelle precedenti: NON dichiarare tutti gli avatar generati o installati. Il riferimento effettivo alle foto e' in player_profile.js (p.photo), restituito da PlayerProfileService/profile_identity. Per proseguire servono generazione delle restanti immagini, gestione neutra di foto assenti, installazione degli asset e verifica browser dell'app. Built-in per default, una chiamata per asset; CLI/API massiva soltanto se l'utente la sceglie esplicitamente, come prescritto dalla skill. Non usare filtri Python/CSS o placeholder vettoriali al posto delle illustrazioni richieste.
+Nessun deploy, push, pubblicazione o cancellazione.
+
+---
+
+# Excel giornata 9: modulo iniziale e modulo finale distinti - 1 dicembre 2026
+
+File segnalato: astapiazza-2026-2027_formazioni_784052_g9.xlsx, nella cartella esempi esterna al progetto. Errore riprodotto: Favasuli tabbacchini dichiara 4-3-3, ma i ruoli degli undici iniziali sono 3-4-3. Il modulo dichiarato coincide con quello raggiunto dopo i subentri Hybrid: non era corretto rifiutare l'intera giornata.
+
+Parser Excel/CSV: verifica undici titolari, un portiere, limiti e moduli Classico validi; ricava il modulo iniziale dai ruoli e conserva quello diverso del file in declared_formation. Non modifica giocatori, voti o panchina. Risultato e link condiviso mostrano un avviso sul modulo dichiarato e su quello iniziale; campo dei dettagli rinominato Modulo iniziale. Versioni script aggiornate per evitare cache precedenti. Controlli di totali, risultati, identita e disponibilita VT90 conservati.
+
+Verifica del file originale: tutte le cinque partite caricate. Con Hybrid, massimo cinque sostituzioni, nessuna riserva d'ufficio, primo gol 66/intervallo 4/fattore campo 0, ricostruiti esattamente tutti i dieci totali e i cinque risultati originali. Favasuli: 64,5 punti con dieci giocatori e cambio 3-4-3 -> 4-3-3. Questa verifica riguarda i dati originali: non certifica disponibilita o correttezza dei VT90 della giornata.
+
+67 test passati su simulatore, automatico, sostituzioni e screenshot; nuovi casi Excel/CSV, modulo finale dopo subentri, moduli invalidi, conservazione delle righe, controllo totali e upload/prepare/calculate HTTP. File originale verificato anche via HTTP in schema DB isolato (201/200/200), con catalogo VT90 simulato e nessuna quota/account reale modificati. Python compilato, due controlli node --check validi, nessuna migrazione pendente. Browser desktop/mobile: avviso visibile, escaping nomi, nessun overflow o errore JS. Screenshot sintetici ignorati in data/runtime/module_review/.
+
+Server locale aggiornato dopo verifica dell'assenza di import attivi; health 200, script aggiornato servito. PID scritto in data/runtime/web_import_center.pid (ultimo 5679), log data/runtime/web_module_fix.log. Rileggere e verificare il PID prima di riavviare. Nessun import rilanciato, nessun file Excel originale modificato, nessuna pubblicazione o deploy.
+
+---
+
+# Voti VT90 e schede durante gli import: giornate precedenti conservate — 1 dicembre 2026
+
+L’utente segnala che, dopo l’avvio dell’import globale, Voti Tattica90 non carica nulla, il selettore giornata è vuoto e anche le schede calciatore hanno perso i VT90. “Storico” significa soprattutto giornate precedenti della stessa stagione 2026–2027.
+
+Causa verificata: i voti erano ancora presenti in vt90_ratings, ma le consultazioni li filtravano con la versione globale corrente delle fonti. Ogni aggiornamento sorgente invalidava la lettura dell’intera stagione finché il ricalcolo non era completo. Anche un riepilogo di preparazione esistente poteva lasciare vuota la lista perché available() non rileggeva le righe dopo la preparazione. Nella scheda, inoltre, summarize() calcolava vt90_summary senza includerlo nel risultato.
+
+Correzioni:
+- Voti Tattica90 legge esplicitamente i voti già salvati del modello corrente, con stato “aggiornamento in corso” e data del calcolo; filtri, dettagli, CSV ed Excel restano utilizzabili. Nessun voto vecchio viene presentato come appena ricalcolato. Le esportazioni indicano lo stato; le 13 colonne standard restano uguali.
+- Vista iniziale “Voti della giornata”, selettore giornata subito visibile, pulsante “Aggiorna elenco”, aggiornamento automatico durante il refresh e caricamento al cambio stagione. Il refresh conserva giornata, squadra e nome cercato.
+- Pulsante “Apri Voti Tattica90” nelle Importazioni.
+- PlayerProfileService legge il lookup salvato con allow_stale=True e riporta stato/data su presenze, indicatori e medie. summarize() include ora le due medie VT90 e i campioni. Scheda con avviso di aggiornamento.
+- Le letture analitiche e il simulatore conservano il percorso rigoroso predefinito: la disponibilità dell’archivio è richiesta esplicitamente per queste consultazioni.
+- Nessun ricalcolo viene accodato dalla lettura dell’archivio mentre c’è un import attivo; dopo gli import si richiede la preparazione quando le fonti sono disponibili.
+
+Verifiche: 33 test passati su archivio, lettura VT90, profilo, filtri, export e permessi (ospite/Basic/Premium/admin/sospesi). I test legacy dei permessi sono stati isolati dalle impostazioni reali dell’admin, e il test sospesi ora invia un’intestazione di sessione simulata. Nessuna impostazione reale modificata.
+Browser isolato desktop/mobile e browser reale sul server: menu con 13 giornate 2026–2027, giornata 11 selezionabile, 40 righe visibili, zero errori JS. HTTP reale: 469 presenze dell’11ª, 279 con VT90; archivio attuale 3.716 voti e precedente 10.657 al controllo (dati variabili durante l’import).
+Schede reali controllate via HTTP: Nico Paz 17 presenze con VT90, medie complessive puro 7,79 / calibrato 7,80; Malen 17, medie 7,48 / 7,53. Riguardano tutte le competizioni; la scheda può selezionare la sola Serie A.
+
+Il processo import attivo è separato dal web (sessione/process group distinti, worker start_new_session=True e riconciliazione verificata). Aggiornato esclusivamente il PID web, mantenendo lo stesso worker import; API-Football e SofaScore erano completati, Diretta ancora in corso. Health 200. PID web nel file data/runtime/web_import_center.pid, da rileggere: ultimo 72674. Nessun import cancellato/rilanciato, nessuno scarico aggiuntivo, nessuna migrazione o fusione dati.
+Se la scheda browser era aperta prima della correzione, Ctrl+F5 aggiorna gli script; chiudere e riaprire la scheda calciatore per rileggere il payload. Screenshot diagnostici locali ignorati da Git in data/runtime/vt90_history/.
+
+---
+
+# Sostituzioni Classico, squadre in inferiorità e riserva d’ufficio — 1 dicembre 2026
+
+Il simulatore calcola sempre i punti dei giocatori disponibili, anche in 10, 9 o meno. Rimossa la spunta obbligatoria “Consenti meno di 11”; il vecchio parametro API allow_short_teams resta accettato per compatibilità ma non blocca più il calcolo, neppure se false. L’assenza di VT90 di un calciatore con voto originale rimane invece un dato mancante da risolvere: non genera automaticamente sostituzioni né riserve politiche.
+
+Opzioni prima del caricamento:
+- Cambio modulo: No/Traditional (solo pari ruolo), Sì/Hybrid (prima pari ruolo, poi cambio modulo), Sì/Dynamic (ordine panchina tra cambi che mantengono un modulo valido). Sette moduli Classico standard selezionabili. Il portiere può essere sostituito soltanto da un portiere.
+- Massimo sostituzioni da 1 a 11. Le riserve S.V. saltate non consumano cambi. Sono rispettati l’ordine della panchina e i moduli consentiti; il risultato espone modulo iniziale/finale e subentri.
+- Riserva d’ufficio inizialmente disattivata. Standard: copre posti vacanti entro il budget cambi; Unlimited: copre tutti i posti vacanti; Unica: una sola R.U. entro il budget; Unica Extra: una sola R.U. fuori budget. Voto politico distinto P/movimento, proposto 3/4 e modificabile 0–10. Le R.U. sono indicate esplicitamente come tali nelle tabelle e nelle PNG, con VT90 statistico nullo; il voto politico entra nei totali senza bonus inventati.
+- Nessuna R.U. viene assegnata a presenza/ruolo OCR incerto senza revisione. Restano controllo dei totali e risultato originali: impostazioni diverse dal regolamento del file vengono segnalate.
+Guida verificata: https://leghe.fantacalcio.it/guide-leghe-fantacalcio/gestione-lega/impostazioni-delle-opzioni-sostituzioni-88 ; moduli standard da https://www.fantacalcio.it/regolamenti/leghe-private .
+
+Prova reale dell’11ª: Compare e compariell–Fc Piazzese completa con 11 contro 10, Gollini e De Marzi S.V., nessuna riserva d’ufficio. Totali VT90 calibrati 82,4–67,1, risultato 5–1, originali 74,5–63 (3–0). Nessuna statistica o formazione dell’utente modificata nel database.
+
+Verifiche: 53 test su motore, API, snapshot, autorizzazioni e OCR nativo; 12 test delle nuove regole rieseguiti dopo il controllo del ruolo OCR incerto. Browser desktop/mobile: confronto in 10, attivazione di R.U. configurata, distinzione R.U./VT90, download PNG e visibilità dei moduli; nessun errore JavaScript. PNG di prova ignorata da Git: data/runtime/ocr_review/office-reserve-card.png. Nessuna nuova migrazione o import massivo. Server locale attivato dopo verifica dell’assenza di import; PID nel file data/runtime/web_import_center.pid, da rileggere alla ripresa. Health reale 200. La prova POST anonima sul server è stata correttamente respinta 401: l’impostazione corrente dell’utente per il simulatore è guest=false, basic=true, premium=true. Impostazione preservata, nessun accesso forzato e nessun caricamento QA creato; i test POST e dei ruoli sono stati eseguiti nel database isolato.
+
+---
+
+# Voti mancanti dell’11ª: identità listone/API corrette — 1 dicembre 2026
+
+Nella prova Favasuli tabbacchini–ANTIJUVE, stagione 2026–2027, Serie A 11ª / lega 7ª, quattro abbinamenti puntavano agli ID locali del listone senza voti, mentre i voti erano presenti sotto identità API-Football separate. Aggiunti collegamenti verificati esclusivamente nel simulatore, mediante ID provider stabili: Fantacalcio 5750→API 18967 (Østigård), 5792→10097 (Ederson D.S.), 7347→126690 (Bowie), 6052→288006 (Højlund). Profili ufficiali locali, ruolo e club verificati. Nessuna fusione globale dei giocatori né modifica delle statistiche sorgente. I precedenti ID nelle associazioni salvate vengono risolti automaticamente e restano utilizzabili nei confronti già aperti.
+
+VT90 calibrati dell’11ª verificati: Østigård 6,8; Ederson 6,3; Bowie 6,4; Højlund 5,6. Con i bonus originali e le regole del confronto dell’utente: 74,5–72,2 punti, gol 3–2, zero dati mancanti. Per ricalcolare il confronto già aperto usare “Cambia giornata o regole della lega” → “Aggiorna confronto”, mantenendo giornata 11; non serve ricaricare il file.
+
+Corretta anche la UI: il filtro precedente sopprimeva tutti gli avvisi VT90 assente senza creare le corrispondenti righe dubbie. Ora un voto mancante espone il motivo e la selezione del calciatore nei soli dubbi, con disponibilità VT90 nelle opzioni. S.V., partita non conclusa, identità senza voto e intera giornata mancante sono distinti; nessun voto inventato né sostituzione per semplice assenza di dati. Disponibilità puro/calibrato controllata separatamente.
+
+Verifiche: 36 test di simulatore e flusso automatico, comprendenti proprietà privata, ruoli/sospesi, download e snapshot; nuovi casi per ID precedenti, voto singolo mancante, giornata senza calibrati e conflitto tra ID provider. Python/JavaScript validi, git diff --check valido. Browser desktop/mobile: un solo voto mancante mostra un solo dubbio con istruzioni e selezione; nessun errore JavaScript. Prova HTTP con gli undici effettivi dell’utente e squadre QA anonime: confronto completo 3–2; caricamento QA cancellato e nessuna pubblicazione. Server locale aggiornato, health 200; PID corrente nel file data/runtime/web_import_center.pid, da rileggere prima di riavviare.
+
+---
+
+Aggiornamento PNG — 1 dicembre 2026: le card scaricate/condivise mostrano ora le due formazioni effettive affiancate, compresi i subentri, con ruolo, VT90, fantavoto e totale. Restano confronto originale/VT90, badge, principali differenze e legenda bonus. Layout nativi 1080×1350 Feed e 1080×1920 Storia. Controllo visivo di entrambi i formati, compilazione Python e due test API di download/condivisione/snapshot superati. Anteprime sintetiche locali ignorate da Git: data/runtime/ocr_review/lineups-card-post.png e lineups-card-story.png. Server locale aggiornato dopo verifica dell’assenza di import attivi.
+
+# Simulatore automatico e riconoscimento Goncalves/Pote — 1 dicembre 2026
+
+Questa sezione sostituisce il flusso obbligatorio di revisione descritto nelle note del 30 novembre.
+
+- Un solo pulsante “Carica e confronta” per Excel/CSV e screenshot OCR locale. Il confronto parte automaticamente, senza confermare tutta la lista né spuntare la revisione generale.
+- Le due formazioni con V, VT90 e fantavoto VT90 sono visibili subito. Si mostrano da correggere solo le righe dubbie che possono influire sul risultato. Tutti gli altri dati sono modificabili in una sezione facoltativa.
+- Per screenshot con solo FV vengono applicati, quando affidabili e disponibili, i bonus standard locali VT90 per ricavare il voto base. L’assunzione è dichiarata nel riepilogo, risultato pubblico e card PNG; i bonus restano correggibili. Nessun bonus zero inventato se mancano i dati. Un dato OCR di presenza incerto non è trattato come S.V.
+- Le associazioni esplicitamente confermate vengono ricordate soltanto per questa funzionalità e per l’account; gli ospiti usano il browser firmato con scadenza 90 giorni. Nessuna associazione di un utente influenza gli altri. Migrazione 059_simulator_player_associations.sql applicata.
+- Il catalogo calciatori usa l’intera stagione, anche se la giornata richiesta non ha ancora voti. Alias dai profili ufficiali: “Goncalves P.” / “Pedro António Pereira Gonçalves” / “Pote” ora convergono automaticamente su player_id 1513, ruolo C verificato dal profilo API-Football 18748. Nessuna fusione tra omonimi.
+- Giornata iniziale dal calendario locale: ultima trascorsa, con distinzione fra conclusa e semplicemente trascorsa quando il calendario è scaduto. È possibile cambiare stagione, giornata e regole nella sezione dedicata. Non si presume che la giornata della lega coincida con quella Serie A.
+- Diagnosi della prova dell’utente: al controllo del 1 dicembre la stagione 2026–2027 contiene VT90 soltanto fino alla 12ª. La 13ª (28–30 novembre) ha calendario ancora NS/scheduled e zero presenze/statistiche locali. Esistono voti della 13ª del 2025–2026, che non vengono mescolati con la stagione attuale. Default corrente 13 con avviso unico sui dati mancanti. Per confrontarla occorre aggiornare calendario/statistiche e voti: non è stato eseguito alcun import massivo o scarico di dati in questa modifica.
+- Il precedente pulsante poteva fermarsi prima del POST calculate (bonus/voto base non confermati), con messaggio soltanto in cima alla pagina. Errori ora in un riquadro visibile vicino al risultato, con focus e scorrimento. Rimossa la dipendenza dalla spunta generale nel flusso automatico.
+- Restano proprietà privata dei caricamenti, limiti ospiti/piani, snapshot immutabili, pubblicazione esplicita, scadenze e controlli server dei permessi.
+
+Verifiche: 63 test finali su simulatore/manuale/automatico, accessi/trial, import e probabili; anche i 5 test OCR nativi eseguiti con esito positivo (68 controlli di test complessivi, oltre alle prove browser). Chromium desktop e mobile 390px: 22 voti, una sola riga dubbia, correzione ricordata, download PNG, errore 422 visibile e giornata senza dati. Nessun errore JavaScript; errore 422 intenzionale nel test. Screenshot locale ignorato da Git: data/runtime/ocr_review/automatic-desktop.png e automatic-mobile.png. Sul JPEG originale riconosciuti 42/44 nomi: Pote risolto, Skorupski e Bremer restano ambigui in panchina e non bloccano gli undici.
+Prova HTTP sul server aggiornato: default 13, voti fino alla 12, confronto sintetico 12 completo e avviso corretto sulla 13. Caricamento QA eliminato; nessun risultato reale dell’utente pubblicato.
+Server locale riavviato in assenza di import attivi, PID verificato nel file data/runtime/web_import_center.pid, health 200. Rileggere il PID prima di qualsiasi riavvio successivo. Nessun deploy né push effettuato; preservare tutto il working tree preesistente. Referral ancora da implementare.
+
+---
+
+# Screenshot OCR locale completati — 30 novembre 2026
+
+L'utente ha chiesto di procedere con il punto successivo. È stata implementata e attivata l'importazione screenshot nel Simulatore Lega VT90 con Tesseract locale; nessun servizio Vision esterno o abbonamento AI attivato. Referral non ancora implementati.
+
+## Funzionamento corrente
+
+Il selettore del simulatore accetta .xlsx, .csv, .png, .jpg e .jpeg. Gli screenshot supportati sono verticali, di una partita Leghe Classico a due colonne con ruoli colorati. Limiti: 4 MB, 12 megapixel, due elaborazioni contemporanee per processo e circa 26 secondi di budget OCR. Le immagini originali sono elaborate in memoria e non conservate; l'anteprima nel browser è un URL blob locale revocato al nuovo caricamento. Nel DB viene salvata soltanto la bozza strutturata privata con scadenza già prevista dal simulatore.
+
+Installato nel sistema Ubuntu Tesseract 5.5.0 con ita, eng e osd tramite apt. Nessuna nuova dipendenza Python oltre a Pillow/numpy già presenti. README documenta installazione, TESSERACT_BIN e TESSDATA_PREFIX facoltativi. Se Tesseract/lingue mancano, gli screenshot rispondono 503 mentre Excel/CSV funzionano. Nessuna nuova migrazione: restano sufficienti 057 e 058, già applicate.
+
+OCR: nomi/intestazioni letti sull'immagine completa; colonne numeriche lette separatamente per evitare fusioni fra le squadre. Ricerca di marker ruoli colorati e sezione Panchina; colori/frecce MAI usati per decidere chi ha giocato. Riconosciuti sia solo FV sia V/FV sovrapposti. Letture numeriche discordanti restano da verificare. I decimali non sono corretti a intuito: eventuale rilettura usa i pixel e non cambia arbitrariamente le cifre.
+
+Dopo il caricamento l'utente può modificare nomi squadre, moduli, totali, risultato, calciatori, ruoli, titolari/panchina, stato Con voto/S.V. e FV; può aggiungere/rimuovere righe. Le celle non leggibili restano Da verificare, distinte da S.V. Il nome squadra troncato viene segnalato. Giornata Serie A sempre scelta esplicitamente, distinta dalla giornata della lega.
+
+Quando lo screenshot mostra soltanto FV, non si inventa il voto base: per gli effettivi undici usati serve il voto base oppure il bonus della lega confermato dall'utente (V = FV − bonus). I giocatori con voto conservano lo stato played anche quando la base non è ancora nota; non diventano S.V. o sostituzioni automatiche per questo motivo. È sufficiente completare base/bonus dei giocatori effettivamente utilizzati, non di tutta la panchina; stato e FV vanno invece verificati su ogni riga.
+
+Proposte bonus facoltative: derivate dai bonus standard VT90 locali, non dall'immagine e non dichiarate equivalenti alla lega dell'utente. Pulsante individuale Usa e pulsante Usa le proposte nelle celle vuote; nessuna applicazione automatica né bonus zero per mancanza di dati. Esplicito avviso di verificare rigori, assist e porta inviolata. Aggiornamento proposte dopo correzioni degli abbinamenti.
+
+Flusso: carica screenshot → correggi bozza e scegli stagione/giornata → Verifica calciatori → verifica abbinamenti e bonus → spunta la conferma → Confronta. Cambiare nomi/ruoli/titolari-panchina richiede nuova verifica; modifiche ai dati invalidano l'anteprima. Conferma richiesta anche sul server e vincolata a stagione/giornata. Revisioni concorrenti protette da contatore ottimistico; correzioni invalidano snapshot privati precedenti. Download e condivisione mantengono lo snapshot effettivamente verificato. I link pubblici già creati restano immutati.
+
+API nuove: GET/POST /api/league-simulator/{key}/image-review e POST /bonus-hints. Sono soggette alla stessa matrice Ospite/Basic/Premium del simulatore, proprietà del caricamento e scadenza. Le letture OCR non riuscite dopo la prenotazione contano nella quota giornaliera e vengono marcate failed; immagini non valide vengono rifiutate prima dell'OCR.
+Corretto anche il controllo sui browser condivisi: gli import creati da un account richiedono quell'account; il solo cookie visitatore non permette a un altro utente o a un ospite di rileggerli. Gli upload originariamente anonimi rimangono riconoscibili tramite il loro cookie visitatore, anche dopo l'accesso.
+
+## Prove e stato operativo
+
+58 test mirati passati:
+.venv/bin/python -m unittest test_league_screenshot test_league_simulator test_public_access test_import_automation test_probable_source_choices -q
+14 nuovi test screenshot (OCR nativo, due layout, disaccordi numerici, immagine non valida, concorrenza, bonus non inventati, revisione, scadenze/identità, ruoli e sessioni sospese) oltre ai 44 precedenti. Schemi DB temporanei rimossi. Non eseguita l'intera suite storica. Sintassi Python/JS e git diff --check validi.
+
+Chromium desktop/mobile con OCR nativo su immagine di test, DB temporaneo e voti di test: lettura → abbinamenti → applicazione esplicita proposte → conferma → risultato → PNG; modifiche rimuovono l'anteprima e richiedono nuova conferma. Nessun errore JS/API. Larghezza mobile 390px senza overflow pagina. Righe di revisione compattate con controlli bonus/voto e proposta in linea. Artefatti ignorati da Git in data/runtime/ocr_review/.
+
+Campione reale esterno:
+ /home/antonellofederico/projects/esempi/WhatsApp Image 2026-11-30 at 18.46.02.jpeg
+Lettura verificata: 2–3, 73–74.5, 23 giocatori casa e 21 ospiti, 11 titolari per parte, moduli 3-4-3 e 3-5-2, tutti i valori leggibili classificati senza celle unknown nel campione finale; Isaksen e Bijlow 7.5 preservati. La squadra ospite Che Dio mi... resta troncata e da completare dall'utente.
+Smoke sul server attivo con quel file: upload 201, revisione privata 200, confronto senza conferma 409. Nessun bonus della lega dell'utente confermato dagli strumenti e nessuna condivisione reale creata.
+
+Server locale attivo PID 46305 (verificare prima dell'uso), porta 8000, pidfile/log data/runtime/web_import_center.pid e .log. Riavviato soltanto dopo aver verificato assenza di import workflow attivi. Nessun import o ricalcolo massivo avviato.
+Asset OCR aggiornati a v=20261130-ocr-2; se la pagina era già aperta ricaricarla. Avvio Python sempre con percorso lessicale .venv/bin/python, senza risolvere il symlink.
+
+Git: modifiche ancora nella working tree develop, inclusi accessi/prova e prima versione simulatore delle fasi precedenti; nessun push in questa sessione.
+Prossimo punto da concordare: referral e giorni bonus, secondo il parere già salvato; evitare riavvio della prova una-tantum o modifiche implicite a Stripe. Non attivarli senza l'accordo dell'utente.
+
+
+---
+
+# Simulatore Lega VT90, prima versione completata — 30 novembre 2026
+
+L'utente ha approvato la prima versione Excel/CSV e ha chiesto se gli screenshot richiedano necessariamente AI Vision. Risposta: è possibile OCR locale (es. Tesseract) + analisi delle colonne e conferma manuale, senza costi API per immagine; richiede prova sul formato. OCR/screenshot e referral NON sono stati implementati né attivati. Tesseract non è installato. Non affermare che il riconoscimento immagini sia già collaudato.
+
+## Funzionalità completate e attive
+
+Nuova pagina nel menu Consultazione: Simulatore lega VT90, /app?view=league-simulator.
+Inclusa nella matrice amministratore Ospite/Basic/Premium (12 pagine). Pubblica di default, con una partita scelta per caricamento; Basic/Premium possono confrontare l'intera lega. Limiti rolling 24h: ospite 5 file per browser, Basic 20, Premium 100, admin 1000; limiti applicati sul server. Gli ospiti mantengono accesso alla sola stagione corrente. Le nuove POST pubbliche sono permesse solo agli endpoint espliciti di questo modulo, con controlli su pagina, identità, proprietà, origine e dimensioni. Upload anonimo indipendente dall'SDK Clerk; account sospesi rifiutati.
+
+Excel .xlsx con un foglio oppure CSV affiancato Classico, massimo 4 MB, 20 partite, 5000 righe/80 colonne e ZIP espanso 20 MB. Formule, macro/collegamenti esterni e formati non supportati rifiutati. Supportati UTF-8 BOM e CP1252. Nessun file originale salvato: solo dati necessari in DB privato, accessibili 24h. Pulizia dei record scaduti su nuove operazioni.
+
+Abbinamenti conservativi con rapidfuzz, ruolo, club, nomi/alias Fantacalcio e identità già riconciliate nel DB. Nomi ambigui da confermare manualmente. Indicazione esplicita di VT90 disponibile/assente. Nessuna fusione di giocatori o modifica ai dati calcistici eseguita per il simulatore.
+
+Confronto: stessi bonus originali FV−V e stessi subentri per ruolo, secondo ordine panchina e massimo 3/5. Cambia soltanto VT90 puro/calibrato. Soglia gol 66/68/70, intervallo 3/4/5/6, fattore campo 0/1/2. Modificatori, Mantra, cambi modulo e riserva d'ufficio non supportati; totale e risultato originali devono essere ricostruiti. Squadre con meno di 11 voti solo dopo conferma esplicita, nessun voto inventato. VT90 mancante o gara non conclusa blocca la pubblicazione: non sostituisce il calciatore soltanto perché manca una statistica. Duplicate assegnazioni e ruoli incompatibili rifiutati.
+
+IMPORTANTE: giornata della lega e giornata Serie A possono differire. L'utente ha concordato esplicitamente questo punto (“hai ragione hai fatto bene”). Il numero della lega letto dal file è mostrato come informazione; la giornata Serie A viene scelta esplicitamente (campo inizialmente vuoto), non dedotta automaticamente dal numero della lega. Entrambe conservate nel risultato quando diverse.
+
+Risultati verificati congelati con snapshot privato: PNG e condivisione usano gli stessi valori visti in anteprima, anche se i voti vengono aggiornati nel frattempo. Il server verifica token snapshot, proprietà e hash dei parametri. Fino a 40 anteprime conservate per caricamento; se una vecchia anteprima non è più disponibile bisogna ricalcolare.
+
+PNG deterministico Pillow 1080x1350 feed o 1080x1920 storia, brand/logo, risultato originale/VT90, punti, badge ESITO CONFERMATO o RIBALTONE, principali variazioni voto, versione modello. Download privato prima della pubblicazione. Pulsante separato crea link pubblico opaco /s/{token}, valido 30 giorni, della sola partita selezionata. Originale completo sempre privato. Pagina condivisa con Open Graph e CTA al simulatore. API pubbliche limitate agli snapshot esplicitamente condivisi: /api/public/simulations/{token} e /card.png.
+Condivisione nativa file se supportata, link WhatsApp/Telegram/Facebook/X, download per Instagram/TikTok + copia link, copia PNG dove supportata. Nessun invio social automatico eseguito dagli strumenti.
+
+## Migrazioni, dipendenze, verifiche
+
+058_league_simulator.sql APPLICATA. Tabelle league_simulations e league_simulation_shares. La migrazione 057 della precedente funzionalità accessi/prova resta applicata.
+Nuove dipendenze installate nel virtualenv e fissate in requirements.txt: Pillow 13.0.0, rapidfuzz 3.14.6, defusedxml 0.7.1.
+44 test passati: .venv/bin/python -m unittest test_league_simulator test_public_access test_import_automation test_probable_source_choices -v.
+13 test simulatore: Excel/CSV equivalenti, file ostili, bonus una sola volta, S.V. e dati mancanti distinti, ambiguità, ruoli/accessi/sospensioni, proprietà, quote, snapshot immutabili e risultati incompleti non pubblicabili. Schemi DB temporanei rimossi. Sintassi Python/JS e git diff --check validi. Non eseguita l'intera suite storica.
+
+Browser Chromium desktop/mobile: caricamento → abbinamenti → calcolo → download PNG → creazione link → pagina condivisa; nessun errore JS o API. Provato anche con Clerk non raggiungibile per l'ospite. Larghezza mobile 390px senza overflow pagina. Artefatti/script locali ignorati da Git: data/runtime/simulator_review/.
+File Excel dell'utente: lette tutte e 5 le partite, totali originali ricostruiti (ultima squadra in 10, da confermare). Prova selezionando MANUALMENTE Serie A 11: 4 partite complete, prima partita con 4 segnalazioni di dati/abbinamenti mancanti. Questo non costituisce una deduzione automatica che la giornata della lega 7 sia sempre Serie A 11.
+Smoke sul server reale con quel file, partita indice 1, Serie A 11: upload 201, prepare 200, calculate 200 completo, PNG privato 200 image/png. Nessuna condivisione del file reale creata durante lo smoke.
+
+Server locale attivo PID 43442 (verificare prima dell'uso), porta 8000, pidfile/log data/runtime/web_import_center.pid e .log. Avvio con percorso lessicale .venv/bin/python, MAI Path.resolve() sul symlink del Python. Nessun import o ricalcolo massivo lanciato.
+Git: modifiche di oggi (accessi/prova + simulatore) nella working tree di develop, non è stato eseguito push in questa sessione. Prossimo lavoro da concordare: esperimento OCR locale sugli screenshot, eventuali correzioni identità/copertura dei dati, poi referral. Non attivare servizi AI a pagamento o referral senza il nuovo accordo.
+
+
+---
+
+# Accessi pubblici e prova Premium — 30 novembre 2026
+
+## Lavoro completato e attivo
+
+La dashboard /app si apre senza login. Default pubblico: Stagione in corso e massimo 3 profili calciatore distinti per browser, poi invito a registrarsi/accedere. Riaprire lo stesso profilo, anche tramite alias locale/API-Football, non consuma altri slot. Cookie firmato HttpOnly, SameSite=Lax, Secure su HTTPS, durata 180 giorni; DB conserva solo hash del visitatore e identità canoniche, nessun IP. È una quota per browser, aggirabile cancellando i cookie: non presentarla come limite assoluto per persona. Le API accessorie dei profili richiedono uno slot già autorizzato. Gli ospiti consultano solo la stagione corrente.
+
+Impostazioni → Pagine pubbliche, Basic e Premium: matrice per 11 pagine, limite profili 0–20, nuove prove abilitate/disabilitate, durata 1–90 giorni. Default prova 7 giorni; Basic conserva tutte le pagine precedenti e le anteprime esistenti. L'amministratore mantiene accesso; importazioni, revisioni e gestione utenti sempre admin. Analisi e dati personali/rose salvate richiedono un account anche se la pagina Fantacalcio è pubblica. I permessi sono verificati sulle API e rispecchiati nel menu, con salvataggi protetti da revisione concorrente.
+
+Prova Premium opt-in, una volta per account, senza carta né addebito automatico. Pulsante sia in dashboard Basic sia su /premium; data di scadenza visibile. Alla scadenza ogni nuova richiesta ricalcola il piano: torna Basic, salvo abbonamento valido o assegnazione manuale Premium. Non modifica saas_users.plan, i limiti Basic né Stripe. Durata/disattivazione valgono per le nuove attivazioni, senza revocare prove già iniziate. È possibile acquistare durante la prova, mantenendo i controlli contro abbonamenti duplicati. Distinte le fonti premium_source: admin/grant/subscription/trial/basic. Sospensioni locali e Clerk rifiutate; una sessione sospesa non diventa ospite.
+
+Migrazione 057_public_access_and_premium_trials.sql APPLICATA. Tabelle site_access_settings, premium_trials, guest_profile_sessions, guest_profile_views. Nessun import/ricalcolo voti lanciato per questo intervento. Le immagini e gli esempi dell'utente non sono stati copiati nel repository.
+
+## Verifiche
+
+31 test passati: .venv/bin/python -m unittest test_public_access test_import_automation test_probable_source_choices -v.
+I 13 nuovi test usano schemi PostgreSQL temporanei poi rimossi e verificano ruoli, sospensioni, scadenza reale, concorrenza delle quote/attivazioni, alias, API accessorie, validazione impostazioni e conversione prova→checkout con Stripe simulato.
+Compilazione Python 141 file e node --check sui 9 JS modificati; git diff --check valido. Non eseguita l'intera suite storica.
+Chromium: pubblico desktop/mobile, primo–terzo profilo aperti, quarto con registrazione, pannello admin e durata 10 giorni salvata SOLO nello schema temporaneo, attivazione prova da Basic; nessun errore JavaScript. Default DB reale rimasti 3 profili e 7 giorni.
+Schermate e script manuali di controllo ignorati da Git: data/runtime/access_review/.
+Server attivo PID 41078 (verificare prima di usare), porta 8000; pidfile/log data/runtime/web_import_center.pid e .log. Verificati live /api/health, /api/account ospite, /api/seasons corrente, /api/admin/access-settings anonimo negato.
+Per avviare il server usare il percorso lessicale .venv/bin/python: NON risolvere il symlink con Path.resolve(), altrimenti si usa Python di sistema privo di typer.
+Le modifiche di questa sessione sono nella working tree di develop; non è stato eseguito push per questo nuovo lavoro.
+
+## Nuova richiesta: valutazione del Simulatore Lega VT90, prima di implementare
+
+L'utente chiede un parere su pro/contro e proposta prima di procedere. Non è ancora stata sviluppata questa funzionalità.
+Richiesta: import Excel/CSV giornata oppure screenshot Vision, riconoscimento calciatori, ricalcolo VT90 puro/calibrato + bonus/malus, card e condivisione social, referral con giorni Premium configurabili.
+Esempi esterni: /home/antonellofederico/projects/esempi/. Il file è XLSX (non CSV): astapiazza-2026-2027_formazioni_784052_g7.xlsx, foglio Giornata 7, 155 righe/33 colonne, 5 partite; sezioni affiancate, titolari e panchine. La legenda dice esplicitamente che le colonne G/GS/... sono BONUS/MALUS IN PUNTI, non quantità. Ammonizioni/espulsioni anche tramite stile: CSV perde questa informazione; delta FV−V può preservare il totale bonus della lega.
+Ultimo screenshot utile: WhatsApp Image 2026-11-30 at 18.46.02.jpeg. Mostra 2–3, 73–74.5, moduli e panchine. Totali ricostruibili con Lontani al posto di Davis K. e Coulibaly L. al posto di Conceição. Non mostra stagione/giornata; nome squadra destra troncato. Mostra fantavoti singoli, non necessariamente voti puri.
+Precedenti screenshot ritagliato/in diretta: frecce rosse con voti presenti NON significano non ha giocato; non usare colori/frecce per decidere automaticamente presenze/sostituzioni. Alcuni nomi abbreviati/troncati e righe segnaposto: necessaria conferma dei casi ambigui.
+
+Proposta da sottoporre all'utente:
+- Prima XLSX/CSV Classico + revisione dei nomi e ricostruzione del totale tradizionale, poi ricalcolo e card/link pubblico di una partita; Vision in seconda fase con budget per account e correzione manuale, referral dopo consolidamento.
+- Default confronto equo: stessi bonus/regole e undici effettivi dopo le sostituzioni, cambiano solo i voti. Modalità avanzata separata per bonus VT90/regole personalizzate e ricalcolo completo delle sostituzioni. Non confondere voto assente per dati mancanti con S.V. reale; nessuno zero o sostituzione inventata. Gestire modificatori, capitano, riserva d'ufficio o dichiarare non supportati.
+- Motore esistente contiene vt90, vt90_calibrated, fvt90 e fvt90_calibrated: riusarlo e non sommare i bonus due volte. Card deve mostrare copertura e versione delle regole; ESITO CONFERMATO se resta 1/X/2, non RISULTATO CONFERMATO quando cambia il punteggio.
+- Card 1080x1350 per feed e 1080x1920 per storie. PNG deterministico; link condiviso con risultato e anteprima Open Graph. Web Share files solo se supportato/HTTPS; link WhatsApp/Telegram/Facebook/X non garantiscono allegato immagine. Instagram/TikTok download + copia link con istruzioni adeguate alla piattaforma.
+- Referral +3 giorni e max 30 giorni BONUS configurabili, premio solo dopo email verificata e primo utilizzo reale; registro premi idempotente, un solo invitante per nuovo account, niente auto-inviti. Non resettare la prova una-tantum e non spostare implicitamente le scadenze Stripe; bonus separati per account paganti.
+- Integrare la pagina nella nuova matrice accessi e il referral nel sistema Premium già creato; evitare un secondo sistema di utenti/piani/permessi. Consiglio pubblico una partita/demo/file; Vision con account e quote, Premium batch/salvataggi maggiori.
+
+Fonti tecniche consultate (per motivare limiti social/Vision): https://developer.mozilla.org/en-US/docs/Web/API/Web_Share_API, https://web.dev/articles/web-share, https://developers.facebook.com/docs/sharing/webmasters/ e https://ai.google.dev/gemini-api/docs/structured-output (redirect a aistudio.google.com/docs/structured-output). Output JSON conforme non garantisce nomi/voti estratti correttamente.
+
+
+---
+
 # Importazioni, automazioni e probabili formazioni completate — 27 novembre 2026
 
 L'utente conclude il lavoro per questa settimana e chiede di salvare il punto di ripresa e tutte le modifiche su Git. Richieste completate; nessun intervento funzionale ancora pendente. Alla prossima sessione leggere questo checkpoint e concordare il nuovo lavoro, senza ripetere acquisizioni o ricalcoli già eseguiti.
@@ -783,3 +1382,5 @@ identita univoche e audit; gli import storici non riattivano calciatori.
    recupero account, monitoraggio, prove di carico e ripristino prima del pubblico.
 
 AGENTS.md esistente preservato. google.png preesistente non toccato.
+
+Checkpoint finale richiesto dall’utente: leggere il riepilogo iniziale e data/runtime/session_progress_20261203.json alla ripresa. Consegna completata: leghe, gestione prove utenti e feedback richieste squadra. Ultimo server verificato PID 101227. Avatar 247 pronti, 2340 pendenti con riferimento; nessun lotto attivo, prosecuzione a lotti autorizzata. Non assegnare automaticamente le richieste reali e non azzerare la prova reale di test_basic. Conservare il worktree e tutti gli account test. Nessuna credenziale in questo checkpoint.

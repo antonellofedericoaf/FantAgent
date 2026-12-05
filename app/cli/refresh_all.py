@@ -10,7 +10,7 @@ def refresh_all(
     sources: str = typer.Option("api_football,sofascore,diretta,probable_lineups", "--sources", help="Fonti separate da virgola; aggiungi fantacalcio se desiderato."),
     days: int = typer.Option(7, "--days", min=1, max=30),
     event_limit: int = typer.Option(3, "--event-limit", min=1, max=10),
-    max_requests: int = typer.Option(120, "--max-requests", min=10, max=500),
+    max_requests: int = typer.Option(7500, "--max-requests", min=10, max=7500),
 ):
     """Aggiorna insieme le fonti selezionate, senza recupero massivo dello storico."""
     try:

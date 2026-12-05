@@ -1,0 +1,30 @@
+{
+  "model": "vt90_v4.2",
+  "old_pid": 66900,
+  "pid": 79057,
+  "health": {
+    "status": "ok",
+    "service": "fantagent"
+  },
+  "results": [
+    {
+      "season": "2025-2026",
+      "model_version": "vt90_v4.2",
+      "appearances": 17776,
+      "rated": 10657,
+      "sv": 7119,
+      "data_version": "e9444d43207d7d311520c9c1d2a0bd1e",
+      "generated_at": "2026-12-03T17:44:06.007214+00:00"
+    },
+    {
+      "season": "2026-2027",
+      "model_version": "vt90_v4.2",
+      "appearances": 12712,
+      "rated": 5298,
+      "sv": 7414,
+      "data_version": "e9444d43207d7d311520c9c1d2a0bd1e",
+      "generated_at": "2026-12-03T17:44:27.301087+00:00"
+    }
+  ],
+  "error": null
+}

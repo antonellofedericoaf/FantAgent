@@ -1,0 +1,137 @@
+
+.managed-leagues{--ml-accent:#32c5a5;--ml-line:#26394d}
+.ml-head,.ml-toolbar,.ml-tabs,.ml-actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.ml-head{justify-content:space-between;margin-bottom:20px}.ml-head h2{margin:0}.ml-tabs{margin:18px 0;border-bottom:1px solid var(--ml-line);padding-bottom:12px}
+.ml-tabs button[aria-selected=true]{background:var(--ml-accent);color:#08241f}.ml-note{border-left:3px solid var(--ml-accent);background:#142c35;padding:14px 18px;line-height:1.55;border-radius:6px;color:#dcf4ef}
+.ml-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}.ml-card{border:1px solid var(--ml-line);border-radius:14px;padding:20px;background:#132235}
+.ml-card strong{font-size:20px;display:block;margin-bottom:8px}.ml-card p{color:#bbcadc}.ml-fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px;margin:16px 0}
+.ml-fields label{display:flex;flex-direction:column;gap:7px}.ml-fields input,.ml-fields select,.managed-leagues select,.managed-leagues input{min-height:40px;font-size:15px;max-width:100%}
+.ml-check{display:flex!important;flex-direction:row!important;align-items:center;gap:9px!important}.ml-check input{width:18px;min-height:18px}
+.ml-status{margin:12px 0;color:#a8e8d9;white-space:pre-line}.ml-status.error{color:#ffb6b6}
+.ml-scroll{overflow:auto}.managed-leagues table{font-size:15px;width:100%;border-collapse:collapse}.managed-leagues td,.managed-leagues th{padding:10px 12px;text-align:left;border-bottom:1px solid #26394d}
+.managed-leagues small{font-size:13px;color:#b9c9d9}.ml-chip{display:inline-block;padding:4px 8px;border-radius:6px;background:#23384d;font-size:13px}.ml-good{color:#69e4bc}.ml-muted{color:#adbed0}
+.ml-roster-row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:11px 0;border-bottom:1px solid var(--ml-line)}
+.ml-roster-row button{flex:1;text-align:left;background:transparent;color:inherit;padding:5px;border:0}
+.ml-pitch-wrap{display:grid;grid-template-columns:minmax(320px,1fr) minmax(340px,1fr);gap:22px}
+.ml-pitch{min-height:500px;background:repeating-linear-gradient(0deg,#174c43 0,#174c43 72px,#1b5549 72px,#1b5549 144px);border:2px solid #5b9988;border-radius:14px;padding:20px 10px;display:flex;flex-direction:column;justify-content:space-between;position:relative}
+.ml-pitch:before{content:"";position:absolute;inset:50% 0 auto;height:1px;background:#77ad9970;pointer-events:none}
+.ml-pitch-line{display:flex;justify-content:space-evenly;gap:6px;z-index:1}.ml-slot{width:110px;text-align:center;font-size:14px}
+.ml-slot>button{display:block;width:100%;padding:8px 3px;background:#102b34e8;border:1px solid #81b9a2;color:#fff;border-radius:10px}
+.ml-shirt{font-size:30px;display:block;color:#a1f2d5}.ml-slot small{display:block;color:#dcf8ef}.ml-slot .ml-badges{display:flex;justify-content:center;gap:4px;margin:5px}
+.ml-slot .ml-badges button{font-size:12px;padding:3px 6px;min-height:24px}.ml-badges button.active{background:#e2bf5e;color:#171c22}
+.ml-bench{list-style:none;padding:0;counter-reset:bench}.ml-bench li{display:flex;gap:9px;align-items:center;padding:9px;border-bottom:1px solid var(--ml-line);counter-increment:bench}.ml-bench li:before{content:counter(bench);color:#93b5c5;min-width:20px}.ml-bench span{flex:1}.ml-bench button{padding:5px 9px}
+.ml-match{display:grid;grid-template-columns:1fr 1fr;gap:18px}.ml-match-team{min-width:0}.ml-vote{border:0;background:#163b3e;color:#85efd1;text-decoration:underline;padding:4px 7px;border-radius:5px}
+.ml-result-player{display:grid;grid-template-columns:1fr 65px 80px;gap:8px;border-bottom:1px solid var(--ml-line);padding:10px 0;font-size:14px}
+.ml-modal{max-width:900px;width:calc(100% - 32px);max-height:85vh;overflow:auto;background:#132235;color:#e5edf5;border:1px solid #466478;border-radius:14px;padding:24px}.ml-modal::backdrop{background:#030b13c9}
+.ml-modal pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:13px;color:#bfd6e7}.ml-modifier{border:1px solid var(--ml-line);border-radius:10px;padding:14px;margin:12px 0}.ml-band{display:flex;gap:8px;margin:8px 0;align-items:center}.ml-band input{width:100px}
+.ml-section-title{margin-top:24px}.ml-import-team{margin:12px 0;border:1px solid var(--ml-line);border-radius:10px;padding:16px}.ml-import-team summary{cursor:pointer;font-size:17px}
+.ml-import-team input[list]{width:100%;min-width:190px}
+@media(max-width:850px){.ml-pitch-wrap,.ml-match{grid-template-columns:1fr}.ml-pitch{min-height:450px}.ml-slot{width:90px;font-size:12px}.ml-slot>button{padding:6px 1px}.ml-fields{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:450px){.ml-fields{grid-template-columns:1fr}.ml-tabs{gap:7px}.ml-tabs button{font-size:14px;padding:8px}.ml-pitch-wrap{display:block}.ml-slot{font-size:11px}.ml-head h2{font-size:23px}.ml-card{padding:15px}}
+
+.ml-shirt{width:36px;height:34px;background:#a1f2d5;margin:0 auto 5px;clip-path:polygon(25% 0,40% 8%,60% 8%,75% 0,100% 20%,85% 43%,75% 35%,75% 100%,25% 100%,25% 35%,15% 43%,0 20%)}
+
+.managed-leagues button{font:inherit;font-size:14px;font-weight:600;line-height:1.35;border:1px solid #38576c;border-radius:8px;padding:9px 13px;background:#1a3b50;color:#def3fa;cursor:pointer}
+.managed-leagues button:hover{background:#24556b}.managed-leagues button:disabled{opacity:.55;cursor:default}
+.managed-leagues button:focus-visible,.managed-leagues input:focus-visible,.managed-leagues select:focus-visible{outline:2px solid #6be4cf;outline-offset:3px}
+.managed-leagues button[data-lineup="save"],.managed-leagues #pub-publish,.managed-leagues .primary{background:#32c5a5;color:#092c27;border-color:#32c5a5}
+.ml-pitch-wrap>div:last-child{max-height:850px;overflow-y:auto;scrollbar-color:#466d7e transparent;padding-right:10px}
+.managed-leagues .ml-slot .ml-badges button{min-width:28px;padding:3px 6px}
+@media(max-width:850px){.ml-pitch-wrap>div:last-child{max-height:650px;margin-top:22px}.ml-pitch-wrap>div:last-child h3{margin-top:0}.ml-pitch-line{gap:4px}.ml-slot{min-width:0}.managed-leagues .ml-tabs button{padding:9px 11px}}
+
+/* Listone builder keeps readable names and separates the pool from the selected 25. */
+.managed-leagues .ml-listone-grid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:18px;align-items:start}
+.managed-leagues .ml-listone-grid .ml-card{min-width:0}
+.managed-leagues .ml-listone-pool{max-height:740px;overflow:auto}
+.managed-leagues .ml-listone-grid .ml-roster-row{gap:10px;align-items:center;padding:8px 0}
+.managed-leagues .ml-listone-grid .ml-roster-row>span:first-child{min-width:0;overflow-wrap:anywhere}
+.managed-leagues .ml-listone-grid .ml-roster-row>span:last-child{white-space:nowrap;flex-shrink:0}
+.managed-leagues .ml-listone-grid .ml-roster-row button{min-width:36px;min-height:36px;margin-left:6px;padding:4px 8px}
+.managed-leagues .ml-listone-grid summary{padding:10px 0;font-weight:600}
+@media(max-width:850px){.managed-leagues .ml-listone-grid{grid-template-columns:minmax(0,1fr)}.managed-leagues .ml-listone-pool{max-height:380px}}
+
+/* Formation editor: generated portraits, explicit bench slots and click/drag placement. */
+.managed-leagues .ml-avatar{display:block;width:68px;height:68px;object-fit:contain;flex-shrink:0;margin:0 auto 4px;filter:drop-shadow(0 2px 3px #001c2380)}
+.managed-leagues .ml-avatar-small,.ml-modal .ml-avatar-small{width:42px;height:42px;margin:0;object-fit:contain;flex-shrink:0}
+.managed-leagues .ml-slot{flex:1;min-width:0;max-width:112px}
+.managed-leagues .ml-player-slot{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:130px;gap:3px;cursor:pointer}
+.managed-leagues .ml-slot-name{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;overflow-wrap:anywhere;line-height:1.22;font-size:13px;font-weight:600;max-width:100%}
+.managed-leagues .ml-player-slot small{display:block;max-width:100%;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font-size:11px}
+.managed-leagues .ml-empty-avatar{display:flex;width:56px;height:56px;border:1px dashed #9acfb5a0;border-radius:50%;align-items:center;justify-content:center;font-size:28px;color:#c5f5e1;margin:7px auto}
+.managed-leagues .ml-pitch{min-height:620px;gap:20px;padding:20px 10px}
+.managed-leagues .ml-drop-active{outline:3px solid #adf269;outline-offset:3px;border-radius:10px}
+.managed-leagues .ml-bench-slots{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.managed-leagues .ml-bench-slot{position:relative;min-width:0}
+.managed-leagues .ml-bench-slot .ml-player-slot{width:100%;padding:10px 4px;min-height:145px;background:#102b3e}
+.managed-leagues .ml-slot-number{position:absolute;top:6px;left:6px;background:#284c5c;border-radius:5px;font-size:11px;padding:2px 5px}
+.managed-leagues .ml-roster-pool .ml-roster-row button{display:flex;align-items:center;gap:9px;min-width:0;text-align:left}
+.managed-leagues .ml-roster-pool .ml-roster-row button>span{min-width:0;overflow-wrap:anywhere}
+.managed-leagues .ml-roster-pool .ml-roster-row button[aria-pressed=true]{outline:2px solid #8febca;border-radius:8px}
+.managed-leagues .ml-roster-pool strong{font-size:14px}
+.managed-leagues .ml-roster-pool small,.managed-leagues .ml-player-insights small{display:block;font-size:11px}
+.managed-leagues .ml-player-insights{font-size:13px;flex-shrink:0;text-align:right}
+.ml-modal .ml-picker-player{display:flex;align-items:center;gap:12px;width:100%;background:#163145;color:#e3f2f7;border:1px solid #345365;border-radius:9px;padding:10px;text-align:left;font:inherit;margin:7px 0}
+.ml-modal .ml-picker-player[hidden]{display:none}
+.ml-modal .ml-picker-player strong,.ml-modal .ml-picker-player small{display:block}
+.ml-modal .ml-picker-player small{color:#b4cbd7;margin-top:3px}
+.ml-modal input[type=search]{width:100%;padding:10px;margin:10px 0;background:#0d2436;border:1px solid #496978;color:#fff;border-radius:8px}
+.ml-modal #ml-picker-players{max-height:52vh;overflow:auto}
+.managed-leagues .ml-calendar-head{display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap}
+.managed-leagues .ml-calendar-head h3{margin:4px 0}
+.managed-leagues .ml-calendar-head .ml-fields{min-width:min(100%,360px)}
+.managed-leagues .ml-calendar-table{border:1px solid #304658;border-radius:12px;margin:18px 0;background:#11263a}
+.managed-leagues .ml-calendar-table th{background:#1b3449;color:#b5cfdc;font-size:12px;text-transform:uppercase;letter-spacing:.04em}
+.managed-leagues .ml-calendar-table td{padding-top:18px;padding-bottom:18px}
+.managed-leagues .ml-calendar-table .ml-score-column{text-align:center}
+.managed-leagues .ml-calendar-score{display:inline-block;font-size:23px;font-weight:700;white-space:nowrap;color:#e3f8f2}
+.managed-leagues .ml-team-cell{display:flex;align-items:center;gap:10px;min-width:110px}
+.managed-leagues .ml-team-initial{display:flex;width:35px;height:35px;border-radius:10px;background:#284c61;align-items:center;justify-content:center;font-size:11px;flex-shrink:0}
+.managed-leagues .ml-match-card{border:1px solid #345469;border-radius:14px;margin:20px 0;padding:16px;background:#102539}
+.managed-leagues .ml-match-banner{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;text-align:center;gap:16px;border-bottom:1px solid #345469;padding:12px 0 20px}
+.managed-leagues .ml-match-banner strong{font-size:18px;overflow-wrap:anywhere}
+.managed-leagues .ml-match .ml-pitch{min-height:620px}
+.managed-leagues .ml-score-slot{text-align:center;padding:8px 3px;background:#123d3be0;border-radius:10px;color:#fff}
+.managed-leagues .ml-score-slot .ml-slot-name{font-size:12px}
+.managed-leagues .ml-score-slot small{display:block;color:#dbf4ea;font-size:11px}
+.managed-leagues [data-score-mode][aria-pressed=true]{background:#32c5a5;color:#082a25}
+.managed-leagues .ml-score-list{overflow:auto}
+.managed-leagues .ml-score-list th{font-size:12px}
+.managed-leagues .ml-score-player{display:flex;align-items:center;gap:8px;min-width:150px}
+.managed-leagues .ml-score-player small{display:block;font-size:11px}
+.managed-leagues .ml-score-bench>div{display:flex;align-items:center;gap:8px;border-bottom:1px solid #304759;padding:8px 0;position:relative;font-size:12px}
+.managed-leagues .ml-score-bench .ml-slot-number{position:static;flex-shrink:0}
+.managed-leagues .ml-score-bench>div>span:nth-last-child(2){flex:1}
+@media(max-width:1100px){.managed-leagues .ml-match .ml-avatar{width:52px;height:52px}.managed-leagues .ml-bench-slots{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:850px){.managed-leagues .ml-bench-slots{grid-template-columns:repeat(4,minmax(0,1fr))}.managed-leagues .ml-match .ml-avatar{width:64px;height:64px}}
+@media(max-width:500px){
+ .managed-leagues .ml-pitch{padding:18px 6px;min-height:540px;gap:14px}
+ .managed-leagues .ml-pitch .ml-avatar,.managed-leagues .ml-match .ml-pitch .ml-avatar{width:46px;height:46px}
+ .managed-leagues .ml-player-slot{min-height:112px;padding:6px 2px}
+ .managed-leagues .ml-slot-name{font-size:10px}
+ .managed-leagues .ml-player-slot small{font-size:9px}
+ .managed-leagues .ml-empty-avatar{width:40px;height:40px;font-size:23px}
+ .managed-leagues .ml-bench-slots{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+ .managed-leagues .ml-bench-slot .ml-player-slot{min-height:130px}
+ .managed-leagues .ml-roster-pool .ml-roster-row{gap:4px}
+ .managed-leagues .ml-player-insights{max-width:100px}
+ .managed-leagues .ml-match-card{padding:10px}
+ .managed-leagues .ml-match-banner{gap:7px}
+ .managed-leagues .ml-match-banner strong{font-size:13px}
+ .managed-leagues .ml-match .ml-pitch{min-height:540px}
+ .managed-leagues .ml-calendar-head .ml-fields{width:100%}
+}
+
+/* Clearly separate the delivered bench from the starting XI in both report views. */
+.managed-leagues .ml-score-list .ml-score-section th{background:#1b3c48;color:#b8f3df;font-size:13px;font-weight:700;letter-spacing:.04em;border-top:2px solid #477a7c;padding:12px}
+.managed-leagues .ml-score-bench .ml-bench-role{font-size:11px;padding:3px 5px;flex-shrink:0;max-width:76px;overflow-wrap:anywhere}
+.managed-leagues .ml-score-bench>div>span:nth-last-child(2){min-width:0;overflow-wrap:anywhere}
+
+.ml-provisional-vote{display:inline-flex;flex-direction:column;align-items:center;color:var(--text);font-weight:700}
+.ml-provisional-vote small{font-size:.65rem;font-weight:400;color:var(--muted)}
+.ml-partial{display:flex;flex-direction:column;gap:.45rem;padding:1rem;margin-top:1rem;border:1px solid #d59b36;border-radius:.75rem;background:rgba(213,155,54,.09)}
+.ml-partial strong{font-size:1.05rem}.ml-partial small{line-height:1.5}
+
+.ml-team-heading{display:flex;align-items:center;justify-content:space-between;gap:.75rem;flex-wrap:wrap}
+.ml-team-points{display:inline-flex;align-items:baseline;gap:.4rem;white-space:nowrap}
+.ml-team-points strong{font-size:1.35rem}.ml-team-points small{font-size:.75rem;font-weight:400;color:var(--muted)}
+.ml-kickoff{display:block;line-height:1.35;white-space:normal;color:var(--muted)}

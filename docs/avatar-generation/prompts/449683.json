@@ -1,0 +1,24 @@
+{
+  "api_id": "449683",
+  "player_id": 1584,
+  "name": "Taho Alain",
+  "team": "Inter",
+  "priority": 0,
+  "shirt_colors": [
+    "#1763a2",
+    "#101a2a"
+  ],
+  "photo_url": "https://media.api-sports.io/football/players/449683.png",
+  "reference": "data/runtime/player_avatars/references/449683.png",
+  "avatar_status": "ready",
+  "reference_status": "available",
+  "reference_hash": "c45683b1e1a701272e2f5b9200fbf3e75b02ca1857b9196190d73cbbe5f4d0be",
+  "generation_state": "ready",
+  "avatar_file": "app/web/static/player_avatars/cartoon-v2/449683.png",
+  "generation_method": "built-in image_gen",
+  "avatar_style": "cartoon-v2",
+  "generated_original": "/mnt/c/Users/antonello.federico/.codex/generated_images/01a231a9-3ae3-79a0-9413-4ecad0aee195/exec-b9e586ff-e66b-42b0-a9f3-86e5b61807eb.png",
+  "prompt": "Use case: stylized-concept. Asset type: original cartoon football player avatar for a dashboard, unmistakably drawn even at 72 pixels. Subject: Taho Alain. Input images: image 1 is ONLY appearance reference. Preserve these observed broad traits: fair lightly pink skin, short tousled light brown hair with curly ash blond highlights and darker roots, brown eyes, youthful clean shaven face and narrow straight brows. Image 2 is ONLY the approved cartoon STYLE reference; match the graphic proportions and outlines, never copy its face or complexion. Create an original friendly, respectful sports caricature: oversized head, compact shoulders, slightly oversized expressive eyes, simplified geometric nose and mouth, very thick dark navy outlines, large FLAT color areas, ONE hard-edged shadow tone per material. Hair and facial hair in simple graphic shapes without individual strands. Keep image 1 skin tone, hair color and eye color. Centered forward-facing head and short shoulders in a square, all hair and ears inside with margin, pleasant relaxed smile. Plain unbranded sports shirt in #1763a2,#101a2a. No sponsor, badge or logo. Genuinely transparent RGBA background. No text, frame or watermark. Avoid all photorealism, pores, skin texture, realistic lighting, soft gradients, detailed hair and painterly rendering.",
+  "generated_at": "2026-12-05T09:34:56.565183+00:00",
+  "visual_review": "approved: reference traits, approved cartoon style, no branding"
+}

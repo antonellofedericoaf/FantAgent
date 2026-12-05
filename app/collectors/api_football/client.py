@@ -12,15 +12,23 @@ class ApiFootballError(RuntimeError):
     pass
 
 
+class ApiFootballQuotaError(ApiFootballError):
+    def __init__(self,message,reason):
+        super().__init__(message)
+        self.reason=reason
+
 class ApiFootballClient:
     BASE_URL = "https://v3.football.api-sports.io"
     _request_lock = threading.Lock()
 
-    def __init__(self, api_key=None, session=None, max_requests=None, minimum_interval=0):
+    def __init__(self, api_key=None, session=None, max_requests=None, minimum_interval=0, quota=None):
         load_dotenv()
         self.api_key = api_key if api_key is not None else os.getenv("API_FOOTBALL_KEY", "")
         self.session = session or requests.Session()
-        self.max_requests = int(max_requests if max_requests is not None else os.getenv("API_FOOTBALL_MAX_REQUESTS", "90"))
+        from app.services.api_football_quota_service import ApiFootballQuotaService,DAILY_LIMIT
+        self.quota=quota if quota is not None else ApiFootballQuotaService()
+        self.daily_exhausted=False
+        self.max_requests = int(max_requests if max_requests is not None else DAILY_LIMIT)
         if self.max_requests < 1:
             raise ValueError("API_FOOTBALL_MAX_REQUESTS deve essere positivo.")
         self.requests_made = 0
@@ -53,14 +61,24 @@ class ApiFootballClient:
         page = 1
         while True:
             with self._request_lock:
-                if self.requests_made >= self.max_requests or self.remaining == 0:
-                    raise ApiFootballError("Budget richieste API-Football esaurito. Riprendi dopo il rinnovo della quota.")
+                if self.remaining == 0:
+                    self.daily_exhausted=True
+                    raise ApiFootballQuotaError("Quota giornaliera API-Football esaurita. Riprendi dopo il rinnovo della quota.","daily")
+                if self.requests_made >= self.max_requests:
+                    raise ApiFootballQuotaError("Limite richieste del singolo avvio API-Football raggiunto; la quota giornaliera può essere ancora disponibile.","run_limit")
                 if self.rate_remaining == 0:
                     raise ApiFootballError("Limite al minuto API-Football raggiunto. Riprova pi? tardi.")
                 delay = self.minimum_interval - (time.monotonic() - self._last_request_at)
                 if delay > 0:
                     time.sleep(delay)
                 self._last_request_at = time.monotonic()
+                from app.services.api_football_quota_service import DailyQuotaExceeded
+                try:
+                    quota_day=self.quota.reserve()
+                except DailyQuotaExceeded as error:
+                    self.daily_exhausted=True
+                    raise ApiFootballQuotaError(str(error),"daily") from None
+                self.requests_made += 1
                 try:
                     response = self.session.get(
                         f"{self.BASE_URL}/{endpoint}",
@@ -70,10 +88,11 @@ class ApiFootballClient:
                         allow_redirects=False,
                     )
                 except requests.RequestException:
+                    self.quota.observe(quota_day)
                     raise ApiFootballError("Connessione API-Football non riuscita.") from None
-                self.requests_made += 1
                 self.remaining = self._quota(response.headers, "x-ratelimit-requests-remaining")
                 self.rate_remaining = self._quota(response.headers, "x-ratelimit-remaining")
+                self.quota.observe(quota_day,self._quota(response.headers,"x-ratelimit-requests-limit"),self.remaining)
                 if response.status_code != 200:
                     raise ApiFootballError(f"API-Football HTTP {response.status_code}: accesso o quota non disponibili.")
                 try:

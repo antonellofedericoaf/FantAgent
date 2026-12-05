@@ -3,6 +3,7 @@
   const get = id => document.getElementById(id);
   const message = get("message"), checkout = get("checkout"), portal = get("portal");
   const refresh = get("refresh-status"), login = get("login");
+  const trialButton = get("start-trial"), trialInfo = get("trial-info");
   let billing = null, loading = false, redirecting = false, plans = null;
   const state = new URLSearchParams(window.location.search).get("checkout");
   const number = (value, fallback) => Number.isInteger(value) && value >= 0 ? value : fallback;
@@ -10,6 +11,8 @@
   function say(text) { message.textContent = text; }
   function signedOut() {
     billing = null; checkout.disabled = true; portal.hidden = true; login.hidden = false;
+    trialButton.hidden = true;
+    api("/api/access").then(config=>{get("trial-signup").hidden=!config.trial_enabled;trialInfo.textContent=config.trial_enabled?"Registrati e prova Premium per "+config.trial_days+" giorni.":"Le nuove prove Premium sono temporaneamente disattivate.";}).catch(()=>trialInfo.textContent="Accedi per verificare la disponibilità della prova.");
     get("current-plan").textContent = "Accedi al tuo account per verificare il piano.";
     get("purchase-info").textContent = "Accedi per verificare la disponibilità e gestire il tuo piano.";
     get("usage").textContent = "";
@@ -24,7 +27,7 @@
       signedOut();
       throw new Error("Accedi per gestire il tuo piano.");
     }
-    if (!response.ok) throw new Error(typeof payload.detail === "string" ? payload.detail : "Operazione non disponibile. Riprova tra poco.");
+    if (!response.ok) throw new Error(typeof payload.detail === "string" ? payload.detail : payload.detail?.message || "Operazione non disponibile. Riprova tra poco.");
     return payload;
   }
   const money=cents=>new Intl.NumberFormat('it-IT',{style:'currency',currency:'EUR'}).format(cents/100);
@@ -55,12 +58,20 @@
     billing = result;
     if (result.plans) renderPublicPlans(result.plans);
     const premium = ent.premium, enabled = configured(result), subscription = result.subscription;
+    const trial = ent.trial || {}, trialActive = trial.active && premium && !subscription;
+    trialButton.hidden = !trial.eligible; trialButton.disabled = false;
+    trialButton.textContent = "Attiva " + trial.days + " giorni gratis";
+    get("trial-signup").hidden = true;
+    trialInfo.textContent = trialActive ? "Premium in prova fino al " + new Date(trial.expires_at).toLocaleString("it-IT") + "."
+      : trial.claimed ? (premium ? "Hai già utilizzato la prova gratuita." : "La tua prova Premium è terminata. Ora usi Basic.")
+      : trial.eligible ? "Tutte le funzioni Premium per " + trial.days + " giorni dall’attivazione."
+      : premium ? "Premium è già attivo sul tuo account." : "Le nuove prove Premium sono temporaneamente disattivate.";
     login.hidden = true;
-    checkout.textContent = enabled && result.mode === "test" ? "Prova Premium (test)" : "Passa a Premium";
-    checkout.hidden = premium; checkout.disabled = !enabled || premium || redirecting;
+    checkout.textContent = enabled && result.mode === "test" ? "Abbonati a Premium (test)" : "Passa a Premium";
+    checkout.hidden = premium && !trialActive; checkout.disabled = !enabled || (premium && !trialActive) || redirecting;
     portal.hidden = !subscription; portal.disabled = !enabled || redirecting;
     get("basic-current").hidden = premium; get("premium-current").hidden = !premium;
-    get("current-plan").textContent = premium ? "Il tuo piano: Premium attivo" : "Il tuo piano: Basic";
+    get("current-plan").textContent = trialActive ? "Il tuo piano: Premium in prova" : premium ? "Il tuo piano: Premium attivo" : "Il tuo piano: Basic";
     document.querySelectorAll("[data-limit]").forEach(node => {
       const fallback = {analysis: 3, player_form: 7, deals: 7, probable_lineups: 1,squad_create:1,squad_save:1,squad_evaluate:1,squad_advice:1};
       node.textContent = number(ent.limits?.[node.dataset.limit], fallback[node.dataset.limit]);
@@ -70,12 +81,12 @@
       : number(usage.remaining, Math.max(0, maximum - number(usage.used, 0))) + " analisi su " + maximum + " disponibili oggi · Rinnovo a mezzanotte, ora italiana.";
     get("purchase-info").textContent = !enabled
       ? "Gli abbonamenti non sono ancora disponibili. Al momento non è possibile acquistare Premium da questa pagina."
-      : premium ? "Il tuo account ha già accesso alle funzionalità Premium."
+      : premium && !trialActive ? "Il tuo account ha già accesso alle funzionalità Premium."
       : result.mode === "test" ? "Ambiente di test: usa soltanto carte di prova Stripe. Nessun addebito reale."
       : "Prezzo, periodicità e condizioni sono mostrati nel checkout sicuro Stripe prima della conferma.";
     get("subscription-info").textContent = subscription
       ? enabled ? "Gestisci pagamenti e abbonamento nel portale sicuro Stripe." : "La gestione dell’abbonamento è temporaneamente non disponibile."
-      : premium ? "Premium è abilitato sul tuo account. Non risulta un abbonamento Stripe da gestire."
+      : trialActive ? "La prova non crea abbonamenti né addebiti. Puoi scegliere di abbonarti per continuare dopo la scadenza." : premium ? "Premium è abilitato sul tuo account. Non risulta un abbonamento Stripe da gestire."
       : "Non risulta un abbonamento da gestire.";
     say(state === "success" && !premium
       ? "Checkout completato. In attesa della conferma del servizio pagamenti: il piano resta Basic finché il server non conferma l’attivazione. Usa “Aggiorna stato del piano” tra qualche istante."
@@ -99,7 +110,7 @@
   }
   async function redirect(path) {
     if (loading || redirecting || !billing || !configured(billing)) return;
-    if (path.endsWith("/checkout") && billing.entitlements.premium) return;
+    if (path.endsWith("/checkout") && billing.entitlements.premium && !billing.entitlements.trial?.active) return;
     if (path.endsWith("/portal") && !billing.subscription) return;
     redirecting = true; checkout.disabled = true; portal.disabled = true; refresh.disabled = true;
     say("Apertura del servizio sicuro Stripe…");
@@ -111,11 +122,20 @@
       window.location.assign(target.href);
     } catch (error) {
       redirecting = false; refresh.disabled = false;
-      checkout.disabled = !billing || !configured(billing) || billing.entitlements.premium;
+      checkout.disabled = !billing || !configured(billing) || (billing.entitlements.premium && !billing.entitlements.trial?.active);
       portal.disabled = !billing || !configured(billing) || !billing.subscription;
       say(error.message);
     }
   }
+  trialButton.addEventListener("click", async () => {
+    trialButton.disabled = true;
+    get("trial-message").textContent = "Attivazione della prova…";
+    try {
+      await api("/api/account/trial","POST");
+      get("trial-message").textContent = "Prova Premium attivata.";
+      await loadStatus();
+    } catch(error) { get("trial-message").textContent = error.message; trialButton.disabled = false; }
+  });
   checkout.addEventListener("click", () => redirect("/api/billing/checkout"));
   portal.addEventListener("click", () => redirect("/api/billing/portal"));
   refresh.addEventListener("click", loadStatus);

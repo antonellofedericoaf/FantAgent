@@ -1,7 +1,8 @@
+from app.normalization.player_names import TRANSLITERATION
 from datetime import datetime
 from functools import lru_cache
 import unicodedata
-from sqlalchemy import or_,func
+from sqlalchemy import or_,func,text
 
 from app.database.connection import SessionLocal
 from app.database.models import (
@@ -104,13 +105,15 @@ class TeamMatchService:
                 .order_by(MatchTeamLineup.team_name)
                 .all()
             )
+            from app.services.lineup_identity_service import LineupIdentityService
+            identity = LineupIdentityService(db)
             lineup_players = []
             for lineup in lineup_models:
                 for index, item in enumerate(
                     (lineup.raw_data or {}).get("players", [])
                 ):
                     source_player = item.get("player") or {}
-                    name = source_player.get("name")
+                    name = identity.player(lineup.source, source_player)["name"]
                     if not name:
                         continue
                     lineup_players.append({
@@ -207,6 +210,17 @@ class TeamMatchService:
                 tactical_by_player.setdefault(
                     profile.player_id, profile
                 )
+            from app.services.fixture_player_identity_service import fixture_identities
+            identity_report = fixture_identities(db.get_bind())
+            aliases = dict(db.execute(text("SELECT source_player_id,target_player_id FROM player_merges")).all())
+            aliases.update(identity_report["links"])
+            def canonical(pid):
+                seen = set()
+                while pid in aliases and pid not in seen:
+                    seen.add(pid)
+                    pid = aliases[pid]
+                return pid
+            display_names = identity_report["names"]
             merged_players = {}
             for player, team, appearance, stats, advanced in records:
                 lineup_info = self._find_lineup_player(
@@ -219,8 +233,9 @@ class TeamMatchService:
                     else {}
                 ) or {}
                 candidate = {
-                    "player_id": player.id,
-                    "player": player.name,
+                    "player_id": canonical(player.id),
+                    "player": display_names.get(canonical(player.id),player.name),
+                    "source_player_ids": [player.id],
                     "team": (
                         lineup_info.get("team")
                         or historical_team_by_player.get(player.id)
@@ -317,21 +332,27 @@ class TeamMatchService:
                         advanced.duels_won if advanced else None
                     ),
                 }
+                if raw.get("api_football"):
+                    from app.services.football_display_service import player_statistics
+                    metrics = player_statistics(raw["api_football"],candidate)
+                    candidate.update({key:value for key,value in metrics.items()
+                                      if value is not None})
                 existing_key = next((
                     key for key, value in merged_players.items()
                     if (
                         same_team(value.get("team"), candidate.get("team"))
-                        and self._same_person_names(
+                        and (value["player_id"]==candidate["player_id"] or self._same_person_names(
                             value.get("player"), candidate.get("player")
-                        )
+                        ))
                     )
                 ), None)
                 if existing_key is None:
-                    merged_players[player.id] = candidate
+                    merged_players[canonical(player.id)] = candidate
                 else:
                     self._merge_player(
                         merged_players[existing_key], candidate
                     )
+            merged_players = self._coalesce_fixture_players(merged_players)
             known_players = db.query(Player, Team).join(
                 Team, Team.id == Player.team_id
             ).all()
@@ -347,22 +368,30 @@ class TeamMatchService:
                     in matched_lineup_names
                 ):
                     continue
-                resolved_player = next((
+                from app.services.rating_comparison_service import compatible_names
+                matched_ids = {row["player_id"] for row in merged_players.values()
+                               if same_team(row.get("team"),lineup_player["team"])
+                               and compatible_names(row.get("player"),lineup_player["name"])}
+                if len(matched_ids)==1:
+                    continue
+                resolved_candidates = [
                     player for player, team in known_players
-                    if (
-                        same_team(team.name, lineup_player["team"])
-                        and self._same_person_names(
-                            player.name, lineup_player["name"]
-                        )
-                    )
-                ), None)
+                    if same_team(team.name,lineup_player["team"])
+                    and self._same_person_names(player.name,lineup_player["name"])
+                ]
+                resolved_ids = {canonical(player.id) for player in resolved_candidates}
+                resolved_player = resolved_candidates[0] if len(resolved_ids)==1 else None
+                if resolved_player and any(row["player_id"]==canonical(resolved_player.id)
+                        and same_team(row.get("team"),lineup_player["team"])
+                        for row in merged_players.values()):
+                    continue
                 synthetic_key = f"lineup:{lineup_player['team']}:" \
                     f"{lineup_player['name']}"
                 merged_players[synthetic_key] = {
                     "player_id": (
-                        resolved_player.id if resolved_player else None
+                        canonical(resolved_player.id) if resolved_player else None
                     ),
-                    "player": lineup_player["name"],
+                    "player": display_names.get(canonical(resolved_player.id),lineup_player["name"]) if resolved_player else lineup_player["name"],
                     "team": lineup_player["team"],
                     "position": lineup_player["lineup_position"],
                     "general_role": (
@@ -397,6 +426,7 @@ class TeamMatchService:
                     "interceptions": None,
                     "duels_won": None,
                 }
+            merged_players = self._coalesce_fixture_players(merged_players)
             players = [
                 player
                 for player in merged_players.values()
@@ -409,6 +439,10 @@ class TeamMatchService:
                     )
                 )
             ]
+            # Use fixture-side labels so AC Milan and Milan share one table.
+            for row in players:
+                row["team"] = next((side for side in [match.home_team, match.away_team]
+                                    if same_team(row.get("team"), side)), row.get("team"))
             players.sort(key=lambda row: (
                 0
                 if same_team(row.get("team"), match.home_team)
@@ -421,7 +455,7 @@ class TeamMatchService:
             ))
             lineups = [
                 {
-                    "team": lineup.team_name,
+                    "team": next((side for side in [match.home_team, match.away_team] if same_team(lineup.team_name, side)), lineup.team_name),
                     "formation": lineup.formation,
                     "confirmed": lineup.confirmed,
                     "source": lineup.source,
@@ -449,6 +483,7 @@ class TeamMatchService:
             for row in players:
                 row.update(match_id=match.id,date=match.date,home_team=match.home_team,away_team=match.away_team)
             vt90.enrich(players,match.football_season,lookup=lookup)
+            team_statistics = self._team_statistics(db,match_ids,match.home_team,match.away_team)
             return {
                 **self._match(match),
                 "merged_match_ids": match_ids,
@@ -459,6 +494,7 @@ class TeamMatchService:
                 }),
                 "lineups": lineups,
                 "players": players,
+                "team_statistics": team_statistics,
                 "data_quality": {
                     "player_count": len(players),
                     "complete": len(players) >= 22,
@@ -470,6 +506,27 @@ class TeamMatchService:
             }
         finally:
             db.close()
+
+    @staticmethod
+    def _team_statistics(db, match_ids, home, away):
+        rows = db.execute(text("""SELECT payload FROM api_football_datasets
+            WHERE local_match_id=ANY(:ids) AND kind='fixture_team_statistics'
+            ORDER BY imported_at DESC,id DESC"""),{"ids":match_ids}).scalars()
+        grouped = {home:{},away:{}}
+        for payload in rows:
+            blocks = [payload] if payload.get("team") else payload.get("statistics",[])
+            for block in blocks:
+                if not isinstance(block,dict):
+                    continue
+                team = next((name for name in (home,away) if same_team(name,(block.get("team") or {}).get("name"))),None)
+                if not team:
+                    continue
+                for metric in block.get("statistics") or []:
+                    if not isinstance(metric,dict) or not metric.get("type") or metric.get("value") is None:
+                        continue
+                    grouped[team].setdefault(metric["type"],metric["value"])
+        return [{"team":name,"statistics":[{"type":key,"value":value} for key,value in metrics.items()]}
+                for name,metrics in grouped.items() if metrics]
 
     @staticmethod
     def _equivalent_matches(db, selected):
@@ -498,9 +555,10 @@ class TeamMatchService:
     def _merge_player(target, source):
         target_sources = set(str(target.get("source") or "").split("+"))
         source_sources = set(str(source.get("source") or "").split("+"))
-        if "diretta" in source_sources and "diretta" not in target_sources:
-            for field in ("player_id", "player"):
-                target[field] = source.get(field)
+        from app.normalization.player_names import is_abbreviated
+        if is_abbreviated(target.get("player")) and source.get("player") and not is_abbreviated(source["player"]):
+            target["player"] = source["player"]
+        target["source_player_ids"] = sorted(set(target.get("source_player_ids",[])) | set(source.get("source_player_ids",[])))
         sources = {
             *str(target.get("source") or "").split("+"),
             *str(source.get("source") or "").split("+"),
@@ -573,7 +631,12 @@ class TeamMatchService:
             "shots_on_target",
             "tackles",
             "interceptions",
-            "duels_won",
+            "duels_won", "duels_total", "duels_lost", "duels_won_percentage",
+            "passes_failed", "pass_accuracy_percentage", "shots_on_target_percentage",
+            "dribbles_attempted", "dribbles_successful", "dribbled_past",
+            "blocks", "clearances", "fouls_committed", "fouls_suffered", "offsides",
+            "goals_conceded", "penalties_scored", "penalties_saved", "penalties_missed",
+            "penalties_won", "penalties_committed",
         ):
             if (
                 target.get(field) is None
@@ -598,6 +661,51 @@ class TeamMatchService:
                 target[field] = source[field]
 
     @classmethod
+    def _coalesce_fixture_players(cls, players):
+        """One fixture only: mutually unique cross-provider names and participation."""
+        from app.services.rating_comparison_service import compatible_names
+        from collections import defaultdict
+        values = list(players.values())
+        options, reverse = defaultdict(set),defaultdict(set)
+        for i,source in enumerate(values):
+            source_providers = set(str(source.get("source") or "").split("+"))
+            if source_providers!={"diretta"}:
+                continue
+            for j,target in enumerate(values):
+                if set(str(target.get("source") or "").split("+"))!={"api_football"}:
+                    continue
+                if not same_team(source.get("team"),target.get("team")) or not compatible_names(source.get("player"),target.get("player")):
+                    continue
+                # Check ambiguity before comparing minutes, so coincidental minutes cannot disambiguate homonyms.
+                options[i].add(j);reverse[j].add(i)
+        dropped = set()
+        for i,targets in options.items():
+            if len(targets)!=1:
+                continue
+            j = next(iter(targets))
+            if len(reverse[j])!=1:
+                continue
+            source,target = values[i],values[j]
+            if any(row.get("minutes") is None or row.get("starter") is None for row in (source,target)):
+                continue
+            if abs(source["minutes"]-target["minutes"])>1 or bool(source["starter"])!=bool(target["starter"]):
+                continue
+            cls._merge_player(target,source)
+            dropped.add(i)
+        result = {}
+        for i,row in enumerate(values):
+            if i in dropped:
+                continue
+            existing = next((p for p in result.values() if row.get("player_id") is not None
+                             and p.get("player_id")==row["player_id"]
+                             and same_team(p.get("team"),row.get("team"))),None)
+            if existing is None:
+                result[i] = row
+            else:
+                cls._merge_player(existing,row)
+        return result
+
+    @classmethod
     def _same_person_names(cls, left, right):
         left_tokens = cls._person_tokens(left)
         right_tokens = cls._person_tokens(right)
@@ -618,7 +726,7 @@ class TeamMatchService:
     @staticmethod
     @lru_cache(maxsize=16384)
     def _person_tokens(value):
-        value = (value or "").translate(str.maketrans({
+        value = (value or "").translate(TRANSLITERATION).translate(str.maketrans({
             "ł": "l", "Ł": "l", "ø": "o", "Ø": "o",
             "đ": "d", "Đ": "d", "ð": "d", "Ð": "d",
             "ı": "i",

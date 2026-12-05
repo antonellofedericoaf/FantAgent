@@ -63,7 +63,7 @@ def from_source(metrics):
     return StatisticheSofaScore(**{key:metrics.get(source) for key,source in SOURCE_MAP.items()})
 
 
-def replacements(data,base_stats,sterility):
+def replacements(data,base_stats,sterility,*,strengthened=False,preserve_controls=False):
     """Return a plan; absent/invalid components leave BASE exactly untouched.
 
     Existing role safeguards, minute factor, manual observations and external
@@ -92,14 +92,14 @@ def replacements(data,base_stats,sterility):
         if s['xg'] is not None:
             if 'GOL_SBAGLIATO_CLAM' in codes or (number(data.rigori_sbagliati) or 0)>0 or sterility.get('riduzione_positivi',1.)<1:
                 info['esclusioni'].append('spreco_xg_gia_coperto')
-            else:waste=-min(.25,.25*max(0.,s['xg']-goals-.75))
+            else:waste=-min(.45 if strengthened else .25,(.35 if strengthened else .25)*max(0.,s['xg']-goals-.75))
         add('finalizzazione',['tiri_in_porta_non_gol','tiri_non_nello_specchio'],{'av_qualita_tiri':quality,'av_spreco_xg':waste})
     else:
         fallback('finalizzazione')
         # xG can be available even when xGOT is missing: efficiency is independent.
         if s['xg'] is not None and goals is not None:
             covered='GOL_SBAGLIATO_CLAM' in codes or (number(data.rigori_sbagliati) or 0)>0 or sterility.get('riduzione_positivi',1.)<1
-            waste=0. if covered else -min(.25,.25*max(0.,s['xg']-goals-.75))
+            waste=0. if covered else -min(.45 if strengthened else .25,(.35 if strengthened else .25)*max(0.,s['xg']-goals-.75))
             add('inefficienza',[],{'av_spreco_xg':waste})
     if s['xa'] is not None:
         creativity=min(.65,.55*s['xa']+.06*(s['grandi_occasioni_create'] or 0))
@@ -109,7 +109,7 @@ def replacements(data,base_stats,sterility):
     precision=score('scarto_precisione_passaggi');used_zone=False
     if total is not None and accurate is not None and 0<=accurate<=total and total>=15:
         target={'DIFENSORE':84.,'CENTROCAMPISTA':82.,'ATTACCANTE':80.}[role]
-        zone=max(-.12,min(.15,.01*(100*accurate/total-target)))
+        zone=max(-.35 if strengthened else -.12,min(.15,.01*(100*accurate/total-target)))
         fraction=min(1.,max(0.,(total-15.)/20.))
         precision=(precision or 0.)*(1-fraction)+zone*fraction;used_zone=fraction>0
     long,cross=s['lanci_lunghi_precisi'],s['cross_precisi']
@@ -123,8 +123,8 @@ def replacements(data,base_stats,sterility):
         add('progressione',[],{'av_progressione':min(.15,.02*s['conduzioni_progressive'])})
     else:fallback('progressione')
     if s['controlli_sbagliati'] is not None:
-        controls=-min(.12,.025*max(0.,s['controlli_sbagliati']-1))
-        if codes & {'ERR_NON_GOL','ERR_MOVIMENTO_GOL','ERR_PORTIERE_GOL'}:
+        controls=-min(.30 if strengthened else .12,(.05 if strengthened else .025)*max(0.,s['controlli_sbagliati']-1))
+        if not preserve_controls and codes & {'ERR_NON_GOL','ERR_MOVIMENTO_GOL','ERR_PORTIERE_GOL'}:
             controls=0.;info['esclusioni'].append('controlli_gia_coperti_da_episodio')
         add('controllo',[],{'av_controlli':controls})
     else:fallback('controllo')
@@ -147,6 +147,6 @@ def replacements(data,base_stats,sterility):
         ground=(won-air_won)-(lost-air_lost)
         value=weight*ground+weight*premium*(air_won-air_lost)
         limit=.30 if role=='ATTACCANTE' else .40
-        add('duelli',['saldo_duelli'],{'av_duelli':max(-limit,min(limit,value))})
+        add('duelli',['saldo_duelli'],{'av_duelli':max(-(.50 if role=='ATTACCANTE' else .70) if strengthened else -limit,min(limit,value))})
     else:fallback('duelli')
     return plans,info

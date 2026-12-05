@@ -1,0 +1,14 @@
+{
+  "status": "passed",
+  "desktop": 1440,
+  "mobile": 390,
+  "flows": [
+    "commissioner_email_invite",
+    "recipient_acceptance",
+    "commissioner_remove",
+    "user_claim",
+    "commissioner_approval"
+  ],
+  "errors": [],
+  "emails_sent": 0
+}

@@ -1,0 +1,32 @@
+{
+  "date": "2026-12-04",
+  "status": "passed",
+  "server_pid": 116120,
+  "tests": 69,
+  "frontend_matching_checks": "passed",
+  "browser_report": "reports/league-editor-browser-2026-12-04.json",
+  "live": {
+    "health": "ok",
+    "current_rounds": [
+      14
+    ],
+    "calculation_gate": [
+      "In attesa della conclusione dell’ultima partita."
+    ],
+    "sample_team_avatars": {
+      "pending": 16,
+      "ready": 9
+    }
+  },
+  "features": [
+    "generated_portraits",
+    "role_picker",
+    "drag_drop_field_and_bench",
+    "empty_ordered_bench_slots",
+    "calendar_table",
+    "tuesday_complete_refresh_gate",
+    "list_and_opposing_pitch_scorecards"
+  ],
+  "production_lineups_modified_by_agent": false,
+  "migrations_added": false
+}

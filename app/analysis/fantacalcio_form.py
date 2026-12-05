@@ -43,6 +43,7 @@ class FantasyMatch:
     own_goals: int = 0
     goals_conceded: int = 0
     is_goalkeeper: bool = False
+    without_vote: bool = False
 
     def __post_init__(self):
         for key in ('base_rating', 'fantavoto'):
@@ -89,6 +90,7 @@ class WindowResult:
     presence_factor: float
     score: float | None
     bonus_games: int
+    without_vote: int = 0
 
 
 def calculate_window(matches: Sequence[FantasyMatch], rules: BonusRules = BonusRules()) -> WindowResult:
@@ -96,7 +98,8 @@ def calculate_window(matches: Sequence[FantasyMatch], rules: BonusRules = BonusR
     n = len(matches)
     if len({m.match_id for m in matches}) != n:
         raise ValueError('La finestra contiene la stessa partita più volte.')
-    played = [m for m in matches if m.played]
+    sv = [m for m in matches if m.played and m.without_vote and m.base_rating is None and m.fantavoto is None]
+    played = [m for m in matches if m.played and m not in sv]
     g = len(played)
     votes = [fantasy_vote(m, rules) for m in played]
     known = [v for v in votes if v is not None]
@@ -106,7 +109,7 @@ def calculate_window(matches: Sequence[FantasyMatch], rules: BonusRules = BonusR
     mean = 0.0 if g == 0 else fmean(known) if len(known) == g else None
     return WindowResult(n, g, len(known), mean, factor,
                         mean * factor if mean is not None else None,
-                        sum(m.goals > 0 or m.assists > 0 for m in played))
+                        sum(m.goals > 0 or m.assists > 0 for m in played), len(sv))
 
 
 def form_state(recent_score: float | None, delta: float | None) -> str:

@@ -1,3 +1,4 @@
+from app.normalization.player_names import TRANSLITERATION
 from datetime import datetime
 
 from sqlalchemy import func, or_
@@ -374,7 +375,7 @@ class OtherMatchSourceService:
             import re
 
             normalized = unicodedata.normalize(
-                "NFKD", (value or "").casefold()
+                "NFKD", (value or "").translate(TRANSLITERATION).casefold()
             )
             plain = "".join(
                 char for char in normalized

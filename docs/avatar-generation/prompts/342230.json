@@ -1,0 +1,24 @@
+{
+  "api_id": "342230",
+  "player_id": 292,
+  "name": "Stanković Aleksandar",
+  "team": "Inter",
+  "priority": 0,
+  "shirt_colors": [
+    "#1763a2",
+    "#101a2a"
+  ],
+  "photo_url": "https://media.api-sports.io/football/players/342230.png",
+  "reference": "data/runtime/player_avatars/references/342230.png",
+  "avatar_status": "ready",
+  "reference_status": "available",
+  "reference_hash": "0841b3458525fef61408023feacf9c4ce31207c15fe4314868c9e60b3777f0ac",
+  "generation_state": "ready",
+  "avatar_file": "app/web/static/player_avatars/cartoon-v2/342230.png",
+  "generation_method": "built-in image_gen",
+  "avatar_style": "cartoon-v2",
+  "generated_original": "/mnt/c/Users/antonello.federico/.codex/generated_images/01a231a9-3ae3-79a0-9413-4ecad0aee195/exec-99f00f1d-3f75-4b74-815d-d863017bcfa1.png",
+  "prompt": "Use case: stylized-concept. Asset type: original cartoon football player avatar for a dashboard, unmistakably drawn even at 72 pixels. Subject: Stanković Aleksandar. Input images: image 1 is ONLY appearance reference. Preserve these observed broad traits: fair lightly warm tan skin, short straight dark brown hair neatly side parted, brown eyes, thick straight brows, youthful clean shaven face, slight smile. Image 2 is ONLY the approved cartoon STYLE reference; match the graphic proportions and outlines, never copy its face or complexion. Create an original friendly, respectful sports caricature: oversized head, compact shoulders, slightly oversized expressive eyes, simplified geometric nose and mouth, very thick dark navy outlines, large FLAT color areas, ONE hard-edged shadow tone per material. Hair and facial hair in simple graphic shapes without individual strands. Keep image 1 skin tone, hair color and eye color. Centered forward-facing head and short shoulders in a square, all hair and ears inside with margin, pleasant relaxed smile. Plain unbranded sports shirt in #1763a2,#101a2a. No sponsor, badge or logo. Genuinely transparent RGBA background. No text, frame or watermark. Avoid all photorealism, pores, skin texture, realistic lighting, soft gradients, detailed hair and painterly rendering.",
+  "generated_at": "2026-12-05T08:53:46.920212+00:00",
+  "visual_review": "approved: reference traits, approved cartoon style, no branding"
+}

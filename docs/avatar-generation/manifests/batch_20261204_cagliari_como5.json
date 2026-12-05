@@ -1,0 +1,50 @@
+{
+  "status": "installed_after_visual_review",
+  "ids": [
+    "32887",
+    "182",
+    "354533",
+    "295026",
+    "8574",
+    "659",
+    "19720",
+    "197448"
+  ],
+  "installed_count": 215,
+  "started": "2026-12-04T08:52:05.007Z",
+  "mode": "built-in image_gen",
+  "results": [
+    {
+      "id": "32887",
+      "status": "draft_saved_pending_visual_review"
+    },
+    {
+      "id": "182",
+      "status": "draft_saved_pending_visual_review"
+    },
+    {
+      "id": "354533",
+      "status": "draft_saved_pending_visual_review"
+    },
+    {
+      "id": "295026",
+      "status": "draft_saved_pending_visual_review"
+    },
+    {
+      "id": "8574",
+      "status": "draft_saved_pending_visual_review"
+    },
+    {
+      "id": "659",
+      "status": "draft_saved_pending_visual_review"
+    },
+    {
+      "id": "19720",
+      "status": "draft_saved_pending_visual_review"
+    },
+    {
+      "id": "197448",
+      "status": "draft_saved_pending_visual_review"
+    }
+  ]
+}

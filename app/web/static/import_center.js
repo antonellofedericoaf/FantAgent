@@ -3,31 +3,38 @@
   const q = s => document.querySelector(s);
   const labels = {api_football:"API-Football",sofascore:"SofaScore",diretta:"Diretta",fantacalcio:"Fantacalcio.it",probable_lineups:"Probabili formazioni"};
   const descriptions = {
-    api_football:"Calendario, partite recenti, rose, trasferimenti e infortuni; cache e budget richieste.",
+    api_football:"Calendario, risultati, statistiche delle partite e stagionali, classifiche individuali, squadre, rose, trasferimenti e infortuni. Ricalcolo VT90 al termine.",
     sofascore:"Episodi VT90 e statistiche aggiuntive delle partite recenti, quando disponibili.",
     diretta:"Profili e storico incrementale della rosa, con pause tra le richieste.",
     fantacalcio:"Nuove istantanee di quotazioni e statistiche ufficiali.",
     probable_lineups:"Controlla tutte le fonti editoriali per le prossime gare."
   };
-  const statuses = {queued:"In attesa",running:"In corso",completed:"Completato",partial:"Parziale",failed:"Errore",cancelled:"Interrotto",interrupted:"Interrotto",skipped:"Saltato",disabled:"Disattivato",quota_paused:"Budget esaurito",ok:"Disponibile"};
+  const statuses = {queued:"In attesa",running:"In corso",completed:"Completato",partial:"Parziale",failed:"Errore",cancelled:"Interrotto",interrupted:"Interrotto",skipped:"Saltato",disabled:"Disattivato",quota_paused:"Limite API raggiunto",ok:"Disponibile"};
   const days = ["Lun","Mar","Mer","Gio","Ven","Sab","Dom"];
   let model = {schedules:[],runs:[]}, editing = null, selected = null, loading = false;
   const stamp = value => value ? new Date(value).toLocaleString("it-IT",{timeZone:"Europe/Rome",dateStyle:"short",timeStyle:"short"}) : "Mai eseguito";
   const status = value => '<span class="badge '+(["completed","ok"].includes(value)?"ready":["failed","partial","interrupted"].includes(value)?"partial":"waiting")+'">'+esc(statuses[value]||value)+'</span>';
   const busy = row => ["queued","running"].includes(row.status);
+  function stageText(stage,run){
+    if(stage.status!=="quota_paused")return statuses[stage.status]||stage.status;
+    const r=stage.result||{},reason=r.stop_reason||(r.requests_remaining===0?"daily":r.requests_remaining>0&&r.requests_made>=(run.config?.max_requests||120)?"run_limit":"quota");
+    return reason==="daily"?"Quota giornaliera esaurita":reason==="run_limit"?"Limite del singolo avvio raggiunto":reason==="minute"?"Pausa per limite al minuto":"Pausa per limite API";
+  }
+  const stageBadge=(s,r)=>status(s.status).replace(esc(statuses[s.status]||s.status),esc(stageText(s,r)));
+
   async function send(path, method, body) {
     return api("/api/admin/imports"+path,{method,headers:{"Content-Type":"application/json"},...(body?{body:JSON.stringify(body)}:{})});
   }
   function config() {
     const number = (id,fallback) => q(id).value===""?fallback:Number(q(id).value);
     return {sources:[...document.querySelectorAll("[data-daily-source]:checked")].map(n=>n.value),
-      days:number("#daily-days",7),event_limit:number("#daily-events",3),max_requests:number("#daily-budget",120),
+      days:number("#daily-days",7),event_limit:number("#daily-events",3),max_requests:7500,
       team_limit:number("#daily-teams",null),player_limit:number("#daily-players",null),
       delay:number("#daily-delay",2),team_delay:number("#daily-team-delay",3),include_cups:q("#daily-cups").checked};
   }
   function summary(c=config()) {
     return c.sources.map(s=>labels[s]).join(" · ")+" — ultimi "+c.days+" giorni, fino a "+c.event_limit+
-      " partite recenti per squadra, budget API "+c.max_requests+" richieste; "+(c.team_limit||"tutte le")+" squadre.";
+      " partite recenti per squadra; API-Football: massimo 7.500 richieste al giorno condivise tra tutti gli avvii; "+(c.team_limit||"tutte le")+" squadre.";
   }
   function updateSummary() {
     q("#daily-summary").textContent=summary();
@@ -37,7 +44,7 @@
   function applyConfig(c) {
     document.querySelectorAll("[data-daily-source]").forEach(n=>n.checked=c.sources.includes(n.value));
     for(const [id,key] of [["days","days"],["events","event_limit"],["budget","max_requests"],["teams","team_limit"],
-      ["players","player_limit"],["delay","delay"],["team-delay","team_delay"]])q("#daily-"+id).value=c[key]??"";
+      ["players","player_limit"],["delay","delay"],["team-delay","team_delay"]])q("#daily-"+id).value=key==="max_requests"?7500:(c[key]??"");
     q("#daily-cups").checked=c.include_cups;
     updateSummary();
   }
@@ -71,6 +78,8 @@
     } catch(error) {toast(error.message);}
   }
   function render() {
+    const quota=model.api_quota;
+    if(q("#api-daily-status"))q("#api-daily-status").textContent=quota?"API-Football oggi: "+quota.used.toLocaleString("it-IT")+" / 7.500 richieste conteggiate · "+quota.remaining.toLocaleString("it-IT")+" disponibili. Reset: "+stamp(quota.resets_at)+".":"Il limite di 7.500 richieste giornaliere riguarda solo API-Football.";
     q("#import-schedules").innerHTML=model.schedules.length?model.schedules.map(s=>
       '<article class="schedule-row"><div><strong>'+esc(s.name)+'</strong> '+status(s.enabled?"ok":"disabled")+
       '<p>'+esc(s.weekdays.map(i=>days[i]).join(", ")+" · "+s.times.join(", ")+" · "+(s.season||"Stagione corrente"))+
@@ -84,14 +93,14 @@
     q("#workflow-history").innerHTML=runs.length?runs.slice(0,15).map(r=>
       '<article class="workflow-run"><div class="panel-head"><button class="run-select" data-run="'+r.id+'">'+esc(r.schedule_name||"Avvio manuale")+
       ' · '+esc(stamp(r.started_at))+'</button>'+status(r.status)+(busy(r)?'<button class="secondary" data-run-cancel="'+r.id+'">Interrompi</button>':"")+
-      '</div><div class="workflow-stages">'+(r.stages||[]).map(s=>'<span>'+esc(s.label)+' '+status(s.status)+'</span>').join("")+
+      '</div><div class="workflow-stages">'+(r.stages||[]).map(s=>'<span>'+esc(s.label)+' '+stageBadge(s,r)+'</span>').join("")+
       '</div>'+(r.message?'<p>'+esc(r.message)+'</p>':"")+'</article>').join(""):'<p class="hint">Le esecuzioni avviate dal nuovo centro compariranno qui, con il risultato di ogni fonte.</p>';
     q("#daily-start").disabled=model.runs.some(busy)||!config().sources.length;
   }
   async function log() {
     if(!selected)return;
     const row=await api("/api/admin/imports/runs/"+selected);
-    q("#workflow-log").textContent=(row.stages||[]).map(s=>(s.label||s.source)+": "+(statuses[s.status]||s.status)+
+    q("#workflow-log").textContent=(row.stages||[]).map(s=>(s.label||s.source)+": "+stageText(s,row)+
       (s.result?.message?" — "+s.result.message:"")+(s.message?" — "+s.message:"")).join("\n")+"\n\n"+(row.log||"In attesa di output…");
   }
   async function load() {
@@ -116,7 +125,7 @@
       const maxHours={api_football:12,sofascore:24,diretta:48,fantacalcio:192,probable_lineups:6}[key];
       const outdated=updated&&(Date.now()-new Date(updated).getTime())>maxHours*3600000;
       return '<article class="source-health"><strong>'+esc(label)+'</strong>'+
-        (stage?status(stage.status):old?status(old.status):'<span class="badge waiting">Da verificare</span>')+
+        (stage?stageBadge(stage,run):old?status(old.status):'<span class="badge waiting">Da verificare</span>')+
         (outdated?'<span class="badge partial">Da aggiornare</span>':"")+
         '<p>'+(stage?esc(stamp(stage.finished_at||stage.started_at)):old?esc(stamp(old.updated_at)):"Nessun esito registrato nel centro")+
         '</p><button class="secondary" data-open-source="'+key+'">Apri importazioni</button></article>';
@@ -139,10 +148,11 @@
       table(d.imports,[["Fonte","source"],["Stagione","season"],["Stato","status",v=>status(v)],["Complete","completed"],["Parziali","partial"],["Aggiornato","updated_at",v=>esc(stamp(v))]])+'</details>';
   }
   q("#daily-sources").innerHTML=Object.entries(labels).map(([key,label])=>
-    '<label class="daily-source"><span><input type="checkbox" data-daily-source value="'+key+'" '+(key!=="fantacalcio"?"checked":"")+
+    '<label class="daily-source"><span><input type="checkbox" data-daily-source value="'+key+'" '+"checked"+
     '><strong>'+esc(label)+'</strong></span><small>'+esc(descriptions[key])+'</small></label>').join("");
   q("#schedule-days").innerHTML=days.map((day,i)=>'<label class="check-label"><input data-schedule-day type="checkbox" value="'+i+'" checked>'+day+'</label>').join("");
   q("#daily-start").onclick=()=>launch();
+  q("#import-open-vt90").onclick=()=>showView("vt90");
   q("#schedule-form").onsubmit=saveSchedule;
   q("#schedule-reset").onclick=resetSchedule;
   q("#schedule-new").onclick=()=>{resetSchedule();q("#schedule-name").focus();};
@@ -187,10 +197,10 @@
   function organizeMenu(){
     const nav=q(".sidebar nav");
     const definitions=[
-      ["consult","Consultazione",["current-season","football-data","football-data-latest","football-data-complete","teams","statistics","fantacalcio","transfers"]],
-      ["analysis","Analisi",["analysis","probable-lineups","player-form","tactical-roles","vt90","vt90-review"]],
-      ["admin","Amministrazione",["overview","imports","tools","admin-analytics","admin-users"]],
-      ["account","Account",["account-settings"]]
+      ["consult","Consultazione",["current-season","league-simulator","teams","statistics","fantacalcio","transfers"]],
+      ["analysis","Analisi",["analysis","probable-lineups","player-form","vt90"]],
+      ["account","Account",["account-settings"]],
+      ["admin","Amministrazione",["overview","imports","vt90-review","tools","admin-analytics","admin-users","football-data"]]
     ];
     for(const [key,label,views] of definitions){
       let group=nav.querySelector('[data-menu-group="'+key+'"]');
