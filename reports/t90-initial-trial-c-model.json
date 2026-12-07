@@ -1,0 +1,403 @@
+{
+  "model": "t90-initial-offline-c-0.1",
+  "active": false,
+  "features": [
+    "healthy_usage",
+    "club_strength",
+    "expected_bonus",
+    "expected_key_passes",
+    "expected_shots_on",
+    "quality",
+    "market_log",
+    "saves_90",
+    "conceded_90"
+  ],
+  "tail_weight": 3.0,
+  "alpha": 1.0,
+  "parameters": {
+    "P": {
+      "intercept": 5.653333333333333,
+      "impute": {
+        "healthy_usage": 0.4473684210526316,
+        "club_strength": 0.6,
+        "expected_bonus": 0.0,
+        "expected_key_passes": 1.3293079119220292,
+        "expected_shots_on": 0.0,
+        "quality": 6.33331490432713,
+        "market_log": 1.0986122886681096,
+        "saves_90": 2.375736928272123,
+        "conceded_90": 0.7209302325581395
+      },
+      "mean": [
+        0.5141076752499559,
+        0.624666666666667,
+        0.05972421491801337,
+        1.3775306836586974,
+        0.0,
+        6.374600161711941,
+        1.4068082430057622,
+        2.2728773504342294,
+        -0.7422187423010205
+      ],
+      "scale": [
+        0.3623554563345459,
+        0.23041604882376482,
+        0.22365226438860797,
+        0.3783689125625493,
+        1.0,
+        0.19033878418215205,
+        0.9471784216687714,
+        0.5490966137646032,
+        0.7042931193231726
+      ],
+      "beta": [
+        2.042362093092415,
+        1.5649628434674274,
+        0.2537416062706984,
+        0.0,
+        0.0,
+        0.0,
+        2.6113881439275164,
+        0.0,
+        0.12901318143209883
+      ],
+      "effects": {
+        "healthy_usage": 5.636349770339313,
+        "club_strength": 6.79190035354004,
+        "expected_bonus": 1.1345362720308012,
+        "expected_key_passes": 0.0,
+        "expected_shots_on": 0.0,
+        "quality": 0.0,
+        "market_log": 2.7570181965576066,
+        "saves_90": 0.0,
+        "conceded_90": -0.18318109022005044
+      }
+    },
+    "D": {
+      "intercept": 6.260204081632653,
+      "impute": {
+        "healthy_usage": 0.6242647058823529,
+        "club_strength": 0.6,
+        "expected_bonus": 3.2869189633895513,
+        "expected_key_passes": 10.37684332764362,
+        "expected_shots_on": 4.054937771559025,
+        "quality": 6.318677313148979,
+        "market_log": 2.0794415416798357,
+        "saves_90": 0.0,
+        "conceded_90": 0.0
+      },
+      "mean": [
+        0.6150851008915125,
+        0.6229591836734687,
+        5.14884222853601,
+        14.548126448133127,
+        4.7981037171237615,
+        6.324839772576247,
+        2.188871191319011,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        0.2547555364324604,
+        0.22992549451486477,
+        5.41384387122409,
+        13.224862066836522,
+        3.112216170989576,
+        0.18469422041150274,
+        0.7546463687438503,
+        1.0,
+        1.0
+      ],
+      "beta": [
+        0.17318771611522127,
+        0.7858796342026795,
+        1.4127521120739028,
+        1.0636774372511955,
+        0.9128971315102712,
+        0.0,
+        1.5623190630902113,
+        0.0,
+        0.0
+      ],
+      "effects": {
+        "healthy_usage": 0.6798192437365772,
+        "club_strength": 3.417975183051621,
+        "expected_bonus": 0.2609517647125044,
+        "expected_key_passes": 0.08043013468688937,
+        "expected_shots_on": 0.2933270317209366,
+        "quality": 0.0,
+        "market_log": 2.0702664556523023,
+        "saves_90": 0.0,
+        "conceded_90": -0.0
+      }
+    },
+    "C": {
+      "intercept": 8.632850241545894,
+      "impute": {
+        "healthy_usage": 0.5260526315789473,
+        "club_strength": 0.6,
+        "expected_bonus": 6.474332138022666,
+        "expected_key_passes": 20.960637017511193,
+        "expected_shots_on": 7.199689429949859,
+        "quality": 6.360146373918829,
+        "market_log": 2.1972245773362196,
+        "saves_90": 0.0,
+        "conceded_90": 0.0
+      },
+      "mean": [
+        0.5610652187834896,
+        0.6185990338164247,
+        11.188889172478516,
+        26.920517994107396,
+        10.37366553281357,
+        6.397622581355975,
+        2.3540460821140914,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        0.25711349830541513,
+        0.228636936840825,
+        9.354940512785987,
+        17.811188605040606,
+        8.206569472502332,
+        0.22419520063913503,
+        0.7424530157448962,
+        1.0,
+        1.0
+      ],
+      "beta": [
+        0.0,
+        0.29237362186271854,
+        3.963538171183933,
+        0.0,
+        1.7426041984564784,
+        0.0,
+        1.5527470354396884,
+        0.0,
+        0.0
+      ],
+      "effects": {
+        "healthy_usage": 0.0,
+        "club_strength": 1.2787681024009976,
+        "expected_bonus": 0.42368395242778034,
+        "expected_key_passes": 0.0,
+        "expected_shots_on": 0.21234258776403517,
+        "quality": 0.0,
+        "market_log": 2.0913741375026023,
+        "saves_90": 0.0,
+        "conceded_90": -0.0
+      }
+    },
+    "A": {
+      "intercept": 13.450381679389313,
+      "impute": {
+        "healthy_usage": 0.6019047619047619,
+        "club_strength": 0.65,
+        "expected_bonus": 20.6497654155496,
+        "expected_key_passes": 20.473710069434027,
+        "expected_shots_on": 20.913580246913583,
+        "quality": 6.346720470252512,
+        "market_log": 2.70805020110221,
+        "saves_90": 0.0,
+        "conceded_90": 0.0
+      },
+      "mean": [
+        0.6180815348419683,
+        0.6572519083969469,
+        25.206932499915638,
+        25.784777564768742,
+        23.102129509700706,
+        6.39221251523084,
+        2.7914640089488945,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        0.19552246766158574,
+        0.21922157021493818,
+        13.74188336168453,
+        14.96935079283074,
+        9.978836507259242,
+        0.2176584443581171,
+        0.777507296792309,
+        1.0,
+        1.0
+      ],
+      "beta": [
+        0.0,
+        0.562890628626135,
+        4.0667156761588625,
+        0.2825119995971493,
+        0.2534646180966647,
+        0.0,
+        3.4548710257091164,
+        0.0,
+        0.0
+      ],
+      "effects": {
+        "healthy_usage": 0.0,
+        "club_strength": 2.5676790293685188,
+        "expected_bonus": 0.29593583129207623,
+        "expected_key_passes": 0.01887269551679239,
+        "expected_shots_on": 0.02540021754162205,
+        "quality": 0.0,
+        "market_log": 4.44352231800597,
+        "saves_90": 0.0,
+        "conceded_90": -0.0
+      }
+    }
+  },
+  "validation": {
+    "production": {
+      "players": 519,
+      "mae": 2.765,
+      "mae_initial_at_least_15": 6.822,
+      "expensive_players": 45,
+      "within_2": 313,
+      "bias": 0.021,
+      "selection_loss": 4.756,
+      "alphas": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "by_role": {
+        "P": {
+          "players": 65,
+          "mae": 2.831,
+          "mae_initial_at_least_15": 8.8,
+          "expensive_players": 5,
+          "within_2": 35,
+          "bias": 0.123
+        },
+        "D": {
+          "players": 184,
+          "mae": 2.185,
+          "mae_initial_at_least_15": 7.333,
+          "expensive_players": 6,
+          "within_2": 124,
+          "bias": 0.022
+        },
+        "C": {
+          "players": 179,
+          "mae": 2.475,
+          "mae_initial_at_least_15": 5.857,
+          "expensive_players": 14,
+          "within_2": 115,
+          "bias": 0.006
+        },
+        "A": {
+          "players": 91,
+          "mae": 4.462,
+          "mae_initial_at_least_15": 6.85,
+          "expensive_players": 20,
+          "within_2": 39,
+          "bias": -0.022
+        }
+      }
+    },
+    "production_market": {
+      "players": 519,
+      "mae": 2.572,
+      "mae_initial_at_least_15": 5.867,
+      "expensive_players": 45,
+      "within_2": 315,
+      "bias": 0.064,
+      "selection_loss": 4.2311,
+      "alphas": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "by_role": {
+        "P": {
+          "players": 65,
+          "mae": 2.554,
+          "mae_initial_at_least_15": 6.8,
+          "expensive_players": 5,
+          "within_2": 38,
+          "bias": 0.154
+        },
+        "D": {
+          "players": 184,
+          "mae": 2.033,
+          "mae_initial_at_least_15": 6.167,
+          "expensive_players": 6,
+          "within_2": 130,
+          "bias": 0.022
+        },
+        "C": {
+          "players": 179,
+          "mae": 2.318,
+          "mae_initial_at_least_15": 5.071,
+          "expensive_players": 14,
+          "within_2": 112,
+          "bias": 0.05
+        },
+        "A": {
+          "players": 91,
+          "mae": 4.176,
+          "mae_initial_at_least_15": 6.1,
+          "expensive_players": 20,
+          "within_2": 35,
+          "bias": 0.11
+        }
+      }
+    },
+    "production_market_balanced": {
+      "players": 519,
+      "mae": 2.723,
+      "mae_initial_at_least_15": 4.111,
+      "expensive_players": 45,
+      "within_2": 304,
+      "bias": 0.676,
+      "selection_loss": 3.4308,
+      "alphas": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "by_role": {
+        "P": {
+          "players": 65,
+          "mae": 2.662,
+          "mae_initial_at_least_15": 4.8,
+          "expensive_players": 5,
+          "within_2": 36,
+          "bias": 0.754
+        },
+        "D": {
+          "players": 184,
+          "mae": 2.147,
+          "mae_initial_at_least_15": 4.5,
+          "expensive_players": 6,
+          "within_2": 122,
+          "bias": 0.332
+        },
+        "C": {
+          "players": 179,
+          "mae": 2.453,
+          "mae_initial_at_least_15": 3.357,
+          "expensive_players": 14,
+          "within_2": 112,
+          "bias": 0.497
+        },
+        "A": {
+          "players": 91,
+          "mae": 4.462,
+          "mae_initial_at_least_15": 4.35,
+          "expensive_players": 20,
+          "within_2": 34,
+          "bias": 1.67
+        }
+      }
+    }
+  }
+}

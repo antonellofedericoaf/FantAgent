@@ -1,0 +1,18 @@
+{
+  "status": "completed",
+  "historical_year": 2024,
+  "target_season": "2026-2027",
+  "competition": "serie-a",
+  "targets": 607,
+  "exact_id_cached": 515,
+  "identity_missing": 92,
+  "provider_requests": 1018,
+  "run_requests": [
+    1000,
+    18
+  ],
+  "shared_daily_limit": 7500,
+  "writes": "Only isolated historical responses/leagues and provider quota counters",
+  "no_active_price_updates": true,
+  "players_with_older_senior_minutes": 476
+}

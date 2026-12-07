@@ -326,3 +326,112 @@ Browser su schema isolato passato: confronto A/B, ordinamenti, dettagli, overrid
 Hash dei listini importati e prezzi attuali invariati dopo calcoli e import.
 Solo web riavviato in assenza di import attivi, PID171427; HTTP health/app/T90Leagues200,
 endpoint ricalcolo iniziale anonimo401.
+
+
+## Simulazione C: bonus, indisponibilit\u00e0 e ruolo tattico \u2014 7 dicembre
+
+Stato: **solo studio offline, non applicato ai prezzi**. Qt.I simulata nell'app resta la prova B.
+Qt. attuale, rose, prezzi di acquisto, formula VT90 e vecchia app statistica non cambiano.
+Anche A/B congelati rimangono identici. Le eccezioni possono essere ritoccate dall'utente
+con gli override iniziali SuperUser gi\u00e0 disponibili: prezzo, motivazione, revisione, lock e ripristino.
+Non trasferire automaticamente la simulazione C sulle quotazioni attive.
+
+La regressione B aveva coefficienti incoerenti, anche negativi per assist e impiego.
+C usa vincoli per ruolo: pi\u00f9 bonus attesi non possono abbassare il prezzo a parit\u00e0 degli altri dati.
+Segnale offensivo = 3 * gol attesi + assist attesi; i coefficienti di produzione sono non negativi,
+con minimo 0.05 crediti per punto bonus atteso per i giocatori di movimento.
+Il prezzo intero pu\u00f2 restare uguale per arrotondamento o limite di ruolo.
+Non aggiungere nuovamente gol/assist come premio fisso dopo questa valutazione.
+
+### Dati e gerarchia
+
+- Escluse amichevoli, Summer Series, giovanili e coppe anche se metadati generici le etichettano League.
+- Un campo mancante in uno spezzone non cancella i valori noti degli altri:
+  ogni statistica ha il proprio denominatore di minuti osservati.
+- Gerarchia condizionata alla disponibilit\u00e0 osservata: titolare, subentrato, panchina inutilizzata;
+  separati infortunato, squalificato e sconosciuto. Le mancate convocazioni non provano una scelta tecnica.
+- Minuti NULL con played=false sono zero per la panchina inutilizzata, non un subentro ignoto.
+- Partecipazione effettiva prevale su un periodo medico in conflitto.
+- Richieste almeno 8 selezioni osservate per stimare l'impiego condizionato;
+  altrimenti rimane la proxy aggregata, dichiarata incerta. 339 persone hanno questa evidenza.
+- La mancata registrazione prima/dopo un trasferimento resta tra i casi ignoti, senza trasformarsi
+  in assenza per scelta tecnica. Non \u00e8 stato ricostruito un calendario completo delle registrazioni.
+- Cartellini, squalifiche, nazionale e motivi personali non diventano infortuni.
+  Il rischio di assenza al cutoff rimane distinto dalla gerarchia quando disponibile.
+- Per gli esteri senza formazioni storiche non si inventano assenze mediche o panchine.
+
+### Seconda stagione e vantaggio tattico
+
+Importata anche la stagione 2024/25, per identit\u00e0 API esatta, solo nelle cache dello studio:
+1018 richieste, con lo stesso limite giornaliero globale 7500 e ripresa dalla cache dopo il limite
+del primo processo (1000 + 18). 515 identit\u00e0 in cache, 92 non disponibili: niente matching inventato.
+Una risposta senza statistiche utilizzabili rimane senza storico, non viene interpretata come zero rendimento.
+
+La memoria storica confronta due regole, senza usare le 13 giornate correnti:
+peso 0.6 dei minuti/episodi 2024/25 rispetto al 2025/26, oppure peso adattivo 0.2 quando
+ci sono almeno 1800 minuti recenti osservati per quella statistica, 0.6 con campione minore.
+Le proiezioni usano 38 gare, minuti attesi condizionati all'impiego e prior di ruolo di 450 minuti.
+L'annata pi\u00f9 vecchia non deve schiacciare chi ha migliorato il rendimento recente.
+
+Contesto tattico testato separatamente dal ruolo del listone:
+C impiegato da ala/attaccante e D impiegato a centrocampo possono avere vantaggio.
+Il profilo annuale congelato indica Puli\u0161i\u0107 Right Winger e Mora Attacking Midfield.
+Questo \u00e8 un profilo descrittivo, non una probabilit\u00e0 tattica archiviata per ogni gara.
+Evidenza solo da profilo: score 0.6; posizione offensiva osservata per almeno 450 minuti:
+quota dei minuti in quel ruolo, se >=50%. Mancante resta ignoto, non equivale a profilo arretrato.
+Effetto separato stimato non negativo e limitato a 3 crediti per score=1, oltre la produzione prevista.
+Il ruolo P/D/C/A del listone non viene cambiato.
+
+### Risultati sui medesimi 519 ingressi pre-campionato
+
+| Studio | Errore medio | Errore sui 45 iniziali >=15 |
+|---|---:|---:|
+| A congelato | 2.553 | 5.889 |
+| B congelato | 2.703 | 6.622 |
+| C1: produzione coerente, mercato, campione bilanciato | 2.723 | 4.111 |
+| C2: due anni, memoria fissa | 2.651 | 4.089 |
+| C2: memoria adattiva, selezionata dal criterio dichiarato | 2.676 | 3.978 |
+| C2: memoria adattiva pi\u00f9 premio tattico separato | 2.688 | 4.089 |
+
+I confronti cambiano sia input sia modello rispetto a B: non isolano l'effetto di un singolo peso.
+Il premio tattico separato non migliora questa validazione rispetto al candidato senza premio;
+non aggiungerlo automaticamente come maggiorazione fissa. Il criterio offensivo resta gi\u00e0 nel bonus atteso.
+A rimane migliore nell'errore complessivo; C riduce soprattutto gli errori sui pi\u00f9 costosi.
+Si osserva ancora una sovrastima media di 0.642 crediti: nessuna superiorit\u00e0 generale dichiarata.
+
+| Calciatore | Iniziale importata | B congelato | C2 adattiva |
+|---|---:|---:|---:|
+| Malen | 34 | 21 | 35 |
+| Lautaro | 35 | 24 | 33 |
+| Marcus Thuram | 29 | 21 | 26 |
+| H\u00f8jlund | 28 | 18 | 24 |
+| Puli\u0161i\u0107 | 25 | 21 | 22 |
+| Paz | 30 | 29 | 27 |
+| Douvikas | 20 | 25 | 21 |
+| Kolo Muani | 26 | 1 | 11 |
+| Mora, ingresso successivo | 19 | \u2014 | 12 |
+
+Mora \u00e8 una proiezione fuori campione del modello completo: entrato il 24 agosto, non \u00e8 nei 519
+n\u00e9 nei MAE. Il suo prezzo 12 non \u00e8 una stima held-out come le prime otto righe.
+Kolo Muani e Mora restano sottostimati; H\u00f8jlund/Thuram ancora distanti. Paz \u00e8 peggiore che in B:
+non scegliere solo gli esempi favorevoli. Mancano aspettative estive verificate e gerarchie di arrivo.
+Non correggere questi nomi con soglie speciali mascherate da algoritmo generale.
+
+Sette famiglie esplorative, cinque gruppi esterni e tre interni per regolarizzazione;
+imputazione e scaling sul solo training. Una sola stagione di etichette, nessun holdout indipendente
+di campionato/anno e selezione delle idee informata dall'ispezione dei risultati:
+i numeri sono diagnostici, non garanzia fuori campione.
+Le identit\u00e0 non risolte hanno stime imputate solo per lo studio e non prezzi pubblicabili.
+Tutte le righe riportano publishable=false.
+
+Comandi riproducibili:
+
+    .venv/bin/python tools/prepare_t90_initial_history.py --competition serie-a --history-year 2024 --complete-player-year
+    .venv/bin/python tools/simulate_t90_initial_c.py
+    .venv/bin/python tools/simulate_t90_initial_c.py --extended
+
+Il primo comando riutilizza le risposte gi\u00e0 salvate; gli altri non fanno chiamate esterne n\u00e9 scrivono
+prezzi in DB. Confrontano hash di listini importati, quotazioni T90 attuali/iniziali e A/B prima/dopo.
+Report dettagliati e CSV in reports/t90-initial-price-trial-c-2026-12-07 e
+reports/t90-initial-price-trial-c2-2026-12-07; parametri non attivi in reports/t90-initial-trial-c2-model.json.
+Test: test_t90_initial_trial_c.py pi\u00f9 regressioni iniziali/quotazioni/identit\u00e0/quota/auth gi\u00e0 esistenti.

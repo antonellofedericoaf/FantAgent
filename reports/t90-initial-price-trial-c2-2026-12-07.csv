@@ -1,0 +1,608 @@
+﻿id,name,role,reference_initial,a,b,c,prediction_kind,expected_usage,usage_source,market_eur
+4751,Oluwafikayomi Tomori,D,7,7,7,5,held_out,0.7910493827160494,observed_when_available,
+5514,Johan Vásquez,D,9,8,5,5,held_out,0.9406432748538012,observed_when_available,12000000
+5589,Manu Koné,C,10,8,8,11,held_out,0.9421455938697318,observed_when_available,50000000
+5750,Leo Østigård,D,11,13,11,11,held_out,0.9107638888888889,observed_when_available,13000000
+5800,Albert Guðmundsson,C,13,14,13,14,held_out,0.7180952380952381,observed_when_available,12000000
+6052,Rasmus Højlund,A,28,23,18,24,held_out,0.9296296296296296,observed_when_available,60000000
+6434,Kenan Yıldız,A,23,21,18,24,held_out,0.8522522522522522,observed_when_available,75000000
+7212,Torbjørn Heggem,D,6,5,5,5,held_out,0.7114478114478114,observed_when_available,13000000
+7260,Jan Ziółkowski,D,1,1,4,5,held_out,0.1626543209876543,observed_when_available,12000000
+7347,Kieran Bowie,A,10,11,10,16,held_out,0.9555555555555556,observed_when_available,
+7547,Kevin Carlos,A,13,7,2,3,held_out,0.4973684210526316,aggregate_fallback,4000000
+7599,Emanuele Lulli,D,1,,,6,late_entry_projection_not_validated,,aggregate_fallback,
+7608,S. Wiafe,C,1,,,1,late_entry_projection_not_validated,0.12421652421652421,aggregate_fallback,
+7615,D. Drobnic,D,1,,,4,late_entry_projection_not_validated,,aggregate_fallback,
+7629,M. Libra,C,1,,,6,late_entry_projection_not_validated,,aggregate_fallback,
+283,Neto,P,1,,,2,late_entry_projection_not_validated,0.06549707602339182,aggregate_fallback,900000
+2788,Bremer,D,15,12,12,15,held_out,0.8950617283950617,observed_when_available,35000000
+5694,Beto,A,14,,,13,late_entry_projection_not_validated,0.4716374269005848,aggregate_fallback,18000000
+5885,Dodô,D,10,9,9,9,held_out,0.9688271604938271,observed_when_available,16000000
+7162,Giovane,A,4,8,12,11,held_out,0.5576576576576577,observed_when_available,12000000
+7294,Valde,D,6,4,1,2,held_out,0.0536842105263158,aggregate_fallback,
+7410,Viery,D,6,4,1,2,held_out,0.054561403508771936,aggregate_fallback,6000000
+7414,Kaiki,D,7,4,9,10,held_out,1.0,aggregate_fallback,14000000
+6642,Saúl Coco,D,7,9,7,5,held_out,0.9537037037037037,observed_when_available,7500000
+6643,Dallinga,A,8,7,6,11,held_out,,aggregate_fallback,
+6646,Ché Adams,A,9,12,12,7,held_out,0.6019047619047619,observed_when_available,5000000
+6650,Alen Sherri,P,1,1,1,1,held_out,0.0,observed_when_available,800000
+6659,Lorenzo Lucchesi,D,4,4,3,4,held_out,0.6060317460317461,aggregate_fallback,
+6660,Alessandro Marcandalli,D,6,6,4,5,held_out,0.804320987654321,observed_when_available,14000000
+460,Romagnoli,D,7,6,4,5,held_out,,aggregate_fallback,
+487,Lorenzo De Silvestri,D,1,2,4,1,held_out,0.15968253968253968,observed_when_available,600000
+526,Joseph Duncan,C,2,5,4,2,held_out,0.16754385964912283,aggregate_fallback,
+530,Lorenzo Pellegrini,C,10,11,11,11,held_out,0.6069958847736625,observed_when_available,8000000
+531,Domenico Berardi,A,18,14,22,13,held_out,0.8418803418803419,observed_when_available,7000000
+536,Matteo Politano,C,10,9,9,8,held_out,0.723202614379085,observed_when_available,5000000
+2169,Ricardo Rodríguez,D,5,,,1,late_entry_projection_not_validated,0.4564327485380117,aggregate_fallback,1400000
+2012,Arkadiusz Milik,A,5,5,8,1,held_out,0.04722222222222222,observed_when_available,1500000
+2038,Andrea Pinamonti,A,13,16,12,14,held_out,0.7950617283950617,observed_when_available,15000000
+2061,Giovanni Simeone,A,15,20,18,12,held_out,0.7336601307189542,observed_when_available,7000000
+2077,Mario Pasalic,C,9,11,10,8,held_out,0.5801801801801801,observed_when_available,6000000
+2097,Moise Kean,A,25,16,14,20,held_out,0.8423868312757201,observed_when_available,32000000
+2103,Pietro Pellegri,A,1,,,5,late_entry_projection_not_validated,0.12076023391812865,aggregate_fallback,
+2115,Delli Carri,D,4,4,4,5,held_out,,aggregate_fallback,
+2297,Rossi F.,P,1,2,3,5,held_out,,aggregate_fallback,
+2809,Mauro Vigorito,P,1,2,3,1,held_out,0.0,observed_when_available,150000
+2814,Ivan Provedel,P,2,8,9,9,held_out,1.0,observed_when_available,3000000
+2815,Terracciano,P,1,3,4,6,held_out,,aggregate_fallback,
+4179,Nicolás González,C,11,,,9,late_entry_projection_not_validated,0.43391812865497076,aggregate_fallback,
+5672,Dia,A,10,4,5,12,held_out,,aggregate_fallback,
+5674,Toma Bašić,C,6,8,9,8,held_out,0.7461538461538462,observed_when_available,3000000
+5675,Arthur Theate,D,8,,,8,late_entry_projection_not_validated,0.7003267973856209,aggregate_fallback,17000000
+5678,Emil Holm,D,5,7,7,7,held_out,0.39022222222222225,observed_when_available,10000000
+5680,Pape Sarr,C,7,,,9,late_entry_projection_not_validated,0.41228070175438597,aggregate_fallback,30000000
+5685,Teun Koopmeiners,C,5,2,2,5,held_out,0.5492492492492492,observed_when_available,14000000
+5687,Nikola Vlašić,C,14,21,19,16,held_out,0.9168168168168168,observed_when_available,10000000
+6189,Missori,D,1,6,3,5,held_out,,aggregate_fallback,
+6190,Niccolò Pisilli,C,5,6,8,9,held_out,0.3786549707602339,observed_when_available,30000000
+6191,Reda Belahyane,C,1,3,4,1,held_out,0.1837837837837838,observed_when_available,6800000
+6202,Sam Beukema,D,6,7,7,8,held_out,0.5352380952380953,observed_when_available,22000000
+6204,Giorgi Kvernadze,A,4,7,13,6,held_out,0.8412280701754387,aggregate_fallback,4000000
+6206,Giovanni Fabbian,C,4,5,5,5,held_out,0.32469135802469135,observed_when_available,10000000
+6207,Pontus Almqvist,C,4,3,3,1,held_out,0.20925925925925926,observed_when_available,1800000
+6212,Oier Zarraga,C,1,1,1,1,held_out,0.14532163742690057,observed_when_available,1500000
+6215,Lorenzo Lucca,A,3,4,7,9,held_out,0.23333333333333334,observed_when_available,20000000
+6217,Yann Bisseck,D,11,10,10,14,held_out,0.6101587301587301,observed_when_available,50000000
+6218,Gaetano Oristanio,C,7,4,4,3,held_out,0.3400793650793651,observed_when_available,5000000
+6219,Boloca,C,2,5,4,6,held_out,,aggregate_fallback,
+6225,Oussama El Azzouzi,C,2,5,5,4,held_out,,aggregate_fallback,1800000
+6229,El Touré,A,11,5,8,10,held_out,,aggregate_fallback,13000000
+6238,Anthony Oyono,D,5,5,6,8,held_out,0.8866666666666667,aggregate_fallback,
+6241,Gelli F.,C,3,5,3,2,held_out,0.23543859649122806,aggregate_fallback,
+6243,Borrelli,A,4,10,4,10,held_out,,aggregate_fallback,
+6244,Matturro,D,1,4,2,4,held_out,,aggregate_fallback,
+6245,Vogliacco,D,1,4,2,4,held_out,,aggregate_fallback,
+6435,Nikola Krstović,A,18,18,19,17,held_out,0.5222222222222223,observed_when_available,30000000
+6462,Maduka Okoye,P,9,8,8,10,held_out,0.9379928315412186,observed_when_available,10000000
+6482,Christos Mandas,P,9,1,1,4,held_out,0.0,observed_when_available,8000000
+6485,Thomas Kristensen,D,7,10,9,9,held_out,0.9166666666666666,observed_when_available,12000000
+6495,Pietro Comuzzo,D,6,4,5,5,held_out,0.49707602339181284,observed_when_available,18000000
+6496,Davide Bartesaghi,D,8,9,9,10,held_out,0.7140350877192982,observed_when_available,22000000
+6503,Aleksandar Stanković,C,3,5,10,16,held_out,0.9138333333333333,aggregate_fallback,32000000
+6506,Seydou Fini,C,3,3,3,1,held_out,0.0164021164021164,observed_when_available,
+5307,Lautaro Valenti,D,4,5,4,2,held_out,0.8068100358422939,observed_when_available,2000000
+5422,Nicola Zalewski,C,6,9,9,9,held_out,0.5895061728395061,observed_when_available,20000000
+5527,Alessandro Zanoli,D,4,8,7,6,held_out,0.6515151515151515,observed_when_available,4500000
+5544,David,A,9,12,7,11,held_out,,aggregate_fallback,
+5555,Hassane Kamara,D,6,6,7,5,held_out,0.7160919540229885,observed_when_available,3000000
+5559,Lucas da Cunha,C,18,16,14,14,held_out,0.8035087719298246,observed_when_available,20000000
+5562,Khéphren Thuram,C,10,9,10,13,held_out,0.7570987654320988,observed_when_available,38000000
+6826,Ali Dembélé,D,1,,,1,late_entry_projection_not_validated,0.012698412698412698,observed_when_available,
+7027,Azon,A,1,13,7,12,held_out,,aggregate_fallback,
+4349,Hans Nicolussi,C,6,4,4,4,held_out,0.4546296296296296,observed_when_available,6000000
+3,Boris Radunović,P,1,2,1,1,held_out,0.0,observed_when_available,
+4,Marco Sportiello,P,1,4,13,2,held_out,0.02631578947368421,observed_when_available,800000
+22,Marten de Roon,C,4,5,6,4,held_out,0.8584126984126984,observed_when_available,3200000
+133,Łukasz Skorupski,P,10,6,6,6,held_out,0.770048309178744,observed_when_available,2000000
+152,Piotr Zieliński,C,10,15,14,13,held_out,0.6008771929824561,observed_when_available,10000000
+158,Luca Lezzerini,P,1,1,1,1,held_out,0.000980392156862745,observed_when_available,350000
+184,Federico Bernardeschi,C,9,11,11,8,held_out,0.43799283154121865,observed_when_available,3500000
+218,Perin,P,6,3,3,6,held_out,,aggregate_fallback,
+219,Daniele Sommariva,P,1,1,1,1,held_out,0.052552552552552555,observed_when_available,100000
+5578,Kouakou Kossounou,D,3,4,5,4,held_out,0.38084291187739466,observed_when_available,
+252,Cristiano Biraghi,D,2,2,3,1,held_out,0.17845117845117844,observed_when_available,900000
+254,Federico Dimarco,D,32,20,17,23,held_out,0.7906432748538011,observed_when_available,50000000
+256,Juan Jesus,D,4,,,1,late_entry_projection_not_validated,0.5496732026143791,observed_when_available,1500000
+294,Daniele Rugani,D,1,2,4,2,held_out,0.25384615384615383,observed_when_available,2000000
+309,Paulo Dybala,A,14,10,12,11,held_out,0.6273148148148148,observed_when_available,5000000
+313,Morata,A,4,7,7,13,held_out,,aggregate_fallback,
+327,Patric,D,1,2,4,5,held_out,,aggregate_fallback,
+333,Danilo Cataldi,C,4,9,9,7,held_out,0.7381481481481481,observed_when_available,3500000
+383,Petagna,A,2,7,6,11,held_out,,aggregate_fallback,
+418,Edoardo Goldaniga,D,1,1,3,1,held_out,0.007070707070707071,observed_when_available,2000000
+543,Daniele Padelli,P,1,4,3,1,held_out,0.05714285714285714,observed_when_available,150000
+554,Davide Zappacosta,D,8,12,12,10,held_out,0.7543859649122807,observed_when_available,3500000
+572,Alex Meret,P,11,1,3,10,held_out,0.40329218106995884,observed_when_available,8000000
+608,Duván Zapata,A,7,6,6,2,held_out,0.3787878787878788,observed_when_available,2500000
+610,Pierluigi Gollini,P,1,2,3,3,held_out,0.0,observed_when_available,800000
+632,Mattia Zaccagni,C,16,8,11,11,held_out,0.8699588477366255,observed_when_available,7500000
+779,Bryan Cristante,C,8,7,8,7,held_out,0.9318318318318318,observed_when_available,7000000
+787,Djimsiti,D,7,4,4,5,held_out,,aggregate_fallback,
+791,Stefano Sabelli,D,2,3,2,1,held_out,0.2716374269005848,observed_when_available,1300000
+2167,Riccardo Orsolini,C,26,18,20,21,held_out,0.6399399399399399,observed_when_available,15000000
+795,Stephan El Shaarawy,C,7,,,3,late_entry_projection_not_validated,0.23512544802867383,observed_when_available,2400000
+801,Roberto Gagliardini,C,3,,,1,late_entry_projection_not_validated,0.8207407407407408,observed_when_available,1300000
+827,Manuel Locatelli,C,8,7,10,10,held_out,0.9024024024024024,observed_when_available,25000000
+1850,Franck Kessié,C,12,,,10,late_entry_projection_not_validated,0.680718954248366,aggregate_fallback,12000000
+1852,Leonardo Spinazzola,D,8,11,11,10,held_out,0.6235294117647058,observed_when_available,3500000
+1870,Nicolò Barella,C,17,14,12,14,held_out,0.8041269841269841,observed_when_available,50000000
+1871,Alessandro Deiola,C,3,3,3,3,held_out,0.6377777777777778,observed_when_available,1500000
+1926,Raffaele Di Gennaro,P,1,4,3,3,held_out,0.004347826086956522,observed_when_available,300000
+1930,Carlo Pinsoglio,P,1,2,3,1,held_out,0.0,observed_when_available,200000
+1933,Rolando Mandragora,C,9,17,16,16,held_out,0.773968253968254,observed_when_available,9000000
+2120,Alessandro Bastoni,D,14,9,10,14,held_out,0.7139682539682539,observed_when_available,65000000
+2127,Giacomo Satalino,P,1,2,1,1,held_out,0.0,observed_when_available,400000
+2134,Wladimiro Falcone,P,8,12,9,5,held_out,1.0,observed_when_available,3500000
+2137,Gianluca Scamacca,A,19,20,21,17,held_out,0.47275985663082437,observed_when_available,25000000
+2155,Patrick Cutrone,A,9,6,4,5,held_out,0.4714285714285714,observed_when_available,5000000
+2170,Vanja Milinković-Savić,P,5,18,18,16,held_out,0.75,observed_when_available,20000000
+2188,Adam Marušić,D,6,9,8,7,held_out,0.9094771241830065,observed_when_available,2500000
+2194,Hakan Çalhanoğlu,C,27,21,22,20,held_out,0.6790123456790124,observed_when_available,16000000
+2263,Manuel Lazzari,D,2,2,2,1,held_out,0.33229166666666665,observed_when_available,2000000
+2296,Gianluca Mancini,D,15,13,13,12,held_out,0.9462962962962963,observed_when_available,15000000
+2379,Adrien Rabiot,C,22,16,15,20,held_out,0.9770114942528736,observed_when_available,18000000
+2401,Fruchtl,P,1,2,2,2,held_out,,aggregate_fallback,
+2404,David Alaba,D,10,,,1,late_entry_projection_not_validated,0.12514619883040937,aggregate_fallback,3000000
+2423,Christian Pulišić,C,25,19,21,22,held_out,0.5777777777777777,observed_when_available,40000000
+2514,John Stones,D,12,4,3,6,held_out,0.1187719298245614,aggregate_fallback,12000000
+7662,Nicola Grandu,D,1,,,4,late_entry_projection_not_validated,,aggregate_fallback,
+2517,Kevin De Bruyne,C,15,14,14,19,held_out,0.721604938271605,observed_when_available,8000000
+2521,David de Gea,P,13,7,7,4,held_out,0.9736842105263158,observed_when_available,3500000
+2525,Matteo Darmian,D,3,,,1,late_entry_projection_not_validated,0.10933333333333334,observed_when_available,1400000
+2528,Nemanja Matić,C,5,5,5,1,held_out,0.8722222222222222,observed_when_available,1600000
+2529,Henrikh Mkhitaryan,C,5,10,11,6,held_out,0.5239057239057239,observed_when_available,3000000
+2531,Lukaku,A,10,7,8,13,held_out,,aggregate_fallback,
+2593,Martin,D,5,9,2,4,held_out,,aggregate_fallback,
+2606,Luka Modrić,C,12,10,8,6,held_out,0.870679012345679,observed_when_available,3500000
+2640,Sead Kolašinac,D,5,4,5,4,held_out,0.5037037037037037,observed_when_available,4000000
+2724,Buongiorno,D,7,5,5,6,held_out,,aggregate_fallback,
+2728,Luca Pellegrini,D,2,4,5,5,held_out,0.49696969696969695,observed_when_available,4500000
+2741,Matteo Pessina,C,7,5,8,7,held_out,0.920952380952381,aggregate_fallback,5000000
+2764,Lautaro Martínez,A,35,30,24,33,held_out,0.7333333333333333,observed_when_available,85000000
+2765,Jens Odgaard,C,8,11,11,11,held_out,0.4453968253968254,observed_when_available,12000000
+2766,Nicolò Zaniolo,C,18,15,15,18,held_out,0.7878472222222223,observed_when_available,15000000
+2816,Giovanni Di Lorenzo,D,12,9,9,10,held_out,0.9374485596707819,observed_when_available,7500000
+2832,Jérémie Boga,A,6,9,12,10,held_out,0.5066666666666667,observed_when_available,8000000
+2845,Nikita Contini,P,1,1,1,2,held_out,0.003472222222222222,observed_when_available,400000
+2848,Davide Frattesi,C,7,1,4,7,held_out,0.17716049382716048,observed_when_available,22000000
+2857,Hamed Traorè,C,5,5,2,6,held_out,0.15140350877192982,aggregate_fallback,15000000
+2874,Simone Ghidotti,P,1,,,3,late_entry_projection_not_validated,0.5263157894736842,aggregate_fallback,
+4137,Diego Carlos,D,8,,,3,late_entry_projection_not_validated,0.6184126984126984,observed_when_available,5000000
+4147,Duje Ćaleta-Car,D,6,,,2,late_entry_projection_not_validated,0.6292397660818714,aggregate_fallback,2800000
+4159,Manuel Akanji,D,16,8,9,9,held_out,0.8952380952380953,observed_when_available,17000000
+4177,Benjamin Pavard,D,6,2,4,8,held_out,0.6782456140350878,aggregate_fallback,12000000
+4199,Ruben Loftus-Cheek,C,4,7,8,7,held_out,0.39895833333333336,observed_when_available,8500000
+4210,Yerry Mina,D,8,8,6,3,held_out,0.824904214559387,observed_when_available,2500000
+4220,André-Frank Zambo Anguissa,C,11,10,10,12,held_out,0.6343434343434343,observed_when_available,
+4236,Arijanet Murić,P,7,8,8,8,held_out,0.8421052631578947,observed_when_available,7500000
+6519,Francesco Camarda,A,5,7,8,5,held_out,0.3347826086956522,observed_when_available,15000000
+4260,Harry Winks,C,6,5,2,4,held_out,0.773768115942029,aggregate_fallback,7000000
+4263,Christian Kabasele,D,4,9,8,4,held_out,0.6792792792792792,observed_when_available,750000
+4287,Stanislav Lobotka,C,7,5,6,6,held_out,0.8475694444444445,observed_when_available,10000000
+4312,Mike Maignan,P,15,10,10,14,held_out,0.9897897897897898,observed_when_available,20000000
+4317,Obite Ndicka,D,13,11,11,9,held_out,0.9616487455197132,observed_when_available,
+6523,Samooja,P,1,2,2,2,held_out,,aggregate_fallback,
+4359,Roberto Piccoli,A,8,8,5,8,held_out,0.539047619047619,observed_when_available,14000000
+4360,Elia Caprile,P,9,10,11,11,held_out,1.0,observed_when_available,15000000
+4364,Gianluca Gaetano,C,7,8,8,9,held_out,0.6434343434343435,observed_when_available,6500000
+4371,Giacomo Raspadori,A,13,10,9,16,held_out,0.6277777777777778,observed_when_available,22000000
+4374,Sebastian Walukiewicz,D,4,8,7,4,held_out,0.9330065359477124,observed_when_available,5000000
+4375,Aleksa Terzić,D,4,4,2,3,held_out,0.39187500000000003,aggregate_fallback,2500000
+4378,Luca Ranieri,D,3,6,4,3,held_out,0.7651234567901235,observed_when_available,6000000
+4387,Adorante,A,5,7,6,11,held_out,,aggregate_fallback,
+4401,Matteo Gabbia,D,7,5,5,6,held_out,0.8788194444444445,observed_when_available,17000000
+4409,Amir Rrahmani,D,14,8,10,8,held_out,0.8333333333333333,observed_when_available,10000000
+4431,Marco Carnesecchi,P,16,9,7,14,held_out,0.9736842105263158,observed_when_available,30000000
+4433,Nadir Zortea,D,6,5,6,6,held_out,0.531578947368421,observed_when_available,7000000
+4436,Nicolò Cambiaghi,C,8,9,10,10,held_out,0.5483870967741935,observed_when_available,14000000
+4459,Nicolò Rovella,C,6,3,4,4,held_out,0.35555555555555557,observed_when_available,23000000
+4461,Zappa,D,4,5,2,4,held_out,,aggregate_fallback,
+4463,Sebastiano Esposito,A,13,10,15,13,held_out,0.8105105105105105,observed_when_available,15000000
+4465,Nicolò Fagioli,C,8,13,10,8,held_out,0.76996996996997,observed_when_available,16000000
+4468,Marco Bleve,P,1,,,4,late_entry_projection_not_validated,0.9757309941520468,aggregate_fallback,
+4479,Eljif Elmas,C,7,,,9,late_entry_projection_not_validated,0.5518518518518518,observed_when_available,13000000
+4485,Demba Thiam,P,5,3,7,7,held_out,1.0,aggregate_fallback,
+4502,Antonino Gallo,D,6,10,8,4,held_out,0.9183183183183183,observed_when_available,3500000
+4510,Leao,A,18,21,7,12,held_out,,aggregate_fallback,
+4518,Russo A.,P,1,2,2,3,held_out,,aggregate_fallback,
+4657,Mehmet Çelik,D,8,9,8,7,held_out,0.8666666666666667,observed_when_available,
+4664,Benoît Badiashile,D,7,,,6,late_entry_projection_not_validated,0.13771929824561405,aggregate_fallback,15000000
+4686,Fofana Y.,C,5,8,4,6,held_out,,aggregate_fallback,
+4705,Leonardo Balerdi,D,6,,,7,late_entry_projection_not_validated,0.6529411764705882,aggregate_fallback,18000000
+4728,Nkunku,A,13,21,6,12,held_out,,aggregate_fallback,
+4734,Juan Miranda,D,8,8,10,11,held_out,0.8408496732026144,observed_when_available,15000000
+4772,Angelino,D,3,4,5,6,held_out,,aggregate_fallback,
+4777,Scott McTominay,C,28,20,21,27,held_out,0.9404040404040404,observed_when_available,40000000
+4807,Hermoso,D,10,10,10,10,held_out,0.8026819923371648,observed_when_available,
+4817,Pedraza,D,5,4,6,7,held_out,0.6164912280701755,aggregate_fallback,
+4845,Thierry Correia,D,4,4,4,3,held_out,0.4245614035087719,aggregate_fallback,2500000
+4856,Samuel Chukwueze,C,6,5,5,8,held_out,0.23298245614035087,aggregate_fallback,18000000
+4867,Stefano Turati,P,1,4,1,3,held_out,0.1910394265232975,observed_when_available,3000000
+4870,Michel Adopo,C,6,6,5,5,held_out,0.8932748538011696,observed_when_available,7000000
+4871,Marcus Thuram,A,29,23,21,26,held_out,0.685663082437276,observed_when_available,50000000
+4887,Raoul Bellanova,D,6,4,5,10,held_out,0.5503968253968254,observed_when_available,15000000
+4892,Alexis Saelemaekers,C,10,11,11,12,held_out,0.8882539682539683,observed_when_available,20000000
+4896,Daniel Maldini,A,5,6,8,5,held_out,0.30947712418300655,observed_when_available,9000000
+4911,Douglas Luiz,C,4,5,3,4,held_out,0.2056140350877193,aggregate_fallback,18000000
+4923,Lorenzo Colombo,A,11,10,7,8,held_out,0.6880116959064327,observed_when_available,10000000
+4925,Andrea Carboni,D,3,4,6,5,held_out,0.8050793650793651,aggregate_fallback,2500000
+4929,Ciocci,P,1,3,2,2,held_out,,aggregate_fallback,
+4947,Marco Brescianini,C,3,6,5,6,held_out,0.32222222222222224,observed_when_available,9000000
+4952,Ilario Monterisi,D,6,4,7,8,held_out,0.76,aggregate_fallback,
+4957,Lorenzo Montipò,P,1,,,7,late_entry_projection_not_validated,0.9210526315789473,observed_when_available,1200000
+4964,Guglielmo Vicario,P,16,,,12,late_entry_projection_not_validated,0.8157894736842105,aggregate_fallback,18000000
+4970,Junior Messias,C,3,7,7,2,held_out,0.3,observed_when_available,1100000
+4973,Weston McKennie,C,17,15,13,15,held_out,0.8531531531531531,observed_when_available,30000000
+5029,Willem Geubbels,A,9,5,10,8,held_out,0.5389473684210527,aggregate_fallback,5000000
+4976,Pierre Kalulu,D,13,12,12,13,held_out,0.9855855855855856,observed_when_available,32000000
+4994,Mërgim Vojvoda,D,8,7,8,6,held_out,0.48018018018018016,observed_when_available,2500000
+4998,Nahuel Molina,D,18,4,6,7,held_out,0.41368421052631577,aggregate_fallback,15000000
+5007,Ivan Ilić,C,1,2,3,1,held_out,0.18444444444444444,observed_when_available,7000000
+5010,Ardian Ismajli,D,7,5,6,4,held_out,0.8511111111111112,observed_when_available,5000000
+5022,Strahinja Pavlović,D,14,13,12,12,held_out,0.8618618618618619,observed_when_available,40000000
+5036,Maxence Caqueret,C,6,8,9,7,held_out,0.4347953216374269,observed_when_available,13000000
+5116,Martinez Jo.,P,17,2,3,3,held_out,,aggregate_fallback,
+5119,Lazar Samardžić,C,12,6,7,7,held_out,0.30058479532163745,observed_when_available,16000000
+5131,Billy Gilmour,C,3,4,5,7,held_out,0.3712962962962963,observed_when_available,20000000
+5172,Curtis Jones,C,12,,,9,late_entry_projection_not_validated,0.5733918128654971,aggregate_fallback,35000000
+5273,Pervis Estupiñán,D,3,5,6,7,held_out,0.35218855218855216,observed_when_available,12000000
+5295,Yunus Musah,C,2,3,5,3,held_out,0.19239766081871346,observed_when_available,14000000
+5298,Tommaso Pobega,C,6,7,7,8,held_out,0.4745098039215686,observed_when_available,8000000
+5301,Luis Henrique,C,4,5,6,10,held_out,0.4885885885885886,observed_when_available,22000000
+5319,Simon Sohm,C,5,2,3,4,held_out,0.4507936507936508,observed_when_available,8000000
+5320,Paleari,P,1,9,3,3,held_out,,aggregate_fallback,
+5336,M'Bala Nzola,A,4,,,5,late_entry_projection_not_validated,0.5418518518518518,observed_when_available,4000000
+5365,Radu Drăgușin,D,8,4,2,3,held_out,0.27491228070175444,aggregate_fallback,16000000
+5399,Valentin Antov,D,1,5,3,3,held_out,0.045555555555555564,aggregate_fallback,
+5424,Wisdom Amey,D,1,5,4,5,held_out,,aggregate_fallback,
+5427,Gutierrez,D,8,4,5,6,held_out,,aggregate_fallback,
+5436,Antonio Raimondo,A,7,6,8,6,held_out,,aggregate_fallback,3000000
+5449,Parisi,D,5,6,2,4,held_out,,aggregate_fallback,
+5453,Samuele Ricci,C,4,5,7,6,held_out,0.3815789473684211,observed_when_available,22000000
+5457,Youssef Maleh,C,2,4,4,1,held_out,0.5627240143369175,observed_when_available,1500000
+5641,Trevoh Chalobah,D,9,4,8,13,held_out,0.8903508771929824,aggregate_fallback,40000000
+5462,Riccardo Ciervo,C,1,,,9,late_entry_projection_not_validated,0.8263157894736842,aggregate_fallback,
+5481,Pasquale Mazzocchi,D,1,2,4,2,held_out,0.1063973063973064,observed_when_available,1500000
+5485,Bjarkason,C,1,5,4,6,held_out,,aggregate_fallback,
+5498,Nicolò Casale,D,3,3,4,2,held_out,0.2814814814814815,observed_when_available,3800000
+5500,Matteo Cancellieri,C,9,10,10,10,held_out,0.6232974910394266,observed_when_available,7000000
+5504,Lassana Coulibaly,C,6,8,8,4,held_out,0.880718954248366,observed_when_available,2200000
+5507,Gianluca Busio,C,5,4,10,12,held_out,0.9631578947368421,aggregate_fallback,5500000
+5520,Andrea Cambiaso,D,9,11,11,13,held_out,0.8623456790123457,observed_when_available,20000000
+5526,Giorgio Scalvini,D,10,9,11,11,held_out,0.696168582375479,observed_when_available,38000000
+5585,Donyell Malen,A,34,27,21,35,held_out,0.9123456790123456,observed_when_available,45000000
+5603,Marin Pongračić,D,4,6,4,4,held_out,0.9003086419753087,observed_when_available,6500000
+5620,Nuno Tavares,D,6,5,6,6,held_out,0.5026936026936027,observed_when_available,12000000
+5637,Keinan Davis,A,19,24,24,16,held_out,0.77,observed_when_available,10000000
+5695,Ridgeciano Haps,D,5,5,5,5,held_out,0.25456140350877193,aggregate_fallback,
+5701,Adam Obert,D,7,8,8,5,held_out,0.8604938271604938,observed_when_available,7000000
+5707,Piana,P,1,3,2,4,held_out,,aggregate_fallback,
+5725,Kone B.,C,1,5,3,6,held_out,,aggregate_fallback,
+5734,Matías Soulé,A,12,16,15,18,held_out,0.7296296296296296,observed_when_available,35000000
+5735,Cristian Volpato,C,7,8,8,8,held_out,0.3784722222222222,observed_when_available,10000000
+5739,Koni De Winter,D,3,6,6,8,held_out,0.5277777777777778,observed_when_available,23000000
+5742,Cody Drameh,D,3,,,2,late_entry_projection_not_validated,0.3306122448979592,aggregate_fallback,
+5751,Nathan Patterson,D,5,,,3,late_entry_projection_not_validated,0.07777777777777778,aggregate_fallback,10000000
+5757,Giorgio Cittadini,D,3,4,3,3,held_out,0.39649122807017545,aggregate_fallback,
+5761,Edon Zhegrova,C,6,1,4,3,held_out,0.12614379084967317,observed_when_available,10000000
+5791,Morten Frendrup,C,7,4,3,5,held_out,0.953395061728395,observed_when_available,15000000
+5792,Ederson D.S.,C,12,7,3,6,held_out,,aggregate_fallback,
+5812,Filippo Terracciano,D,2,,,7,late_entry_projection_not_validated,0.9296296296296296,observed_when_available,4500000
+5813,Miretti,C,3,4,5,6,held_out,,aggregate_fallback,
+5820,Nicolò Bertola,D,4,4,4,5,held_out,0.5993265993265994,observed_when_available,7000000
+5823,Tommaso Baldanzi,C,11,5,4,5,held_out,0.352,observed_when_available,8500000
+5831,Federico Gatti,D,4,5,6,7,held_out,0.3942652329749104,observed_when_available,14000000
+5833,Mario Gila,D,12,5,5,9,held_out,0.8896057347670251,observed_when_available,30000000
+5838,Samuele Birindelli,D,4,4,8,11,held_out,0.8763492063492063,aggregate_fallback,2500000
+5840,Mathías Olivera,D,5,2,4,5,held_out,0.4342857142857143,observed_when_available,15000000
+5841,Mile Svilar,P,18,11,11,14,held_out,1.0,observed_when_available,35000000
+5844,Kristian Thorstvedt,C,10,11,10,13,held_out,0.8534722222222222,observed_when_available,12000000
+5850,Sandi Lovrić,C,1,,,1,late_entry_projection_not_validated,0.19786324786324785,observed_when_available,3500000
+6145,Cyril Ngonge,A,5,,,4,late_entry_projection_not_validated,0.535978835978836,observed_when_available,7000000
+5851,Josh Doig,D,4,3,4,3,held_out,0.5783783783783784,observed_when_available,4500000
+5858,Lewis Ferguson,C,7,3,4,4,held_out,0.4962962962962963,observed_when_available,14000000
+5862,Emanuele Valeri,D,8,6,7,5,held_out,0.8643790849673203,observed_when_available,3000000
+5872,Helgason,C,3,5,4,6,held_out,,aggregate_fallback,
+5876,Di Gregorio,P,9,10,3,6,held_out,,aggregate_fallback,
+5877,Carlos Augusto,D,7,4,7,10,held_out,0.5447530864197531,observed_when_available,23000000
+5878,Andrea Colpani,C,8,4,5,7,held_out,0.5450793650793652,aggregate_fallback,6000000
+5880,Patrick Ciurria,C,2,4,3,1,held_out,0.43253968253968256,aggregate_fallback,1000000
+6149,Franco Carboni,D,1,2,3,1,held_out,0.08541666666666667,observed_when_available,900000
+6151,Máximo Perrone,C,10,10,11,12,held_out,0.8255255255255255,observed_when_available,35000000
+5882,Dany Mota,A,5,7,6,9,held_out,0.6250793650793651,aggregate_fallback,
+5888,Cesare Casadei,C,10,12,12,12,held_out,0.5975975975975976,observed_when_available,15000000
+5918,Kamaldeen Sulemana,A,6,4,7,6,held_out,0.32941176470588235,observed_when_available,17000000
+5946,Mohameth Sow,C,7,5,7,8,held_out,0.5650877192982456,aggregate_fallback,
+5951,Randal Kolo Muani,A,26,5,1,11,held_out,0.6150877192982457,aggregate_fallback,20000000
+5982,Diop Spence,D,12,4,4,6,held_out,0.5466666666666667,aggregate_fallback,
+5994,Enzo Ebosse,D,2,6,5,2,held_out,0.3996996996996997,observed_when_available,2800000
+5995,Charles De Ketelaere,A,17,9,9,14,held_out,0.7842293906810036,observed_when_available,30000000
+5998,Alessio Zerbin,C,5,5,6,3,held_out,0.5408496732026143,observed_when_available,2000000
+6005,Emirhan İlkhan,C,4,5,5,3,held_out,0.3057057057057057,observed_when_available,6000000
+6010,Jacopo Fazzini,C,7,2,2,4,held_out,0.21851851851851853,observed_when_available,8500000
+6015,Medon Berisha,C,5,9,8,9,held_out,0.6518518518518519,observed_when_available,5000000
+6020,Mikael Ellertsson,C,6,4,3,4,held_out,0.8339339339339339,observed_when_available,6000000
+6021,James Abankwah,D,1,4,4,2,held_out,0.7771014492753623,aggregate_fallback,3500000
+6024,Ibrahim Sulemana,C,3,6,5,4,held_out,0.31319444444444444,observed_when_available,6000000
+6039,Juan Cabal,D,1,5,6,5,held_out,0.14251207729468598,observed_when_available,7000000
+6042,Jhon Lucumí,D,8,6,7,6,held_out,0.7744107744107744,observed_when_available,22000000
+6046,Hien,D,8,5,4,5,held_out,,aggregate_fallback,
+6047,Kingsley Ehizibue,D,4,,,2,late_entry_projection_not_validated,0.5492492492492492,observed_when_available,2000000
+6054,Nikola Moro,C,4,5,5,3,held_out,0.525438596491228,observed_when_available,7000000
+6060,Armand Laurienté,A,15,20,17,16,held_out,0.764327485380117,observed_when_available,19000000
+6125,Vasquez D.,P,1,,,6,late_entry_projection_not_validated,,aggregate_fallback,
+6164,Vitinha O.,A,8,11,4,10,held_out,,aggregate_fallback,
+6170,Gvidas Gineitis,C,5,5,4,4,held_out,0.5761437908496732,observed_when_available,5500000
+6246,Luca Lipani,C,2,2,2,3,held_out,0.3087087087087087,observed_when_available,7500000
+6248,Filip Stanković,P,6,3,11,10,held_out,1.0,aggregate_fallback,5000000
+6252,Michael Folorunsho,C,4,6,8,7,held_out,0.8263374485596707,observed_when_available,5000000
+6271,El Aynaoui,C,4,3,5,7,held_out,,aggregate_fallback,
+6274,Andy Diouf,C,8,4,6,3,held_out,0.15401234567901234,observed_when_available,20000000
+6549,Santiago Pierotti,C,6,6,5,4,held_out,0.784984984984985,observed_when_available,4000000
+6556,Tijjani Noslin,A,6,6,8,6,held_out,0.3546546546546547,observed_when_available,8000000
+6294,Cher Ndour,C,8,6,6,8,held_out,0.5511695906432749,observed_when_available,20000000
+6319,Diogo Leite,D,6,,,6,late_entry_projection_not_validated,0.7026143790849673,aggregate_fallback,12000000
+6320,Danilho Doekhi,D,7,4,8,11,held_out,1.0,aggregate_fallback,13000000
+6344,Robert Sánchez,P,8,,,16,late_entry_projection_not_validated,0.8929824561403509,aggregate_fallback,22000000
+6372,Diego Moreira,C,12,,,13,late_entry_projection_not_validated,0.6669934640522875,aggregate_fallback,25000000
+6397,Gonçalo Ramos,A,27,5,8,19,held_out,0.5788235294117647,aggregate_fallback,30000000
+6398,Gustav Isaksen,C,9,12,12,12,held_out,0.5222222222222223,observed_when_available,15000000
+6403,Oliver Christensen,P,1,2,1,1,held_out,0.04833333333333333,observed_when_available,1400000
+6410,Mohamed Kaba,C,1,2,2,1,held_out,0.3417989417989418,observed_when_available,2500000
+6415,Lorenzo Palmisani,P,4,3,9,8,held_out,1.0,aggregate_fallback,
+6424,Prati,C,4,4,2,5,held_out,,aggregate_fallback,
+6426,Pedersen,D,5,7,3,5,held_out,,aggregate_fallback,
+6530,Farès Ghedjemis,A,9,7,18,18,held_out,0.9303508771929825,aggregate_fallback,
+6531,Alejandro Jiménez Sánchez,D,8,2,2,7,held_out,0.8166666666666667,aggregate_fallback,22000000
+6534,Lucas Perri,P,9,,,7,late_entry_projection_not_validated,0.42105263157894735,aggregate_fallback,10000000
+6537,Saba Goglichidze,D,2,,,2,late_entry_projection_not_validated,0.24678362573099416,observed_when_available,3500000
+6569,Franz Stolz,P,1,3,3,1,held_out,0.6500000000000001,aggregate_fallback,600000
+6572,Santiago Castro,A,14,14,14,15,held_out,0.6915204678362573,observed_when_available,32000000
+6592,Omari Forson,C,1,5,4,6,held_out,,aggregate_fallback,
+6593,Ebenezer Akinsanmiro,C,6,5,6,3,held_out,0.5351851851851852,observed_when_available,7000000
+6598,Mutandwa,A,6,5,4,10,held_out,,aggregate_fallback,
+6640,Mattia Felici,C,5,6,6,6,held_out,0.3246031746031746,observed_when_available,2500000
+6601,Willy Kambwala Ndengushi,D,3,,,3,late_entry_projection_not_validated,0.025146198830409357,aggregate_fallback,
+6618,Alphadjo Cissè,C,3,5,6,6,held_out,,aggregate_fallback,6000000
+6629,Fisayo Dele-Bashiru,C,5,4,4,5,held_out,0.5266666666666666,observed_when_available,6000000
+6631,Daniele Ghilardi,D,4,2,5,6,held_out,0.31842105263157894,observed_when_available,18000000
+6632,Esmevânio Gaspar,D,5,4,3,3,held_out,0.8472222222222221,observed_when_available,
+6638,Rafael Marín Zamora,D,2,5,7,7,held_out,0.6675438596491228,aggregate_fallback,12000000
+6641,Suzuki,P,7,3,2,3,held_out,,aggregate_fallback,
+6662,Edoardo Corvi,P,1,5,5,2,held_out,0.4473684210526316,observed_when_available,1500000
+6663,Circati,D,6,5,3,4,held_out,,aggregate_fallback,
+6664,Enrico Del Prato,D,8,9,7,6,held_out,0.8867867867867868,observed_when_available,
+6666,Adrián Bernabé,C,7,13,11,10,held_out,0.865625,observed_when_available,15000000
+6669,Ange-Yoan Bonny,A,7,10,14,13,held_out,0.36698412698412697,observed_when_available,35000000
+6671,Matteo Grandi,P,1,2,3,1,held_out,,aggregate_fallback,75000
+6822,Jeff Ekhator,A,3,3,9,7,held_out,0.284984984984985,observed_when_available,18000000
+6672,Jay Idzes,D,7,6,5,5,held_out,0.9453703703703704,observed_when_available,14000000
+6673,Sverko,D,3,5,4,5,held_out,,aggregate_fallback,
+6675,Artem Dovbyk,A,16,7,8,8,held_out,0.275,observed_when_available,15000000
+6677,Vasilije Adžić,C,5,4,5,2,held_out,0.06126984126984127,observed_when_available,8000000
+6678,Mattia Liberali,C,6,5,7,5,held_out,0.2863565891472868,aggregate_fallback,
+6680,Jesper Karlström,C,6,4,4,3,held_out,0.9728395061728395,observed_when_available,4000000
+6681,Richie Sagrado,D,2,4,2,4,held_out,0.2724561403508772,aggregate_fallback,
+6682,Pizzignacco,P,1,3,3,4,held_out,,aggregate_fallback,
+6684,Jurgen Ekkelenkamp,C,10,14,13,12,held_out,0.6993650793650794,observed_when_available,10000000
+6717,Konè I.,C,9,13,3,6,held_out,,aggregate_fallback,
+6727,Yan Couto,D,8,4,7,10,held_out,0.3956862745098039,aggregate_fallback,17000000
+6752,Nick Woltemade,A,23,,,20,late_entry_projection_not_validated,0.5932748538011696,aggregate_fallback,55000000
+6766,Lloyd Kelly,D,5,8,7,8,held_out,0.9517460317460318,observed_when_available,23000000
+6783,Unai Gómez,C,7,5,3,2,held_out,0.20649122807017545,aggregate_fallback,5000000
+6809,Luca Marianucci,D,1,3,5,3,held_out,0.21936507936507937,observed_when_available,7000000
+6813,Lorenzo Torriani,P,1,2,3,2,held_out,0.0,observed_when_available,800000
+6814,Norton-Cuffy,D,8,9,2,4,held_out,,aggregate_fallback,
+6815,Alieu Fadera,C,2,7,9,5,held_out,0.3202614379084967,observed_when_available,4500000
+6821,Antoine Hainaut,D,3,4,10,10,held_out,0.9349122807017544,aggregate_fallback,1700000
+6827,Alieu Njie,C,4,3,4,1,held_out,0.09598765432098766,observed_when_available,3000000
+6831,David Neres,A,6,12,13,13,held_out,0.6045751633986928,observed_when_available,23000000
+6833,Samuel-Germain Mbangula,C,8,,,8,late_entry_projection_not_validated,0.3862745098039216,aggregate_fallback,
+6844,Jonathan Rowe,C,11,9,9,14,held_out,0.49722222222222223,observed_when_available,28000000
+6867,Álex Valle,D,6,8,9,8,held_out,0.625,observed_when_available,12000000
+6869,Jacobo Ramón Naveros,D,10,7,7,9,held_out,0.9235690235690236,observed_when_available,
+6875,Nicolás Paz,C,30,28,29,27,held_out,0.8901234567901235,observed_when_available,
+6883,Gaby Jean,D,2,2,1,1,held_out,0.09898989898989899,observed_when_available,1500000
+6884,Francisco Conceição,C,12,12,11,15,held_out,0.7063973063973064,observed_when_available,30000000
+6889,Anjorin,C,1,1,4,6,held_out,,aggregate_fallback,
+6890,Matías Moreno,D,5,4,5,3,held_out,0.7975438596491229,aggregate_fallback,6000000
+6892,Joël Schingtienne,D,3,4,4,5,held_out,0.9356140350877193,aggregate_fallback,
+6893,Marc Kempf,D,5,11,10,7,held_out,0.6792397660818713,observed_when_available,3500000
+6895,Benjamín Domínguez,C,3,4,4,4,held_out,0.17712418300653596,observed_when_available,
+6896,Ignace Van der Brempt,D,2,3,4,3,held_out,0.3081699346405229,observed_when_available,3000000
+6898,Lamine Keita,C,5,4,4,4,held_out,0.9006006006006007,observed_when_available,
+6903,Luis Hasa,C,2,3,2,4,held_out,,aggregate_fallback,2000000
+6904,John Yeboah,A,8,7,16,17,held_out,0.8585964912280701,aggregate_fallback,
+6908,Arthur Atta,C,17,14,12,15,held_out,0.8899305555555556,observed_when_available,25000000
+6916,Ahanor,D,6,3,4,5,held_out,,aggregate_fallback,
+6917,Patrizio Masini,C,2,2,1,1,held_out,0.4297297297297297,observed_when_available,4200000
+6925,Matteo Palma,D,2,1,2,3,held_out,0.08104575163398693,observed_when_available,5000000
+6956,Oumar Solet,D,13,11,11,11,held_out,0.9138888888888889,observed_when_available,23000000
+6966,Jean Butez,P,16,16,14,11,held_out,1.0,observed_when_available,8000000
+6967,Assane Diao,A,11,6,7,16,held_out,0.6722222222222223,observed_when_available,30000000
+6977,Sebastian Otoa,D,2,3,2,1,held_out,0.31222222222222223,observed_when_available,2500000
+6980,Lorenzo Venturino,C,2,2,2,1,held_out,0.07839506172839507,observed_when_available,5000000
+6981,Vaz,A,1,4,8,13,held_out,,aggregate_fallback,
+6984,Ondrejka,C,5,5,4,6,held_out,,aggregate_fallback,
+6985,Fali Candé,D,3,4,4,2,held_out,0.3160493827160494,observed_when_available,3000000
+6986,Devyne Rensch,D,5,7,9,7,held_out,0.3691358024691358,observed_when_available,8500000
+6989,Tiago Gabriel,D,7,10,8,7,held_out,0.9669669669669669,observed_when_available,15000000
+6990,Danilo Veiga,D,5,6,5,2,held_out,0.9075075075075075,observed_when_available,2500000
+7127,Jayden Addai,C,5,7,8,13,held_out,0.4246913580246914,observed_when_available,20000000
+6994,Enrique Pérez Muñoz,C,5,5,6,7,held_out,0.8828070175438596,aggregate_fallback,2200000
+7001,N'Dri,A,3,7,4,10,held_out,,aggregate_fallback,
+7008,Gimenez,A,6,5,6,11,held_out,,aggregate_fallback,
+7012,Oliver Provstgaard,D,3,3,3,5,held_out,0.45146198830409356,observed_when_available,16000000
+7014,Ivan Smolčić,D,4,3,5,4,held_out,0.5,observed_when_available,3500000
+7017,Anastasios Douvikas,A,20,24,25,21,held_out,0.6660818713450293,observed_when_available,25000000
+7023,Mateo Pellegrino,A,15,16,16,14,held_out,0.8981981981981982,observed_when_available,15000000
+7036,Darryl Bakola,C,5,3,4,3,held_out,0.16,observed_when_available,8000000
+7048,Giorgio De Marzi,P,1,2,3,4,held_out,0.0,observed_when_available,
+7060,Alessio Cacciamani,C,5,5,3,6,held_out,0.8239024390243903,aggregate_fallback,
+7068,Martin Vitík,D,5,3,3,5,held_out,0.4745519713261649,observed_when_available,13000000
+7128,Kuhn,A,3,4,6,12,held_out,,aggregate_fallback,
+7069,Niccolò Fortini,D,5,,,3,late_entry_projection_not_validated,0.1956989247311828,observed_when_available,10000000
+7070,Petar Sučić,C,8,8,9,11,held_out,0.5354354354354355,observed_when_available,40000000
+7071,Francesco Esposito,A,16,11,12,14,held_out,0.48487654320987655,observed_when_available,
+7078,Franco Mastantuono,C,12,4,8,10,held_out,0.3928070175438596,aggregate_fallback,45000000
+7092,Lazar JovanoviÄ,C,2,,,1,late_entry_projection_not_validated,0.014052287581699347,aggregate_fallback,3500000
+7120,Noa Lang,A,3,6,7,10,held_out,0.35343915343915344,observed_when_available,22000000
+7125,Riyad Idrissi,D,3,2,4,4,held_out,0.30992063492063493,observed_when_available,
+7126,Martin Baturina,C,19,19,16,13,held_out,0.4777777777777778,observed_when_available,30000000
+7172,Massimo Pessina,P,1,4,4,5,held_out,0.1057057057057057,observed_when_available,3500000
+7129,Jesús Rodríguez,C,12,11,11,13,held_out,0.5666666666666667,observed_when_available,30000000
+7131,Romano Floriani Mussolini,D,3,2,3,2,held_out,0.36574074074074076,observed_when_available,2500000
+7138,Christian Ordoñez,C,2,2,3,1,held_out,0.32882882882882886,observed_when_available,6500000
+7146,Idrissa Touré,C,6,,,4,late_entry_projection_not_validated,0.7055555555555556,observed_when_available,5000000
+7154,Cas Odenthal,D,1,,,2,late_entry_projection_not_validated,0.0006172839506172839,observed_when_available,
+7156,Edoardo Pieragnolo,D,1,6,4,3,held_out,,aggregate_fallback,2000000
+7157,Iannoni,C,1,4,4,6,held_out,,aggregate_fallback,
+7158,Moro L.,A,1,7,5,11,held_out,,aggregate_fallback,
+7159,Laurs Skjellerup,A,1,,,2,late_entry_projection_not_validated,0.01,observed_when_available,
+7161,Vakoun Bayo,A,1,4,2,1,held_out,0.1727969348659004,observed_when_available,2500000
+7164,Perez M.,D,1,5,2,4,held_out,,aggregate_fallback,
+7165,Joseph Liteta,C,1,5,3,1,held_out,0.11822222222222223,observed_when_available,3500000
+7175,João Mário,D,3,3,4,4,held_out,0.3111111111111111,observed_when_available,8000000
+7182,Corrie Ndaba,D,1,2,1,1,held_out,0.16140350877192983,observed_when_available,900000
+7183,Zakaria Aboukhlal,C,3,1,3,5,held_out,0.28888888888888886,observed_when_available,6000000
+7198,Jakub Piotrowski,C,5,4,4,5,held_out,0.5387301587301587,observed_when_available,4500000
+7202,Ndiaye,D,1,4,3,4,held_out,,aggregate_fallback,
+7203,Ardon Jashari,C,4,3,4,5,held_out,0.2614814814814815,observed_when_available,25000000
+7181,Wesley,D,17,10,11,16,held_out,0.91,observed_when_available,40000000
+7208,Lennon Miller,C,3,3,3,3,held_out,0.3057057057057057,observed_when_available,10000000
+7209,Sorensen O.,C,3,3,3,6,held_out,,aggregate_fallback,
+7211,Athekame,D,3,4,5,6,held_out,,aggregate_fallback,
+7213,Matija Frigan,A,5,7,6,8,held_out,,aggregate_fallback,7000000
+7219,Lorenzo Bernasconi,D,6,6,8,9,held_out,0.5292929292929293,observed_when_available,20000000
+7220,Rafik Belghali,D,7,,,8,late_entry_projection_not_validated,0.7925925925925926,observed_when_available,7000000
+7223,Antonio Vergara,C,8,5,7,6,held_out,0.2367816091954023,observed_when_available,15000000
+7232,Antonio Fernández Casino,C,3,,,3,late_entry_projection_not_validated,0.013157894736842105,aggregate_fallback,
+7235,Mariano Troilo,D,3,5,4,3,held_out,0.534640522875817,observed_when_available,
+7238,Eddy Kouadio,D,3,2,2,1,held_out,0.025396825396825397,observed_when_available,2500000
+7240,Jamil Siebert,D,4,5,3,2,held_out,0.49912280701754386,observed_when_available,4500000
+7248,Olaf Gorter,C,1,4,2,2,held_out,0.02,observed_when_available,
+7249,Buksa,A,2,7,5,11,held_out,,aggregate_fallback,
+7272,Idrissa Gueye,A,4,2,4,2,held_out,0.13555555555555557,observed_when_available,8000000
+7252,Nikola Štulić,A,7,6,9,3,held_out,0.5180180180180181,observed_when_available,3500000
+7253,Armel Bella-Kotchap,D,6,3,5,3,held_out,0.6273148148148148,observed_when_available,7000000
+7255,Sascha Britschgi,D,3,6,5,5,held_out,0.6704761904761904,observed_when_available,10000000
+7268,Juan Rodríguez,D,3,5,5,4,held_out,0.44276094276094274,observed_when_available,10000000
+7274,José da Silva Figueiredo Freitas,D,5,6,4,3,held_out,0.7049382716049383,observed_when_available,3000000
+7276,Benjamin Cremaschi,C,1,2,2,1,held_out,0.064,observed_when_available,
+7301,Noel Törnqvist,P,1,2,3,4,held_out,0.0,observed_when_available,2000000
+7470,Oyono J.,D,1,4,4,5,held_out,,aggregate_fallback,
+7311,Alessandro Romano,C,5,1,1,2,held_out,0.4324561403508772,aggregate_fallback,
+7312,Juan Arizala,D,4,1,1,2,held_out,0.13680555555555557,observed_when_available,3500000
+7313,Ratkov,A,10,4,6,11,held_out,,aggregate_fallback,
+7314,Kenneth Taylor,C,13,8,9,17,held_out,0.8641975308641975,observed_when_available,25000000
+7317,Trepy,A,1,7,5,10,held_out,,aggregate_fallback,
+7471,Corrado,D,1,4,4,5,held_out,,aggregate_fallback,
+7472,Giacomo Calò,C,7,5,9,22,held_out,0.976140350877193,aggregate_fallback,
+7473,Matteo Cichella,C,4,5,4,5,held_out,0.5759649122807018,aggregate_fallback,
+7318,Omri Gandelman,C,5,6,6,10,held_out,0.5433333333333333,observed_when_available,3000000
+7319,Sadik Fofana,C,1,2,2,1,held_out,0.0746031746031746,observed_when_available,800000
+7322,Oumar Ngom,C,4,6,5,1,held_out,0.4953216374269006,observed_when_available,3000000
+7326,Eivind Helland,D,2,2,3,3,held_out,0.3388888888888889,observed_when_available,8000000
+7329,Rafael Obrador,D,6,6,7,7,held_out,0.7798611111111111,observed_when_available,
+7332,Justin Bijlow,P,8,1,3,5,held_out,0.9117647058823529,observed_when_available,4000000
+7474,Koutsoupias,C,4,4,3,6,held_out,,aggregate_fallback,
+7337,Edoardo Motta,P,1,3,4,8,held_out,0.6428571428571429,observed_when_available,8000000
+7338,Albarracin,A,1,7,5,10,held_out,,aggregate_fallback,
+7341,Alexsandro Amorim,C,4,5,5,4,held_out,0.41555555555555557,observed_when_available,8000000
+7342,Nesta Elphege,A,3,8,6,1,held_out,0.22666666666666666,observed_when_available,4000000
+7533,Ukko Happonen,P,1,2,1,3,held_out,,aggregate_fallback,
+7345,Adrian Przyborek,C,1,2,2,1,held_out,0.005925925925925926,observed_when_available,6000000
+7346,Raterink,D,1,4,3,4,held_out,,aggregate_fallback,
+7349,Sandro Kulenović,A,4,3,5,1,held_out,0.2152777777777778,observed_when_available,3500000
+7351,Alisson Santos,A,14,9,13,18,held_out,0.6192592592592593,observed_when_available,28000000
+7356,Mlacic,D,1,2,3,5,held_out,,aggregate_fallback,
+7550,Florian Grillitsch,C,5,5,2,1,held_out,0.2613725490196078,aggregate_fallback,2500000
+7551,Romano Schmid,C,8,5,13,16,held_out,0.9858823529411764,aggregate_fallback,15000000
+7357,Adrian Lahdo,C,1,3,3,1,held_out,0.0,observed_when_available,10000000
+7363,Siviero,P,1,3,3,3,held_out,,aggregate_fallback,
+7374,P. Mendy,A,4,6,8,5,held_out,0.25037037037037035,observed_when_available,
+7392,Camara A.,C,1,1,4,6,held_out,,aggregate_fallback,
+7396,Macchioni,D,1,,,5,late_entry_projection_not_validated,,aggregate_fallback,
+7407,Cuenca A.,D,1,4,5,6,held_out,,aggregate_fallback,
+7574,Manga Ondoa,C,1,,,1,late_entry_projection_not_validated,0.24281045751633987,aggregate_fallback,400000
+7408,Kornel Lisman,A,1,7,6,1,held_out,0.2543137254901961,aggregate_fallback,600000
+7409,Franz-Ethan Meichtry,C,5,5,8,10,held_out,0.491578947368421,aggregate_fallback,5000000
+7411,Giovanni Daffara,P,7,3,3,1,held_out,0.7846153846153847,aggregate_fallback,600000
+7575,Mout,C,1,,,6,late_entry_projection_not_validated,,aggregate_fallback,
+7412,Luis Milla,C,5,5,6,7,held_out,0.9742105263157894,aggregate_fallback,3500000
+7413,David Puczka,D,2,5,2,4,held_out,,aggregate_fallback,
+7418,Giorgi Chakvetadze,C,2,4,3,3,held_out,0.44028985507246376,aggregate_fallback,3500000
+7436,Kerim-Sam Alajbegović,C,12,4,10,14,held_out,0.5785416666666667,aggregate_fallback,
+7481,Matteo Dagasso,C,1,4,5,6,held_out,0.49526315789473685,aggregate_fallback,
+7449,Albion Rrahmani,A,8,7,10,13,held_out,0.7696078431372549,aggregate_fallback,7000000
+7453,Elias Havel,A,4,7,14,12,held_out,0.995,aggregate_fallback,2200000
+7454,Gomes,D,1,5,4,5,held_out,,aggregate_fallback,
+7456,Anouar El Azzouzi,C,1,5,3,5,held_out,0.8949019607843137,aggregate_fallback,
+7457,Diego Mascardi,P,1,2,3,4,held_out,0.5805263157894738,aggregate_fallback,
+7525,Sankhoun Bocoum,D,2,5,4,4,held_out,0.24549019607843137,aggregate_fallback,
+7463,Sebastiano Desplanches,P,2,2,4,4,held_out,0.5650877192982456,aggregate_fallback,
+7464,Christ Inao OulaÃ¯,C,6,4,5,6,held_out,0.4474509803921569,aggregate_fallback,23000000
+7466,Lolic,P,1,3,3,5,held_out,,aggregate_fallback,
+7467,Gabriele Calvani,D,4,5,5,6,held_out,0.8921052631578947,aggregate_fallback,
+7468,Gelli J.,D,1,5,4,5,held_out,,aggregate_fallback,
+7469,Gabriele Bracaglia,D,5,5,8,9,held_out,0.8294736842105264,aggregate_fallback,
+7475,Aljaž Strajnar,P,1,3,3,4,held_out,,aggregate_fallback,
+7476,Adam Bakoune,D,1,4,2,4,held_out,0.3480952380952381,aggregate_fallback,
+7477,Leonardo Colombo,C,3,5,2,1,held_out,0.4007936507936508,aggregate_fallback,400000
+7478,Bartol Franjić,D,2,4,4,1,held_out,0.4012280701754386,aggregate_fallback,1400000
+7603,Kamil Grabara,P,1,,,12,late_entry_projection_not_validated,1.0,aggregate_fallback,12000000
+7482,Lion Lauberbach,A,1,5,8,6,held_out,0.7933333333333333,aggregate_fallback,1700000
+7483,Abdel Alhassane Bonkano,D,2,4,5,4,held_out,0.4828070175438597,aggregate_fallback,
+7484,Akor Adams,A,12,7,18,14,held_out,0.5431578947368421,aggregate_fallback,15000000
+7485,Ricardo Mangas,D,6,4,5,8,held_out,0.513529411764706,aggregate_fallback,2000000
+7523,Gustavo Varela,A,3,7,6,7,held_out,0.6009803921568628,aggregate_fallback,3000000
+7526,Eray Cömert,D,4,4,4,3,held_out,0.5549122807017545,aggregate_fallback,2500000
+7528,Mikel Amondarain,C,5,5,1,1,held_out,0.18594594594594596,aggregate_fallback,3500000
+7529,Konstantinos Koulierakis,D,8,4,10,14,held_out,0.8996296296296296,aggregate_fallback,25000000
+7531,Pozzi,P,1,3,3,4,held_out,,aggregate_fallback,
+7532,Raphael Kofler,D,5,4,4,5,held_out,0.8026666666666666,aggregate_fallback,
+7534,Davide Renzetti,P,1,2,2,1,held_out,,aggregate_fallback,100000
+7535,Kian Fitz-Jim,C,4,5,1,1,held_out,0.13814814814814816,aggregate_fallback,3000000
+7536,Ousmane Diallo,C,3,5,2,6,held_out,,aggregate_fallback,
+7537,Mario Mitaj,D,4,5,4,5,held_out,0.7684313725490197,aggregate_fallback,6000000
+7538,Redouane Halhal,D,4,5,6,5,held_out,0.8748333333333334,aggregate_fallback,5000000
+7540,Kevin Akpoguma,D,3,5,2,1,held_out,0.05137254901960785,aggregate_fallback,1500000
+7545,Vismara,P,1,3,4,5,held_out,,aggregate_fallback,
+7546,Jay Robinson,A,4,5,6,4,held_out,0.30291666666666667,aggregate_fallback,8000000
+7548,Giuseppe Aurelio,D,2,4,6,8,held_out,0.5833333333333334,aggregate_fallback,
+7553,Omar Fayed,D,1,,,1,late_entry_projection_not_validated,0.18235294117647058,aggregate_fallback,600000
+7554,José Romero,A,10,7,2,8,held_out,0.4662857142857143,aggregate_fallback,
+7556,Rodrigo Mora,C,19,,,12,late_entry_projection_not_validated,0.3888888888888889,aggregate_fallback,38000000
+7557,Plamen Penev,P,1,2,1,1,held_out,,aggregate_fallback,
+7560,Matteo Pisseri,P,1,3,1,3,held_out,0.18157894736842106,aggregate_fallback,
+7561,Simone Lontani,A,1,7,4,11,held_out,,aggregate_fallback,
+7563,Costantino Favasuli,D,4,,,9,late_entry_projection_not_validated,0.907235142118863,aggregate_fallback,
+7564,Fedde Leysen,D,5,,,3,late_entry_projection_not_validated,0.5213888888888889,aggregate_fallback,3500000
+7568,Thomás De Martis,A,1,,,1,late_entry_projection_not_validated,0.005555555555555556,aggregate_fallback,125000
+7571,Laerke,C,1,,,5,late_entry_projection_not_validated,,aggregate_fallback,
+7572,Christian Comotto,C,1,,,3,late_entry_projection_not_validated,0.36666666666666664,aggregate_fallback,
+7573,Simone Cinquegrano,D,1,,,5,late_entry_projection_not_validated,,aggregate_fallback,
+7579,Yanis Massolin,C,4,,,5,late_entry_projection_not_validated,0.49515669515669514,aggregate_fallback,
+7580,Josip Šutalo,D,7,,,4,late_entry_projection_not_validated,0.5546296296296296,aggregate_fallback,12000000
+7600,Milutin Osmajić,A,8,,,8,late_entry_projection_not_validated,0.413768115942029,aggregate_fallback,
+7602,Amar Ahmed Fatah,A,4,,,8,late_entry_projection_not_validated,0.5447368421052632,aggregate_fallback,
+7604,Yvan Maye,D,1,,,5,late_entry_projection_not_validated,,aggregate_fallback,
+7605,Enzo Tchato,D,3,,,3,late_entry_projection_not_validated,0.765359477124183,aggregate_fallback,1800000
+7610,George Bîrligea,A,5,,,10,late_entry_projection_not_validated,0.44769647696476966,aggregate_fallback,
+7611,Bartosz Mrozek,P,1,,,7,late_entry_projection_not_validated,0.973202614379085,aggregate_fallback,3000000
+7612,Tomáš Bobček,A,9,,,19,late_entry_projection_not_validated,0.8052287581699347,aggregate_fallback,8000000
+7618,Omari Hutchinson,C,8,,,7,late_entry_projection_not_validated,0.4956140350877193,aggregate_fallback,
+7619,Joël Monteiro,C,7,,,6,late_entry_projection_not_validated,0.5941520467836258,aggregate_fallback,3500000
+7620,Oscar Zeballos,A,6,,,7,late_entry_projection_not_validated,0.40330330330330333,aggregate_fallback,
+7621,Yukinari Sugawara,D,6,,,5,late_entry_projection_not_validated,0.5787037037037037,aggregate_fallback,5500000
+7622,Robinho Junior,A,1,,,10,late_entry_projection_not_validated,,aggregate_fallback,
+7623,Degnand Gnonto,A,7,,,3,late_entry_projection_not_validated,0.15789473684210525,aggregate_fallback,
+7624,Daniel Bragança,C,6,,,6,late_entry_projection_not_validated,0.15620915032679739,aggregate_fallback,12000000
+7625,Goncalves P.,C,12,,,6,late_entry_projection_not_validated,,aggregate_fallback,
+7626,Pompei,P,1,,,5,late_entry_projection_not_validated,,aggregate_fallback,
+7627,Jay Enem,A,2,,,8,late_entry_projection_not_validated,0.4636636636636637,aggregate_fallback,4500000
+7628,Vincent Sierro,C,1,,,2,late_entry_projection_not_validated,0.7457516339869281,aggregate_fallback,3500000
+7633,Relja ObriÄ,D,1,,,2,late_entry_projection_not_validated,0.0,observed_when_available,800000
+7647,Paco Esteban,A,1,,,10,late_entry_projection_not_validated,,aggregate_fallback,
+7653,Sonzogni,P,1,,,5,late_entry_projection_not_validated,,aggregate_fallback,
