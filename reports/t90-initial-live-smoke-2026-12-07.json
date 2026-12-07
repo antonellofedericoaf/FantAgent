@@ -1,0 +1,21 @@
+{
+  "status": "passed",
+  "pid": 171427,
+  "http": {
+    "/api/health": 200,
+    "/app": 200,
+    "/T90Leagues": 200,
+    "/api/admin/t90-leagues/serie-a/initial-quotations/recompute?season=2026-2027": 401,
+    "/T90Leagues/assets/connected.js?v=20261207-initial-ab2": 200
+  },
+  "current_game_prices_changed": false,
+  "frozen_experiments": {
+    "a_mae": 2.553,
+    "b_mae": 2.703,
+    "players": 519
+  },
+  "browser": "reports/t90-connected-browser-2026-12-07.json",
+  "tests": "33 passed, 5 subtests passed",
+  "migration": "075 applied and idempotent",
+  "asset_version": "20261207-initial-ab2"
+}

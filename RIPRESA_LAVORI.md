@@ -1,3 +1,62 @@
+# 7 dicembre 2026 — Qt.I di prova, valori economici annuali e confronto A/B
+
+Utente approva prova iniziale, esclude Euro Mix come refuso e mantiene stack esistente.
+Chiede fonte valori, aggiunge infortuni/rientri e conferma recupero valore solo una volta per stagione.
+ULTIMA RICHIESTA: mostrare entrambi i risultati MAE2.55 e2.70. Completato in
+T90Leagues > Serie A > Quotazioni > Confronto “Iniziali A / B”:
+A/B affiancati, prezzo iniziale importato, ΔA/ΔB ordinabili; Qt.I proposta separata e modificabile.
+app/config/t90_initial_experiments.json congela519 coppie: A2.553/top>=15 5.889, B2.703/top6.622.
+CSV reports/t90-initial-price-comparison-2026-12-07.csv.
+A più vicino in questo test; B non ha superato A e non sostituisce prezzi attuali.
+Esempi A/B/importato: Varela7/6/3, DeKetelaere9/9/17, Malen27/21/34,
+Lautaro30/24/35, Paz28/29/30, Hojlund23/18/28, Bremer12/12/15, Kone8/8/10,
+Skorupski6/6/10. Anche gravi errori KoloMuani5/1/26 visibili, non nascosti.
+
+Nuovi servizi t90_initial_inputs/features/quotation_service, t90_historical_fetcher,
+t90_market_value_service; migrazione075 applicata/idempotente. Qt.I cache separata dalla
+quotazione corrente0.2 e dalle leghe. SerieA607righe/515quote, Premier625/625.
+92SerieA senzaIDAPIunivoco: null, niente nuove associazioni fuzzy.
+Rangegenerati P18 D32 C30 A35, overrideSuper1..60, lock perleague/season/player,
+audit, revisione409, ripristino e ricalcolo righe bloccate preservate.
+Initial endpoints /api/admin/t90-leagues/{competition}/initial-quotations, soloSuper.
+33test+5subtest e browserisolato passati, nessun erroreJS, screenshotdesktop/mobile.
+Web solo riavviato dopo import conclusi, PID171427, assetcache20261207-initial-ab2.
+Health/app/T90Leagues200 e guestPOSTiniziale401. Report t90-initial-live-smoke-2026-12-07.json.
+Nessun cambio agli algoritmi/listini originali, prezzi attuali, rose o risultati.
+Liga ancoraDEMO; nessun import/gioco Liga attivato.
+
+Fonte valori: dcaribou/transfermarkt-datasets pubblico, archivio fermo a giugno/luglio2026.
+Scaricati players e player_valuations CSVGZ indata/t90_market_values.
+Nome esatto normalizzato+DOB e matchunico, solo valori <=cutoff e max365giorni di anzianità.
+450matchSerieA/417eligibili,427Premier. Effettoneutro quando mancante; +/-5% al massimo
+con confronto ruolo/età. Snapshotannuali135/39 congelati, sopravvivono senza raw CSV,
+filelock e manifestSHA256. Nessuna chiamata online nelle pagine o ad ogni ricalcolo.
+tools/fetch_t90_market_snapshot.py è ripetibile; --refresh solo raw, non snapshot annuali.
+Età sì, valore di trasferimento non usato come marketvalue. Non affermare dati attuali del mercato.
+
+Import storico perID esatto: cache propria, campionati conclusi anche calendarioannuale,
+coverage/League verificati, no coppe/futurestagioni. 2268 richiesteAPI totali:
+409SerieA,1000Premierpausa_run_limit,438ripresa,413upgradeSerieA,8upgradePremier.
+Rimangono i limiti7500giorno e1000avvio, lock condiviso e checkpoint.
+La prima B usava talvolta solo lo spellSerieA; scoperta questa lacuna,
+completato --complete-player-year per entrambi, SENZA ricalibrare C o cambiare A/B.
+Nuova storia pronta per prossimo studio C. Non sovrascrivere i benchmark richiesti!
+Le Qt.I salvate rappresentano il vecchio input B: eventuali nuovi ricalcoli sono proiezioni da
+validare, segnalate da prediction_kind se i dati non coincidono con il campione OOF.
+
+Infortuni: separati da poche presenze; contesto alcutoff, recupero futuro effettivo mai comeprognosi.
+Rientrostop>=60giorni/ultimi90; ipotesidisponibilità .8 attivo/.9 rientro recente,
+effetto applicato una volta e mai positivo a pari altrecondizioni. Visibili dettaglio e copertura.
+Gerarchie/titolarità sono proxy, non probabilità estive archiviate.
+Costo età e provenienza non devono prevalere su rendimento/minuti attesi.
+
+Toolcalibrazione tools/calibrate_t90_initial_prices.py e modelloB
+app/config/t90_initial_price_model.json; report t90-initial-price-trial-2026-12-07.json.
+Prima di riprovare con dati completi creare una nuova versione/report C e mantenere A/B.
+Settimanale non implementato: resta futuro motore distinto ancorato al prezzo precedente.
+Avatar invariati316installati/2271pendenti, nessuna generazione in questo task.
+Le sezioni successive sono cronologia e descrivono anche stati superati.
+
 # 7 dicembre 2026 — Analisi prezzo iniziale e proposta di due algoritmi (non applicata)
 
 Utente chiede di partire dai prezzi iniziali importati per inferire un modello migliore; propone

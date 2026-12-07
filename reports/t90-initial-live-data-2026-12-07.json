@@ -1,0 +1,44 @@
+{
+  "serie-a": {
+    "experimental": true,
+    "players": 607,
+    "locked_preserved": 0,
+    "current_prices_changed": false,
+    "quoted": 515,
+    "confidence": {
+      "medium": 196,
+      "high": 210,
+      "low": 201
+    },
+    "kinds": {
+      "out_of_fold": 519,
+      "projection": 88
+    },
+    "market_matched": 450,
+    "history_scope": {
+      "full_player_year": 157,
+      "available_local_spells": 450
+    }
+  },
+  "premier-league": {
+    "experimental": true,
+    "players": 625,
+    "locked_preserved": 0,
+    "current_prices_changed": false,
+    "quoted": 625,
+    "confidence": {
+      "low": 180,
+      "high": 260,
+      "medium": 185
+    },
+    "kinds": {
+      "projection_cross_league": 625
+    },
+    "market_matched": 427,
+    "history_scope": {
+      "full_player_year": 617,
+      "available_local_spells": 8
+    }
+  },
+  "current_prices_unchanged": true
+}

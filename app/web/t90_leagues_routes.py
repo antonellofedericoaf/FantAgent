@@ -134,3 +134,24 @@ def competition_price_change(competition: str, season: str, player_id: int,
 @router.get("/api/admin/t90-leagues/{competition}/quotations/{player_id}/history")
 def competition_price_history(competition: str, season: str, player_id: int, user=Depends(super_user)):
     return foreign_service(T90QuotationService, competition, season).history(player_id)
+
+# Initial-price trials are independent of current quotations and game purchase prices.
+def initial_service(competition,season):
+    from app.services.t90_initial_quotation_service import T90InitialQuotationService
+    from app.services import t90_quotation_service
+    return foreign_service(lambda comp,year:T90InitialQuotationService(comp,year,t90_quotation_service.default_engine),competition,season)
+
+
+@router.post("/api/admin/t90-leagues/{competition}/initial-quotations/recompute")
+def initial_prices_recompute(competition:str,season:str,user=Depends(super_user)):
+    return initial_service(competition,season).recompute()
+
+
+@router.patch("/api/admin/t90-leagues/{competition}/initial-quotations/{player_id}")
+def initial_price_change(competition:str,season:str,player_id:int,payload:QuotationChange,user=Depends(super_user)):
+    return initial_service(competition,season).change(player_id,payload.price,payload.revision,payload.reason,user)
+
+
+@router.get("/api/admin/t90-leagues/{competition}/initial-quotations/{player_id}/history")
+def initial_price_history(competition:str,season:str,player_id:int,user=Depends(super_user)):
+    return initial_service(competition,season).history(player_id,user)

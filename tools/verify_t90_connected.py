@@ -45,6 +45,10 @@ def main():
                 c.exec_driver_sql("INSERT INTO "+name+" SELECT * FROM public."+name+" WHERE league_id=39 AND season='2026-2027'")
         from app.services.t90_quotation_service import T90QuotationService
         T90QuotationService("serie-a","2026-2027",fixture.engine).recompute()
+        with fixture.engine.begin() as c:
+            for name in ("t90_initial_quotations","t90_historical_responses","t90_historical_leagues"):
+                c.exec_driver_sql("TRUNCATE "+name+" CASCADE")
+                c.exec_driver_sql("INSERT INTO "+name+" SELECT * FROM public."+name)
         sock=socket.socket();sock.bind(("127.0.0.1",0));port=sock.getsockname()[1]
         server=uvicorn.Server(uvicorn.Config(app,log_level="error",lifespan="off"))
         thread=threading.Thread(target=server.run,kwargs={"sockets":[sock]},daemon=True);thread.start()
@@ -80,7 +84,11 @@ def main():
             assert page.locator("#game-connected tbody tr").count()==625
             assert "Erling Haaland" in page.locator("#game-connected").inner_text()
             assert "Erling Braut Haaland" not in page.locator("#game-connected").inner_text()
-            verify_quote_sorting(page,{"price":3,"generated_price":4,"minutes":5})
+            verify_quote_sorting(page,{"initial_price":3,"price":4,"generated_price":5,"minutes":6})
+            page.locator('[data-connected-action="initial-info"]').first.click()
+            page.wait_for_selector("#game-dialog[open]")
+            assert "2025-2026" in page.locator("#game-dialog").inner_text()
+            page.locator("[data-connected-close]").click()
             page.screenshot(path=str(out/"quotazioni.png"),full_page=False);report["screenshots"].append("quotazioni.png")
             page.locator('[data-game-nav="admin-quotes"]').click()
             page.wait_for_selector('[data-connected-action="edit"]')
@@ -94,6 +102,14 @@ def main():
             page.wait_for_function("!document.getElementById('game-dialog').open")
             page.wait_for_selector("#connected-filters",timeout=30000)
             report["checks"].append("Real Premier players/pagination, fixtures, vote breakdown, quotations and SuperUser correction work.")
+            page.locator('[data-connected-action="edit-initial"]').first.click()
+            page.wait_for_selector("#connected-initial-edit")
+            page.locator('#connected-initial-edit [name="price"]').fill("17")
+            page.locator('#connected-initial-edit [name="reason"]').fill("Blocco nella sola copia di test")
+            page.locator('#connected-initial-edit button[type="submit"]').click()
+            page.wait_for_function("!document.getElementById('game-dialog').open")
+            page.wait_for_selector('[title="Bloccata dall’amministratore"]')
+            report["checks"].append("Initial/current quotes are separate; historical-value/health detail and SuperUser initial override lock work.")
             for width in (1024,736,390):
                 page.set_viewport_size({"width":width,"height":1000})
                 assert page.evaluate("document.documentElement.scrollWidth <= innerWidth+1"),width
@@ -106,10 +122,21 @@ def main():
             assert "Donyell Malen" in page.locator("#game-connected").inner_text()
             assert page.locator("#game-connected tbody tr").first.locator("td").count()==page.locator("#game-connected thead th").count()
             malen=page.locator("#game-connected tbody tr").filter(has_text="Donyell Malen")
-            assert malen.locator("td").nth(5).inner_text()=="42"
-            verify_quote_sorting(page,{"price":3,"generated_price":4,"reference_price":5,"difference":6,"minutes":7})
+            assert malen.locator("td").nth(6).inner_text()=="42"
+            verify_quote_sorting(page,{"initial_price":3,"price":4,"generated_price":5,"reference_price":6,"difference":7,"minutes":8})
             report["checks"].append("Quotation headers sort numerically in both directions, keep missing values last and support keyboard activation in Serie A and Premier.")
+            page.locator("#connected-quote-compare").select_option("initial")
+            page.wait_for_function("document.querySelector('#game-connected').textContent.includes('Iniziale importata')")
+            malen=page.locator("#game-connected tbody tr").filter(has_text="Donyell Malen")
+            assert malen.locator("td").nth(4).inner_text()=="34"
+            verify_quote_sorting(page,{"initial_study_a":2,"initial_study_b":3,"reference_initial_price":4,"initial_study_a_difference":5,"initial_study_b_difference":6})
             page.screenshot(path=str(out/"serie-a-confronto.png"),full_page=False);report["screenshots"].append("serie-a-confronto.png")
+            page.set_viewport_size({"width":390,"height":1000})
+            assert page.evaluate("document.documentElement.scrollWidth <= innerWidth+1")
+            page.evaluate("document.querySelectorAll('.game-scroll').forEach(e=>e.scrollLeft=0)")
+            page.screenshot(path=str(out/"serie-a-iniziali-mobile.png"),full_page=False);report["screenshots"].append("serie-a-iniziali-mobile.png")
+            page.set_viewport_size({"width":1440,"height":1050})
+            report["checks"].append("Frozen 2.55 and 2.70 initial models are shown side by side with their own differences; mobile stays within the viewport.")
             report["checks"].append("Serie A prototype shows imported reference/differences using the same model; names are compact.")
             member=browser.new_page()
             member.context.add_cookies([{"name":AuthService.COOKIE_NAME,"value":AuthService()._token(501),"url":origin}])

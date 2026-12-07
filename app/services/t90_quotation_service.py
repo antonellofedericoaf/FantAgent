@@ -136,6 +136,12 @@ class T90QuotationService:
                 WHERE league_id=:league AND season=:season ORDER BY COALESCE(manual_price,generated_price) DESC NULLS LAST,player_id"""),
                 self.scope).mappings()]
         from app.services.t90_competition_data_service import search_key
+        from app.services.t90_initial_quotation_service import T90InitialQuotationService
+        initial = T90InitialQuotationService(self.competition,self.data.season,self.engine).rows()
+        from pathlib import Path
+        study_path=Path(__file__).resolve().parents[1]/"config/t90_initial_experiments.json"
+        studies=json.loads(study_path.read_text()) if self.competition=="serie-a" and study_path.exists() else None
+        if studies and studies["season"]!=self.data.season:studies=None
         items = []
         for row in rows:
             features = row.pop("features")
@@ -150,12 +156,22 @@ class T90QuotationService:
             row.update(reference_price=reference.get("reference_price"), reference_at=reference.get("reference_at"),
                        difference=row["price"]-reference["reference_price"] if row["price"] is not None and reference.get("reference_price") is not None else None,
                        team_name=reference.get("team_name"))
+            draft = initial.get(row["player_id"],{})
+            row.update(initial_price=draft.get("price"), initial_generated_price=draft.get("generated_price"),
+                       initial_locked=draft.get("is_locked",False), initial_revision=draft.get("revision"),
+                       initial_features=draft.get("features"), reference_initial_price=reference.get("reference_initial"),
+                       initial_difference=draft["price"]-reference["reference_initial"] if draft.get("price") is not None and reference.get("reference_initial") is not None else None)
+            benchmark=(studies or {}).get("rows",{}).get(str(row["player_id"]),{})
+            row.update(initial_study_a=benchmark.get("a"),initial_study_b=benchmark.get("b"),
+                       initial_study_a_difference=benchmark["a"]-benchmark["reference_initial"] if benchmark else None,
+                       initial_study_b_difference=benchmark["b"]-benchmark["reference_initial"] if benchmark else None)
             if role and row["role"] != role or team and row["team_id"] != team or query and search_key(query) not in search_key(row["name"]):
                 continue
             items.append(row)
         return {"items": items, "draft": True, "model": MODEL, "active_in_game": False, "usable_in_test_leagues": True,
                 "parameters": {"role_caps": CAPS, "hard_cap": HARD_CAP, "reference_peak": REFERENCE_PEAK,
                                "field_scale": FIELD_SCALE, "prior_minutes": PRIOR_MINUTES, "season_weight": .7, "recent_weight": .3},
+                "initial_experiments":{k:v for k,v in studies.items() if k!="rows"} if studies else None,
                 "reference_available": self.competition=="serie-a",
                 "comparison": self.comparison(items),
                 "calibrated": False}

@@ -133,3 +133,11 @@ body.t90-game{margin:0;background:var(--game-bg);color:var(--game-ink);font:15px
 #game-connected .connected-sort{display:inline-flex;align-items:center;gap:5px;padding:0;border:0;border-radius:0;background:transparent;color:inherit;font:inherit;white-space:nowrap;cursor:pointer}
 #game-connected th[aria-sort="ascending"] .connected-sort,#game-connected th[aria-sort="descending"] .connected-sort,#game-connected .connected-sort:hover{color:var(--game-accent)}
 #game-connected .connected-sort:focus-visible{outline:2px solid var(--game-accent);outline-offset:4px}
+
+.connected-compare{display:flex;align-items:center;gap:12px;margin:12px 0}
+.connected-compare select{background:var(--game-bg);color:var(--game-ink);padding:8px;border:1px solid var(--game-line);border-radius:8px}
+.connected-row-actions{display:flex;gap:5px;flex-wrap:wrap;justify-content:flex-end}
+.connected-row-actions button{font-size:12px;padding:6px 9px}
+#connected-initial-edit textarea{min-height:100px;width:100%;background:var(--game-bg);color:var(--game-ink);border:1px solid var(--game-line)}
+
+.connected-initial-note{font-size:13px;line-height:1.5;color:var(--game-muted);margin:10px 0 16px}

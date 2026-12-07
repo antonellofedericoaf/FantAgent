@@ -1,7 +1,9 @@
 {
   "checks": [
     "Real Premier players/pagination, fixtures, vote breakdown, quotations and SuperUser correction work.",
+    "Initial/current quotes are separate; historical-value/health detail and SuperUser initial override lock work.",
     "Quotation headers sort numerically in both directions, keep missing values last and support keyboard activation in Serie A and Premier.",
+    "Frozen 2.55 and 2.70 initial models are shown side by side with their own differences; mobile stays within the viewport.",
     "Serie A prototype shows imported reference/differences using the same model; names are compact.",
     "Regular account sees trial prices and no editing controls."
   ],
@@ -11,7 +13,8 @@
     "quotazioni.png",
     "superuser-correzione.png",
     "quotazioni-mobile.png",
-    "serie-a-confronto.png"
+    "serie-a-confronto.png",
+    "serie-a-iniziali-mobile.png"
   ],
   "mode": "isolated_schema",
   "status": "passed"

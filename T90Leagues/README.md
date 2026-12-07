@@ -21,3 +21,10 @@ Per nascondere il frontend rimuovere il collegamento in app/web/static/index.htm
 La cornice del nuovo sito e le demo sono in italiano, inglese e spagnolo. I moduli Serie A riutilizzati mantengono ancora alcuni testi italiani; la traduzione integrale di quei componenti è un passo successivo e non modifica il frontend originale.
 
 Il modello prezzi 0.2 è descritto in docs/t90-quotation-preview.md; il confronto Serie A è solo in T90Leagues e non altera i listini originali. Gestione quotazioni richiede SuperUser. Le due leghe reali di prova sono descritte in docs/t90-premier-test-leagues.md.
+
+Quotazioni iniziali di prova: Qt.I e Qt. attuale sono separate. In Serie A scegliere Confronto →
+Iniziali A / B per le due stime congelate con MAE2.55/2.70 e differenze dai prezzi iniziali importati.
+Solo SuperUser può ritoccare/bloccare la Qt.I; il blocco è specifico per campionato e stagione.
+Valori economici storici annuali e informazioni di indisponibilità sono spiegati nel dettaglio.
+Migrazione075 richiesta. Quotazioni attuali e rose fantasy non vengono modificate.
+Dettagli operativi e limiti nella sezione Prototipo iniziale di docs/t90-quotation-preview.md.

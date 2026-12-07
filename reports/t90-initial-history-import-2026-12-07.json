@@ -1,0 +1,35 @@
+{
+  "status": "completed",
+  "current_game_prices_changed": false,
+  "batches": [
+    {
+      "competition": "serie-a",
+      "requests": 409,
+      "mode": "missing_history"
+    },
+    {
+      "competition": "premier-league",
+      "requests": 1000,
+      "status": "run_limit_paused"
+    },
+    {
+      "competition": "premier-league",
+      "requests": 438,
+      "status": "completed",
+      "cached_on_resume": 426
+    },
+    {
+      "competition": "serie-a",
+      "requests": 413,
+      "mode": "full_player_year_upgrade"
+    },
+    {
+      "competition": "premier-league",
+      "requests": 8,
+      "mode": "full_player_year_upgrade",
+      "cached": 617
+    }
+  ],
+  "total_api_requests": 2268,
+  "note": "Expanded full-player-year data is prepared for the next experiment; frozen A/B results and stored initial trial prices are preserved."
+}

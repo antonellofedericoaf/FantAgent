@@ -1,0 +1,318 @@
+{
+  "model": "t90-initial-preview-0.1",
+  "status": "trial_only",
+  "current_prices_unchanged": true,
+  "players": 519,
+  "role_caps": {
+    "P": 18,
+    "D": 32,
+    "C": 30,
+    "A": 35
+  },
+  "validation": {
+    "history": {
+      "players": 519,
+      "mae": 2.805,
+      "mae_initial_at_least_15": 7.0,
+      "expensive_players": 45,
+      "within_2": 302,
+      "bias": -0.015,
+      "selection_loss": 4.8727,
+      "alphas": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        10.0
+      ]
+    },
+    "four_signals": {
+      "players": 519,
+      "mae": 2.775,
+      "mae_initial_at_least_15": 7.089,
+      "expensive_players": 45,
+      "within_2": 304,
+      "bias": 0.012,
+      "selection_loss": 4.8847,
+      "alphas": [
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        10.0
+      ]
+    },
+    "four_signals_market": {
+      "players": 519,
+      "mae": 2.703,
+      "mae_initial_at_least_15": 6.622,
+      "expensive_players": 45,
+      "within_2": 308,
+      "bias": 0.064,
+      "selection_loss": 4.7031,
+      "alphas": [
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        10.0
+      ]
+    }
+  },
+  "selected": "four_signals_market",
+  "market_matched": 450,
+  "market_eligible": 417,
+  "market_source": "https://github.com/dcaribou/transfermarkt-datasets",
+  "market_snapshot": "Historical dated values; source paused in June 2026",
+  "with_prior_history": 427,
+  "injured_at_cutoff": 1,
+  "recent_long_return": 0,
+  "examples": [
+    {
+      "name": "Lautaro Martínez",
+      "id": 2764,
+      "initial_imported": 35,
+      "initial_trial_oof": 24,
+      "market": {
+        "date": "2026-05-29",
+        "value_eur": 85000000,
+        "source": "transfermarkt-datasets",
+        "source_url": "https://github.com/dcaribou/transfermarkt-datasets",
+        "source_player_id": 406625,
+        "age_days": 85,
+        "eligible": true,
+        "match": "unique_exact_name_and_birth_date",
+        "status": "Archive updates paused; published valuations stop in June 2026.",
+        "position": "Attack",
+        "sub_position": "Centre-Forward",
+        "peer_percentile": 0.9814814814814815
+      },
+      "injury": {
+        "injured_at_cutoff": false,
+        "recent_long_return": false,
+        "uncertain": false,
+        "coverage": "historical_periods",
+        "future_recovery_days": null
+      },
+      "confidence": "high"
+    },
+    {
+      "name": "Donyell Malen",
+      "id": 5585,
+      "initial_imported": 34,
+      "initial_trial_oof": 21,
+      "market": {
+        "date": "2026-05-29",
+        "value_eur": 45000000,
+        "source": "transfermarkt-datasets",
+        "source_url": "https://github.com/dcaribou/transfermarkt-datasets",
+        "source_player_id": 326029,
+        "age_days": 85,
+        "eligible": true,
+        "match": "unique_exact_name_and_birth_date",
+        "status": "Archive updates paused; published valuations stop in June 2026.",
+        "position": "Attack",
+        "sub_position": "Centre-Forward",
+        "peer_percentile": 0.9358974358974359
+      },
+      "injury": {
+        "injured_at_cutoff": false,
+        "recent_long_return": false,
+        "uncertain": false,
+        "coverage": "historical_periods",
+        "future_recovery_days": null
+      },
+      "confidence": "medium"
+    },
+    {
+      "name": "Nicolás Paz",
+      "id": 6875,
+      "initial_imported": 30,
+      "initial_trial_oof": 29,
+      "market": null,
+      "injury": {
+        "injured_at_cutoff": false,
+        "recent_long_return": false,
+        "uncertain": false,
+        "coverage": "historical_periods",
+        "future_recovery_days": null
+      },
+      "confidence": "high"
+    },
+    {
+      "name": "Rasmus Højlund",
+      "id": 6052,
+      "initial_imported": 28,
+      "initial_trial_oof": 18,
+      "market": {
+        "date": "2026-05-29",
+        "value_eur": 60000000,
+        "source": "transfermarkt-datasets",
+        "source_url": "https://github.com/dcaribou/transfermarkt-datasets",
+        "source_player_id": 610442,
+        "age_days": 85,
+        "eligible": true,
+        "match": "unique_exact_name_and_birth_date",
+        "status": "Archive updates paused; published valuations stop in June 2026.",
+        "position": "Attack",
+        "sub_position": "Centre-Forward",
+        "peer_percentile": 0.9571428571428572
+      },
+      "injury": {
+        "injured_at_cutoff": false,
+        "recent_long_return": false,
+        "uncertain": false,
+        "coverage": "historical_periods",
+        "future_recovery_days": null
+      },
+      "confidence": "high"
+    },
+    {
+      "name": "Charles De Ketelaere",
+      "id": 5995,
+      "initial_imported": 17,
+      "initial_trial_oof": 9,
+      "market": {
+        "date": "2026-05-29",
+        "value_eur": 30000000,
+        "source": "transfermarkt-datasets",
+        "source_url": "https://github.com/dcaribou/transfermarkt-datasets",
+        "source_player_id": 435772,
+        "age_days": 85,
+        "eligible": true,
+        "match": "unique_exact_name_and_birth_date",
+        "status": "Archive updates paused; published valuations stop in June 2026.",
+        "position": "Midfield",
+        "sub_position": "Attacking Midfield",
+        "peer_percentile": 0.8125
+      },
+      "injury": {
+        "injured_at_cutoff": false,
+        "recent_long_return": false,
+        "uncertain": false,
+        "coverage": "historical_periods",
+        "future_recovery_days": null
+      },
+      "confidence": "high"
+    },
+    {
+      "name": "Bremer",
+      "id": 2788,
+      "initial_imported": 15,
+      "initial_trial_oof": 12,
+      "market": {
+        "date": "2026-05-29",
+        "value_eur": 35000000,
+        "source": "transfermarkt-datasets",
+        "source_url": "https://github.com/dcaribou/transfermarkt-datasets",
+        "source_player_id": 516716,
+        "age_days": 85,
+        "eligible": true,
+        "match": "unique_exact_name_and_birth_date",
+        "status": "Archive updates paused; published valuations stop in June 2026.",
+        "position": "Defender",
+        "sub_position": "Centre-Back",
+        "peer_percentile": 0.940677966101695
+      },
+      "injury": {
+        "injured_at_cutoff": false,
+        "recent_long_return": false,
+        "uncertain": false,
+        "coverage": "historical_periods",
+        "future_recovery_days": null
+      },
+      "confidence": "high"
+    },
+    {
+      "name": "Łukasz Skorupski",
+      "id": 133,
+      "initial_imported": 10,
+      "initial_trial_oof": 6,
+      "market": {
+        "date": "2026-05-29",
+        "value_eur": 2000000,
+        "source": "transfermarkt-datasets",
+        "source_url": "https://github.com/dcaribou/transfermarkt-datasets",
+        "source_player_id": 80894,
+        "age_days": 85,
+        "eligible": true,
+        "match": "unique_exact_name_and_birth_date",
+        "status": "Archive updates paused; published valuations stop in June 2026.",
+        "position": "Goalkeeper",
+        "sub_position": "Goalkeeper"
+      },
+      "injury": {
+        "injured_at_cutoff": false,
+        "recent_long_return": false,
+        "uncertain": false,
+        "coverage": "historical_periods",
+        "future_recovery_days": null
+      },
+      "confidence": "medium"
+    },
+    {
+      "name": "Manu Koné",
+      "id": 5589,
+      "initial_imported": 10,
+      "initial_trial_oof": 8,
+      "market": {
+        "date": "2026-05-29",
+        "value_eur": 50000000,
+        "source": "transfermarkt-datasets",
+        "source_url": "https://github.com/dcaribou/transfermarkt-datasets",
+        "source_player_id": 624690,
+        "age_days": 85,
+        "eligible": true,
+        "match": "unique_exact_name_and_birth_date",
+        "status": "Archive updates paused; published valuations stop in June 2026.",
+        "position": "Midfield",
+        "sub_position": "Central Midfield",
+        "peer_percentile": 0.9939759036144579
+      },
+      "injury": {
+        "injured_at_cutoff": false,
+        "recent_long_return": false,
+        "uncertain": false,
+        "coverage": "historical_periods",
+        "future_recovery_days": null
+      },
+      "confidence": "high"
+    },
+    {
+      "name": "Gustavo Varela",
+      "id": 7523,
+      "initial_imported": 3,
+      "initial_trial_oof": 6,
+      "market": {
+        "date": "2026-05-28",
+        "value_eur": 3000000,
+        "source": "transfermarkt-datasets",
+        "source_url": "https://github.com/dcaribou/transfermarkt-datasets",
+        "source_player_id": 931900,
+        "age_days": 86,
+        "eligible": true,
+        "match": "unique_exact_name_and_birth_date",
+        "status": "Archive updates paused; published valuations stop in June 2026.",
+        "position": "Attack",
+        "sub_position": "Centre-Forward",
+        "peer_percentile": 0.14285714285714285
+      },
+      "injury": {
+        "injured_at_cutoff": false,
+        "recent_long_return": false,
+        "uncertain": false,
+        "coverage": "unknown",
+        "future_recovery_days": null
+      },
+      "confidence": "medium"
+    }
+  ],
+  "limitations": [
+    "One calibration season; no independent country/year holdout.",
+    "Family selection is exploratory; outer folds estimate each candidate, not an independently selected final family.",
+    "Preseason hierarchy is a proxy, not an archived probability.",
+    "Injury periods are reconstructed retrospectively; actual future recovery duration is never a prognosis.",
+    "Market values require exact name/DOB match and a dated valuation <= cutoff.",
+    "Initial trial prices do not replace current prices or update any game roster."
+  ]
+}

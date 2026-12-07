@@ -206,3 +206,123 @@ dall'Inghilterra. Non modificare la logica della vecchia Analisi Tattica90.
 Esempi dei bersagli distinti: Varela iniziale 3, attuale importato 23; Malen 34→42; Paz 30→30.
 Il nuovo valore iniziale viene congelato alla data d'ingresso, compresi acquisti a stagione in corso.
 Questi criteri sono proposte da simulare; nessun nuovo peso settimanale o di provenienza è stato applicato.
+
+## Prototipo iniziale, dati economici e confronto A/B — 7 dicembre
+
+Attivata la prova in T90Leagues Serie A/Premier, sullo stack esistente.
+Nessuna Euro Mix (refuso dell'utente), migrazione a React/Next o cambiamento del sito statistico.
+Liga resta demo: il motore prevede il suo ambito, ma i dati e il gioco Liga non sono attivi.
+
+### Due prezzi e due risultati di validazione distinti
+
+- Qt.I simulata: esperimento iniziale, con tabella e override indipendenti.
+- Qt. attuale: precedente motore 0.2, ancora usato nelle leghe Premier di prova; nessun prezzo attuale modificato.
+- Confronto “Iniziali A / B” in Serie A: stesse 519 persone, riferimento iniziale importato,
+  A/B affiancati e differenze ΔA/ΔB ordinabili. 88 ingressi successivi restano fuori dal confronto.
+- Qt.I proposta è la prova modificabile; gli override non riscrivono i numeri degli studi.
+
+| Studio congelato | MAE iniziale | MAE sui 45 prezzi iniziali >=15 |
+|---|---:|---:|
+| A: ruolo e rendimento precedente | 2.553 | 5.889 |
+| B: segnali ampliati e valore economico | 2.703 | 6.622 |
+
+A è più vicino nel test complessivo; B non è promosso come miglioramento della produzione.
+Nel secondo esperimento, togliendo il valore economico, MAE 2.775: il segnale economico aiuta
+quel candidato, senza renderlo migliore dello studio A.
+Una sola stagione e scelta esplorativa della famiglia: nessuna dimostrazione di superiorità generale.
+I problemi più evidenti (es. Kolo Muani) non sono nascosti dall'errore medio dominato dai prezzi bassi.
+
+Prezzi A/B conservati in app/config/t90_initial_experiments.json, verificati contro i rispettivi MAE.
+Il modello della prova B è app/config/t90_initial_price_model.json.
+Export leggibile reports/t90-initial-price-comparison-2026-12-07.csv.
+Non sovrascrivere l'archivio A/B quando si prepara una prova C con dati o parametri diversi.
+
+### Segnali della nuova prova
+
+Statistiche precedenti, anche estere, con coefficiente origine/destinazione identificato tramite ID;
+VT90 puro precedente quando già disponibile, rating provider indicato separatamente,
+produzione offensiva per 90 regolarizzata verso una media di ruolo su 450 minuti,
+qualità difensiva/parate, squadra e coinvolgimento nei gol quando il denominatore è disponibile,
+rigori e una proxy di impiego iniziale derivata da minuti precedenti e concorrenza.
+La proxy non viene presentata come probabilità estiva osservata.
+Calibrazione Ridge per ruolo con validazione a cinque gruppi esterni e tre interni,
+scaling/imputazione sul solo training, confronti separati sui più costosi.
+Curve non lineari nelle caratteristiche e limiti generati P18/D32/C30/A35.
+Override SuperUser ammesso 1..60; limite strutturale delle quotazioni attuali resta 60.
+
+### Valore economico: una fotografia annuale, non il prezzo di trasferimento
+
+Fonte: https://github.com/dcaribou/transfermarkt-datasets.
+Archivio pubblico con players.csv.gz e player_valuations.csv.gz. Il maintainer dichiara gli aggiornamenti
+fermi a luglio 2026 e le valutazioni a giugno 2026: non descriverle come valori correnti.
+Usare solo la più recente valutazione con data non successiva al cutoff;
+oltre 365 giorni è visibile come dato storico ma senza effetto sul prezzo.
+Associazione unica per nome normalizzato e data di nascita; niente fuzzy o solo cognome.
+450 abbinamenti Serie A, 417 entro la finestra; 427 abbinamenti Premier.
+Confronto economico per ruolo ed età simile, con effetto massimo +/-5%; assente/vecchio è neutro.
+Gli importi di un trasferimento non sono sostituiti alle valutazioni.
+
+Dati salvati in data/t90_market_values/ con manifest SHA256 della fonte.
+I file annuali 2026-2027-135.json e 2026-2027-39.json congelano valori e data;
+i ricalcoli leggono questi snapshot senza nuove richieste. Restano utilizzabili senza i CSV originali.
+Un nuovo anno crea un nuovo snapshot; il vecchio non viene aggiornato.
+Accesso concorrente serializzato con file lock. I raw completi non entrano in Git.
+
+Comando ripetibile, senza riscaricare file già presenti:
+
+    .venv/bin/python tools/fetch_t90_market_snapshot.py
+
+--refresh sostituisce solo i raw, preservando gli abbinamenti annuali congelati.
+
+### Infortuni e rientri
+
+Ricostruzione delle finestre di indisponibilità al cutoff. Separati infortunio attivo, rientro
+entro 90 giorni da uno stop di almeno 60 giorni e informazioni incerte/non disponibili.
+Non dedurre l'infortunio dal solo numero di presenze; non usare il flag injured di oggi per agosto.
+Un successivo giorno effettivo di recupero non viene usato come prognosi disponibile in precedenza.
+Scenari conservativi di impiego: disponibilità .8 per attivo e .9 per rientro recente;
+sono ipotesi dichiarate, non stime mediche. L'effetto viene applicato una sola volta alla valutazione,
+senza poter aumentare il prezzo a parità di altre condizioni.
+Il dettaglio Qt.I mostra fonte/data del valore, copertura, anno, minuti, impiego stimato e stato storico.
+
+### Recupero storico isolato e copertura dei trasferimenti
+
+Migrazione075: t90_historical_responses, t90_historical_leagues,
+t90_initial_quotations e t90_initial_quotation_changes.
+Nessuna scrittura ai dati football/statistiche/rose/quotazioni originali.
+API-Football per ID esatto, risposta verificata, copertura per anno e tipo di competizione.
+Ammessi campionati ad anno solare conclusi; esclusi coppe e totali di stagioni non concluse al cutoff.
+Cache per giocatore/anno, metadati campionato e partite di squadra riutilizzati;
+quota globale 7500 e lock import condivisi.
+
+    .venv/bin/python tools/prepare_t90_initial_history.py --competition serie-a
+    .venv/bin/python tools/prepare_t90_initial_history.py --competition premier-league
+
+La prima prova poteva riutilizzare un solo periodo Serie A di un giocatore trasferito.
+Il dettaglio segnala l'ambito storico: queste righe non equivalgono sempre a un anno intero.
+Per completare tutti i periodi disponibili anche quando un periodo locale esiste già:
+
+    .venv/bin/python tools/prepare_t90_initial_history.py --competition serie-a --complete-player-year
+    .venv/bin/python tools/prepare_t90_initial_history.py --competition premier-league --complete-player-year
+
+Eseguiti entrambi. Totale preparazione2268 richieste, con una pausa al limite del singolo avvio1000
+e ripresa dei giocatori già salvati; non era esaurimento del tetto giornaliero.
+I dati ampliati sono pronti per un successivo studio C: A/B e le Qt.I della prova restano conservati.
+Non ricalibrare o rinominare silenziosamente B usando queste nuove informazioni.
+92 identità Serie A senza ID API univoco restano da chiarire: nessuna associazione inventata.
+
+### Admin e verifiche
+
+Blocco iniziale per campionato/stagione/calciatore, non booleano globale su Player.
+Solo SuperUser: modifica, motivazione, revisione attesa, audit e ripristino.
+I ricalcoli preservano righe bloccate; il ripristino recupera il valore del modello corrente.
+API /api/admin/t90-leagues/{competition}/initial-quotations/... protette server-side.
+GET quotazioni non importa dati né chiama provider esterni.
+
+33 test +5subtest passati: scope/ruoli, guest/Basic/Premium/admin/SuperUser/sospesi,
+revisioni/lock/ripristino, date/identità dei valori, congelamento annuale, infortuni,
+anni solari, trasferimenti e quota. Sintassi Python/JS e migrazione idempotente verificate.
+Browser su schema isolato passato: confronto A/B, ordinamenti, dettagli, override e mobile.
+Hash dei listini importati e prezzi attuali invariati dopo calcoli e import.
+Solo web riavviato in assenza di import attivi, PID171427; HTTP health/app/T90Leagues200,
+endpoint ricalcolo iniziale anonimo401.

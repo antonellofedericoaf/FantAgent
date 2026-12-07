@@ -42,7 +42,7 @@ class RichClient(FakeClient):
 class ConnectedTests(ManagedLeagueDatabaseCase):
     migration_files = ["061_managed_leagues_and_publications.sql", "062_managed_league_integrity.sql",
                        "065_league_team_invitations.sql", "066_listone_leagues.sql",
-                       "069_t90_competition_imports.sql", "070_t90_competition_ratings.sql", "072_t90_quotation_scale.sql"]
+                       "069_t90_competition_imports.sql", "070_t90_competition_ratings.sql", "072_t90_quotation_scale.sql", "075_t90_initial_quotations.sql"]
 
     def setUp(self):
         super().setUp()
