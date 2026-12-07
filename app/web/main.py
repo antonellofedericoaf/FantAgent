@@ -74,6 +74,9 @@ app.include_router(admin_user_router)
 app.include_router(league_simulator_router)
 from app.web.managed_league_routes import router as managed_league_router
 app.include_router(managed_league_router)
+from app.web.t90_leagues_routes import router as t90_leagues_router,PROJECT_DIR as T90_LEAGUES_DIR
+app.include_router(t90_leagues_router)
+app.mount("/T90Leagues/assets",StaticFiles(directory=T90_LEAGUES_DIR / "assets"),name="t90-leagues-assets")
 from app.services.managed_league_maintenance import ManagedLeagueMaintenance
 managed_league_maintenance=ManagedLeagueMaintenance()
 app.include_router(import_automation_router)

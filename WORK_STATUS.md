@@ -1439,3 +1439,16 @@ Checkpoint finale richiesto dall’utente: leggere il riepilogo iniziale e data/
 - Modello VT90 v4.2 invariato: ricalcolo finale riuscito, 12958 righe / 5442 voti. Test: 91 + 10 sottocasi passati. Sintassi Python/JS e form admin desktop/mobile verificati; preview browser senza avvii o programmi reali.
 - Report reports/diretta-optimized-benchmark-2026-12-05.json e reports/diretta-repair-ui-2026-12-05.json; screenshot in reports/screenshots/diretta-repair-admin-*.png. Script ripetibile tools/verify_diretta_repair_ui.py.
 - Avatar invariati: 316 installati, 2271 pendenti con foto. Obiettivo persistente rimane attivo.
+
+
+## 2026-12-07 — Prova separata T90 Leagues
+
+- Nuovo progetto frontend indipendente nella cartella T90Leagues/, raggiungibile su http://127.0.0.1:8000/T90Leagues (anche con slash finale). Nessun npm/dependency/database/migration aggiuntivo.
+- /app e “Le mie leghe” mantenuti: unica modifica al vecchio frontend è un link “T90 Leagues ↗” in nuova scheda. Nessun componente originale delle leghe modificato.
+- Serie A usa gli stessi account, leghe, permessi, rose, formazione Classic/Mantra, calendario, tabellini elenco/campo, mercato listone e amministrazione attraverso le API/componenti esistenti. Le modifiche salvate sono condivise con /app: avviso visibile.
+- Premier e Liga sono demo esplicite con calciatori sintetici e dati browser distinti per utente/campionato/stagione. Funzionano rose, editor 3-4-3, panchina ordinata/drag, import XLSX/CSV, calendario Berger, classifica, tabellino, mercato a listone e impostazioni demo. Nessun import estero reale né listino ufficiale introdotto.
+- Nuovi endpoint protetti /api/leagues/preview/calculate e /api/leagues/preview/roster-file riusano motore reale di bonus/modificatori/sostituzioni e parser, SENZA scritture/publicazioni o consumo prove Basic.
+- Cornice e demo IT/EN/ES, lingua indipendente dal campionato. I componenti Serie A condivisi mantengono ancora alcuni testi italiani (limite documentato).
+- Test: 60 regressioni + 9 sottocasi passati; verifica finale preview 8 test + 5 sottocasi. Browser desktop/mobile in schema PostgreSQL isolato, nessun errore JS: tools/verify_t90_leagues.py. Report e screenshot in reports/t90-leagues-*.json e reports/screenshots/t90-leagues/.
+- Web aggiornato con import attivo mantenuto: verificato start_new_session e SID/GID autonomi; segnalato SOLO il vecchio processo HTTP. Nuovo PID web 155718; import 153195 preservato. HTTP /T90Leagues, /T90Leagues/, assets e /app tutti 200.
+- L’utente ha approvato una prova reversibile; prima di rendere Premier/Liga reali servono scelta listini/ruoli e generalizzazione backend per campionato. Domanda opzionale demo/reale inviata, nessuna risposta pervenuta: implementata l’anteprima annunciata.

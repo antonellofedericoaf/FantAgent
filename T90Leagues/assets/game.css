@@ -1,0 +1,102 @@
+:root{color-scheme:dark;--game-bg:#07182a;--game-panel:#10283f;--game-soft:#17334b;--game-ink:#edf5ff;--game-muted:#acc1d5;--game-line:#2b465e;--game-accent:#21bed0;--game-accent-ink:#061827}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body.t90-game{margin:0;background:var(--game-bg);color:var(--game-ink);font:15px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}
+.t90-game a{color:inherit}.t90-game button,.t90-game input,.t90-game select{font:inherit}
+.t90-game button,.t90-game .button{border:1px solid var(--game-line);border-radius:9px;padding:10px 14px;min-height:42px;background:var(--game-soft);color:var(--game-ink);cursor:pointer;font-weight:600;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:7px}
+.t90-game button:hover,.t90-game .button:hover{filter:brightness(1.12)}
+.t90-game button:disabled{opacity:.5;cursor:default}
+.t90-game .primary,.t90-game button.primary{background:var(--game-accent);color:var(--game-accent-ink);border-color:var(--game-accent)}
+.t90-game input,.t90-game select{border:1px solid var(--game-line);border-radius:8px;background:#0a1f33;color:var(--game-ink);padding:10px 11px;min-width:0;max-width:100%;min-height:42px}
+.t90-game input[type=checkbox]{width:18px;min-height:18px}
+.t90-game input[type=file]{width:100%}
+.t90-game :focus-visible{outline:3px solid var(--game-accent);outline-offset:3px}
+.t90-game h1,.t90-game h2,.t90-game h3,.t90-game h4,.t90-game p{margin:0}
+.t90-game h2{font-size:27px;letter-spacing:-.7px;line-height:1.2}
+.t90-game h3{font-size:18px;letter-spacing:-.3px}.t90-game h4{font-size:16px}
+.game-header{padding:18px 30px;background:var(--game-panel);border-bottom:1px solid var(--game-line);display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.game-brand{display:flex;gap:10px;align-items:center;font-size:23px;font-weight:750;letter-spacing:-.7px;text-decoration:none}
+.game-brand>span{display:grid;place-items:center;width:42px;height:42px;border-radius:12px;background:var(--game-accent);color:var(--game-accent-ink);font-size:16px}
+.game-brand small{display:block;font-size:9px;letter-spacing:2px;color:var(--game-muted);font-weight:500}
+.game-header-actions{display:flex;gap:20px;align-items:center;flex-wrap:wrap}
+.stats-link{font-size:13px;text-decoration:none;color:var(--game-muted)!important}
+.locale-label{display:flex;gap:8px;align-items:center;font-size:12px;color:var(--game-muted)}
+.locale-label select{padding:7px 10px;font-size:14px}
+.game-account{font-size:13px!important;max-width:220px;overflow-wrap:anywhere}
+.game-status{padding:12px 25px;background:#223447;color:var(--game-ink);border-bottom:1px solid var(--game-line)}
+.game-shell{display:grid;grid-template-columns:235px minmax(0,1fr);max-width:1680px;margin:auto}
+.game-shell:has(.game-sidebar[hidden]){grid-template-columns:minmax(0,1fr)}
+.game-sidebar{background:var(--game-panel);border-right:1px solid var(--game-line);padding:22px 18px;min-height:calc(100vh - 81px)}
+.game-sidebar .back-link{padding:0;border:0;background:transparent;color:var(--game-muted);font-size:12px;min-height:30px}
+.game-context{padding:20px 10px 18px;border-bottom:1px solid var(--game-line);margin-bottom:18px}
+.game-context>span,.game-context>small{display:block;color:var(--game-muted);font-size:11px}
+.game-context strong{display:block;color:var(--game-accent);font-size:19px;margin:6px 0}
+.season-control{display:flex;flex-direction:column;gap:5px;font-size:11px;color:var(--game-muted);padding:0 10px 16px}
+.season-control input{width:100%;font-size:13px}
+#game-menu{display:flex;flex-direction:column;gap:5px}
+#game-menu button{text-align:left;justify-content:flex-start;background:transparent;border-color:transparent;font-size:14px}
+#game-menu button[aria-current=page]{background:var(--game-soft);color:var(--game-accent)}
+.sidebar-bottom{border-top:1px solid var(--game-line);margin-top:24px;padding-top:20px;font-size:12px;color:var(--game-muted)}
+#game-main{min-width:0;padding:30px}
+.game-landing{max-width:1160px;margin:28px auto 0}
+.eyebrow{font-size:11px;font-weight:650;letter-spacing:1.7px;color:var(--game-accent);margin-bottom:13px!important}
+.game-landing h1{font-size:clamp(34px,4.2vw,55px);line-height:1.1;letter-spacing:-1.7px;max-width:750px;margin-bottom:20px}
+.landing-intro{max-width:700px;color:var(--game-muted);font-size:17px;margin-bottom:35px!important}
+.competition-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.competition-card{border:1px solid var(--game-line);border-top:4px solid var(--competition-color);border-radius:16px;background:var(--game-panel);padding:26px;display:flex;flex-direction:column;gap:16px}
+.competition-card .country{font-size:13px;color:var(--game-muted)}
+.competition-card h2{font-size:30px}.competition-card p{color:var(--game-muted);font-size:14px}
+.competition-card .button{margin-top:auto;background:var(--competition-color);border-color:var(--competition-color);color:#07182a}
+.mode-badge{align-self:flex-start;border-radius:6px;background:var(--game-soft);padding:4px 8px;font-size:11px;color:var(--game-muted)}
+.landing-footer{display:flex;gap:25px;flex-wrap:wrap;padding-top:22px;margin-top:30px;border-top:1px solid var(--game-line);font-size:13px;color:var(--game-muted)}
+.game-page-head{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;margin-bottom:24px}
+.game-page-head p{font-size:13px;color:var(--game-muted);margin-top:7px}
+.game-notice{border-left:3px solid var(--game-accent);border-radius:7px;background:var(--game-panel);padding:12px 16px;margin-bottom:22px;font-size:13px;color:var(--game-muted)}
+.game-notice strong{color:var(--game-ink)}
+.game-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.game-card{background:var(--game-panel);border:1px solid var(--game-line);border-radius:13px;padding:22px;min-width:0}
+.game-card>p{color:var(--game-muted);font-size:14px;margin:9px 0 16px}
+.game-card h3{margin-bottom:15px}
+.game-card-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:18px}
+.game-actions{display:flex;gap:9px;align-items:center;flex-wrap:wrap;margin-top:18px}
+.game-fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px;margin:16px 0}
+.game-fields label{display:flex;flex-direction:column;gap:7px;font-size:13px;color:var(--game-muted)}
+.game-card table{width:100%;border-collapse:collapse;font-size:14px}
+.game-card th{font-weight:500;color:var(--game-muted);font-size:12px;text-align:left}
+.game-card td,.game-card th{padding:11px 8px;border-bottom:1px solid var(--game-line)}
+.game-card td:last-child,.game-card th:last-child{text-align:right;font-variant-numeric:tabular-nums}
+.game-scroll{overflow:auto;max-width:100%}
+.game-duel{display:grid;grid-template-columns:1fr auto 1fr;gap:15px;align-items:center;text-align:center;padding:20px 0}
+.game-duel .team-initial{display:grid;place-items:center;width:52px;height:55px;margin:0 auto 10px;border:1px solid var(--game-line);border-radius:12px 12px 23px 23px;background:var(--game-soft);font-weight:750}
+.game-score{font-size:33px;color:var(--game-accent);font-weight:750;letter-spacing:-1px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.game-meta{display:flex;gap:18px;flex-wrap:wrap;border-top:1px solid var(--game-line);padding-top:14px;color:var(--game-muted);font-size:12px}
+.game-toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);z-index:2000;max-width:min(90vw,600px);padding:14px 20px;background:#254159;border:1px solid #6b9db6;border-radius:12px;color:white;box-shadow:0 8px 40px #0006}
+.game-dialog{width:min(750px,calc(100vw - 28px));max-height:85vh;overflow:auto;background:var(--game-panel);color:var(--game-ink);border:1px solid var(--game-line);border-radius:14px;padding:22px}
+.game-dialog::backdrop{background:#030b14bd}
+.game-dialog-head{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:18px}
+.demo-pool{display:grid;gap:8px;max-height:580px;overflow:auto}
+.demo-player{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px;border-bottom:1px solid var(--game-line)}
+.demo-player .role{font-size:12px;color:var(--game-muted)}
+.demo-player button{font-size:13px;padding:7px 11px}
+.demo-pitch .ml-slot>button{color:var(--game-ink);min-height:85px}
+.demo-pitch .ml-avatar{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;border:2px solid var(--game-accent);background:var(--game-panel);font-size:13px;margin:0 auto 5px}
+.demo-bench{display:grid;grid-template-columns:repeat(auto-fit,minmax(95px,1fr));gap:8px;margin-top:16px}
+.demo-bench button{font-size:12px;min-height:66px}
+.demo-bench small{display:block;color:var(--game-muted)}
+.game-empty{padding:30px;max-width:700px}
+#game-main>.view{display:none}#game-main>.view.active{display:block}
+.t90-game .managed-leagues{--ml-accent:var(--game-accent);--ml-line:var(--game-line)}
+.t90-game .managed-leagues>.panel{background:transparent;padding:0;border:0}
+.t90-game .managed-leagues .ml-tabs{display:none}
+.t90-game .managed-leagues .ml-card{background:var(--game-panel);border-color:var(--game-line)}
+.t90-game .managed-leagues button{border-color:var(--game-line)}
+.t90-game .managed-leagues .primary,.t90-game .managed-leagues button[data-lineup=save]{background:var(--game-accent);border-color:var(--game-accent);color:#07182a}
+.t90-game .managed-leagues .ml-head h2{font-size:27px}
+.t90-game .managed-leagues .ml-note{font-size:13px}
+.t90-game .managed-leagues .ml-pitch-wrap{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}
+.t90-game .managed-leagues .ml-scroll{max-width:100%}
+.t90-game .managed-leagues .ml-fields input,.t90-game .managed-leagues .ml-fields select{width:100%}
+.t90-game .ml-avatar img{object-fit:contain}
+@media(min-width:1200px){.competition-card{min-height:310px}}
+@media(max-width:1000px){.game-shell{grid-template-columns:200px minmax(0,1fr)}#game-main{padding:22px}.competition-cards{gap:14px}.competition-card{padding:20px}.competition-card h2{font-size:25px}.game-grid{grid-template-columns:1fr}.t90-game .managed-leagues .ml-pitch-wrap{grid-template-columns:1fr}}
+@media(max-width:750px){.game-header{padding:16px 20px}.game-header-actions{gap:12px}.stats-link{display:none}.competition-cards{grid-template-columns:1fr}.competition-card{min-height:0}.game-shell{display:block}.game-sidebar{min-height:0;border-right:0;border-bottom:1px solid var(--game-line);padding:14px 18px}.game-context{padding:5px 0 10px;margin-bottom:10px}.game-context strong{display:inline;margin-right:10px}.game-context>span,.game-context>small{display:inline}.season-control{display:none}#game-menu{flex-direction:row;flex-wrap:wrap;gap:5px}#game-menu button{min-height:40px;padding:8px 11px}.sidebar-bottom{display:none}#game-main{padding:20px 16px}.game-landing{margin-top:12px}.landing-intro{font-size:15px}.game-landing h1{font-size:38px}.game-grid{gap:15px}.game-card{padding:17px}.game-score{font-size:27px}.game-duel{gap:10px}}
+@media(max-width:430px){.game-header-actions{width:100%;justify-content:space-between}.game-account{max-width:165px}.t90-game h2{font-size:24px}.game-landing h1{font-size:33px}.game-fields{grid-template-columns:1fr}.demo-bench{grid-template-columns:repeat(2,minmax(0,1fr))}}

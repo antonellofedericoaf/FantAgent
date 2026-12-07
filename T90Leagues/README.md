@@ -1,0 +1,18 @@
+# T90 Leagues
+
+Frontend di prova indipendente su /T90Leagues. Non sostituisce /app.
+
+- Stesso accesso e stesse API delle leghe esistenti per Serie A.
+- Premier League e Liga sono demo con dati sintetici, distinti per campionato, stagione e utente nel browser.
+- Calcoli demo eseguiti dal motore esistente attraverso un endpoint senza scritture, pubblicazioni o consumo delle simulazioni Basic.
+- L'importazione demo legge XLSX/CSV con il parser esistente, senza creare rose o leghe sul server.
+- Le modifiche alle leghe reali Serie A sono condivise con "Le mie leghe" dell'app attuale.
+- Nessun nuovo processo, database, pacchetto npm o migrazione necessari.
+
+File di questo frontend in assets/; componenti funzionali delle leghe riutilizzati da /static/managed_league_*.js.
+
+Gli ambienti esteri non importano dati reali né assegnano quotazioni ufficiali. Prima dell'attivazione occorrono listini, ruoli, dati e separazione per campionato nel backend delle leghe. La struttura di prova lo indica esplicitamente e blocca richieste alle leghe reali quando è selezionata una demo.
+
+Per rimuovere la prova sono sufficienti il collegamento in app/web/static/index.html, la registrazione del router/mount in app/web/main.py e questa cartella; i componenti e le leghe originali restano utilizzabili.
+
+La cornice del nuovo sito e le demo sono in italiano, inglese e spagnolo. I moduli Serie A riutilizzati mantengono ancora alcuni testi italiani; la traduzione integrale di quei componenti è un passo successivo e non modifica il frontend originale.

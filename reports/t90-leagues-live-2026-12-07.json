@@ -1,0 +1,25 @@
+{
+  "web_pid": 155718,
+  "http": [
+    {
+      "path": "/T90Leagues",
+      "status": 200
+    },
+    {
+      "path": "/T90Leagues/",
+      "status": 200
+    },
+    {
+      "path": "/T90Leagues/assets/game.js",
+      "status": 200
+    },
+    {
+      "path": "/app",
+      "status": 200
+    }
+  ],
+  "detached_imports_preserved": [
+    153195
+  ],
+  "no_schema_migration": true
+}

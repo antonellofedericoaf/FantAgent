@@ -1,0 +1,49 @@
+{
+  "url": "http://127.0.0.1:8000/T90Leagues",
+  "project": "T90Leagues/",
+  "original_app_changes": [
+    "One outbound link in existing sidebar"
+  ],
+  "shared_components": [
+    "Authentication",
+    "League roster import and matching",
+    "Team assignments",
+    "Classic/Mantra lineups",
+    "Berger calendar",
+    "League standings",
+    "Pitch/list scorecards",
+    "Listone market",
+    "Rules, modifiers and scoring"
+  ],
+  "serie_a": {
+    "mode": "real",
+    "same_leagues_and_users": true
+  },
+  "premier_and_liga": {
+    "mode": "demo",
+    "storage_scope": "browser, user, competition and season",
+    "synthetic_players": true,
+    "production_league_requests_blocked": true,
+    "preview_scoring": "Existing Python scoring/substitution/modifier engine; no database writes or official publication",
+    "roster_file_preview": "Existing XLSX/CSV parser; no persistent roster creation"
+  },
+  "localization": {
+    "shell_and_demo": [
+      "it",
+      "en",
+      "es"
+    ],
+    "shared_serie_a_components": "Some Italian labels still remain"
+  },
+  "validation": {
+    "python_and_javascript_syntax": "passed",
+    "regression_tests": 60,
+    "subtests_initial": 9,
+    "additional_preview_validation": "8 passed, 5 subtests",
+    "browser": "passed desktop/mobile, no JS exceptions",
+    "live_http": "200 on both game entry paths and unchanged /app"
+  },
+  "database_migrations": [],
+  "source_import": "Detached import PID 153195 preserved during HTTP server restart",
+  "web_pid": 155718
+}

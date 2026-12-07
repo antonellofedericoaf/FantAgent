@@ -1,0 +1,20 @@
+{
+  "checks": [
+    "Demo calculation uses actual engine and preserves bench/substitutions.",
+    "Listone demo replacement updates local roster and credits.",
+    "Demo XLSX parser imports 25-player rosters without league database writes.",
+    "Premier/Liga local datasets are separate and language does not choose the competition.",
+    "Serie A uses the original league, calendar and ownership."
+  ],
+  "console_errors": [],
+  "screenshots": [
+    "ingresso.png",
+    "premier.png",
+    "formazione.png",
+    "liga.png",
+    "mobile.png",
+    "serie-a-reale.png"
+  ],
+  "mode": "isolated_postgresql_schema",
+  "status": "passed"
+}
