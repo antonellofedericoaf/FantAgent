@@ -122,7 +122,12 @@ def bind(connection,user_id,subject='user_offline'):
 @pytest.mark.parametrize('plan,role,status,expected', [('basic','user','active','basic'),('premium','user','active','premium'),('basic','admin','active','premium'),('premium','user','suspended',None)])
 def test_local_permissions_authoritative(database,plan,role,status,expected):
     uid=user(database,plan=plan,role=role,status=status);bind(database,uid)
-    response=AuthService().user_from_request(request(claims(role='admin',plan='premium',public_metadata={'role':'admin'})))
+    if status=='suspended':
+        with pytest.raises(HTTPException) as error:AuthService().user_from_request(request(claims(role='admin',plan='premium')))
+        assert error.value.status_code==403
+        return
+    response=AuthService().user_from_request(request(claims(role='admin',plan='premium',is_superuser=True,public_metadata={'role':'admin','is_superuser':True})))
+    assert response['is_superuser'] is False
     assert (response['plan'] if response else None)==expected
     if response:assert response['role']==role and response['id']==uid
 
@@ -163,7 +168,7 @@ def test_failed_password_attempts_persist_and_are_rate_limited(database):
     assert error.value.status_code==429
     assert database.execute(text('SELECT COUNT(*) FROM user_auth_identities WHERE user_id=:id'),{'id':uid}).scalar()==0
 
-@pytest.mark.parametrize('plan,role,status,expected',[('basic','user','active',200),('premium','user','active',200),('basic','admin','active',200),('premium','user','suspended',401)])
+@pytest.mark.parametrize('plan,role,status,expected',[('basic','user','active',200),('premium','user','active',200),('basic','admin','active',200),('premium','user','suspended',403)])
 def test_http_account_and_billing_keep_server_permissions(database,plan,role,status,expected):
     from app.web.main import app
     uid=user(database,plan=plan,role=role,status=status);bind(database,uid)
@@ -184,7 +189,8 @@ def test_http_rejects_anonymous_and_stale_legacy_session(database):
     uid=user(database,role='admin')
     client=TestClient(app)
     for headers in [{},{'Cookie':AuthService.COOKIE_NAME+'='+AuthService()._token(uid)}]:
-        assert client.get('/api/account',headers=headers).status_code==401
+        response=client.get('/api/account',headers=headers)
+        assert response.status_code==200 and not (response.json()['user'] or {}).get('id')
         assert client.get('/api/billing/status',headers=headers).status_code==401
 
 

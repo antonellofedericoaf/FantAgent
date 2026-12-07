@@ -33,7 +33,7 @@ def main():
             page=browser.new_page(viewport={"width":1440,"height":1100},device_scale_factor=1)
             page.on("pageerror",lambda e:report["console_errors"].append(str(e)))
             page.context.add_cookies([{"name":AuthService.COOKIE_NAME,"value":AuthService()._token(501),"url":origin}])
-            page.goto(origin+"/T90Leagues",wait_until="networkidle")
+            page.goto(origin+"/T90Leagues?mode=demo",wait_until="networkidle")
             page.wait_for_function("document.getElementById('game-account').textContent!=='Accedi'")
             assert page.locator("[data-game-enter]").count()==3
             page.screenshot(path=str(out/"ingresso.png"),full_page=True);report["screenshots"].append("ingresso.png")

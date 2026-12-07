@@ -34,7 +34,7 @@ class AdminUserService:
         scope=mode+":"+(account or "%")
         with engine.connect() as c:
             settings=c.execute(text("SELECT trial_enabled,trial_days FROM site_access_settings WHERE id=1")).mappings().one()
-            data=c.execute(text("""SELECT u.id,u.email,u.display_name,u.role,u.plan,u.status,u.workspace_name,
+            data=c.execute(text("""SELECT u.id,u.email,u.display_name,u.role,u.is_superuser,u.plan,u.status,u.workspace_name,
                 u.favorite_team,u.created_at,u.last_login_at,u.email_verified_at,u.admin_revision,
                 t.started_at,t.expires_at,t.duration_days,t.revoked_at,t.revoked_by,
                 EXISTS(SELECT 1 FROM billing_customers b WHERE b.user_id=u.id AND b.subscription_status='active'
@@ -65,9 +65,11 @@ class AdminUserService:
         with engine.begin() as c:
             c.execute(text("SELECT pg_advisory_xact_lock(hashtextextended('admin-users',0))"))
             require_admin(c,actor)
-            row=c.execute(text("SELECT id,plan,role,status,admin_revision FROM saas_users WHERE id=:u FOR UPDATE"),{"u":user_id}).mappings().first()
+            row=c.execute(text("SELECT id,plan,role,is_superuser,status,admin_revision FROM saas_users WHERE id=:u FOR UPDATE"),{"u":user_id}).mappings().first()
             if not row:
                 raise HTTPException(404,"Utente non trovato.")
+            if row["is_superuser"] and not c.execute(text("SELECT is_superuser FROM saas_users WHERE id=:u"),{"u":actor["id"]}).scalar():
+                raise HTTPException(403,"Solo il SuperUser può modificare questa utenza.")
             if revision is not None and revision!=row["admin_revision"]:
                 raise HTTPException(409,"Questo utente è cambiato. Aggiorna la tabella prima di salvare.")
             if not changes:

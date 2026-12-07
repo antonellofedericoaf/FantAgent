@@ -44,6 +44,8 @@ class AuthService:
     def _public_user(row):
         user = dict(row)
         user["created_at"] = row["created_at"].isoformat()
+        user["is_superuser"] = bool(user.get("is_superuser", False))
+        user["platform_role"] = "SuperUser" if user["is_superuser"] else "Admin" if user.get("role")=="admin" else "Utente"
         user["stored_plan"] = user["plan"]
         user["premium_source"] = EntitlementService.premium_source(user)
         user["plan"] = "basic" if user["premium_source"] == "basic" else "premium"
@@ -88,7 +90,7 @@ class AuthService:
             return None
         with engine.begin() as connection:
             row = connection.execute(
-                text("SELECT id, email, display_name, plan, role, status, workspace_name, favorite_team, created_at FROM saas_users WHERE id = :id"),
+                text("SELECT id, email, display_name, plan, role, is_superuser, status, workspace_name, favorite_team, created_at FROM saas_users WHERE id = :id"),
                 {"id": int(user_id)},
             ).mappings().first()
         if row and row["status"] != "active":
@@ -110,7 +112,7 @@ class AuthService:
             if exists:
                 raise ValueError("Esiste gia un account con questa email.")
             row = connection.execute(
-                text("INSERT INTO saas_users (email, display_name, password_hash) VALUES (:email, :name, :password) RETURNING id, email, display_name, plan, role, workspace_name, favorite_team, created_at"),
+                text("INSERT INTO saas_users (email, display_name, password_hash) VALUES (:email, :name, :password) RETURNING id, email, display_name, plan, role, is_superuser, workspace_name, favorite_team, created_at"),
                 {"email": email, "name": display_name, "password": self._hash_password(password)},
             ).mappings().one()
         return self._public_user(row)
@@ -163,4 +165,4 @@ class AuthService:
             if not row["email_verified_at"]:
                 raise ValueError("Verifica prima il tuo indirizzo email.")
             connection.execute(text("UPDATE saas_users SET last_login_at = CURRENT_TIMESTAMP WHERE id = :id"), {"id": row["id"]})
-        return self._public_user({key: row[key] for key in ("id", "email", "display_name", "plan", "role", "status", "workspace_name", "favorite_team", "created_at")}), self._token(row["id"])
+        return self._public_user({key: row[key] for key in ("id", "email", "display_name", "plan", "role", "is_superuser", "status", "workspace_name", "favorite_team", "created_at")}), self._token(row["id"])

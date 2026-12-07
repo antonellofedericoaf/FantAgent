@@ -1,0 +1,91 @@
+"""Browser checks use copied public football data in a disposable schema, never real price overrides."""
+import json,socket,sys,threading,time
+from pathlib import Path
+import uvicorn
+from playwright.sync_api import sync_playwright
+ROOT=Path(__file__).resolve().parents[1]
+sys.path.insert(0,str(ROOT))
+from test_t90_connected import ConnectedTests
+from app.database.connection import engine as real_engine
+from app.services.auth_service import AuthService
+from app.web.main import app
+
+def main():
+    report={"checks":[],"console_errors":[],"screenshots":[],"mode":"isolated_schema"}
+    out=ROOT/"reports/screenshots/t90-connected";out.mkdir(parents=True,exist_ok=True)
+    ConnectedTests.setUpClass();fixture=ConnectedTests()
+    server=None;thread=None
+    try:
+        fixture.setUp()
+        names=["t90_competition_responses","t90_competition_datasets","t90_competition_ratings","t90_competition_quotations"]
+        with fixture.engine.begin() as c:
+            c.exec_driver_sql("TRUNCATE t90_competition_quotation_changes,t90_competition_quotations,t90_competition_ratings,t90_competition_datasets,t90_competition_responses CASCADE")
+            for name in names:
+                c.exec_driver_sql("INSERT INTO "+name+" SELECT * FROM public."+name+" WHERE league_id=39 AND season='2026-2027'")
+        sock=socket.socket();sock.bind(("127.0.0.1",0));port=sock.getsockname()[1]
+        server=uvicorn.Server(uvicorn.Config(app,log_level="error",lifespan="off"))
+        thread=threading.Thread(target=server.run,kwargs={"sockets":[sock]},daemon=True);thread.start()
+        for _ in range(100):
+            if server.started:break
+            time.sleep(.05)
+        origin="http://127.0.0.1:"+str(port)
+        with sync_playwright() as p:
+            browser=p.chromium.launch(headless=True)
+            page=browser.new_page(viewport={"width":1440,"height":1050})
+            page.on("pageerror",lambda e:report["console_errors"].append(str(e)))
+            page.context.add_cookies([{"name":AuthService.COOKIE_NAME,"value":AuthService()._token(502),"url":origin}])
+            page.goto(origin+"/T90Leagues?competition=premier-league",wait_until="networkidle")
+            page.wait_for_selector(".connected-summary",timeout=30000)
+            assert "625" in page.locator("#game-connected").inner_text()
+            assert page.locator('[data-game-nav="admin-quotes"]').count()==1
+            page.screenshot(path=str(out/"premier-reale.png"),full_page=True);report["screenshots"].append("premier-reale.png")
+            page.locator('[data-game-nav="players"]').click()
+            page.wait_for_selector("#connected-filters")
+            assert page.locator("#game-connected tbody tr").count()==50
+            page.locator('[data-connected-action="next"]').click()
+            page.wait_for_function("document.querySelector('#game-connected').textContent.includes('51–100')")
+            page.locator('[data-game-nav="calendar"]').click()
+            page.wait_for_selector('[data-connected-action="fixture"]')
+            page.locator('[data-connected-action="fixture"]').first.click()
+            page.wait_for_selector('[data-connected-action="vote"]',timeout=30000)
+            page.locator('[data-connected-action="vote"]').first.click()
+            page.wait_for_selector(".connected-breakdown",state="attached")
+            assert "non pubblicato come ufficiale" in page.locator("#game-dialog").inner_text()
+            page.locator('[data-connected-close]').click()
+            page.locator('[data-game-nav="quotations"]').click()
+            page.wait_for_selector("#connected-filters")
+            assert page.locator("#game-connected tbody tr").count()==625
+            page.screenshot(path=str(out/"quotazioni.png"),full_page=False);report["screenshots"].append("quotazioni.png")
+            page.locator('[data-game-nav="admin-quotes"]').click()
+            page.wait_for_selector('[data-connected-action="edit"]')
+            page.locator('[data-connected-action="edit"]').first.click()
+            page.wait_for_selector("#connected-quote-edit")
+            page.locator('#connected-quote-edit [name="price"]').fill("16")
+            page.locator('#connected-quote-edit [name="reason"]').fill("Correzione nella sola copia di test")
+            page.screenshot(path=str(out/"superuser-correzione.png"),full_page=False);report["screenshots"].append("superuser-correzione.png")
+            page.locator('#connected-quote-edit button[type="submit"]').click()
+            page.wait_for_selector('[data-connected-action="edit"]')
+            page.wait_for_function("!document.getElementById('game-dialog').open")
+            page.wait_for_selector("#connected-filters",timeout=30000)
+            report["checks"].append("Real Premier players/pagination, fixtures, vote breakdown, quotations and SuperUser correction work.")
+            for width in (1024,736,390):
+                page.set_viewport_size({"width":width,"height":1000})
+                assert page.evaluate("document.documentElement.scrollWidth <= innerWidth+1"),width
+            page.screenshot(path=str(out/"quotazioni-mobile.png"),full_page=False);report["screenshots"].append("quotazioni-mobile.png")
+            member=browser.new_page()
+            member.context.add_cookies([{"name":AuthService.COOKIE_NAME,"value":AuthService()._token(501),"url":origin}])
+            member.goto(origin+"/T90Leagues?competition=premier-league&view=quotations",wait_until="networkidle")
+            member.wait_for_selector("#connected-filters",timeout=30000)
+            assert member.locator('[data-game-nav="admin-quotes"]').count()==0
+            assert member.locator('[data-connected-action="edit"]').count()==0
+            report["checks"].append("Regular account sees trial prices and no editing controls.")
+            member.close();browser.close()
+        assert not report["console_errors"],report["console_errors"]
+        report["status"]="passed"
+    finally:
+        if server:server.should_exit=True
+        if thread:thread.join(timeout=10)
+        fixture.doCleanups();ConnectedTests.cleanup()
+    (ROOT/"reports/t90-connected-browser-2026-12-07.json").write_text(json.dumps(report,indent=2))
+    print(json.dumps(report))
+if __name__=="__main__":main()

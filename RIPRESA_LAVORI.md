@@ -1,3 +1,23 @@
+# 7 dicembre 2026 — Premier reale, prezzi di prova e SuperUser
+
+Completato il collegamento del frontend T90Leagues all'archivio Premier: calciatori, calendario/tabellini,
+classifica, Quotazioni e Gestione quotazioni. VT90 puro provvisorio con motore invariato v4.2:
+3832voti su5600righe/140gare.625quotazioni sperimentali con modello t90-price-preview-0.1, non calibrato,
+non attive per acquisti. Correzioni manuali soloSuperUser, audit/revisione/ripristino; nessuna correzione nei dati reali.
+Accountproprietario id3 is_superuser=true con audit, unico; ruolo internoadmin preservato. Etichetta in utenti.
+Migrazioni070/071 applicate. Processoweb riavviato solo dopo assenzaimport, PID161866.
+75test+10subtest passati; browser desktop/mobile e regressione SerieA/demo passati. Algoritmi/quotazioni
+della vecchiaapp invariati. Solo autorizzazioni/etichettaSuperUser nell'app originale sono nuove.
+Doc docs/t90-quotation-preview.md e reports/t90-connected-live-2026-12-07.json.
+
+ULTIMA RICHIESTA IN DISCUSSIONE: utente propone tre livelli. SuperUserpiattaforma può tutto, comprese
+leghe di altri utenti, RevisioneVT90 e PubblicazioneVT90 anche nel nuovo sito. Adminlega gestisce sololega
+propria (inviti/rose/formazioni/calcolo); partecipantegioca. Suggerito ruoliadmin/partecipante perlega,
+pianiBasic/Premium indipendenti. Non dichiarare completato questo assetto: nuove pagine revisione/pubblicazione
+Premier e gestione globale leghe non ancora collegate; vecchieAPI sito ammettono ancora ruolo internoadmin
+anche per accounttest84 nonSuper. Modelloquote da simulare/calibrare prima di attivazione; userchiede primeverifiche.
+Avatar invariati316installati/2271pendenti; nessuna nuova generazione durante questo lavoro.
+
 # 7 dicembre 2026 — Primo import reale Premier League
 
 Importati i dati API-Football della Premier 2026/27 in un archivio separato: 20 squadre, calendario380 partite,

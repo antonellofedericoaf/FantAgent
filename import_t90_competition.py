@@ -14,10 +14,17 @@ def main():
     parser.add_argument("--season", required=True)
     parser.add_argument("--max-requests", type=int, default=1000)
     parser.add_argument("--refresh", action="store_true", help="Rileggi anche le risposte ancora valide nella cache")
+    parser.add_argument("--ratings-only", action="store_true", help="Ricalcola VT90 provvisori e quotazioni di prova dai dati locali, senza richieste API")
     parser.add_argument("--status", action="store_true", help="Solo inventario locale, senza richieste al provider")
     args = parser.parse_args()
     ApiFootballTeamResolver.season_year(args.season)
     store = T90CompetitionStore(COMPETITIONS[args.competition]["id"], args.season)
+    if args.ratings_only:
+        from app.services.t90_competition_rating_service import T90CompetitionRatingService
+        from app.services.t90_quotation_service import T90QuotationService
+        print(json.dumps({"ratings": T90CompetitionRatingService(args.competition,args.season).recompute(),
+                          "quotations": T90QuotationService(args.competition,args.season).recompute()},default=str))
+        return
     if args.status:
         print(json.dumps(store.inventory(), default=str, ensure_ascii=False, indent=2))
         return
@@ -33,6 +40,11 @@ def main():
         print(json.dumps({"status": "failed", "error_type": type(error).__name__,
                           "message": str(error) if isinstance(error, (ValueError, RuntimeError)) else "Errore interno: verificare lo stato dell’import."}, ensure_ascii=False), flush=True)
         raise SystemExit(1) from None
+    if result["status"] == "completed":
+        from app.services.t90_competition_rating_service import T90CompetitionRatingService
+        from app.services.t90_quotation_service import T90QuotationService
+        result["ratings"] = T90CompetitionRatingService(args.competition,args.season).recompute()
+        result["quotations"] = T90QuotationService(args.competition,args.season).recompute()
     path = Path("data/api_football_checkpoints") / (args.competition+"-"+args.season+"-last-result.json")
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(result, default=str, ensure_ascii=False, indent=2)+"\n")

@@ -14,8 +14,10 @@ async function api(path,options={}){
  const url=new URL(path,location.origin);
  if(url.origin!==location.origin||!url.pathname.startsWith('/api/'))throw Error('Richiesta non consentita.');
  const leagueApi=url.pathname.startsWith('/api/leagues')||url.pathname.startsWith('/api/official-vt90/');
+ const foreign=url.pathname.match(/^\/api\/(?:leagues\/competitions|admin\/t90-leagues)\/([^/]+)(?:\/|$)/);
+ if(foreign&&foreign[1]!==T90Context.competition)throw Error('Campionato diverso da quello selezionato.');
  const preview=['/api/leagues/preview/roster-file','/api/leagues/preview/calculate'].includes(url.pathname);
- if(leagueApi&&!preview&&T90Context.competition!=='serie-a')throw Error('Le prove demo non modificano le leghe reali.');
+ if(leagueApi&&!preview&&!foreign&&T90Context.competition!=='serie-a')throw Error('Le prove demo non modificano le leghe reali.');
  const version=T90Context.version;
  const response=await fetch(url,{credentials:'same-origin',...options});
  const body=await response.json().catch(()=>({detail:'Risposta non disponibile.'}));
@@ -23,7 +25,7 @@ async function api(path,options={}){
   const detail=body.detail;const error=Error(typeof detail==='string'?detail:detail?.message||'Operazione non riuscita.');
   error.status=response.status;error.detail=detail;throw error;
  }
- if(leagueApi&&!preview&&version!==T90Context.version)throw Error('Campionato cambiato: caricamento precedente annullato.');
+ if((leagueApi||foreign)&&!preview&&version!==T90Context.version)throw Error('Campionato cambiato: caricamento precedente annullato.');
  return body;
 }
 window.LeagueSimulatorUI={esc};

@@ -8,6 +8,8 @@
   'la-liga':{name:'La Liga',country:'countryEs',color:'#f4a378',mode:'demo',locale:'es'}
  };
  const menu=[['overview','overview'],['leagues','leagues'],['rosters','rosters'],['lineup','lineup'],['calendar','calendar'],['standings','standings'],['market','market'],['settings','settings']];
+ const demoOverride=new URLSearchParams(location.search).get('mode')==='demo';
+ const connected=()=>active==='premier-league'&&!demoOverride;
  let active=null,view='overview',account=null,pending=false,rendering=false,latestError='';
  const landing=document.getElementById('game-landing'),workspace=document.getElementById('game-workspace'),sidebar=document.getElementById('game-sidebar'),M=ManagedLeagues;
  const coreTab={rosters:'rosters',lineup:'lineup',calendar:'calendar',standings:'standings',market:'market',settings:'settings'};
@@ -16,6 +18,10 @@
   const n=document.getElementById('game-status');n.hidden=!message;n.textContent=message;n.dataset.error=error;
  }
  function syncMenu(){
+  if(connected()){
+   const entries=['overview','players','calendar','standings','quotations',...(state.user?.is_superuser?['admin-quotes']:[])];
+   document.getElementById('game-menu').innerHTML=entries.map(id=>'<button type="button" data-game-nav="'+id+'"'+(id===view?' aria-current="page"':'')+'>'+e(T90Connected.label(id==='calendar'?'ratings':id==='quotations'?'quotes':id==='admin-quotes'?'admin':id))+'</button>').join('');return;
+  }
   const data=M.S.data,isReal=real(),commissioner=isReal?data?.commissioner:true;
   const listone=isReal?data?.season.settings.roster_mode==='listone':T90Demo.model?.settings.roster_mode==='listone';
   document.getElementById('game-menu').innerHTML=menu.filter(([id])=>{
@@ -34,12 +40,12 @@
   const c=competitions[active];
   document.getElementById('game-context-country').textContent=t(c.country);
   document.getElementById('game-context-name').textContent=c.name;
-  document.getElementById('game-context-mode').textContent=t(c.mode==='real'?'real':'demo');
+  document.getElementById('game-context-mode').textContent=connected()?T90Connected.label('real'):t(c.mode==='real'?'real':'demo');
   syncMenu();
  }
  function cards(){
   document.getElementById('game-competition-cards').innerHTML=Object.entries(competitions).map(([id,c])=>
-   '<article class="competition-card" style="--competition-color:'+c.color+'"><span class="country">'+e(t(c.country))+'</span><h2>'+c.name+'</h2><span class="mode-badge">'+e(t(c.mode==='real'?'real':'demo'))+'</span><p>'+e(t(c.mode==='real'?'realDescription':'demoDescription'))+'</p><button class="button" data-game-enter="'+id+'">'+e(t(c.mode==='real'?'enter':'demoEnter'))+'</button></article>'
+   '<article class="competition-card" style="--competition-color:'+c.color+'"><span class="country">'+e(t(c.country))+'</span><h2>'+c.name+'</h2><span class="mode-badge">'+e(id==='premier-league'&&!demoOverride?T90Connected.label('real'):t(c.mode==='real'?'real':'demo'))+'</span><p>'+e(id==='premier-league'&&!demoOverride?T90Connected.label('intro'):t(c.mode==='real'?'realDescription':'demoDescription'))+'</p><button class="button" data-game-enter="'+id+'">'+e(t(c.mode==='real'||id==='premier-league'&&!demoOverride?'enter':'demoEnter'))+'</button></article>'
   ).join('');
  }
  function url(push=true){
@@ -50,7 +56,7 @@
   history[push?'pushState':'replaceState']({},'',u.pathname+u.search);
  }
  function notice(){
-  return '<div class="game-notice"><strong>'+e(competitions[active].name)+'</strong> · '+e(t(real()?'realNotice':'demoNotice'))+'</div>';
+  return '<div class="game-notice"><strong>'+e(competitions[active].name)+'</strong> · '+e(connected()?T90Connected.label('intro'):t(real()?'realNotice':'demoNotice'))+'</div>';
  }
  function hideCore(){
   M.root.hidden=true;M.root.classList.remove('active');
@@ -69,9 +75,13 @@
  }
  async function navigate(next,push=true){
   if(!active)return;
-  if(!menu.some(([id])=>id===next)&&next!=='score')next='overview';
+  const available=connected()?['overview','players','calendar','standings','quotations','admin-quotes']:menu.map(([id])=>id);
+  if(!available.includes(next)&&next!=='score')next='overview';
   view=next;latestError='';status('');
-  if(real()){
+  if(connected()){
+   hideCore();workspace.hidden=false;workspace.innerHTML=notice()+'<section id="game-connected"></section>';
+   await T90Connected.render(next,workspace.querySelector('#game-connected'));shell();
+  }else if(real()){
    if(!state.user?.id||state.user.plan==='guest'){hideCore();authPanel();shell();url(push);return}
    if(next==='overview'){
     hideCore();workspace.hidden=false;workspace.innerHTML=notice()+'<section id="game-real-overview"></section>';
@@ -95,7 +105,7 @@
   if(!Object.hasOwn(competitions,id))return;
   T90Context.competition=id;T90Context.version++;active=id;
   hideCore();document.getElementById('game-toast').hidden=true;shell();status('');
-  if(!real()){T90Demo.open(id);await navigate('overview',false)}
+  if(!real()&&!connected()){T90Demo.open(id);await navigate('overview',false)}
   else await navigate('overview',false);
   url(push);
  }
@@ -121,7 +131,7 @@
   try{
    const previous=state.user?.id||null;
    account=await api('/api/account');state.user=account.user;
-   if(previous!==(state.user?.id||null)){T90Context.version++;M.S.data=null;M.root.replaceChildren();if(active&&!real())T90Demo.open(active)}
+   if(previous!==(state.user?.id||null)){T90Context.version++;M.S.data=null;M.root.replaceChildren();if(active&&!real()&&!connected())T90Demo.open(active)}
    shell();if(active)await navigate(view,false);
   }
   catch(error){status(error.message,true)}
@@ -135,7 +145,8 @@
  document.getElementById('game-back').onclick=()=>home();
  document.getElementById('game-locale').onchange=event=>{
   I.set(event.target.value);try{localStorage.setItem('t90leagues.locale',I.locale)}catch{}
-  shell();cards();if(active&&!real()){T90Demo.render(view);workspace.insertAdjacentHTML('afterbegin',notice())}
+  shell();cards();if(active&&!real()&&!connected()){T90Demo.render(view);workspace.insertAdjacentHTML('afterbegin',notice())}
+  else if(connected()){run(()=>navigate(view,false))}
   else if(active&&view==='overview'){run(()=>navigate('overview',false))}
   else if(active){workspace.innerHTML=notice();I.real(M.root);if(!state.user?.id)authPanel()}
   url(false);
@@ -143,7 +154,7 @@
  document.getElementById('game-season').onchange=event=>run(async()=>{
   const value=event.target.value;
   if(!/^20\d{2}-20\d{2}$/.test(value)||Number(value.slice(5))!==Number(value.slice(0,4))+1){event.target.value=state.season;throw Error('Stagione non valida.')}
-  state.season=value;if(real()){M.S.data=null;T90RealOverview.reset();await navigate(view==='overview'?'overview':'leagues',false)}else{T90Demo.open(active);T90Demo.render(view);workspace.insertAdjacentHTML('afterbegin',notice())}
+  state.season=value;if(connected()){T90Connected.reset();await navigate(view,false)}else if(real()){M.S.data=null;T90RealOverview.reset();await navigate(view==='overview'?'overview':'leagues',false)}else{T90Demo.open(active);T90Demo.render(view);workspace.insertAdjacentHTML('afterbegin',notice())}
  });
  document.getElementById('game-account').onclick=()=>run(async()=>{
   if(!state.user?.id||state.user.plan==='guest')return signin();
@@ -173,7 +184,7 @@
   let locale='it';try{locale=localStorage.getItem('t90leagues.locale')||'it'}catch{}
   const initial=new URLSearchParams(location.search);I.set(initial.get('lang')||locale);shell();cards();hideCore();
   account=await accountReady;state.user=account.user;shell();
-  if(active&&!real()){T90Demo.open(active);await navigate(view,false)}
+  if(active&&!real()&&!connected()){T90Demo.open(active);await navigate(view,false)}
   if(account.error)status(t('sessionError'),true);
   try{
    const provider=await fantagentAuthReady;

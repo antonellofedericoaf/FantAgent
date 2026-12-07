@@ -14,7 +14,7 @@ from sqlalchemy.exc import IntegrityError
 
 from app.database.connection import engine
 
-USER_COLUMNS = 'u.id,u.email,u.display_name,u.plan,u.role,u.status,u.workspace_name,u.favorite_team,u.created_at'
+USER_COLUMNS = 'u.id,u.email,u.display_name,u.plan,u.role,u.is_superuser,u.status,u.workspace_name,u.favorite_team,u.created_at'
 
 
 @lru_cache(maxsize=2)

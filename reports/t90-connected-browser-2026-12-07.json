@@ -1,0 +1,15 @@
+{
+  "checks": [
+    "Real Premier players/pagination, fixtures, vote breakdown, quotations and SuperUser correction work.",
+    "Regular account sees trial prices and no editing controls."
+  ],
+  "console_errors": [],
+  "screenshots": [
+    "premier-reale.png",
+    "quotazioni.png",
+    "superuser-correzione.png",
+    "quotazioni-mobile.png"
+  ],
+  "mode": "isolated_schema",
+  "status": "passed"
+}

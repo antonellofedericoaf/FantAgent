@@ -136,6 +136,8 @@ class SiteAccessService:
 
     @staticmethod
     def page_for_path(path):
+        if path.startswith("/api/leagues/competitions/"):
+            return "managed-leagues"
         if path == "/api/leagues" or (path.startswith("/api/leagues/") and not path.endswith("/summary") and not path.startswith("/api/leagues/serie-a/api-football/")):
             return "managed-leagues"
         if path.startswith("/api/official-vt90/"):
