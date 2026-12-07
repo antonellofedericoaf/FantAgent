@@ -10,6 +10,42 @@ from app.normalization.team_names import canonical_team_name
 from app.services.t90_competition_data_service import full_name
 
 
+def canonical_player_id(player_id, links):
+    if player_id is None:
+        return None
+    seen = set()
+    for _ in range(32):
+        if player_id in seen:
+            raise ValueError("Collegamento identità calciatore non valido.")
+        seen.add(player_id)
+        target = links.get(player_id)
+        if target is None:
+            return player_id
+        player_id = target
+    raise ValueError("Catena identità calciatore troppo lunga.")
+
+
+def quotation_identity_links(engine):
+    # Reuse the same reviewed/evidence-backed links as the league vote reader.
+    # This map is read-only: source identities and old imported prices stay intact.
+    from app.services.fixture_player_identity_service import fixture_identities
+    from app.services.league_player_identities import verified_links
+    with engine.connect() as c:
+        links = dict(c.execute(text("SELECT source_player_id,target_player_id FROM player_merges")).all())
+        providers = list(c.execute(text("SELECT player_id,source,external_id FROM player_external_identities")).mappings())
+        providers += list(c.execute(text("""SELECT id AS player_id,external_source AS source,external_id
+            FROM players WHERE external_source IN ('fantacalcio','api_football','sofascore','diretta')""")).mappings())
+    for source, target in fixture_identities(engine)["links"].items():
+        source, target = canonical_player_id(source, links), canonical_player_id(target, links)
+        if source != target:
+            links[source] = target
+    for source, target in verified_links(providers, lambda pid: canonical_player_id(pid, links)).items():
+        source, target = canonical_player_id(source, links), canonical_player_id(target, links)
+        if source != target:
+            links[source] = target
+    return links
+
+
 class T90SerieAQuotationSource:
     league = 135
     def __init__(self, season, engine):
@@ -17,6 +53,7 @@ class T90SerieAQuotationSource:
         self.season, self.engine = season, engine
         self.scope = {"league": 135, "season": season}
         self.reference = {}
+        self.identity_links = {}
 
     def data(self):
         with self.engine.connect() as c:
@@ -33,23 +70,29 @@ class T90SerieAQuotationSource:
                 ORDER BY imported_at, id"""), {"season": self.season}).mappings()]
         if not quotes:
             raise HTTPException(404, "Nessun listino Serie A importato per questa stagione.")
+        self.identity_links = quotation_identity_links(self.engine)
+        canonical = lambda pid: canonical_player_id(pid, self.identity_links)
         data = defaultdict(list)
         profiles = {}
         for record in records:
             if record["kind"] == "player_profile":
                 if record["local_player_id"] is not None:
-                    profiles[record["local_player_id"]] = record["payload"]
+                    profiles[canonical(record["local_player_id"])] = record["payload"]
             else:
                 data[record["kind"]].append(record)
         teams = {canonical_team_name(r["payload"]["team"]["name"]): r["external_team_id"] for r in data["team"]}
         self.reference = {}
         for q in quotes:
             pid = q["external_player_id"]  # Stable imported-list identity, even before a local association exists.
-            profile = profiles.get(q["player_id"], {})
+            local_id = canonical(q["player_id"])
+            profile = profiles.get(local_id, {})
+            from app.services.player_name_service import VERIFIED_DISPLAY_NAMES
+            if str(profile.get("id")) in VERIFIED_DISPLAY_NAMES:
+                profile = {"name": VERIFIED_DISPLAY_NAMES[str(profile["id"])]}
             tid = next((teams[k] for value in [q["team_slug"], q["local_team"], q["team_code"]]
                         if (k := canonical_team_name(value)) in teams), None)
             self.reference[pid] = {"reference_price": q["classic_current"], "reference_initial": q["classic_initial"],
-                "reference_at": q["captured_at"], "local_player_id": q["player_id"], "team_id": tid,
+                "reference_at": q["captured_at"], "local_player_id": local_id, "team_id": tid,
                 "reference_name": q["player_name"], "team_name": q["local_team"] or q["team_slug"] or q["team_code"]}
             role = str(q["classic_role"] or "").upper()
             data["squad_player"].append({"external_player_id": pid, "external_team_id": tid,
@@ -63,22 +106,32 @@ class T90SerieAQuotationSource:
     def ratings(self, data, detail=False, inputs=False):
         from app.services.vt90_service import Vt90Service
         records = Vt90Service(self.engine).records(self.season, 135, allow_stale=True)
-        local_to_list = {v["local_player_id"]: pid for pid, v in self.reference.items() if v["local_player_id"] is not None}
+        canonical = lambda pid: canonical_player_id(pid, self.identity_links)
+        candidates = defaultdict(set)
+        for pid, reference in self.reference.items():
+            if reference["local_player_id"] is not None:
+                candidates[canonical(reference["local_player_id"])].add(pid)
+        local_to_list = {local: next(iter(pids)) for local, pids in candidates.items() if len(pids) == 1}
         fixtures = {r["local_match_id"]: r for r in data["fixture"] if r.get("local_match_id")}
-        output = []
+        output = {}
         for record in records:
-            pid = local_to_list.get(record["player_id"])
+            pid = local_to_list.get(canonical(record["player_id"]))
             fixture = fixtures.get(record["match_id"])
             if pid is None or fixture is None:
                 continue
             observed = record.get("inputs") or {}
             digest = hashlib.sha256(json.dumps([record["vt90"], record.get("fvt90"), observed,
                 record.get("calculated_at"), record.get("is_stale")], sort_keys=True, default=str).encode()).hexdigest()
-            output.append({"player_id": pid, "team_id": record.get("api_team_id"),
+            key = pid, fixture["external_fixture_id"]
+            previous = output.get(key)
+            if previous is not None and previous["coverage"] >= (record.get("coverage") or 0):
+                continue
+            output[key] = {"player_id": pid, "team_id": record.get("api_team_id"),
                 "fixture_id": fixture["external_fixture_id"], "vt90": record["vt90"],
                 "fantasy_vote": record.get("fvt90"), "minutes": record.get("minutes"),
-                "input_data": observed, "source_hash": digest, "is_stale": record.get("is_stale", False)})
-        return output
+                "input_data": observed, "source_hash": digest, "is_stale": record.get("is_stale", False),
+                "coverage": record.get("coverage") or 0}
+        return list(output.values())
 
     def summary(self):
         data = self.data()

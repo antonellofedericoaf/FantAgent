@@ -20,6 +20,8 @@ def full_name(profile):
         return profile.get("name") or "—"
     common = str(profile.get("name") or "").strip()
     parts = common.split()
+    if len(parts)==1 and not common.endswith("."):
+        return common  # Keep established single-name identities such as Bremer or Dodô.
     # The published name already chooses the family name (E. Haaland, David Raya).
     if len(parts)>1 and (parts[0].rstrip(".").casefold() == first[0].casefold()
             or parts[0].endswith(".") and parts[0][0].casefold()==first[0][0].casefold()):

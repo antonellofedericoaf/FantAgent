@@ -10,6 +10,27 @@ from app.database.connection import engine as real_engine
 from app.services.auth_service import AuthService
 from app.web.main import app
 
+def verify_quote_sorting(page, columns):
+    for key,index in columns.items():
+        button=page.locator('[data-quote-sort="'+key+'"]')
+        for _ in range(2):
+            before=button.locator("..").get_attribute("aria-sort")
+            button.click()
+            expected="descending" if before=="ascending" else "ascending"
+            assert button.locator("..").get_attribute("aria-sort")==expected
+            assert button.locator("span").inner_text()==("↑" if expected=="ascending" else "↓")
+            values=page.locator("#game-connected tbody tr").evaluate_all(
+                '''(rows,index)=>rows.map(row=>{
+                    const value=row.cells[index].textContent.trim();
+                    return value==="—"?null:Number(value.replaceAll(".","").replace(",","."));
+                })''',index)
+            numbers=[v for v in values if v is not None]
+            assert values==sorted(numbers,reverse=expected=="descending")+[None]*(len(values)-len(numbers)),(key,expected)
+    button.focus()
+    before=button.locator("..").get_attribute("aria-sort")
+    button.press("Enter")
+    assert button.locator("..").get_attribute("aria-sort")!=before
+
 def main():
     report={"checks":[],"console_errors":[],"screenshots":[],"mode":"isolated_schema"}
     out=ROOT/"reports/screenshots/t90-connected";out.mkdir(parents=True,exist_ok=True)
@@ -59,6 +80,7 @@ def main():
             assert page.locator("#game-connected tbody tr").count()==625
             assert "Erling Haaland" in page.locator("#game-connected").inner_text()
             assert "Erling Braut Haaland" not in page.locator("#game-connected").inner_text()
+            verify_quote_sorting(page,{"price":3,"generated_price":4,"minutes":5})
             page.screenshot(path=str(out/"quotazioni.png"),full_page=False);report["screenshots"].append("quotazioni.png")
             page.locator('[data-game-nav="admin-quotes"]').click()
             page.wait_for_selector('[data-connected-action="edit"]')
@@ -85,6 +107,8 @@ def main():
             assert page.locator("#game-connected tbody tr").first.locator("td").count()==page.locator("#game-connected thead th").count()
             malen=page.locator("#game-connected tbody tr").filter(has_text="Donyell Malen")
             assert malen.locator("td").nth(5).inner_text()=="42"
+            verify_quote_sorting(page,{"price":3,"generated_price":4,"reference_price":5,"difference":6,"minutes":7})
+            report["checks"].append("Quotation headers sort numerically in both directions, keep missing values last and support keyboard activation in Serie A and Premier.")
             page.screenshot(path=str(out/"serie-a-confronto.png"),full_page=False);report["screenshots"].append("serie-a-confronto.png")
             report["checks"].append("Serie A prototype shows imported reference/differences using the same model; names are compact.")
             member=browser.new_page()

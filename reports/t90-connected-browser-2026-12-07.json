@@ -1,6 +1,7 @@
 {
   "checks": [
     "Real Premier players/pagination, fixtures, vote breakdown, quotations and SuperUser correction work.",
+    "Quotation headers sort numerically in both directions, keep missing values last and support keyboard activation in Serie A and Premier.",
     "Serie A prototype shows imported reference/differences using the same model; names are compact.",
     "Regular account sees trial prices and no editing controls."
   ],

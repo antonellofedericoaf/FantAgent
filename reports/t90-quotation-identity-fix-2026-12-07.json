@@ -1,0 +1,197 @@
+{
+  "status": "passed",
+  "recompute": {
+    "draft": true,
+    "model": "t90-price-preview-0.2",
+    "players": 607,
+    "active_in_game": false,
+    "usable_in_test_leagues": true
+  },
+  "changed": [
+    {
+      "id": 133,
+      "name": "Łukasz Skorupski",
+      "before": 1,
+      "after": 16,
+      "minutes_before": 0,
+      "minutes_after": 1080,
+      "samples": 12
+    },
+    {
+      "id": 2788,
+      "name": "Bremer",
+      "before": 1,
+      "after": 12,
+      "minutes_before": 0,
+      "minutes_after": 1260,
+      "samples": 14
+    },
+    {
+      "id": 4751,
+      "name": "Oluwafikayomi Tomori",
+      "before": 1,
+      "after": 3,
+      "minutes_before": 0,
+      "minutes_after": 243,
+      "samples": 4
+    },
+    {
+      "id": 5514,
+      "name": "Johan Vásquez",
+      "before": 1,
+      "after": 5,
+      "minutes_before": 0,
+      "minutes_after": 1151,
+      "samples": 13
+    },
+    {
+      "id": 5589,
+      "name": "Manu Koné",
+      "before": 1,
+      "after": 10,
+      "minutes_before": 0,
+      "minutes_after": 657,
+      "samples": 9
+    },
+    {
+      "id": 5750,
+      "name": "Leo Østigård",
+      "before": 1,
+      "after": 5,
+      "minutes_before": 0,
+      "minutes_after": 1056,
+      "samples": 12
+    },
+    {
+      "id": 5800,
+      "name": "Albert Guðmundsson",
+      "before": 1,
+      "after": 2,
+      "minutes_before": 0,
+      "minutes_after": 61,
+      "samples": 4
+    },
+    {
+      "id": 5885,
+      "name": "Dodô",
+      "before": 1,
+      "after": 2,
+      "minutes_before": 0,
+      "minutes_after": 136,
+      "samples": 3
+    },
+    {
+      "id": 6052,
+      "name": "Rasmus Højlund",
+      "before": 1,
+      "after": 14,
+      "minutes_before": 0,
+      "minutes_after": 960,
+      "samples": 13
+    },
+    {
+      "id": 6434,
+      "name": "Kenan Yıldız",
+      "before": 1,
+      "after": 2,
+      "minutes_before": 0,
+      "minutes_after": 69,
+      "samples": 1
+    },
+    {
+      "id": 7212,
+      "name": "Torbjørn Heggem",
+      "before": 1,
+      "after": 3,
+      "minutes_before": 0,
+      "minutes_after": 570,
+      "samples": 8
+    },
+    {
+      "id": 7260,
+      "name": "Jan Ziółkowski",
+      "before": 1,
+      "after": 3,
+      "minutes_before": 0,
+      "minutes_after": 144,
+      "samples": 3
+    },
+    {
+      "id": 7347,
+      "name": "Kieran Bowie",
+      "before": 1,
+      "after": 7,
+      "minutes_before": 0,
+      "minutes_after": 659,
+      "samples": 13
+    },
+    {
+      "id": 7547,
+      "name": "Kevin Carlos",
+      "before": 1,
+      "after": 2,
+      "minutes_before": 0,
+      "minutes_after": 147,
+      "samples": 5
+    },
+    {
+      "id": 7574,
+      "name": "Manga Ondoa",
+      "before": 1,
+      "after": 4,
+      "minutes_before": 0,
+      "minutes_after": 562,
+      "samples": 9
+    },
+    {
+      "id": 7599,
+      "name": "Emanuele Lulli",
+      "before": 1,
+      "after": 10,
+      "minutes_before": 0,
+      "minutes_after": 707,
+      "samples": 9
+    },
+    {
+      "id": 7608,
+      "name": "S. Wiafe",
+      "before": 1,
+      "after": 4,
+      "minutes_before": 0,
+      "minutes_after": 471,
+      "samples": 7
+    },
+    {
+      "id": 7615,
+      "name": "D. Drobnic",
+      "before": 1,
+      "after": 2,
+      "minutes_before": 0,
+      "minutes_after": 450,
+      "samples": 6
+    },
+    {
+      "id": 7629,
+      "name": "M. Libra",
+      "before": 1,
+      "after": 2,
+      "minutes_before": 0,
+      "minutes_after": 94,
+      "samples": 3
+    }
+  ],
+  "comparison": {
+    "players": 527,
+    "mae": 2.71,
+    "within_2": 334,
+    "unresolved": 80
+  },
+  "formula_changed": false,
+  "live_checks": {
+    "/api/health": 200,
+    "/app": 200,
+    "/T90Leagues": 200,
+    "/T90Leagues/assets/connected.js?v=20261207-quote-sort1": 200
+  },
+  "web_pid": 167547
+}

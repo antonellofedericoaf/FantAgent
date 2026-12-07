@@ -56,8 +56,8 @@ Il prezzo importato è un riferimento visuale e non un input del modello.
 L'identità del listino sperimentale Serie A è l'ID esterno del listone;
 per Premier è l'ID API-Football, sempre separato per campionato e stagione.
 
-Risultato attuale: 607 righe, 527 confrontabili, errore assoluto medio 2.86 crediti,
-328 entro 2 crediti; 80 identità ancora da associare hanno prezzo modello nullo.
+Risultato attuale: 607 righe, 527 confrontabili, errore assoluto medio 2.71 crediti,
+334 entro 2 crediti; 80 identità ancora da associare hanno prezzo modello nullo.
 Donyell Malen: modello 34, listino importato 42; resta un caso utile per la taratura.
 Il confronto fotografa il listino attuale, non misura una previsione cronologica.
 Lo storico comprende 21 importazioni su 17 date, 607 identità e 12.298 osservazioni:
@@ -90,3 +90,33 @@ verify_t90_connected.py, verify_premier_game.py, verify_t90_leagues.py.
 Controllati autenticazione, limiti Basic, permessi, revisione prezzi, isolamento e regressioni.
 Hash dei listini importati, players e teams Serie A invariati dopo ricalcolo e creazione leghe.
 Dettagli leghe: docs/t90-premier-test-leagues.md.
+
+## Correzione lettura identità e ordinamento — 7 dicembre
+
+Le colonne Prezzo di prova, Modello, Listino importato, Scostamento e Minuti sono ordinabili
+in entrambe le direzioni nelle viste Quotazioni e Gestione quotazioni; frecce e aria-sort
+indicano la direzione. Ordinamento numerico in memoria, valori mancanti sempre in fondo,
+filtri e pulsanti di correzione conservati, nessuna richiesta aggiuntiva a ogni clic.
+
+L'adattatore Serie A ora riutilizza le identità confermate e i collegamenti con prove ripetute
+delle partite già impiegati dal lettore voti delle leghe. Prima confrontava solo gli ID locali
+del listino con quelli delle statistiche: alcune identità distinte della stessa persona non si
+incontravano e il minimo 1 derivava da zero minuti letti. Nessun merge o collegamento fuzzy nuovo.
+Deduplicazione per calciatore/partita a migliore copertura; alias ambigui non assegnati automaticamente.
+Bremer e gli altri nomi pubblici singoli restano riconoscibili; Manu Koné usa il nome già confermato.
+
+Recuperati i dati di 19 calciatori. Højlund 1→14 (960 minuti), Bremer 1→12 (1260),
+Koné 1→10 (657), Skorupski 1→16 (1080). Report reports/t90-quotation-identity-fix-2026-12-07.json.
+Nessun altro prezzo modello 1 con listino importato almeno 10 dopo questa correzione.
+Formula 0.2 invariata; nessuna scrittura ai listini o alle identità preesistenti.
+
+Gli scostamenti rimasti richiedono taratura, non correzioni manuali per far coincidere i numeri:
+Varela 39/23, De Ketelaere 29/17, Malen 34/42, Lautaro 23/33, Paz 22/30 (modello/importato).
+La qualità movimento viene saturata a FVT90 8: Varela e Malen sono vicini al massimo di qualità,
+poi il maggior impiego di Varela pesa molto. Lautaro ha 507 minuti letti in Serie A, con 7 voti validi.
+Paz subisce anche la scala C proporzionalmente compressa (base ordinaria circa 28 invece di 42 per A).
+Il modello non usa il prezzo iniziale o l'evoluzione storica del listino importato:
+il confronto attuale non prova che replichi tale dinamica, soprattutto sui calciatori più costosi.
+
+Verifiche aggiuntive: 14 test e 5 subtest passati; browser Serie A/Premier con tutti i cinque ordinamenti
+nelle due direzioni, valori mancanti, scostamenti negativi e attivazione da tastiera.

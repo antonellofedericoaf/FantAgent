@@ -12,13 +12,23 @@
  const date=v=>v?new Intl.DateTimeFormat(T90I18n.locale,{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit',timeZone:'Europe/Rome'}).format(new Date(v)):'—';
  const button=(label,action,id='')=>'<button type="button" data-connected-action="'+action+'" data-id="'+e(id)+'">'+e(label)+'</button>';
  const option=(id,label,value)=>'<option value="'+e(id)+'"'+(String(id)===String(value)?' selected':'')+'>'+e(label)+'</option>';
+ let quoteSort={key:'price',ascending:false};
  let sequence=0,filters={q:'',role:'',team:'',round:'',offset:0},host=null,meta=null,loaded=[];
  const admin=()=>state.user?.is_superuser===true;
  const base=()=>'/api/leagues/competitions/'+T90Game.active;
  const path=(suffix,extra={})=>base()+suffix+'?'+new URLSearchParams({season:state.season,...Object.fromEntries(Object.entries(extra).filter(([,v])=>v!==undefined))});
  const adminPath=suffix=>'/api/admin/t90-leagues/'+T90Game.active+suffix+'?season='+encodeURIComponent(state.season);
  const notice=()=>T90Game.active==='serie-a'?'':'<p class="game-notice">'+e(t('provisional'))+'</p>';
- function table(head,body){return '<div class="game-scroll"><table><thead><tr>'+head.map(h=>'<th>'+e(h)+'</th>').join('')+'</tr></thead><tbody>'+body+'</tbody></table></div>'}
+ const quoteHeader=(label,key)=>({label,key});
+ function sortQuotations(items){
+  const value=row=>row[quoteSort.key]==null?null:Number(row[quoteSort.key]);
+  return [...items].sort((a,b)=>{
+   const av=value(a),bv=value(b);
+   if(av==null||bv==null)return av==null?(bv==null?0:1):-1;
+   return (av-bv)*(quoteSort.ascending?1:-1);
+  });
+ }
+ function table(head,body){return '<div class="game-scroll"><table><thead><tr>'+head.map(h=>typeof h==='string'?'<th>'+e(h)+'</th>':'<th aria-sort="'+(quoteSort.key===h.key?(quoteSort.ascending?'ascending':'descending'):'none')+'"><button type="button" class="connected-sort" data-quote-sort="'+e(h.key)+'">'+e(h.label)+' <span aria-hidden="true">'+(quoteSort.key===h.key?(quoteSort.ascending?'↑':'↓'):'↕')+'</span></button></th>').join('')+'</tr></thead><tbody>'+body+'</tbody></table></div>'}
  function controls(round=false){
   return '<form id="connected-filters" class="game-fields"><label>'+e(t('team'))+'<select name="team">'+option('',t('all'),filters.team)+(meta.teams_list||[]).map(x=>option(x.id,x.name,filters.team)).join('')+'</select></label>'+
    (round?'<label>'+e(t('round'))+'<select name="round">'+option('',t('all'),filters.round)+meta.rounds.map(x=>option(x,x,filters.round)).join('')+'</select></label>':
@@ -58,12 +68,12 @@
     if(view==='admin-quotes'&&!admin())throw Error(t('adminOnly'));
     const params={q:filters.q};if(filters.team)params.team=filters.team;if(filters.role)params.role=filters.role;
     const out=await api(path('/quotations',params));if(!current())return;
-    loaded=out.items;
+    loaded=sortQuotations(out.items);
     const comparison=out.reference_available?'<p class="game-notice">'+out.comparison.players+' confronti · MAE modello '+n(out.comparison.mae)+' · '+out.comparison.unresolved+' '+e(t('unresolved'))+'</p>':'';
     const teams=new Map(meta.teams_list.map(x=>[x.id,x.name]));
     content=comparison+'<p class="game-notice">'+e(t('draft'))+'</p><details class="game-card"><summary>'+e(t('model'))+'</summary><p>'+e(t('formula'))+'</p></details>'+
      (view==='admin-quotes'?'<p>'+e(t('confirm'))+'</p>'+button(t('rebuild'),'rebuild'):'')+controls()+
-     table([t('name'),t('team'),t('role'),t('price'),t('generated'),...(out.reference_available?[t('reference'),t('gap')]:[]),t('minutes'),t('sampleFV'),t('samples'),view==='admin-quotes'?'':t('manual')],loaded.map(p=>'<tr><td>'+e(p.name)+(p.data_status==='unresolved'?'<small> '+e(t('unresolved'))+'</small>':p.data_status==='stale'?'<small> VT90 da aggiornare</small>':'')+'</td><td>'+e(teams.get(p.team_id)||p.team_name||'')+'</td><td>'+e(p.role)+'</td><td><strong>'+n(p.price)+'</strong></td><td>'+n(p.generated_price)+'</td>'+(out.reference_available?'<td>'+n(p.reference_price)+'</td><td>'+n(p.difference)+'</td>':'')+'<td>'+n(p.minutes)+'</td><td>'+n(p.season_fv)+'<small> '+e(p.performance_basis||'FV')+'</small></td><td>'+p.samples+'</td><td>'+(view==='admin-quotes'?button(t('edit'),'edit',p.player_id):p.manual?'✓':'—')+'</td></tr>').join(''));
+     table([t('name'),t('team'),t('role'),quoteHeader(t('price'),'price'),quoteHeader(t('generated'),'generated_price'),...(out.reference_available?[quoteHeader(t('reference'),'reference_price'),quoteHeader(t('gap'),'difference')]:[]),quoteHeader(t('minutes'),'minutes'),t('sampleFV'),t('samples'),view==='admin-quotes'?'':t('manual')],loaded.map(p=>'<tr data-quote-player="'+p.player_id+'"><td>'+e(p.name)+(p.data_status==='unresolved'?'<small> '+e(t('unresolved'))+'</small>':p.data_status==='stale'?'<small> VT90 da aggiornare</small>':'')+'</td><td>'+e(teams.get(p.team_id)||p.team_name||'')+'</td><td>'+e(p.role)+'</td><td><strong>'+n(p.price)+'</strong></td><td>'+n(p.generated_price)+'</td>'+(out.reference_available?'<td>'+n(p.reference_price)+'</td><td>'+n(p.difference)+'</td>':'')+'<td>'+n(p.minutes)+'</td><td>'+n(p.season_fv)+'<small> '+e(p.performance_basis||'FV')+'</small></td><td>'+p.samples+'</td><td>'+(view==='admin-quotes'?button(t('edit'),'edit',p.player_id):p.manual?'✓':'—')+'</td></tr>').join(''));
    }
    if(!current())return;
    target.innerHTML='<div class="game-page-head"><div><p class="eyebrow">'+e(meta.name||'Premier League')+' · '+e(t('real'))+'</p><h2>'+e(title)+'</h2><p>'+e(season)+' · '+e(t('updated'))+': '+e(date(meta.updated_at))+'</p></div></div>'+notice()+'<section class="game-card">'+content+'</section>';
@@ -71,6 +81,19 @@
     event.preventDefault();const f=new FormData(event.target);
     Object.assign(filters,{q:String(f.get('q')||''),role:String(f.get('role')||''),team:String(f.get('team')||''),round:String(f.get('round')||''),offset:0});
     T90Game.run(()=>render(view,target));
+   });
+   target.querySelectorAll('[data-quote-sort]').forEach(b=>b.onclick=()=>{
+    const key=b.dataset.quoteSort;
+    quoteSort={key,ascending:quoteSort.key===key?!quoteSort.ascending:true};
+    loaded=sortQuotations(loaded);
+    const table=b.closest('table'),body=table.tBodies[0];
+    const rows=new Map([...body.rows].map(row=>[Number(row.dataset.quotePlayer),row]));
+    loaded.forEach(row=>body.append(rows.get(row.player_id)));
+    table.querySelectorAll('[data-quote-sort]').forEach(header=>{
+     const active=header.dataset.quoteSort===key;
+     header.closest('th').setAttribute('aria-sort',active?(quoteSort.ascending?'ascending':'descending'):'none');
+     header.querySelector('span').textContent=active?(quoteSort.ascending?'↑':'↓'):'↕';
+    });
    });
    target.querySelectorAll('[data-connected-action]').forEach(b=>b.onclick=()=>T90Game.run(async()=>{
     const action=b.dataset.connectedAction,id=Number(b.dataset.id);
@@ -122,5 +145,5 @@
    d.querySelector('#connected-history').innerHTML=out.items.length?table([t('time'),t('price'),t('reason')],out.items.map(x=>'<tr><td>'+e(date(x.created_at))+'</td><td>'+x.previous_price+' → '+x.new_price+'</td><td>'+e(x.reason)+'</td></tr>').join('')):'<p>'+e(t('noHistory'))+'</p>';
   });
  }
- window.T90Connected={render,label:t,reset:()=>{sequence++;filters={q:'',role:'',team:'',round:'',offset:0}}};
+ window.T90Connected={render,label:t,reset:()=>{sequence++;quoteSort={key:'price',ascending:false};filters={q:'',role:'',team:'',round:'',offset:0}}};
 })();

@@ -1,3 +1,30 @@
+# 7 dicembre 2026 — Ordinamento quotazioni e correzione identità
+
+Completata richiesta colonne cliccabili Prezzo di prova, Modello, Listino importato, Scostamento,
+Minuti: frecce ↑/↓, ordinamento numerico locale, null in fondo in entrambe le direzioni,
+tastiera e aria-sort. Disponibile in Quotazioni e Gestione quotazioni, Serie A/Premier.
+Cache CSS/connected.js 20261207-quote-sort1.
+
+Utente ha chiesto spiegazione Varela, De Ketelaere, Malen, Lautaro e Paz e segnalato
+Højlund/Bremer/Koné/Skorupski a 1. Trovato bug dell'adattatore Serie A: non riusava collegamenti
+di identità già verificati/evidenziati nelle partite. Ripristinata la lettura comune senza nuovi
+merge o fuzzy e senza cambiare la formula prezzi. Recuperati 19 calciatori, deduplicati per partita.
+Højlund 14/22, Bremer 12/18, Manu Koné 10/16, Skorupski 16/14 (nostro/importato).
+Nessun altro prezzo 1 con riferimento almeno 10. Bremer e mononimi pubblici preservati.
+Confronti 527, MAE 2.71 (prima 2.86), 334 entro 2; 80 identità ancora non associate.
+Report reports/t90-quotation-identity-fix-2026-12-07.json.
+
+Differenze di formula rimaste: Varela 39/23, De Ketelaere 29/17, Malen 34/42,
+Lautaro 23/33, Paz 22/30. Movimento saturato in qualità a FVT90 8: impiego pesa molto
+(Varela 1119 minuti contro Malen 832). Lautaro 507 minuti Serie A, 7 voti validi.
+Scala C comprime Paz; modello non usa prezzo iniziale o traiettoria storica importata.
+Nessuna taratura ulteriore applicata: utente ha chiesto spiegazioni, non nuovi pesi.
+
+Web riavviato in assenza di import attivi, PID 167547; smoke HTTP e cache asset verificati.
+14 test + 5 subtest passati; browser isolato passato con tutti gli ordinamenti e correzioni,
+nessun errore JS. Documentazione in docs/t90-quotation-preview.md.
+Le sezioni successive sono cronologia; conservare i due campionati e le leghe di prova già creati.
+
 # 7 dicembre 2026 — Quotazioni 0.2 e due leghe Premier reali di prova
 
 Completate le richieste su scala prezzi, portieri, nomi e confronto Serie A, esclusivamente in T90Leagues.
