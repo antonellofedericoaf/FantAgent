@@ -4,7 +4,11 @@
     "Listone demo replacement updates local roster and credits.",
     "Demo XLSX parser imports 25-player rosters without league database writes.",
     "Premier/Liga local datasets are separate and language does not choose the competition.",
-    "Serie A uses the original league, calendar and ownership."
+    "Serie A overview uses real team/standings, missing scores stay empty, locales/mobile and lineup/scorecard links work.",
+    "Serie A uses the original league, calendar and ownership.",
+    "Ordinary members see only their team; no opponent lineup is requested before the deadline.",
+    "Real test publications appear as partials before calculation and final results/standings after explicit calculation; refresh reloads data.",
+    "No-league and unassigned-member states provide the correct next step without showing another team as their own."
   ],
   "console_errors": [],
   "screenshots": [
@@ -13,7 +17,10 @@
     "formazione.png",
     "liga.png",
     "mobile.png",
-    "serie-a-reale.png"
+    "serie-a-overview.png",
+    "serie-a-overview-mobile.png",
+    "serie-a-reale.png",
+    "serie-a-overview-finale.png"
   ],
   "mode": "isolated_postgresql_schema",
   "status": "passed"

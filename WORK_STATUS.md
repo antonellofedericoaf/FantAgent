@@ -1,3 +1,9 @@
+# 7 dicembre 2026 — Riepilogo Serie A in T90 Leagues
+
+Aggiunta la voce “Il mio fantacalcio” anche alla Serie A in /T90Leagues, come pagina iniziale del campionato. Usa le API già autorizzate delle leghe reali: selezione lega/competizione/giornata, squadra assegnata (anteprima altre squadre solo commissioner), confronto con punti parziali/finali, rosa/crediti, classifica e primi cinque VT90 della rosa. Collegamenti a formazione, tabellino, calendario e gestione leghe. Nessun nuovo endpoint, migrazione o modifica a /app e ai suoi moduli condivisi. Le formazioni avversarie non vengono richieste prima della scadenza per i normali partecipanti. Assenza voti indicata con trattino. Aggiorna riepilogo rilegge i dati senza calcolare o salvare risultati.
+
+Verifiche: sintassi JS, 8 test test_t90_leagues, browser desktop/mobile con schema PostgreSQL isolato, nessun errore JS. Controllati punteggi mancanti/parziali/finali tramite pubblicazioni e calcolo della sola lega di prova, utente senza leghe e senza squadra, riservatezza avversari, lingue e collegamenti. Screenshot reports/screenshots/t90-leagues/serie-a-overview*.png; report browser e smoke HTTP aggiornati. Solo risorse statiche: nessun riavvio web né intervento sull’importazione.
+
 Verifica successiva: tools/resume_avatars_at.ps1 -VerifyLauncher terminato con statusverified, native_exit_code0, creates_messagefalse. Correzione del solo avvio verificata; nessun invio al daemon o nuovo timer eseguito dal test.
 
 # Aggiornamento5dicembre — Ripresa14:45 fallita, avatar316 completati

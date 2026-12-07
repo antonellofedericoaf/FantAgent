@@ -100,3 +100,18 @@ body.t90-game{margin:0;background:var(--game-bg);color:var(--game-ink);font:15px
 @media(max-width:1000px){.game-shell{grid-template-columns:200px minmax(0,1fr)}#game-main{padding:22px}.competition-cards{gap:14px}.competition-card{padding:20px}.competition-card h2{font-size:25px}.game-grid{grid-template-columns:1fr}.t90-game .managed-leagues .ml-pitch-wrap{grid-template-columns:1fr}}
 @media(max-width:750px){.game-header{padding:16px 20px}.game-header-actions{gap:12px}.stats-link{display:none}.competition-cards{grid-template-columns:1fr}.competition-card{min-height:0}.game-shell{display:block}.game-sidebar{min-height:0;border-right:0;border-bottom:1px solid var(--game-line);padding:14px 18px}.game-context{padding:5px 0 10px;margin-bottom:10px}.game-context strong{display:inline;margin-right:10px}.game-context>span,.game-context>small{display:inline}.season-control{display:none}#game-menu{flex-direction:row;flex-wrap:wrap;gap:5px}#game-menu button{min-height:40px;padding:8px 11px}.sidebar-bottom{display:none}#game-main{padding:20px 16px}.game-landing{margin-top:12px}.landing-intro{font-size:15px}.game-landing h1{font-size:38px}.game-grid{gap:15px}.game-card{padding:17px}.game-score{font-size:27px}.game-duel{gap:10px}}
 @media(max-width:430px){.game-header-actions{width:100%;justify-content:space-between}.game-account{max-width:165px}.t90-game h2{font-size:24px}.game-landing h1{font-size:33px}.game-fields{grid-template-columns:1fr}.demo-bench{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* Real Serie A dashboard, scoped to the standalone game site. */
+.overview-score{display:flex;flex-direction:column;align-items:center;gap:7px}
+.overview-score .small,.overview-match-notes .small{font-size:13px;color:var(--game-muted)}
+.overview-match-notes{margin-top:20px;max-width:85ch}
+.overview-match-notes p{margin:8px 0;line-height:1.55}
+.overview-own-team{background:var(--game-soft)}
+.overview-own-team td:nth-child(2){font-weight:700;color:var(--game-accent)}
+.game-overview-selectors{margin-bottom:22px}
+.game-overview-selectors select{width:100%;min-width:0}
+.game-duel>div{min-width:0;overflow-wrap:anywhere}
+@media(max-width:430px){.overview-score .game-score{font-size:24px}.game-overview-selectors{gap:12px}.game-overview-selectors label:first-child{grid-column:1/-1}}
+
+.overview-vote-status{display:block;color:var(--game-muted);font-size:11px}
+@media(max-width:750px){.game-context>span{margin-right:7px}}

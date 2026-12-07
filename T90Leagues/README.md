@@ -3,6 +3,7 @@
 Frontend di prova indipendente su /T90Leagues. Non sostituisce /app.
 
 - Stesso accesso e stesse API delle leghe esistenti per Serie A.
+- “Il mio fantacalcio” anche in Serie A: riepilogo reale di squadra, confronto, classifica e VT90 della rosa; punteggi parziali/finali distinti e formazioni avversarie riservate fino alla scadenza.
 - Premier League e Liga sono demo con dati sintetici, distinti per campionato, stagione e utente nel browser.
 - Calcoli demo eseguiti dal motore esistente attraverso un endpoint senza scritture, pubblicazioni o consumo delle simulazioni Basic.
 - L'importazione demo legge XLSX/CSV con il parser esistente, senza creare rose o leghe sul server.
