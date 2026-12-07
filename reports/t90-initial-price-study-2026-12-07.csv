@@ -1,0 +1,520 @@
+id,name,role,team,initial,latest,history_missing,role_median,role_club_age,role_prior_performance,role_prior_performance_club
+2764,Martinez L.,A,INT,35,33,0.0,8,14,30,30
+5585,Malen,A,ROM,34,42,0.0,8,13,27,27
+254,Dimarco,D,INT,32,21,0.0,5,8,20,20
+6875,Paz N.,C,COM,30,30,0.0,5,8,28,28
+4871,Thuram,A,INT,29,38,0.0,8,15,23,24
+4777,McTominay,C,NAP,28,21,0.0,5,10,20,20
+6052,Hojlund,A,NAP,28,22,0.0,8,12,23,24
+2194,Calhanoglu,C,INT,27,25,0.0,5,12,21,21
+6397,Ramos G.,A,MIL,27,19,1.0,8,12,5,5
+2167,Orsolini,C,BOL,26,20,0.0,5,8,18,18
+5951,Kolo Muani,A,JUV,26,16,1.0,8,13,5,5
+2097,Kean,A,FIO,25,14,0.0,8,7,16,15
+2423,Pulisic,C,MIL,25,30,0.0,5,8,19,18
+6434,Yildiz,A,JUV,23,12,0.0,8,11,21,17
+2379,Rabiot,C,MIL,22,31,0.0,5,10,16,16
+7017,Douvikas,A,COM,20,29,0.0,8,14,24,28
+2137,Scamacca,A,ATA,19,12,0.0,8,12,20,18
+7126,Baturina,C,COM,19,21,0.0,5,8,19,19
+5637,Davis K.,A,UDI,19,12,0.0,8,11,24,26
+6435,Krstovic,A,ATA,18,27,0.0,8,12,18,17
+5559,Da Cunha,C,COM,18,17,0.0,5,9,16,16
+4510,Leao,A,MIL,18,18,0.0,8,13,21,23
+5841,Svilar,P,ROM,18,17,0.0,1,4,11,11
+531,Berardi,A,SAS,18,14,0.0,8,11,14,13
+2766,Zaniolo,C,UDI,18,14,0.0,5,7,15,14
+5995,De Ketelaere,A,ATA,17,17,0.0,8,11,9,8
+6908,Atta,C,FIO,17,8,0.0,5,4,14,12
+5116,Martinez Jo.,P,INT,17,8,1.0,1,4,2,3
+1870,Barella,C,INT,17,19,0.0,5,11,14,14
+4973,McKennie,C,JUV,17,12,0.0,5,9,15,15
+7181,Wesley,D,ROM,17,21,0.0,5,7,10,11
+4431,Carnesecchi,P,ATA,16,11,0.0,1,5,9,11
+6675,Dovbyk,A,BOL,16,8,0.0,8,12,7,7
+6966,Butez,P,COM,16,15,0.0,1,6,16,10
+4159,Akanji,D,INT,16,11,0.0,5,8,8,10
+7071,Esposito F.P.,A,INT,16,25,0.0,8,14,11,11
+632,Zaccagni,C,LAZ,16,22,0.0,5,9,8,8
+2788,Bremer,D,JUV,15,18,0.0,4,7,12,12
+4312,Maignan,P,MIL,15,14,0.0,1,6,10,15
+2517,De Bruyne,C,NAP,15,23,0.0,5,12,14,15
+7023,Pellegrino M.,A,PAR,15,15,0.0,8,8,16,19
+2296,Mancini,D,ROM,15,11,0.0,4,8,13,14
+6060,Laurientè,A,SAS,15,15,0.0,8,10,20,17
+2061,Simeone,A,TOR,15,18,0.0,8,10,20,18
+2120,Bastoni,D,INT,14,11,0.0,4,8,9,11
+5022,Pavlovic,D,MIL,14,10,0.0,5,7,13,13
+4409,Rrahmani,D,NAP,14,12,0.0,5,8,8,9
+7351,Santos A.,A,NAP,14,7,0.0,8,12,9,10
+309,Dybala,A,ROM,14,18,0.0,8,17,10,10
+6572,Castro S.,A,ROM,14,16,0.0,8,11,14,13
+5687,Vlasic,C,TOR,14,9,0.0,5,7,21,21
+4371,Raspadori,A,ATA,13,11,0.0,8,11,10,10
+4463,Esposito Se.,A,CAG,13,19,0.0,8,7,10,11
+2521,De Gea,P,FIO,13,5,0.0,1,3,7,7
+5800,Gudmundsson A.,C,FIO,13,9,0.0,5,6,14,13
+4976,Kalulu,D,JUV,13,9,0.0,4,7,12,12
+7314,Taylor K.,C,LAZ,13,19,0.0,5,6,8,9
+4728,Nkunku,A,MIL,13,13,0.0,8,14,21,21
+4317,N'Dicka,D,ROM,13,12,0.0,5,7,11,12
+2038,Pinamonti,A,SAS,13,16,0.0,8,10,16,16
+6956,Solet,D,UDI,13,8,0.0,4,5,11,11
+5792,Ederson D.S.,C,ATA,12,9,0.0,5,8,7,7
+5119,Samardzic,C,ATA,12,10,0.0,5,8,6,7
+7129,Rodriguez Je.,C,COM,12,5,0.0,5,8,11,12
+2514,Stones,D,INT,12,6,1.0,5,10,4,8
+7436,Alajbegovic,C,JUV,12,13,1.0,5,6,4,5
+6884,Conceicao,C,JUV,12,13,0.0,5,8,12,12
+5833,Gila,D,MIL,12,16,0.0,5,7,5,7
+2606,Modric,C,MIL,12,13,0.0,5,12,10,9
+2816,Di Lorenzo,D,NAP,12,10,0.0,5,9,9,11
+5734,Soulè,A,ROM,12,25,0.0,8,11,16,16
+7484,Adams A.,A,VEN,12,12,1.0,8,5,7,6
+7078,Mastantuono,C,FIO,12,19,1.0,5,3,4,5
+6844,Rowe,C,BOL,11,7,0.0,5,7,9,9
+6967,Diao,A,COM,11,12,0.0,8,10,6,8
+5750,Ostigard,D,GEN,11,8,0.0,4,3,13,11
+5823,Baldanzi,C,GEN,11,12,0.0,5,4,5,4
+4923,Colombo,A,GEN,11,5,0.0,8,6,10,9
+6217,Bisseck,D,INT,11,13,0.0,4,8,10,11
+572,Meret,P,NAP,11,8,0.0,1,6,1,1
+4220,Zambo Anguissa,C,NAP,11,8,0.0,5,10,10,10
+6229,Tourè E.,A,PAR,11,6,0.0,8,8,5,2
+5526,Scalvini,D,ATA,10,6,0.0,5,6,9,9
+133,Skorupski,P,BOL,10,14,0.0,1,5,6,5
+6869,Ramon,D,COM,10,21,0.0,5,7,7,8
+6151,Perrone,C,COM,10,9,0.0,5,8,10,11
+5885,Dodò,D,FIO,10,4,0.0,5,4,9,8
+152,Zielinski,C,INT,10,18,0.0,5,12,15,15
+5562,Thuram K.,C,JUV,10,4,0.0,5,8,9,9
+5672,Dia,A,LAZ,10,10,0.0,8,13,4,6
+7313,Ratkov,A,LAZ,10,9,0.0,8,9,4,3
+4892,Saelemaekers,C,MIL,10,9,0.0,5,9,11,12
+536,Politano,C,NAP,10,18,0.0,5,11,9,10
+2531,Lukaku,A,NAP,10,10,1.0,8,15,7,14
+4807,Hermoso,D,ROM,10,17,0.0,5,8,10,11
+5589,Konè M.,C,ROM,10,16,0.0,5,9,8,9
+5844,Thorstvedt,C,SAS,10,7,0.0,5,7,11,10
+7347,Bowie,A,SAS,10,9,0.0,8,9,11,7
+5888,Casadei,C,TOR,10,4,0.0,5,5,12,12
+6684,Ekkelenkamp,C,UDI,10,18,0.0,5,7,14,14
+530,Pellegrini Lo.,C,ROM,10,4,0.0,5,10,11,12
+2077,Pasalic,C,ATA,9,5,0.0,5,10,11,11
+184,Bernardeschi,C,BOL,9,18,0.0,5,9,11,11
+4360,Caprile,P,CAG,9,13,0.0,1,3,10,10
+1933,Mandragora,C,FIO,9,13,0.0,5,6,17,16
+6530,Ghedjemis,A,FRO,9,18,1.0,8,4,7,5
+5514,Vasquez,D,GEN,9,6,0.0,5,4,8,6
+5876,Di Gregorio,P,JUV,9,9,0.0,1,5,10,11
+5520,Cambiaso,D,JUV,9,5,0.0,5,6,11,12
+5544,David,A,JUV,9,8,0.0,8,11,12,12
+6482,Mandas,P,LAZ,9,18,0.0,1,4,1,1
+5500,Cancellieri,C,LAZ,9,11,0.0,5,7,10,10
+6398,Isaksen,C,LAZ,9,22,0.0,5,7,12,12
+5029,Geubbels,A,LEC,9,3,1.0,8,6,5,4
+2155,Cutrone,A,MON,9,3,0.0,8,7,6,1
+6717,Konè I.,C,SAS,9,3,0.0,5,6,13,13
+6646,Adams C.,A,TOR,9,20,0.0,8,10,12,12
+6462,Okoye,P,UDI,9,7,0.0,1,4,8,9
+6046,Hien,D,ATA,8,2,0.0,4,6,5,6
+554,Zappacosta,D,ATA,8,5,0.0,4,7,12,12
+6042,Lucumì,D,BOL,8,5,0.0,5,6,6,6
+4734,Miranda J.,D,BOL,8,16,0.0,5,6,8,10
+2765,Odgaard,C,BOL,8,6,0.0,5,7,11,10
+4436,Cambiaghi,C,BOL,8,13,0.0,5,8,9,9
+6643,Dallinga,A,BOL,8,8,1.0,8,10,7,9
+4210,Mina,D,CAG,8,5,0.0,5,5,8,7
+5365,Dragusin,D,FIO,8,4,1.0,5,4,4,4
+6531,Jimenez A.,D,FIO,8,15,0.0,5,3,2,1
+4465,Fagioli,C,FIO,8,7,0.0,5,5,13,12
+6294,Ndour,C,FIO,8,6,0.0,5,4,6,5
+4359,Piccoli,A,FIO,8,8,0.0,8,8,8,7
+7332,Bijlow,P,GEN,8,10,0.0,1,3,1,1
+6814,Norton-Cuffy,D,GEN,8,8,0.0,5,3,9,7
+6164,Vitinha O.,A,GEN,8,5,0.0,8,7,11,10
+6274,Diouf,C,INT,8,16,0.0,5,10,4,5
+7070,Sucic P.,C,INT,8,16,0.0,5,9,8,9
+4657,Celik,D,JUV,8,6,0.0,5,8,9,10
+827,Locatelli,C,JUV,8,6,0.0,5,9,7,7
+2134,Falcone,P,LEC,8,5,0.0,1,3,12,11
+6496,Bartesaghi,D,MIL,8,4,0.0,5,6,9,11
+5878,Colpani,C,MON,8,8,1.0,5,4,4,4
+5427,Gutierrez,D,NAP,8,8,1.0,4,8,4,6
+1852,Spinazzola,D,NAP,8,7,0.0,4,8,11,12
+7223,Vergara,C,NAP,8,10,0.0,5,9,5,6
+6664,Delprato,D,PAR,8,5,0.0,5,5,9,8
+5862,Valeri,D,PAR,8,7,0.0,5,5,6,6
+7529,Koulierakis,D,ROM,8,4,1.0,5,7,4,6
+779,Cristante,C,ROM,8,15,0.0,5,11,7,8
+4994,Vojvoda,D,UDI,8,5,0.0,5,6,7,7
+6904,Yeboah J.,A,VEN,8,7,1.0,8,6,7,6
+7449,Rrahmani Al.,A,VEN,8,3,1.0,8,6,7,6
+6727,Couto,D,COM,8,12,1.0,5,8,4,6
+787,Djimsiti,D,ATA,7,7,1.0,5,7,4,6
+4364,Gaetano,C,ATA,7,9,0.0,5,8,8,8
+5858,Ferguson,C,BOL,7,10,0.0,5,8,3,3
+5701,Obert,D,CAG,7,5,0.0,5,4,8,8
+6010,Fazzini,C,CAG,7,5,0.0,5,5,2,1
+7414,Kaiki,D,COM,7,16,1.0,5,7,4,6
+7472,Calò,C,FRO,7,21,1.0,5,5,5,4
+5436,Raimondo,A,FRO,7,17,0.0,8,5,6,2
+5791,Frendrup,C,GEN,7,8,0.0,5,4,4,3
+5877,Carlos Augusto,D,INT,7,17,0.0,5,9,4,5
+2848,Frattesi,C,INT,7,19,0.0,5,10,1,2
+6669,Bonny,A,INT,7,12,0.0,8,14,10,11
+6320,Doekhi,D,LAZ,7,8,1.0,5,6,4,5
+460,Romagnoli,D,LAZ,7,6,0.0,5,6,6,6
+6989,Tiago Gabriel,D,LEC,7,12,0.0,5,3,10,7
+7252,Stulic,A,LEC,7,4,0.0,8,7,6,6
+4401,Gabbia,D,MIL,7,3,0.0,4,7,5,6
+4751,Tomori,D,MIL,7,8,0.0,5,8,7,8
+2741,Pessina,C,MON,7,6,1.0,5,4,5,4
+2724,Buongiorno,D,NAP,7,2,0.0,4,8,5,7
+4287,Lobotka,C,NAP,7,12,0.0,5,11,5,6
+7411,Daffara,P,PAR,7,7,1.0,1,3,3,2
+6641,Suzuki,P,PAR,7,7,1.0,1,3,3,2
+6666,Bernabè,C,PAR,7,3,0.0,5,5,13,13
+4236,Muric,P,SAS,7,4,0.0,1,4,8,14
+6672,Idzes,D,SAS,7,4,0.0,4,5,6,6
+5735,Volpato,C,SAS,7,8,0.0,5,6,8,7
+6642,Coco,D,TOR,7,9,0.0,5,5,9,9
+5010,Ismajli,D,TOR,7,8,0.0,5,5,5,4
+6218,Oristanio,C,TOR,7,4,0.0,5,6,4,4
+608,Zapata D.,A,TOR,7,3,0.0,8,13,6,5
+6485,Kristensen T.,D,UDI,7,3,0.0,5,5,10,10
+6783,Unai Gomez,C,UDI,7,4,1.0,5,6,5,6
+5946,Sow,C,GEN,7,4,1.0,5,6,5,4
+6916,Ahanor,D,ATA,6,6,0.0,5,6,3,3
+4887,Bellanova,D,ATA,6,6,0.0,5,6,4,4
+7219,Bernasconi,D,ATA,6,4,0.0,5,6,6,6
+5422,Zalewski,C,ATA,6,16,0.0,5,7,9,9
+5918,Sulemana K.,A,ATA,6,2,0.0,8,11,4,4
+7212,Heggem,D,BOL,6,3,0.0,5,7,5,5
+4433,Zortea,D,BOL,6,9,0.0,4,6,5,5
+5298,Pobega,C,BOL,6,16,0.0,5,8,7,7
+4870,Adopo,C,CAG,6,12,0.0,5,6,6,6
+4260,Winks,C,CAG,6,7,1.0,5,7,5,5
+6598,Mutandwa,A,CAG,6,6,1.0,8,7,5,4
+6867,Valle,D,COM,6,7,0.0,4,7,8,9
+5036,Caqueret,C,COM,6,11,0.0,5,9,8,9
+6678,Liberali,C,COM,6,12,1.0,5,8,5,6
+7294,Valdepenas,D,FIO,6,5,1.0,5,3,4,3
+7410,Viery,D,FIO,6,4,1.0,4,3,4,4
+7464,Oulai,C,FIO,6,4,1.0,5,4,4,4
+4952,Monterisi,D,FRO,6,6,1.0,5,3,4,3
+6660,Marcandalli,D,GEN,6,4,0.0,5,4,6,4
+6020,Ellertsson,C,GEN,6,12,0.0,5,4,4,4
+4177,Pavard,D,INT,6,3,0.0,5,10,2,5
+218,Perin,P,JUV,6,6,0.0,1,6,3,5
+5761,Zhegrova,C,JUV,6,15,0.0,5,9,1,2
+2832,Boga,A,JUV,6,8,0.0,8,14,9,9
+5620,Tavares N.,D,LAZ,6,16,0.0,5,6,5,5
+2188,Marusic,D,LAZ,6,2,0.0,5,7,9,9
+4459,Rovella,C,LAZ,6,5,0.0,5,7,3,3
+6556,Noslin,A,LAZ,6,21,0.0,8,11,6,8
+4502,Gallo,D,LEC,6,7,0.0,5,3,10,8
+5504,Coulibaly L.,C,LEC,6,14,0.0,5,6,8,8
+6549,Pierotti,C,LEC,6,4,0.0,5,5,6,5
+4856,Chukwueze,C,MIL,6,9,0.0,5,8,5,5
+7008,Gimenez,A,MIL,6,6,0.0,8,12,5,5
+7485,Mangas,D,MON,6,13,1.0,5,4,4,3
+6593,Akinsanmiro,C,MON,6,9,0.0,5,3,5,6
+6202,Beukema,D,NAP,6,5,0.0,4,8,7,8
+6831,Neres,A,NAP,6,3,0.0,8,16,12,16
+6663,Circati,D,PAR,6,6,1.0,5,5,5,4
+4349,Nicolussi Caviglia,C,PAR,6,1,0.0,5,6,4,3
+6495,Comuzzo,D,TOR,6,9,0.0,5,4,4,4
+5555,Kamara H.,D,UDI,6,14,0.0,5,6,6,6
+6680,Karlstrom,C,UDI,6,9,0.0,5,9,4,4
+6248,Stankovic F.,P,VEN,6,10,1.0,1,1,3,2
+7253,Bella-Kotchap,D,VEN,6,2,0.0,4,3,3,8
+5674,Basic,C,VEN,6,7,0.0,5,5,8,7
+2640,Kolasinac,D,ATA,5,5,0.0,5,7,4,4
+4896,Maldini,A,ATA,5,18,0.0,8,11,6,4
+7068,Vitik,D,BOL,5,2,0.0,4,6,3,4
+5678,Holm,D,BOL,5,4,0.0,5,6,7,6
+7528,Amondarain,C,BOL,5,2,1.0,5,6,5,6
+7532,Kofler,D,CAG,5,3,1.0,4,4,4,4
+7274,Zè Pedro,D,CAG,5,6,0.0,5,5,6,5
+7311,Romano,C,CAG,5,12,0.0,5,4,1,1
+6640,Felici,C,CAG,5,2,0.0,5,5,6,6
+6893,Kempf,D,COM,5,8,0.0,5,7,11,11
+7412,Milla,C,COM,5,8,1.0,5,11,5,6
+7127,Addai,C,COM,5,4,0.0,5,7,7,8
+5449,Parisi,D,FIO,5,1,0.0,5,4,6,4
+7469,Bracaglia,D,FRO,5,11,1.0,5,3,5,3
+6238,Oyono A.,D,FRO,5,12,1.0,5,3,5,3
+5998,Zerbin,C,FRO,5,6,0.0,5,4,5,5
+2593,Martin,D,GEN,5,4,0.0,5,4,9,8
+7409,Meichtry,C,GEN,5,3,1.0,5,3,5,5
+2857,Traorè Hj.,C,GEN,5,5,1.0,5,5,5,5
+2529,Mkhitaryan,C,INT,5,7,0.0,5,13,10,11
+6766,Kelly L.,D,JUV,5,4,0.0,5,7,8,9
+5685,Koopmeiners,C,JUV,5,14,0.0,5,9,2,2
+4817,Pedraza,D,LAZ,5,8,1.0,4,6,4,5
+6629,Dele-Bashiru,C,LAZ,5,12,0.0,5,7,4,4
+6632,Gaspar K.,D,LEC,5,3,0.0,4,3,4,2
+6990,Veiga D.,D,LEC,5,7,0.0,4,3,6,5
+6015,Berisha M.,C,LEC,5,5,0.0,5,4,9,8
+7318,Gandelman,C,LEC,5,3,0.0,5,4,6,5
+4686,Fofana Y.,C,MIL,5,4,0.0,5,9,8,9
+6519,Camarda,A,MIL,5,2,0.0,8,9,7,7
+4485,Thiam,P,MON,5,2,1.0,1,2,3,2
+5882,Mota,A,MON,5,13,1.0,8,7,7,6
+2170,Milinkovic-Savic V.,P,NAP,5,12,0.0,1,6,18,18
+5840,Olivera,D,NAP,5,6,0.0,5,8,2,4
+6898,Keita M.,C,PAR,5,6,0.0,5,6,4,5
+6984,Ondrejka,C,PAR,5,5,1.0,5,6,5,5
+7213,Frigan,A,PAR,5,4,0.0,8,7,7,6
+6986,Rensch,D,ROM,5,3,0.0,5,8,7,7
+6190,Pisilli,C,ROM,5,13,0.0,5,8,6,7
+2528,Matic,C,SAS,5,13,0.0,5,10,5,5
+6677,Adzic,C,SAS,5,12,0.0,5,5,4,5
+7036,Bakola,C,SAS,5,11,0.0,5,5,3,3
+6426,Pedersen,D,TOR,5,5,0.0,5,5,7,6
+7060,Cacciamani,C,TOR,5,9,1.0,5,5,5,5
+6170,Gineitis,C,TOR,5,6,0.0,5,5,5,5
+7198,Piotrowski,C,UDI,5,8,0.0,5,8,4,4
+6890,Moreno M.,D,VEN,5,3,1.0,5,3,4,3
+5695,Haps,D,VEN,5,5,1.0,5,4,5,3
+5507,Busio,C,VEN,5,6,1.0,5,3,4,4
+5319,Sohm,C,VEN,5,5,0.0,5,4,2,1
+6994,Perez K.,C,VEN,5,8,1.0,5,5,5,4
+4387,Adorante,A,VEN,5,1,1.0,8,6,7,6
+22,De Roon,C,ATA,4,6,0.0,5,10,5,6
+6054,Moro N.,C,BOL,4,3,0.0,5,8,5,5
+4461,Zappa,D,CAG,4,4,1.0,5,4,5,4
+6424,Prati,C,CAG,4,4,1.0,5,5,4,4
+6243,Borrelli,A,CAG,4,4,0.0,8,8,10,9
+7374,Mendy P.,A,CAG,4,14,0.0,8,9,6,5
+7014,Smolcic I.,D,COM,4,4,0.0,5,7,3,4
+313,Morata,A,COM,4,4,1.0,8,13,7,13
+5603,Pongracic,D,FIO,4,5,0.0,5,4,6,5
+6206,Fabbian,C,FIO,4,11,0.0,5,4,5,5
+6415,Palmisani,P,FRO,4,11,1.0,1,1,3,1
+7467,Calvani,D,FRO,4,7,1.0,5,3,5,3
+7473,Cichella,C,FRO,4,8,1.0,5,3,5,4
+7474,Koutsoupias,C,FRO,4,4,1.0,5,4,4,4
+6204,Kvernadze,A,FRO,4,18,1.0,8,6,7,6
+7537,Mitaj,D,GEN,4,2,1.0,5,3,5,3
+7341,Amorim,C,GEN,4,4,0.0,5,4,5,5
+7453,Havel,A,GEN,4,1,1.0,8,5,7,5
+5301,Luis Henrique,C,INT,4,3,0.0,5,9,5,6
+5831,Gatti,D,JUV,4,9,0.0,5,7,5,5
+4911,Douglas Luiz,C,JUV,4,8,1.0,5,9,5,5
+333,Cataldi,C,LAZ,4,1,0.0,5,9,9,9
+7240,Siebert,D,LEC,4,4,0.0,5,4,5,4
+7322,Ngom,C,LEC,4,3,0.0,5,4,6,6
+5453,Ricci S.,C,MIL,4,4,0.0,5,8,5,6
+7203,Jashari,C,MIL,4,9,0.0,5,8,3,4
+4199,Loftus-Cheek,C,MIL,4,4,0.0,5,10,7,7
+2115,Delli Carri,D,MON,4,4,1.0,5,4,4,3
+6659,Lucchesi,D,MON,4,3,1.0,5,3,4,3
+5838,Birindelli,D,MON,4,8,1.0,5,4,4,3
+6252,Folorunsho,C,NAP,4,3,0.0,5,10,6,8
+7162,Giovane,A,NAP,4,5,0.0,8,14,8,11
+5307,Valenti,D,PAR,4,2,0.0,5,5,5,5
+6207,Almqvist,C,PAR,4,7,0.0,5,6,3,3
+6631,Ghilardi,D,ROM,4,10,0.0,5,7,2,2
+6271,El Aynaoui,C,ROM,4,4,0.0,5,9,3,4
+4374,Walukiewicz,D,SAS,4,2,0.0,5,5,8,9
+5851,Doig,D,SAS,4,10,0.0,5,5,3,3
+7526,Comert,D,TOR,4,5,1.0,5,5,4,4
+7535,Fitz-Jim,C,TOR,4,10,1.0,5,6,5,5
+6005,Ilkhan,C,TOR,4,3,0.0,5,5,5,5
+6827,Njie,C,TOR,4,14,0.0,5,5,3,3
+7349,Kulenovic,A,TOR,4,11,0.0,8,10,3,2
+4263,Kabasele,D,UDI,4,4,0.0,5,6,9,8
+5820,Bertola,D,UDI,4,3,0.0,4,5,4,4
+5527,Zanoli,D,UDI,4,4,0.0,5,6,8,7
+7312,Arizala,D,UDI,4,1,0.0,5,5,1,1
+7272,Gueye,A,UDI,4,5,0.0,8,8,2,1
+7538,Halhal,D,VEN,4,4,1.0,5,3,5,3
+4845,Correia T.,D,VEN,4,4,1.0,4,3,4,3
+7546,Robinson J.,A,MON,4,16,1.0,8,4,5,6
+5578,Kossounou,D,ATA,3,2,0.0,4,6,4,5
+6024,Sulemana I.,C,ATA,3,3,0.0,5,7,6,7
+5498,Casale,D,BOL,3,12,0.0,5,6,3,3
+6895,Dominguez B.,C,BOL,3,5,0.0,5,7,4,4
+7268,Rodriguez Ju.,D,CAG,3,5,0.0,5,4,5,4
+7125,Idrissi R.,D,CAG,3,1,0.0,5,4,2,1
+1871,Deiola,C,CAG,3,5,0.0,5,7,3,3
+7128,Kuhn,A,COM,3,3,0.0,8,13,4,5
+4378,Ranieri L.,D,FIO,3,1,0.0,5,4,6,4
+7175,Joao Mario,D,FIO,3,6,0.0,4,4,3,3
+4947,Brescianini,C,FIO,3,5,0.0,5,6,6,5
+7540,Akpoguma,D,FRO,3,1,1.0,5,4,5,3
+5757,Cittadini,D,FRO,3,4,1.0,5,3,4,3
+6241,Gelli F.,C,FRO,3,1,1.0,5,5,5,4
+6506,Fini,C,FRO,3,5,0.0,5,3,3,1
+4970,Messias,C,GEN,3,16,0.0,5,8,7,6
+6503,Stankovic A.,C,INT,3,1,1.0,5,8,5,7
+5813,Miretti,C,JUV,3,3,0.0,5,7,4,4
+6822,Ekhator,A,JUV,3,2,0.0,8,10,3,1
+7012,Provstgaard,D,LAZ,3,11,0.0,5,5,3,3
+7131,Floriani Mussolini,D,LAZ,3,10,0.0,5,5,2,2
+7001,N'Dri,A,LEC,3,10,1.0,8,6,7,5
+5739,De Winter,D,MIL,3,8,0.0,4,7,6,7
+7211,Athekame,D,MIL,3,3,1.0,5,8,4,6
+5273,Estupinan,D,MIL,3,4,0.0,5,8,5,5
+7238,Kouadio,D,MON,3,8,0.0,4,3,2,7
+4925,Carboni A.,D,MON,3,4,1.0,5,3,4,3
+7477,Colombo L.,C,MON,3,3,1.0,5,3,5,4
+7523,Varela G.,A,MON,3,23,1.0,8,4,7,6
+5131,Gilmour,C,NAP,3,12,0.0,5,9,4,5
+7120,Lang,A,NAP,3,14,0.0,8,14,6,6
+6215,Lucca,A,NAP,3,3,0.0,8,15,4,6
+7235,Troilo,D,PAR,3,4,0.0,4,4,5,4
+7255,Britschgi,D,PAR,3,4,0.0,5,4,6,4
+7209,Sorensen O.,C,PAR,3,3,0.0,5,5,3,3
+7536,Diallo O.,C,PAR,3,2,1.0,5,4,5,5
+7342,Elphege,A,PAR,3,7,0.0,8,9,8,5
+4772,Angelino,D,ROM,3,3,1.0,5,8,4,7
+6985,Candè,D,SAS,3,1,0.0,5,6,4,3
+7183,Aboukhlal,C,TOR,3,2,0.0,5,7,1,1
+7208,Miller L.,C,UDI,3,3,0.0,5,6,3,3
+6892,Schingtienne,D,VEN,3,2,1.0,4,3,4,3
+6673,Sverko,D,VEN,3,1,1.0,5,4,5,3
+6821,Hainaut,D,VEN,3,15,1.0,5,3,4,3
+5872,Helgason,C,VEN,3,4,1.0,5,4,5,4
+7326,Helland,D,BOL,2,4,0.0,5,6,2,3
+7483,Alhassane,D,BOL,2,3,1.0,4,6,4,5
+6225,El Azzouzi O.,C,BOL,2,2,0.0,5,8,5,5
+6896,Van Der Brempt,D,COM,2,2,0.0,4,7,3,4
+6815,Fadera,C,COM,2,6,0.0,5,8,7,8
+7463,Desplanches,P,FRO,2,1,1.0,1,2,2,3
+6903,Hasa,C,FRO,2,4,0.0,5,3,3,2
+6977,Otoa,D,GEN,2,1,0.0,5,3,3,1
+7413,Puczka,D,GEN,2,1,1.0,5,3,5,3
+791,Sabelli,D,GEN,2,2,0.0,5,5,3,1
+6917,Masini,C,GEN,2,13,0.0,5,5,2,1
+6980,Venturino,C,GEN,2,2,0.0,5,3,2,1
+2814,Provedel,P,INT,2,6,0.0,1,5,8,8
+2263,Lazzari,D,LAZ,2,3,0.0,4,6,2,2
+2728,Pellegrini Lu.,D,LAZ,2,1,0.0,5,6,4,4
+6883,Jean,D,LEC,2,1,0.0,5,4,2,1
+5457,Maleh,C,LEC,2,7,0.0,5,6,4,4
+7525,Diawara S.,D,MIL,2,4,1.0,5,6,5,7
+5295,Musah,C,MIL,2,8,0.0,5,8,3,3
+5880,Ciurria,C,MON,2,1,1.0,5,5,4,3
+383,Petagna,A,MON,2,2,1.0,8,6,7,6
+6638,Marin R.,D,NAP,2,5,1.0,5,7,5,7
+7138,Ordonez C.,C,PAR,2,2,0.0,5,5,2,2
+6219,Boloca,C,SAS,2,1,1.0,5,7,5,6
+6246,Lipani,C,SAS,2,2,0.0,5,5,2,2
+252,Biraghi,D,TOR,2,1,0.0,5,6,2,1
+6925,Palma,D,UDI,2,5,0.0,5,5,1,1
+5994,Ebosse,D,UDI,2,3,0.0,5,6,6,6
+7418,Chakvetadze,C,UDI,2,2,1.0,5,7,4,5
+7249,Buksa,A,UDI,2,2,1.0,8,10,7,9
+7478,Franjic,D,VEN,2,1,1.0,5,4,4,3
+6681,Sagrado,D,VEN,2,5,1.0,5,3,4,3
+526,Duncan,C,VEN,2,1,1.0,5,6,5,4
+2297,Rossi F.,P,ATA,1,1,0.0,1,6,2,3
+4,Sportiello,P,ATA,1,2,0.0,1,5,4,5
+7533,Happonen,P,BOL,1,1,0.0,1,3,2,2
+7172,Pessina Mas.,P,BOL,1,2,0.0,1,4,4,6
+487,De Silvestri,D,BOL,1,2,0.0,5,7,2,2
+4929,Ciocci,P,CAG,1,1,1.0,1,3,3,3
+6650,Sherri,P,CAG,1,1,0.0,1,3,1,1
+7346,Raterink,D,CAG,1,1,1.0,5,4,4,4
+7165,Liteta,C,CAG,1,1,0.0,5,4,5,5
+7338,Albarracin,A,CAG,1,1,1.0,8,8,7,7
+7317,Trepy,A,CAG,1,2,1.0,8,8,7,7
+7301,Tornqvist,P,COM,1,5,0.0,1,6,2,3
+2809,Vigorito,P,COM,1,1,0.0,1,7,2,3
+418,Goldaniga,D,COM,1,1,0.0,5,9,1,1
+7407,Cuenca A.,D,COM,1,1,1.0,5,7,4,6
+7357,Lahdo,C,COM,1,3,0.0,5,7,3,4
+7027,Azon,A,COM,1,1,0.0,8,11,13,19
+6403,Christensen O.,P,FIO,1,3,0.0,1,4,2,1
+158,Lezzerini,P,FIO,1,1,0.0,1,3,1,1
+7466,Lolic,P,FRO,1,1,1.0,1,2,3,2
+5424,Amey,D,FRO,1,3,1.0,5,3,5,3
+7468,Gelli J.,D,FRO,1,1,1.0,5,4,5,3
+7470,Oyono J.,D,FRO,1,1,1.0,5,4,4,3
+7471,Corrado,D,FRO,1,1,1.0,5,3,4,3
+7456,El Azzouzi A.,C,FRO,1,1,1.0,5,4,5,4
+5725,Kone B.,C,FRO,1,1,1.0,5,4,5,4
+219,Sommariva,P,GEN,1,1,0.0,1,3,1,1
+6569,Stolz,P,GEN,1,1,1.0,1,3,3,2
+6245,Vogliacco,D,GEN,1,1,1.0,5,4,4,4
+6244,Matturro,D,GEN,1,1,1.0,5,4,4,4
+1926,Di Gennaro,P,INT,1,1,0.0,1,7,4,3
+1930,Pinsoglio,P,JUV,1,1,0.0,1,6,2,3
+294,Rugani,D,JUV,1,1,0.0,5,8,2,4
+6039,Cabal,D,JUV,1,7,0.0,4,7,5,5
+7337,Motta,P,LAZ,1,1,0.0,1,4,3,5
+7534,Renzetti,P,LAZ,1,1,1.0,1,3,2,3
+327,Patric,D,LAZ,1,1,0.0,5,6,2,2
+6191,Belahyane,C,LAZ,1,12,0.0,5,7,3,3
+7345,Przyborek,C,LAZ,1,1,0.0,5,6,2,3
+2401,Fruchtl,P,LEC,1,1,1.0,1,4,2,2
+6523,Samooja,P,LEC,1,1,1.0,1,4,2,2
+7164,Perez M.,D,LEC,1,1,1.0,5,4,5,3
+7182,Ndaba,D,LEC,1,1,0.0,5,3,2,1
+7248,Gorter,C,LEC,1,4,0.0,5,4,4,4
+6410,Kaba,C,LEC,1,2,0.0,5,5,2,1
+7319,Fofana Sa.,C,LEC,1,1,0.0,5,4,2,2
+2815,Terracciano,P,MIL,1,1,1.0,1,6,3,5
+6813,Torriani,P,MIL,1,1,0.0,1,5,2,3
+6682,Pizzignacco,P,MON,1,1,1.0,1,2,3,3
+7475,Strajnar,P,MON,1,1,1.0,1,2,3,2
+5399,Antov,D,MON,1,1,1.0,5,4,5,3
+7476,Bakoune,D,MON,1,3,1.0,5,3,4,3
+2845,Contini,P,NAP,1,1,0.0,1,6,1,5
+6809,Marianucci,D,NAP,1,1,0.0,5,7,3,6
+5481,Mazzocchi,D,NAP,1,5,0.0,5,9,2,3
+6662,Corvi,P,PAR,1,4,0.0,1,3,5,6
+7202,Ndiaye,D,PAR,1,2,1.0,5,5,4,4
+6149,Carboni F.,D,PAR,1,2,0.0,5,5,2,1
+7276,Cremaschi,C,PAR,1,3,0.0,5,4,2,2
+7048,De Marzi,P,ROM,1,1,0.0,1,5,2,4
+610,Gollini,P,ROM,1,7,0.0,1,6,2,3
+7260,Ziolkowski,D,ROM,1,2,0.0,5,7,1,2
+6981,Vaz,A,ROM,1,1,0.0,8,12,4,3
+4518,Russo A.,P,SAS,1,1,1.0,1,4,2,2
+4867,Turati,P,SAS,1,2,0.0,1,4,4,5
+6189,Missori,D,SAS,1,1,0.0,5,5,6,6
+7156,Pieragnolo,D,SAS,1,1,0.0,5,5,6,6
+7157,Iannoni,C,SAS,1,1,0.0,5,7,4,4
+7158,Moro L.,A,SAS,1,1,1.0,8,9,7,9
+7457,Mascardi,P,TOR,1,1,1.0,1,3,2,2
+5320,Paleari,P,TOR,1,1,0.0,1,4,9,10
+7363,Siviero,P,TOR,1,1,1.0,1,4,3,4
+5007,Ilic,C,TOR,1,4,0.0,5,6,2,2
+6889,Anjorin,C,TOR,1,1,0.0,5,6,1,1
+543,Padelli,P,UDI,1,1,0.0,1,5,4,4
+5707,Piana,P,UDI,1,1,1.0,1,4,3,3
+7356,Mlacic,D,UDI,1,1,0.0,5,5,2,2
+6021,Abankwah,D,UDI,1,10,1.0,5,5,4,5
+7392,Camara A.,C,UDI,1,1,0.0,5,5,1,1
+6212,Zarraga,C,UDI,1,2,0.0,5,7,1,1
+7161,Bayo V.,A,UDI,1,3,0.0,8,11,4,3
+6671,Grandi,P,VEN,1,1,1.0,1,3,2,2
+7531,Pozzi,P,VEN,1,1,1.0,1,2,3,2
+7454,Gomes,D,VEN,1,1,1.0,5,4,5,3
+5485,Bjarkason,C,VEN,1,1,1.0,5,4,5,4
+7481,Dagasso,C,VEN,1,2,1.0,5,3,4,4
+7408,Lisman,A,VEN,1,1,1.0,8,4,7,4
+7482,Lauberbach,A,VEN,1,3,1.0,8,8,5,6
+7545,Vismara,P,ATA,1,1,1.0,1,5,3,5
+2127,Satalino,P,SAS,1,1,0.0,1,4,2,1
+4998,Molina N.,D,ROM,18,14,1.0,5,8,4,6
+7547,Kevin Carlos,A,CAG,13,5,1.0,8,7,7,7
+5982,Spence,D,INT,12,7,1.0,5,8,4,7
+7554,Romero D.,A,PAR,10,15,1.0,8,8,7,7
+5641,Chalobah T.,D,COM,9,8,1.0,4,7,4,6
+7551,Schmid,C,FRO,8,20,1.0,5,4,5,4
+7329,Obrador,D,SAS,6,4,0.0,5,5,6,5
+7550,Grillitsch,C,FRO,5,1,1.0,5,5,5,4
+2012,Milik,A,JUV,5,1,0.0,8,15,5,5
+4375,Terzic,D,FRO,4,8,1.0,4,3,4,3
+6618,Cissè A.,C,MIL,3,14,0.0,5,7,5,7
+7548,Aurelio,D,CAG,2,1,1.0,5,4,4,4
+7557,Penev,P,LEC,1,1,0.0,1,2,2,1
+7560,Pisseri,P,FRO,1,1,1.0,1,3,3,2
+3,Radunovic,P,CAG,1,1,0.0,1,4,2,1
+7561,Lontani,A,PAR,1,14,1.0,8,5,7,7
+6592,Forson O.,C,MON,1,1,1.0,5,3,5,4

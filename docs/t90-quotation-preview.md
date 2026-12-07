@@ -120,3 +120,89 @@ il confronto attuale non prova che replichi tale dinamica, soprattutto sui calci
 
 Verifiche aggiuntive: 14 test e 5 subtest passati; browser Serie A/Premier con tutti i cinque ordinamenti
 nelle due direzioni, valori mancanti, scostamenti negativi e attivazione da tastiera.
+
+## Studio dei prezzi iniziali e proposta di due motori — 7 dicembre
+
+Richiesta utente: usare i prezzi iniziali come riferimento per capire la valutazione prima della stagione;
+tenere distinti prezzo di ingresso e variazioni per giornata. Considerare squadra, titolarità attesa,
+concorrenza nella rosa e campionato di provenienza per i nuovi acquisti.
+Nessuna modifica alla formula attiva, ai prezzi, alle leghe o ad Analisi Tattica90 in questa fase.
+
+Studio riproducibile, solo letture e dati locali:
+
+    .venv/bin/python tools/analyze_t90_initial_prices.py
+
+Report: reports/t90-initial-price-study-2026-12-07.json e .csv.
+Controllo hash dei listini importati e prezzi T90 prima/dopo: invariati.
+607 valori iniziali presenti e stabili in tutte le importazioni. Il campione pre-campionato contiene
+519 persone (snapshot 8/17 agosto, prima della prima gara Serie A del 22 agosto).
+88 entrati nel listone dopo il via sono esclusi da questa prima ricostruzione.
+380 gare precedenti riconosciute tramite gli ID esatti API-Football e identità partite esistenti;
+367 persone con statistiche Serie A 2025/26, 337 con VT90 precedente.
+Nessun voto, gol, assist o probabilità di titolarità delle 13 giornate attuali entra nelle caratteristiche.
+Le statistiche sportive sono antecedenti al via, ma importate successivamente: ricostruzione retrospettiva,
+non prova che disponessimo delle stesse informazioni archiviate ad agosto.
+
+Confronto esplorativo con cinque gruppi esterni e tre interni per regolarizzazione Ridge.
+La stessa identità non passa da training a validazione; mediane e standardizzazione sono apprese solo
+sul campione di training. Selezione: metà errore complessivo e metà errore sui prezzi iniziali >=15,
+così la numerosità dei calciatori economici non nasconde gli errori sui più costosi.
+
+| Candidato | MAE iniziale | MAE sui 45 prezzi >=15 |
+|---|---:|---:|
+| Mediana per ruolo | 3.657 | 14.667 |
+| Ruolo, squadra e età | 3.667 | 10.933 |
+| Ruolo e rendimento precedente | 2.553 | 5.889 |
+| Rendimento precedente più contesto squadra/concorrenza | 2.640 | 6.044 |
+
+Aggiungere le proxy disponibili per il contesto non migliora automaticamente questo test:
+la classifica precedente e i minuti dei concorrenti non sostituiscono le vere aspettative estive.
+Non sono archiviate probabilità iniziali di titolarità o gerarchie tattiche iniziali.
+Le statistiche stagionali complete e verificate di provenienza estera non sono coperte da questo campione,
+anche se l'app possiede apparizioni/storici parziali esteri. I mancanti rimangono segnalati;
+non assumere che un nuovo arrivato senza storico Serie A sia scarso.
+Una sola stagione di etichette: coefficienti e famiglia vincente sono esplorativi, senza verifica
+indipendente su una seconda stagione o su Premier/Liga. Non dichiarare ricostruito l'algoritmo proprietario.
+
+### Campionato di provenienza già disponibile in Analisi Tattica90
+
+Il router fantacalcio_squad_routes usa FantacalcioStrategicSquadService v13 (modello v4.4),
+che eredita _league_factor da fantacalcio_squad_service_v10.py.
+Il fattore corregge il punteggio storico; non è un moltiplicatore del prezzo.
+
+| Gruppo esistente | Fattore |
+|---|---:|
+| Premier League | 1.10 |
+| Serie A, Liga, Bundesliga, Ligue 1 | 1.00 |
+| Eredivisie, Liga Portugal e altri intermedi riconosciuti | 0.90 |
+| Serie B e seconde divisioni riconosciute | 0.80 |
+| Altri non classificati | 0.70 |
+| Giovanili riconosciute | 0.60 |
+
+Sono euristiche manuali, non coefficienti stimati dalle quotazioni iniziali.
+L'ordinamento proposto dall'utente Premier > Liga/Bundesliga > Ligue 1 > minori va verificato
+e introdurrebbe una distinzione oggi assente. Per il nuovo motore preferire ID del campionato e paese,
+evitando classificazioni per semplici sottostringhe (es. Bundesliga austriaca o Premier di altri paesi).
+Per i tre campionati usare un adattamento origine/destinazione: il rendimento di provenienza viene
+corretto prima della valutazione, senza un bonus fisso al prezzo per qualunque calciatore proveniente
+dall'Inghilterra. Non modificare la logica della vecchia Analisi Tattica90.
+
+### Proposta architetturale, ancora da applicare
+
+1. Prezzo iniziale o di ingresso: qualità storica per ruolo, produzione attesa rapportata al campionato,
+   squadra di arrivo, minuti attesi, gerarchie/concorrenza, età e affidabilità dei dati.
+   Minuti attesi derivati da probabilità di partire titolare e probabilità di subentrare:
+   non moltiplicare nuovamente per titolarità dopo averla già incorporata nei minuti.
+   Quote iniziali Serie A sono etichette di calibrazione; per Premier/Liga occorre lo storico locale,
+   non copiare il prezzo italiano né assegnare 1 quando manca il campione.
+2. Variazione a giornata: parte dal prezzo precedente, conserva il riferimento iniziale e aggiorna le
+   aspettative con rendimento, minuti, bonus e cambi di ruolo nella squadra. Segnale graduale con
+   limiti alle oscillazioni e un solo aggiornamento idempotente per campionato/stagione/giornata/modello.
+   Un rilancio dell'import non deve applicare due volte lo stesso incremento.
+   I giovani economici che conquistano spazio devono poter crescere anche molto in percentuale.
+   Valutare i parametri usando le transizioni temporali certificate; non trattare snapshot ripetuti
+   nello stesso giorno come giornate diverse.
+
+Esempi dei bersagli distinti: Varela iniziale 3, attuale importato 23; Malen 34→42; Paz 30→30.
+Il nuovo valore iniziale viene congelato alla data d'ingresso, compresi acquisti a stagione in corso.
+Questi criteri sono proposte da simulare; nessun nuovo peso settimanale o di provenienza è stato applicato.

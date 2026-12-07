@@ -1,3 +1,34 @@
+# 7 dicembre 2026 — Analisi prezzo iniziale e proposta di due algoritmi (non applicata)
+
+Utente chiede di partire dai prezzi iniziali importati per inferire un modello migliore; propone
+due algoritmi distinti (iniziale e variazione per giornata), con squadra, titolarità/concorrenza
+e campionato di provenienza. Confermato che fattore provenienza esiste già in Analisi Tattica90:
+router usa v13/v4.4, eredita _league_factor da v10. Premier1.10, SerieA/Liga/Bundes/Ligue1 1.00,
+intermedi .90, seconde divisioni .80, altri .70, giovanili .60. Sono euristiche manuali sul punteggio
+storico, non quote e non pesi appresi. Utente vorrebbe distinguere anche Ligue1 sotto Liga/Bundes.
+Non toccare la vecchia app; nuova classificazione via ID/country e adattamento origine/destinazione
+sono proposte, da verificare prima di applicare.
+
+Creato tools/analyze_t90_initial_prices.py: analisi offline e read-only con hash prezzi invariati.
+607 prezzi iniziali stabili; 519 presenti prima del 22 agosto, 88 entrati dopo esclusi.
+Storico2025/26: 380 gare con ID partite esatti,367 persone con statistiche,337 con VT90.
+Nessun dato prestazionale della stagione corrente nelle caratteristiche.
+Ridge per ruolo, 5foldesterni/3interni con raggruppamento identità, imputation/scaling su solo training.
+MAE iniziale: mediana ruolo3.657, ruolo/squadra/età3.667, storico/ruolo2.553, storico+contesto2.640.
+MAE sui45prezzi>=15:14.667/10.933/5.889/6.044. Modelli esplorativi, non produzione.
+Non confondere MAE prezzi iniziali con precedente MAE2.71 prezzi correnti: bersagli diversi.
+Report reports/t90-initial-price-study-2026-12-07.json/.csv con esempi e coefficienti.
+Una sola stagione etichette e archivi importati dopo: ricostruzione retrospettiva, non backtest reale.
+Mancano vere probabilità estive di titolarità e storico stagionale estero completo/verificato in questo
+campione; app può avere apparizioni estere parziali. Non inventare stime precise per i nuovi.
+
+Proposta: Q0 stimato da qualità/produzione normalizzata per origine, minuti previsti, nuova squadra e
+concorrenza, con confidenza; aggiornamento Q_t a partire da Q_t-1 con variazioni da aspettative mutate.
+Separare inizializzazione nuovi acquisti in corso di stagione. Non contare due volte titolarità/minuti.
+Una revisione per giornata idempotente e crescita percentuale sensibile dei calciatori economici.
+Nessun motore, endpoint, prezzo o listino modificato/applicato. Nessun import/API esterno, nessun riavvio.
+Docs: sezione Studio in docs/t90-quotation-preview.md. I checkpoint seguenti sono cronologia.
+
 # 7 dicembre 2026 — Ordinamento quotazioni e correzione identità
 
 Completata richiesta colonne cliccabili Prezzo di prova, Modello, Listino importato, Scostamento,
