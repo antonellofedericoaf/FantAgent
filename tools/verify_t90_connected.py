@@ -22,6 +22,8 @@ def main():
             c.exec_driver_sql("TRUNCATE t90_competition_quotation_changes,t90_competition_quotations,t90_competition_ratings,t90_competition_datasets,t90_competition_responses CASCADE")
             for name in names:
                 c.exec_driver_sql("INSERT INTO "+name+" SELECT * FROM public."+name+" WHERE league_id=39 AND season='2026-2027'")
+        from app.services.t90_quotation_service import T90QuotationService
+        T90QuotationService("serie-a","2026-2027",fixture.engine).recompute()
         sock=socket.socket();sock.bind(("127.0.0.1",0));port=sock.getsockname()[1]
         server=uvicorn.Server(uvicorn.Config(app,log_level="error",lifespan="off"))
         thread=threading.Thread(target=server.run,kwargs={"sockets":[sock]},daemon=True);thread.start()
@@ -55,6 +57,8 @@ def main():
             page.locator('[data-game-nav="quotations"]').click()
             page.wait_for_selector("#connected-filters")
             assert page.locator("#game-connected tbody tr").count()==625
+            assert "Erling Haaland" in page.locator("#game-connected").inner_text()
+            assert "Erling Braut Haaland" not in page.locator("#game-connected").inner_text()
             page.screenshot(path=str(out/"quotazioni.png"),full_page=False);report["screenshots"].append("quotazioni.png")
             page.locator('[data-game-nav="admin-quotes"]').click()
             page.wait_for_selector('[data-connected-action="edit"]')
@@ -72,6 +76,17 @@ def main():
                 page.set_viewport_size({"width":width,"height":1000})
                 assert page.evaluate("document.documentElement.scrollWidth <= innerWidth+1"),width
             page.screenshot(path=str(out/"quotazioni-mobile.png"),full_page=False);report["screenshots"].append("quotazioni-mobile.png")
+            page.set_viewport_size({"width":1440,"height":1050})
+            page.goto(origin+"/T90Leagues?competition=serie-a&view=quotations",wait_until="networkidle")
+            page.wait_for_selector("#connected-filters",timeout=30000)
+            assert "Listino importato" in page.locator("#game-connected").inner_text()
+            assert "Scostamento" in page.locator("#game-connected").inner_text()
+            assert "Donyell Malen" in page.locator("#game-connected").inner_text()
+            assert page.locator("#game-connected tbody tr").first.locator("td").count()==page.locator("#game-connected thead th").count()
+            malen=page.locator("#game-connected tbody tr").filter(has_text="Donyell Malen")
+            assert malen.locator("td").nth(5).inner_text()=="42"
+            page.screenshot(path=str(out/"serie-a-confronto.png"),full_page=False);report["screenshots"].append("serie-a-confronto.png")
+            report["checks"].append("Serie A prototype shows imported reference/differences using the same model; names are compact.")
             member=browser.new_page()
             member.context.add_cookies([{"name":AuthService.COOKIE_NAME,"value":AuthService()._token(501),"url":origin}])
             member.goto(origin+"/T90Leagues?competition=premier-league&view=quotations",wait_until="networkidle")

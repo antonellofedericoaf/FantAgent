@@ -14,7 +14,19 @@ ROLES = {"Goalkeeper": "P", "Defender": "D", "Midfielder": "C", "Attacker": "A",
 
 
 def full_name(profile):
-    return " ".join(str(profile.get(k) or "").strip() for k in ("firstname", "lastname")).strip() or profile.get("name") or "—"
+    """First given name + published family name; preserve compound surnames."""
+    first = str(profile.get("firstname") or "").strip().split()
+    if not first:
+        return profile.get("name") or "—"
+    common = str(profile.get("name") or "").strip()
+    parts = common.split()
+    # The published name already chooses the family name (E. Haaland, David Raya).
+    if len(parts)>1 and (parts[0].rstrip(".").casefold() == first[0].casefold()
+            or parts[0].endswith(".") and parts[0][0].casefold()==first[0][0].casefold()):
+        family = " ".join(parts[1:])
+    else:
+        family = str(profile.get("lastname") or "").strip()
+    return (first[0]+" "+family).strip() if family else common or first[0]
 
 
 def search_key(value):
@@ -45,12 +57,12 @@ class T90CompetitionDataService:
             grouped[row["kind"]].append(row)
         return grouped
 
-    def ratings(self, data, detail=False):
+    def ratings(self, data, detail=False, inputs=False):
         hashes = {r["external_fixture_id"]: fixture_hash(r["payload"]) for r in data["fixture_detail"]}
         with self.engine.connect() as c:
             rows = [dict(r) for r in c.execute(text("""SELECT fixture_id,player_id,team_id,vt90,minutes,
                 appearance,sv_reason,coverage,calculated_at,source_hash,model_version,fantasy_vote"""+
-                (",breakdown,input_data,fantasy_breakdown" if detail else "")+""" FROM t90_competition_ratings
+                (",input_data" if detail or inputs else "")+(",breakdown,fantasy_breakdown" if detail else "")+""" FROM t90_competition_ratings
                 WHERE league_id=:league AND season=:season AND model_version=:model"""),
                 {**self.scope, "model": MODEL_VERSION}).mappings()]
         return [r for r in rows if hashes.get(r["fixture_id"]) == r["source_hash"]]
@@ -66,7 +78,7 @@ class T90CompetitionDataService:
                 "teams": len(data["team"]), "players": len({r["external_player_id"] for r in data["squad_player"]}),
                 "fixtures": len(data["fixture"]), "finished": len(data["fixture_detail"]),
                 "rated": sum(r["vt90"] is not None for r in votes), "rating_status": "provisional",
-                "official": False, "game_ready": False,
+                "official": False, "game_ready": True, "official_scoring_ready": False, "game_mode": "classic",
                 "teams_list": [{"id": r["external_team_id"], "name": r["payload"]["team"]["name"]} for r in data["team"]],
                 "rounds": sorted({int(m[1]) for r in data["fixture"]
                     if (m := re.search(r"(\d+)$", str(r["payload"]["league"].get("round") or "")))})}

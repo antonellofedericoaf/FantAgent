@@ -1,3 +1,39 @@
+# 7 dicembre 2026 — Quotazioni 0.2 e due leghe Premier reali di prova
+
+Completate le richieste su scala prezzi, portieri, nomi e confronto Serie A, esclusivamente in T90Leagues.
+Modello t90-price-preview-0.2: Haaland 42, tetto strutturale e manuale 60; movimento riscalato,
+portieri da VT90 puro con impiego e porte inviolate note (Verbruggen 19, Donnarumma 15).
+Serie A: 607 righe, 527 confronti, MAE 2.86, 328 entro 2, 80 identità non associate con modello nullo.
+Malen 34 contro importato 42: resta da tarare. Non è un backtest cronologico.
+Nessuna modifica agli algoritmi/listini originali: hash listini, players e teams invariati.
+
+Premier reale: riuso del motore leghe tramite scope ContextVar, schema t90_premier_game, API dedicate.
+Account condivisi, archivi/ID separati, trigger con schema esplicito, nessun fallback Serie A.
+Migrazioni 072/073/074 applicate e idempotenti. In Premier solo SuperUser ha visibilità globale;
+commissioner e partecipante sono ruoli per lega. Mantra disabilitato perché mancano ruoli autentici.
+Sincronizzazione del catalogo Premier al termine dell'import o del ricalcolo locale.
+
+Create TEST Premier · Asta 1000 e TEST Premier · Listone 250: stessi 10 utenti, uno commissioner,
+10 rose distinte da 25 (3P/8D/8C/6A), calendari 15..38, 20 formazioni iniziali 3-4-3.
+Asta: 250 esclusivi, costi simulati indipendenti dai prezzi T90, spese 892..990.
+Listone: prezzi sperimentali attuali, spese 246..250, condivisione ammessa.
+Utenti reali Clerk di sviluppo t90premier01..10, email +clerk_test@example.com, nessun invio.
+01 commissioner Premium delle due leghe; 02..10 Basic. Proprietario SuperUser può gestire entrambe.
+Dettagli e link in docs/t90-premier-test-leagues.md; seed idempotente tools/seed_premier_test_leagues.py.
+
+Verifiche: 98 test e 15 subtest, sintassi Python/JS, migrazioni, audit rose/budget/esclusività.
+Tre browser isolati passati (connected, premier_game, t90_leagues), nessun errore JS.
+HTTP live health/app/T90Leagues 200, API private guest 401. Solo web riavviato, nessun import attivo,
+nuovo PID 166186, cache asset 20261207-leagues-v02-1.
+Report reports/t90-premier-game-live-2026-12-07.json e report browser del giorno.
+
+DA COMPLETARE: nuove pagine Premier Revisione e Pubblicazione VT90; il calcolo definitivo è bloccato
+finché i voti Premier non possono essere ufficialmente pubblicati. Nessun risultato inventato.
+Piani Basic/Premium distinti dai ruoli; separazione vecchie API amministrative non completata.
+Serie A resta come prima; Liga demo. Quotazioni sperimentali da calibrare temporalmente.
+Avatar invariati: 316 installati, 2271 pendenti. Nessuna generazione in questo task.
+Le sezioni successive sono cronologia e possono descrivere lo stato precedente.
+
 # 7 dicembre 2026 — Premier reale, prezzi di prova e SuperUser
 
 Completato il collegamento del frontend T90Leagues all'archivio Premier: calciatori, calendario/tabellini,

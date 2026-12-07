@@ -42,7 +42,7 @@ class RichClient(FakeClient):
 class ConnectedTests(ManagedLeagueDatabaseCase):
     migration_files = ["061_managed_leagues_and_publications.sql", "062_managed_league_integrity.sql",
                        "065_league_team_invitations.sql", "066_listone_leagues.sql",
-                       "069_t90_competition_imports.sql", "070_t90_competition_ratings.sql"]
+                       "069_t90_competition_imports.sql", "070_t90_competition_ratings.sql", "072_t90_quotation_scale.sql"]
 
     def setUp(self):
         super().setUp()
@@ -119,6 +119,7 @@ class ConnectedTests(ManagedLeagueDatabaseCase):
                 self.assertEqual(response.status_code, edit_status, response.text)
         self.client.cookies.set(AuthService.COOKIE_NAME, AuthService()._token(502))
         self.assertEqual(self.client.patch(edit,json={"price":True,"revision":1,"reason":"Prezzo non valido"}).status_code,422)
+        self.assertEqual(self.client.patch(edit,json={"price":61,"revision":1,"reason":"Oltre tetto strutturale"}).status_code,422)
         self.assertEqual(self.client.patch(edit,json={"price":12,"revision":1,"reason":"Origine non valida"},headers={"Origin":"https://external.invalid"}).status_code,403)
         self.client.cookies.set(AuthService.COOKIE_NAME, AuthService()._token(501))
         self.assertNotIn("manual_reason", self.client.get(self.base+"/quotations"+self.query).json()["items"][0])
@@ -153,3 +154,34 @@ class ConnectedTests(ManagedLeagueDatabaseCase):
                 self.assertEqual(c.execute(text("SELECT count(*) FROM "+table)).scalar(),value)
         self.assertLess(draft_price("A",6,6,.1,.1),draft_price("A",8,8,.8,1))
         self.assertEqual(draft_price("A",6,6,0,0),1)
+
+    def test_serie_a_quote_comparison_does_not_use_reference_prices_as_inputs(self):
+        from collections import defaultdict
+        from app.services.t90_serie_a_quotation_source import T90SerieAQuotationSource
+        data=defaultdict(list)
+        payload={"fixture":{"id":100,"date":"2026-09-01T10:00:00+00:00","status":{"short":"FT"}},
+                 "teams":{"home":{"id":1},"away":{"id":2}}}
+        data["fixture"]=[{"external_fixture_id":100,"payload":payload}]
+        for pid,role,resolved in [(10,"Attacker",True),(20,"Goalkeeper",True),(30,"Defender",False)]:
+            data["squad_player"].append({"external_player_id":pid,"external_team_id":1,
+                "payload":{"position":role,"name":"Player "+str(pid),"identity_resolved":resolved}})
+            data["player_profile"].append({"external_player_id":pid,"payload":{"firstname":"First Middle","lastname":"Family","name":"F. Family"}})
+        fake=__import__("unittest.mock",fromlist=["Mock"]).Mock()
+        fake.scope={"league":135,"season":"2026-2027"};fake.league=135;fake.season="2026-2027"
+        fake.data.return_value=data
+        fake.reference={10:{"reference_price":42},20:{"reference_price":18},30:{"reference_price":5}}
+        fake.ratings.return_value=[{"player_id":10,"team_id":1,"fixture_id":100,"vt90":7.5,"fantasy_vote":9.,
+            "minutes":90,"source_hash":"stable","input_data":{"gol_subiti":None}},
+            {"player_id":20,"team_id":1,"fixture_id":100,"vt90":7.,"fantasy_vote":3.,
+             "minutes":90,"source_hash":"keeper","input_data":{"gol_subiti":4}}]
+        with patch("app.services.t90_serie_a_quotation_source.T90SerieAQuotationSource",return_value=fake):
+            service=T90QuotationService("serie-a","2026-2027",self.engine)
+            service.recompute();first={p["player_id"]:p for p in service.listing()["items"]}
+            self.assertIsNone(first[30]["generated_price"])
+            self.assertEqual(first[20]["performance_basis"],"VT90")
+            fake.reference[10]["reference_price"]=1
+            fake.ratings.return_value[1]["fantasy_vote"]=-9.
+            service.recompute();after={p["player_id"]:p for p in service.listing()["items"]}
+            self.assertEqual(first[10]["generated_price"],after[10]["generated_price"])
+            self.assertEqual(first[20]["generated_price"],after[20]["generated_price"])
+            self.assertNotEqual(first[10]["difference"],after[10]["difference"])

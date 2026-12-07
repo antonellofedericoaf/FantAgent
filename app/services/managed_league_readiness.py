@@ -12,6 +12,9 @@ def utc_now():
 
 def calculation_statuses(c,season_name,numbers,now=None):
     numbers=list(numbers)
+    if current_scope.get():
+        return {n:{"can_calculate":False,"current":False,"release_at":None,"updated_at":None,
+                   "reason":"In attesa della revisione e pubblicazione ufficiale dei VT90 Premier."} for n in numbers}
     if not numbers:return {}
     now=now or utc_now()
     games=fixtures(c,season_name)

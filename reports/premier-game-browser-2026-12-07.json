@@ -1,0 +1,14 @@
+{
+  "checks": [
+    "SuperUser sees both real test leagues, 250 roster entries each, 10 team formation selector and Premier calendar.",
+    "Regular member sees own leagues, cannot read opponent lineup before deadline; creation and Basic league limit enforced.",
+    "Serie A and Premier IDs cannot cross storage scopes; only SuperUser can inspect all Premier leagues."
+  ],
+  "console_errors": [],
+  "screenshots": [
+    "due-leghe.png",
+    "formazione-superuser.png"
+  ],
+  "mode": "isolated_premier_game_schema",
+  "status": "passed"
+}

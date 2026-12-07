@@ -1,0 +1,17 @@
+{
+  "status": "passed",
+  "pid": 166186,
+  "http": {
+    "/api/health": 200,
+    "/app": 200,
+    "/T90Leagues": 200,
+    "/api/leagues/competitions/premier-league/fantasy": 401,
+    "/api/leagues/competitions/serie-a/quotations?season=2026-2027": 401
+  },
+  "browser_reports": [
+    "t90-connected-browser-2026-12-07.json",
+    "premier-game-browser-2026-12-07.json",
+    "t90-leagues-browser-2026-12-07.json"
+  ],
+  "official_premier_scoring_ready": false
+}

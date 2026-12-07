@@ -8,6 +8,18 @@ from app.services.t90_competition_import_service import T90CompetitionImportServ
 from app.services.t90_competition_store import T90CompetitionStore
 
 
+def sync_game_catalogue(competition, season):
+    if competition!="premier-league":
+        return None
+    from app.services.t90_league_scope import LeagueScope,current_scope
+    from app.services.t90_premier_game_service import sync_premier_storage
+    token=current_scope.set(LeagueScope())
+    try:
+        return sync_premier_storage(season)
+    finally:
+        current_scope.reset(token)
+
+
 def main():
     parser = argparse.ArgumentParser(description="Import isolato Premier/Liga per T90 Leagues")
     parser.add_argument("--competition", choices=COMPETITIONS, required=True)
@@ -23,7 +35,8 @@ def main():
         from app.services.t90_competition_rating_service import T90CompetitionRatingService
         from app.services.t90_quotation_service import T90QuotationService
         print(json.dumps({"ratings": T90CompetitionRatingService(args.competition,args.season).recompute(),
-                          "quotations": T90QuotationService(args.competition,args.season).recompute()},default=str))
+                          "quotations": T90QuotationService(args.competition,args.season).recompute(),
+                          "game_catalogue":sync_game_catalogue(args.competition,args.season)},default=str))
         return
     if args.status:
         print(json.dumps(store.inventory(), default=str, ensure_ascii=False, indent=2))
@@ -45,6 +58,7 @@ def main():
         from app.services.t90_quotation_service import T90QuotationService
         result["ratings"] = T90CompetitionRatingService(args.competition,args.season).recompute()
         result["quotations"] = T90QuotationService(args.competition,args.season).recompute()
+        result["game_catalogue"] = sync_game_catalogue(args.competition,args.season)
     path = Path("data/api_football_checkpoints") / (args.competition+"-"+args.season+"-last-result.json")
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(result, default=str, ensure_ascii=False, indent=2)+"\n")

@@ -13,6 +13,8 @@ function showView(id){
 async function api(path,options={}){
  const url=new URL(path,location.origin);
  if(url.origin!==location.origin||!url.pathname.startsWith('/api/'))throw Error('Richiesta non consentita.');
+ const legacyLeague=url.pathname==='/api/leagues'||url.pathname.startsWith('/api/leagues/')&&!url.pathname.startsWith('/api/leagues/competitions/')&&!url.pathname.startsWith('/api/leagues/preview/');
+ if(legacyLeague&&T90Context.competition==='premier-league'&&T90Context.league_mode==='real')url.pathname='/api/leagues/competitions/premier-league/fantasy'+url.pathname.slice('/api/leagues'.length);
  const leagueApi=url.pathname.startsWith('/api/leagues')||url.pathname.startsWith('/api/official-vt90/');
  const foreign=url.pathname.match(/^\/api\/(?:leagues\/competitions|admin\/t90-leagues)\/([^/]+)(?:\/|$)/);
  if(foreign&&foreign[1]!==T90Context.competition)throw Error('Campionato diverso da quello selezionato.');

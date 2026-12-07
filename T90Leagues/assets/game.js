@@ -12,15 +12,15 @@
  const connected=()=>active==='premier-league'&&!demoOverride;
  let active=null,view='overview',account=null,pending=false,rendering=false,latestError='';
  const landing=document.getElementById('game-landing'),workspace=document.getElementById('game-workspace'),sidebar=document.getElementById('game-sidebar'),M=ManagedLeagues;
- const coreTab={rosters:'rosters',lineup:'lineup',calendar:'calendar',standings:'standings',market:'market',settings:'settings'};
+ const coreTab={'league-calendar':'calendar','league-standings':'standings',rosters:'rosters',lineup:'lineup',calendar:'calendar',standings:'standings',market:'market',settings:'settings'};
  const real=()=>active==='serie-a';
  function status(message,error=false){
   const n=document.getElementById('game-status');n.hidden=!message;n.textContent=message;n.dataset.error=error;
  }
  function syncMenu(){
   if(connected()){
-   const entries=['overview','players','calendar','standings','quotations',...(state.user?.is_superuser?['admin-quotes']:[])];
-   document.getElementById('game-menu').innerHTML=entries.map(id=>'<button type="button" data-game-nav="'+id+'"'+(id===view?' aria-current="page"':'')+'>'+e(T90Connected.label(id==='calendar'?'ratings':id==='quotations'?'quotes':id==='admin-quotes'?'admin':id))+'</button>').join('');return;
+   const entries=['overview','leagues',...(M.S.data?['rosters','lineup','league-calendar','league-standings',...(M.S.data.season.settings.roster_mode==='listone'?['market']:[]),...(M.S.data.commissioner?['settings']:[])]:[]),'players','calendar','standings','quotations',...(state.user?.is_superuser?['admin-quotes']:[])];
+   document.getElementById('game-menu').innerHTML=entries.map(id=>'<button type="button" data-game-nav="'+id+'"'+(id===view?' aria-current="page"':'')+'>'+e((['leagues','rosters','lineup','market','settings'].includes(id)?t(id):T90Connected.label(id==='calendar'?'ratings':id==='quotations'?'quotes':id==='admin-quotes'?'admin':id)))+'</button>').join('');return;
   }
   const data=M.S.data,isReal=real(),commissioner=isReal?data?.commissioner:true;
   const listone=isReal?data?.season.settings.roster_mode==='listone':T90Demo.model?.settings.roster_mode==='listone';
@@ -29,6 +29,7 @@
    if(id==='settings')return commissioner;
    return true;
   }).map(([id,label])=>'<button type="button" data-game-nav="'+id+'"'+(id===view?' aria-current="page"':'')+'>'+e(t(label))+'</button>').join('');
+  if(isReal)document.getElementById('game-menu').insertAdjacentHTML('beforeend',['quotations',...(state.user?.is_superuser?['admin-quotes']:[])].map(id=>'<button type="button" data-game-nav="'+id+'"'+(id===view?' aria-current="page"':'')+'>'+e(T90Connected.label(id==='quotations'?'quotes':'admin'))+'</button>').join(''));
  }
  function shell(){
   I.static();document.getElementById('game-locale').value=I.locale;
@@ -51,7 +52,7 @@
  function url(push=true){
   const u=new URL(location.href);u.searchParams.delete('competition');u.searchParams.delete('view');u.searchParams.delete('league');u.searchParams.delete('season_id');
   if(active){u.searchParams.set('competition',active);u.searchParams.set('view',view)}
-  if(real()&&M.S.data){u.searchParams.set('league',M.S.data.league.id);u.searchParams.set('season_id',M.S.data.season.id)}
+  if((real()||connected())&&M.S.data){u.searchParams.set('league',M.S.data.league.id);u.searchParams.set('season_id',M.S.data.season.id)}
   u.searchParams.set('lang',I.locale);
   history[push?'pushState':'replaceState']({},'',u.pathname+u.search);
  }
@@ -75,13 +76,14 @@
  }
  async function navigate(next,push=true){
   if(!active)return;
-  const available=connected()?['overview','players','calendar','standings','quotations','admin-quotes']:menu.map(([id])=>id);
+  const available=connected()?['overview','leagues','rosters','lineup','league-calendar','league-standings','market','settings','players','calendar','standings','quotations','admin-quotes']:[...menu.map(([id])=>id),'quotations','admin-quotes'];
   if(!available.includes(next)&&next!=='score')next='overview';
   view=next;latestError='';status('');
-  if(connected()){
+  const gamePage=connected()&&['leagues','rosters','lineup','league-calendar','league-standings','market','settings'].includes(next);
+  if(connected()&&!gamePage||real()&&['quotations','admin-quotes'].includes(next)){
    hideCore();workspace.hidden=false;workspace.innerHTML=notice()+'<section id="game-connected"></section>';
    await T90Connected.render(next,workspace.querySelector('#game-connected'));shell();
-  }else if(real()){
+  }else if(real()||gamePage){
    if(!state.user?.id||state.user.plan==='guest'){hideCore();authPanel();shell();url(push);return}
    if(next==='overview'){
     hideCore();workspace.hidden=false;workspace.innerHTML=notice()+'<section id="game-real-overview"></section>';
@@ -103,7 +105,8 @@
  }
  async function choose(id,push=true){
   if(!Object.hasOwn(competitions,id))return;
-  T90Context.competition=id;T90Context.version++;active=id;
+  if(active!==id){M.S.data=null;T90Connected.reset()}
+  T90Context.competition=id;T90Context.league_mode=id==='premier-league'&&!demoOverride?'real':'demo';T90Context.version++;active=id;
   hideCore();document.getElementById('game-toast').hidden=true;shell();status('');
   if(!real()&&!connected()){T90Demo.open(id);await navigate('overview',false)}
   else await navigate('overview',false);
@@ -147,6 +150,7 @@
   I.set(event.target.value);try{localStorage.setItem('t90leagues.locale',I.locale)}catch{}
   shell();cards();if(active&&!real()&&!connected()){T90Demo.render(view);workspace.insertAdjacentHTML('afterbegin',notice())}
   else if(connected()){run(()=>navigate(view,false))}
+  else if(active&&['quotations','admin-quotes'].includes(view)){run(()=>navigate(view,false))}
   else if(active&&view==='overview'){run(()=>navigate('overview',false))}
   else if(active){workspace.innerHTML=notice();I.real(M.root);if(!state.user?.id)authPanel()}
   url(false);
@@ -166,12 +170,15 @@
  });
  let observerTimer;
  new MutationObserver(()=>{
-  if(!real()||M.root.hidden)return;
+  if((!real()&&!connected())||M.root.hidden)return;
   clearTimeout(observerTimer);observerTimer=setTimeout(()=>{
-   if(!real()||M.root.hidden)return;
-   if(M.S.data){view=Object.keys(coreTab).find(k=>coreTab[k]===M.S.tab)||'rosters';}
+   if((!real()&&!connected())||M.root.hidden)return;
+   if(M.S.data){view=connected()?Object.keys(coreTab).find(k=>coreTab[k]===M.S.tab)||'rosters':M.S.tab;}
    else view='leagues';
-   I.real(M.root);syncMenu();url(false);
+   I.real(M.root);if(connected()){
+    const walker=document.createTreeWalker(M.root,NodeFilter.SHOW_TEXT);while(walker.nextNode()){const n=walker.currentNode;if(n.nodeValue.includes('Serie A'))n.nodeValue=n.nodeValue.replaceAll('Serie A','Premier League')}
+    M.root.querySelector('#ml-create [name="game"] option[value="mantra"]')?.remove();
+   }syncMenu();url(false);
   },30);
  }).observe(M.root,{childList:true,subtree:true});
  window.addEventListener('popstate',()=>run(async()=>{
@@ -202,7 +209,7 @@
   if(Object.hasOwn(competitions,requested)){
    await choose(requested,false);
    const lid=initial.get('league'),sid=initial.get('season_id');
-   if(real()&&state.user?.id&&lid&&sid){
+   if((real()||connected())&&state.user?.id&&lid&&sid){
     M.root.hidden=false;M.root.classList.add('active');
     await M.run(()=>M.open(lid,sid));
    }

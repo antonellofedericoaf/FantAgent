@@ -7,7 +7,9 @@ from collections import Counter
 from datetime import datetime, timezone
 from fastapi import HTTPException
 from sqlalchemy import text
-from app.database.connection import engine
+from app.database.connection import engine as default_engine
+from app.services.t90_league_scope import LeagueEngine,current_scope,competition_id
+engine=LeagueEngine(default_engine)
 from app.services.managed_league_models import LeagueSettings
 
 def uid():
@@ -75,6 +77,9 @@ def validate_roster(players,mode="classic"):
         fail("Completa i ruoli Mantra di tutti i calciatori.")
 
 def catalogue(season_name):
+    if current_scope.get():
+        from app.services.t90_premier_game_service import premier_catalogue
+        return premier_catalogue(season_name)
     from app.services.league_player_matcher import round_catalogue
     candidates,_=round_catalogue(season_name,1)
     return candidates
@@ -83,8 +88,8 @@ def fixtures(c,season_name,number=None):
     import re
     data=rows(c,"""SELECT DISTINCT ON (payload->'fixture'->>'id')
         local_match_id,payload FROM api_football_datasets
-        WHERE season=:s AND league_id=135 AND kind='fixture'
-        ORDER BY payload->'fixture'->>'id',imported_at DESC,id DESC""",s=season_name)
+        WHERE season=:s AND league_id=:competition AND kind='fixture'
+        ORDER BY payload->'fixture'->>'id',imported_at DESC,id DESC""",s=season_name,competition=competition_id())
     found=[]
     for d in data:
         p=d["payload"]; f=p.get("fixture") or {}

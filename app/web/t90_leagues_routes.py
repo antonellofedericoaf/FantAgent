@@ -54,13 +54,17 @@ def super_user(user=Depends(site_admin)):
 
 
 class QuotationChange(Contract):
-    price: StrictInt | None = Field(default=None, ge=1, le=200)
+    price: StrictInt | None = Field(default=None, ge=1, le=60)
     revision: StrictInt = Field(ge=1)
     reason: str = Field(min_length=5, max_length=500)
 
 
 @router.get("/api/leagues/competitions/{competition}/summary")
 def competition_summary(competition: str, season: str, user=Depends(identity)):
+    if competition=="serie-a":
+        from app.services.t90_serie_a_quotation_source import T90SerieAQuotationSource
+        from app.services import t90_quotation_service
+        return foreign_service(lambda comp,year:T90SerieAQuotationSource(year,t90_quotation_service.default_engine),competition,season).summary()
     return foreign_service(T90CompetitionDataService, competition, season).summary()
 
 

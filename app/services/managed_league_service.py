@@ -19,6 +19,8 @@ class ManagedLeagueService:
 
     @staticmethod
     def create(user,payload:CreateLeague):
+        if current_scope.get() and payload.settings.game_mode!="classic":
+            fail("I ruoli Mantra Premier non sono ancora disponibili; usa Classic.")
         from app.services.entitlement_service import EntitlementService
         from app.services.plan_settings_service import PlanSettingsService
         lid,sid=uid(),uid()
@@ -38,6 +40,8 @@ class ManagedLeagueService:
 
     @staticmethod
     def create_season(lid,user,payload):
+        if current_scope.get() and payload.settings.game_mode!="classic":
+            fail("I ruoli Mantra Premier non sono ancora disponibili; usa Classic.")
         with engine.begin() as c:
             member(c,lid,user,admin=True)
             run(c,"SELECT pg_advisory_xact_lock(hashtextextended(:k,0))",k="league-season:"+lid)
@@ -104,6 +108,8 @@ class ManagedLeagueService:
 
     @staticmethod
     def settings(lid,sid,user,settings,revision,market_only=False):
+        if current_scope.get() and settings.game_mode!="classic":
+            fail("I ruoli Mantra Premier non sono ancora disponibili; usa Classic.")
         with engine.begin() as c:
             _,s=season(c,lid,sid,user,admin=True,lock=True)
             if s["status"]=="ARCHIVED":

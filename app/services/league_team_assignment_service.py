@@ -104,7 +104,7 @@ class LeagueTeamAssignmentService:
             log(c,sid,user,"INVITO_SQUADRA","Creato invito per "+team["team_name"],{"invitation_id":key,"team_id":tid})
         token=token_for(invite)
         base=(os.getenv("APP_BASE_URL") or public_base).rstrip("/")
-        link=base+"/app?view=managed-leagues#team-invite="+token
+        link=base+("/T90Leagues?competition=premier-league&view=leagues" if current_scope.get() else "/app?view=managed-leagues")+"#team-invite="+token
         delivery="not_configured"
         if os.getenv("SMTP_HOST"):
             from app.services.email_service import EmailService

@@ -17,8 +17,8 @@ def market_window(c,season_name,hours=12,now=None):
     # cannot reopen early when the provider supplies no actual final-whistle time.
     observations={r["external_id"]:r["imported_at"] for r in rows(c,"""SELECT DISTINCT ON(payload->'fixture'->>'id')
         payload->'fixture'->>'id' AS external_id,imported_at FROM api_football_datasets
-        WHERE season=:s AND league_id=135 AND kind='fixture'
-        ORDER BY payload->'fixture'->>'id',imported_at DESC,id DESC""",s=season_name)}
+        WHERE season=:s AND league_id=:competition AND kind='fixture'
+        ORDER BY payload->'fixture'->>'id',imported_at DESC,id DESC""",s=season_name,competition=competition_id())}
     for f in games:
         final=f["status"] in FINISHED
         observed=observations.get(f["external_id"],now) if final else None

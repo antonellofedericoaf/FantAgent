@@ -1,66 +1,92 @@
-# T90 Leagues: dati Premier e quotazioni sperimentali
+# T90 Leagues: quotazioni sperimentali e gioco Premier
 
-## Stato disponibile
+## Stato al 7 dicembre 2026
 
-Premier League usa i dati reali dell'archivio isolato. Nuove viste: calciatori, calendario/tabellini, classifica,
-Quotazioni e Gestione quotazioni. Liga mantiene la demo; la demo Premier resta disponibile esplicitamente con mode=demo.
-Il gioco Premier con leghe/mercato reali non è ancora attivo.
+Premier League utilizza l'archivio reale isolato: 625 calciatori, 20 squadre e 380 partite.
+Sono attive creazione leghe Classic, rose, assegnazioni, formazioni, calendario Berger e mercato listone.
+Liga resta demo; la demo Premier resta disponibile con mode=demo.
 
-VT90 provvisori: stessa funzione calcola_vt90 e stessi pesi del modello vt90_v4.2, alimentata dai dati API-Football.
-Non viene pubblicato il rating editoriale del provider come VT90, né la variante calibrata.
-SofaScore avanzato e revisione non sono ancora collegati a questo archivio. I voti non sono ufficiali.
-Partite non concluse o risposte incomplete non generano voti; cambi di sorgente rendono invisibili i voti precedenti fino al ricalcolo.
+I VT90 Premier sono provvisori: stessa funzione calcola_vt90 e stessi pesi vt90_v4.2,
+alimentati dai dati API-Football. Non viene rinominato il rating editoriale del provider.
+SofaScore avanzato e il flusso di revisione/pubblicazione Premier non sono ancora collegati.
+Il calcolo definitivo delle leghe Premier è quindi bloccato; nessuna pubblicazione ufficiale è simulata.
+Mantra non è selezionabile per Premier: le posizioni generiche del provider non sono ruoli Mantra.
 
-## Primo candidato prezzi, non calibrato
+## Modello prezzi 0.2
 
-Motore t90-price-preview-0.1, esclusivamente per T90Leagues. La prima prova riguarda i 625 calciatori della Premier.
-Non legge/scrive quotazioni di produzione, previsioni o algoritmi del sito /app.
+Il motore t90-price-preview-0.2 si applica esclusivamente a T90Leagues.
+Le quotazioni sperimentali sono utilizzate nelle leghe Premier di prova; non sono un modello calibrato per la produzione.
+Algoritmi, previsioni, listini importati e prezzi di acquisto delle leghe Serie A preesistenti restano invariati.
 
-| Componente | Prima impostazione di prova |
+| Componente | Regola |
 |---|---|
-| Prestazione | FVT90 con le regole standard della piattaforma, ponderato per minuti |
-| Bonus | Già compresi nel FVT90: nessun secondo punteggio separato gol/assist |
-| Stabilizzazione | 270 minuti iniziali equivalenti a voto 6 |
-| Rendimento | 70% stagionale + 30% ultime tre partite della squadra |
-| Impiego | 60% quota minuti stagionale + 40% quota nelle ultime tre partite |
-| Scala qualità | clamp((FV stabilizzato - 5) / 3, 0, 1) |
-| Prezzo | round(1 + (massimo ruolo - 1) * (qualità * sqrt(impiego))^1.5) |
-| Massimi ruolo | P25, D30, C40, A60 |
-| Budget della lega | Non modifica il listino comune del campionato |
+| Prestazione movimento | FVT90, ponderato per minuti; bonus già compresi |
+| Prestazione portieri | VT90 puro, senza ulteriore malus per i gol subiti |
+| Stabilizzazione | 270 minuti equivalenti a voto 6 |
+| Rendimento | 70% stagione, 30% ultime tre partite della squadra |
+| Impiego | 60% quota minuti stagionale, 40% quota ultime tre |
+| Scala movimento | Scala precedente moltiplicata per 41/59 sopra il minimo 1 |
+| Fascia di riferimento | Haaland 42; 60 è il tetto strutturale, anche per modifiche manuali |
+| Crescita eccezionale | Termine aggiuntivo 8 * max(0, FVT90 stagionale stabilizzato - 9) * sqrt(impiego) |
+| Portieri | Scala 1..25 con base di impiego, qualità VT90 e frequenza di porta inviolata nota |
+| Budget lega | Non modifica il listino comune del campionato |
 
-Questi parametri sono un candidato trasparente per le prime verifiche; non sono stati stimati dallo storico.
-Lo storico osservato comprende 21 importazioni su 17 date, 607 identità e 12.298 osservazioni.
-Le 11.691 transizioni includono importazioni nella stessa giornata e nessuna transizione ha una giornata calcistica certificata:
-non vanno presentate come 11.691 aggiornamenti settimanali indipendenti.
-La simulazione cronologica e la calibrazione dei prezzi, inclusa la velocità di crescita/calo settimanale,
-sono ancora da fare prima di usare i prezzi per acquisti reali.
+Formula movimento: qualità = clamp((FV stabilizzato - 5) / 3, 0, 1);
+forza = 0.7 * qualità stagione + 0.3 * qualità recente.
+Prezzo = round(1 + (base ruolo - 1) * 41/59 * (forza * sqrt(impiego))^1.5
++ crescita eccezionale), limitato a 1..60. Basi ruolo: D30, C40, A60.
 
-## Correzioni
+Formula portieri: qualità = clamp((VT90 stabilizzato - 5) / 2, 0, 1).
+Forza = 0.35 + 0.5 * (0.7 * qualità stagione + 0.3 * qualità recente)
++ 0.15 * frequenza porte inviolate, quando nota.
+Prezzo = round(1 + 24 * (forza * sqrt(impiego))^1.5).
+La frequenza considera solo presenze da almeno 60 minuti con gol subiti disponibili.
+Parate e rigori parati sono già nel VT90; non vengono conteggiati nuovamente.
 
-Gestione quotazioni è visibile e accessibile solo al SuperUser del sito.
-PATCH /api/admin/t90-leagues/premier-league/quotations/{player_id} richiede prezzo intero 1..200
-(o null per ripristino), motivazione e revisione attesa. Revisioni obsolete restituiscono 409.
-Ogni intervento conserva autore, precedente prezzo effettivo, nuovo prezzo, motivazione e data.
-Il ricalcolo mantiene le correzioni manuali; il ripristino riapplica l'ultimo valore del modello.
-I test browser modificano esclusivamente copie isolate: nessun prezzo Premier reale è stato corretto manualmente.
+Esempi ricalcolati: Erling Haaland 42, Bart Verbruggen 19 (prima 7),
+Gianluigi Donnarumma 15 (prima 2). I nomi usano primo nome e cognome pubblicato,
+preservando cognomi composti.
 
-## SuperUser e ruoli
+## Confronto Serie A
 
-Migrazione071 aggiunge is_superuser, vincolato a un solo account e al ruolo interno admin.
-L'account proprietario id3 è stato promosso esplicitamente con audit; nessuna promozione tramite email/claim Clerk.
-Il ruolo admin interno mantiene compatibili i permessi esistenti. Il SuperUser è riconoscibile nella lista utenti.
-Un admin ordinario non può correggere quotazioni T90 né modificare l'account SuperUser.
+Quotazioni e Gestione quotazioni sono disponibili anche nel menu Serie A di T90Leagues.
+L'adattatore legge listino importato, identità già associate, calendario e VT90 già calcolati,
+senza aggiornare l'archivio storico o ricalcolare i voti originali.
+Il prezzo importato è un riferimento visuale e non un input del modello.
+L'identità del listino sperimentale Serie A è l'ID esterno del listone;
+per Premier è l'ID API-Football, sempre separato per campionato e stagione.
 
-Proposta dell'utente ancora da completare: SuperUser a livello piattaforma, amministratore e partecipante
-a livello della singola lega, piani Basic/Premium indipendenti. La revisione e pubblicazione VT90 nel nuovo
-frontend e una gestione esplicita di tutte le leghe vanno ancora collegate. I vecchi endpoint di amministrazione
-restano basati sul ruolo admin: non dichiarare completata la separazione complessiva dei tre livelli.
+Risultato attuale: 607 righe, 527 confrontabili, errore assoluto medio 2.86 crediti,
+328 entro 2 crediti; 80 identità ancora da associare hanno prezzo modello nullo.
+Donyell Malen: modello 34, listino importato 42; resta un caso utile per la taratura.
+Il confronto fotografa il listino attuale, non misura una previsione cronologica.
+Lo storico comprende 21 importazioni su 17 date, 607 identità e 12.298 osservazioni:
+le transizioni nella stessa giornata non sono aggiornamenti settimanali indipendenti.
+Calibrazione temporale e dinamica di crescita/calo settimanale restano da verificare.
 
-## Verifiche e operatività
+## Correzioni e autorizzazioni
 
-- Migrazioni070/071 applicate e idempotenza verificabile col comando ordinario.
-- 3.832 VT90 provvisori su 5.600 righe /140partite;625 prezzi di prova.
-- 75 test e10subtest passati: import/quote, isolamento, revisioni, anonimo/Basic/Premium/admin/SuperUser/sospesi, Clerk.
-- Browser desktop/mobile e regressione SerieA/demo passati; screenshot in reports/screenshots/t90-connected/.
-- import_t90_competition.py --ratings-only ricalcola dai dati locali senza chiamate API.
-- Un import completato ricalcola i derivati T90 locali; nessuna pubblicazione ufficiale.
+Gestione quotazioni è accessibile solo al SuperUser.
+PATCH /api/admin/t90-leagues/{competition}/quotations/{player_id} accetta interi 1..60
+(o null per ripristino), motivazione e revisione attesa. Revisione obsoleta: 409.
+Audit con autore, prezzo precedente/nuovo, motivazione e data; il ricalcolo conserva le correzioni.
+I test browser correggono esclusivamente copie isolate.
+
+Il proprietario id3 è SuperUser; il commissioner è assegnato alla singola lega.
+Nel nuovo ambito Premier solo il SuperUser ha accesso globale; piani Basic/Premium restano indipendenti.
+La separazione dei ruoli delle vecchie API amministrative e le nuove pagine Premier
+di Revisione/Pubblicazione VT90 non sono ancora completate.
+
+## Architettura e verifiche
+
+Migrazioni 072, 073, 074: scala prezzi, archivio t90_premier_game, vincoli di isolamento.
+Gli account restano condivisi. Il motore leghe esistente viene riutilizzato con ContextVar
+e search_path limitato alla transazione; i trigger hanno un percorso schema esplicito.
+Le API Premier vivono sotto /api/leagues/competitions/premier-league/fantasy.
+Gli ID di lega non possono attraversare Serie A/Premier. Archivio assente: errore 503, senza fallback.
+
+98 test e 15 subtest passati; tre verifiche browser su schemi isolati passate:
+verify_t90_connected.py, verify_premier_game.py, verify_t90_leagues.py.
+Controllati autenticazione, limiti Basic, permessi, revisione prezzi, isolamento e regressioni.
+Hash dei listini importati, players e teams Serie A invariati dopo ricalcolo e creazione leghe.
+Dettagli leghe: docs/t90-premier-test-leagues.md.

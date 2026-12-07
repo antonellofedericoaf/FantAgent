@@ -8,25 +8,44 @@ from sqlalchemy import text
 from app.database.connection import engine as default_engine
 from app.services.t90_competition_data_service import T90CompetitionDataService, ROLES, full_name
 
-MODEL = "t90-price-preview-0.1"
+MODEL = "t90-price-preview-0.2"
 CAPS = {"P": 25, "D": 30, "C": 40, "A": 60}
+HARD_CAP = 60
+REFERENCE_PEAK = 42
+FIELD_SCALE = (REFERENCE_PEAK-1)/(60-1)
 PRIOR_MINUTES = 270
 
 
-def draft_price(role, season_fv, recent_fv, season_share, recent_share):
-    """A transparent, uncalibrated starting candidate. Outputs are always drafts."""
+def draft_price(role, season_fv, recent_fv, season_share, recent_share, clean_sheet_rate=None):
+    """Fixed initial scale; a structural ceiling does not continually renormalize the market."""
     if role not in CAPS:
         return None
-    quality = lambda fv: max(0., min(1., (fv-5.)/3.))
-    strength = .7*quality(season_fv)+.3*quality(recent_fv)
     involvement = max(0., min(1., .6*season_share+.4*recent_share))
-    return max(1, min(CAPS[role], round(1+(CAPS[role]-1)*(strength*math.sqrt(involvement))**1.5)))
+    if role == "P":
+        # Inputs are pure VT90, not fantasy ratings carrying a second conceded-goal deduction.
+        quality = lambda vote: max(0., min(1., (vote-5.)/2.))
+        strength = .35+.5*(.7*quality(season_fv)+.3*quality(recent_fv))
+        if clean_sheet_rate is not None:
+            strength += .15*max(0., min(1., clean_sheet_rate))
+        value = 1+24*(strength*math.sqrt(involvement))**1.5
+    else:
+        quality = lambda fv: max(0., min(1., (fv-5.)/3.))
+        strength = .7*quality(season_fv)+.3*quality(recent_fv)
+        value = 1+(CAPS[role]-1)*FIELD_SCALE*(strength*math.sqrt(involvement))**1.5
+        # Exceptional sustained output can grow above the normal 40–44 band.
+        value += 8*max(0., season_fv-9.)*math.sqrt(involvement)
+    return max(1, min(HARD_CAP, round(value)))
 
 
 class T90QuotationService:
     def __init__(self, competition, season, engine=None):
         self.engine = engine or default_engine
-        self.data = T90CompetitionDataService(competition, season, self.engine)
+        self.competition = competition
+        if competition == "serie-a":
+            from app.services.t90_serie_a_quotation_source import T90SerieAQuotationSource
+            self.data = T90SerieAQuotationSource(season, self.engine)
+        else:
+            self.data = T90CompetitionDataService(competition, season, self.engine)
         self.scope = self.data.scope
 
     def recompute(self):
@@ -44,10 +63,11 @@ class T90QuotationService:
 
     def _recompute(self):
         data = self.data.data()
-        votes = self.data.ratings(data)
+        votes = self.data.ratings(data, inputs=True)
         profiles = {r["external_player_id"]: r["payload"] for r in data["player_profile"]}
         by_player = defaultdict(list)
-        fixtures = {r["external_fixture_id"]: r["payload"] for r in data["fixture_detail"]}
+        fixtures = {r["external_fixture_id"]: r["payload"] for r in data["fixture"]
+                    if (r["payload"].get("fixture", {}).get("status") or {}).get("short") in {"FT","AET","PEN"}}
         team_games = defaultdict(list)
         for fid, fixture in fixtures.items():
             for side in ("home", "away"):
@@ -63,23 +83,32 @@ class T90QuotationService:
             games = sorted(team_games[tid])
             recent_ids = {fid for _, fid in games[-3:]}
             player_votes = by_player[pid]
-            usable = [v for v in player_votes if v["fantasy_vote"] is not None and (v["minutes"] or 0)>0]
+            metric = "vt90" if role == "P" else "fantasy_vote"
+            usable = [v for v in player_votes if v[metric] is not None and (v["minutes"] or 0)>0]
             current_team_votes = [v for v in player_votes if v["team_id"] == tid]
             minutes = sum(v["minutes"] or 0 for v in current_team_votes)
             recent_minutes = sum(v["minutes"] or 0 for v in current_team_votes if v["fixture_id"] in recent_ids)
             def shrunk(items):
                 mins = sum(v["minutes"] or 0 for v in items)
-                return (6.*PRIOR_MINUTES+sum(float(v["fantasy_vote"])*(v["minutes"] or 0) for v in items))/(PRIOR_MINUTES+mins)
+                return (6.*PRIOR_MINUTES+sum(float(v[metric])*(v["minutes"] or 0) for v in items))/(PRIOR_MINUTES+mins)
             season_fv, recent_fv = shrunk(usable), shrunk([v for v in usable if v["fixture_id"] in recent_ids])
             share = minutes/(90*len(games)) if games else 0
             recent_share = recent_minutes/(90*len(recent_ids)) if recent_ids else 0
-            quote = draft_price(role, season_fv, recent_fv, share, recent_share)
+            clean_values = [(v.get("input_data") or {}).get("gol_subiti") for v in usable if (v["minutes"] or 0)>=60]
+            known_clean = [v for v in clean_values if v is not None]
+            clean_rate = sum(v==0 for v in known_clean)/len(known_clean) if known_clean else None
+            resolved = row["payload"].get("identity_resolved", True)
+            quote = draft_price(role, season_fv, recent_fv, share, recent_share, clean_rate) if resolved and tid is not None else None
             features = {"name": full_name(profiles.get(pid, row["payload"])), "role": role, "team_id": tid,
                         "season_fv": season_fv, "recent_fv": recent_fv, "season_share": share,
                         "recent_share": recent_share, "minutes": minutes, "samples": len(usable),
                         "unusable_samples": sum(v["vt90"] is not None and v["fantasy_vote"] is None for v in player_votes),
                         "role_cap": CAPS[role], "prior_minutes": PRIOR_MINUTES,
                         "season_weight": .7, "recent_weight": .3, "official": False,
+                        "performance_basis": "VT90" if role=="P" else "FVT90",
+                        "clean_sheet_rate": clean_rate if role=="P" else None,
+                        "hard_cap": HARD_CAP, "field_scale": FIELD_SCALE,
+                        "identity_resolved": resolved, "ratings_stale": any(v.get("is_stale",False) for v in player_votes),
                         "fixture_inputs": sorted((v["fixture_id"], v["source_hash"]) for v in player_votes)}
             digest = hashlib.sha256(json.dumps([MODEL, features], sort_keys=True).encode()).hexdigest()
             output.append({**self.scope, "player": pid, "model": MODEL, "hash": digest,
@@ -96,7 +125,7 @@ class T90QuotationService:
                      generated_price=EXCLUDED.generated_price,features=EXCLUDED.features,
                      revision=t90_competition_quotations.revision+1,calculated_at=now(),updated_at=now()
                     WHERE t90_competition_quotations.source_hash<>EXCLUDED.source_hash"""), output)
-        return {"draft": True, "model": MODEL, "players": len(output), "active_in_game": False}
+        return {"draft": True, "model": MODEL, "players": len(output), "active_in_game": False, "usable_in_test_leagues": True}
 
     def listing(self, query="", role=None, team=None):
         self.data.data()  # Ensure season exists and scope is supported.
@@ -104,7 +133,7 @@ class T90QuotationService:
             rows = [dict(r) for r in c.execute(text("""SELECT player_id,generated_price,manual_price,
                 COALESCE(manual_price,generated_price) AS price,manual_reason,features,revision,
                 calculated_at,updated_at,model_version FROM t90_competition_quotations
-                WHERE league_id=:league AND season=:season ORDER BY COALESCE(manual_price,generated_price) DESC,player_id"""),
+                WHERE league_id=:league AND season=:season ORDER BY COALESCE(manual_price,generated_price) DESC NULLS LAST,player_id"""),
                 self.scope).mappings()]
         from app.services.t90_competition_data_service import search_key
         items = []
@@ -114,13 +143,30 @@ class T90QuotationService:
                        minutes=features["minutes"], samples=features["samples"],
                        season_fv=round(features["season_fv"], 2), recent_fv=round(features["recent_fv"], 2),
                        season_share=round(features["season_share"], 3), recent_share=round(features["recent_share"], 3),
+                       performance_basis=features.get("performance_basis","FVT90"),
+                       data_status="unresolved" if not features.get("identity_resolved",True) else "stale" if features.get("ratings_stale") else "available",
                        manual=row["manual_price"] is not None)
+            reference = getattr(self.data,"reference",{}).get(row["player_id"],{})
+            row.update(reference_price=reference.get("reference_price"), reference_at=reference.get("reference_at"),
+                       difference=row["price"]-reference["reference_price"] if row["price"] is not None and reference.get("reference_price") is not None else None,
+                       team_name=reference.get("team_name"))
             if role and row["role"] != role or team and row["team_id"] != team or query and search_key(query) not in search_key(row["name"]):
                 continue
             items.append(row)
-        return {"items": items, "draft": True, "model": MODEL, "active_in_game": False,
-                "parameters": {"role_caps": CAPS, "prior_minutes": PRIOR_MINUTES, "season_weight": .7, "recent_weight": .3},
+        return {"items": items, "draft": True, "model": MODEL, "active_in_game": False, "usable_in_test_leagues": True,
+                "parameters": {"role_caps": CAPS, "hard_cap": HARD_CAP, "reference_peak": REFERENCE_PEAK,
+                               "field_scale": FIELD_SCALE, "prior_minutes": PRIOR_MINUTES, "season_weight": .7, "recent_weight": .3},
+                "reference_available": self.competition=="serie-a",
+                "comparison": self.comparison(items),
                 "calibrated": False}
+
+    @staticmethod
+    def comparison(items):
+        pairs = [r for r in items if r["generated_price"] is not None and r.get("reference_price") is not None]
+        return {"players":len(pairs),
+                "mae":round(sum(abs(r["generated_price"]-r["reference_price"]) for r in pairs)/len(pairs),2) if pairs else None,
+                "within_2":sum(abs(r["generated_price"]-r["reference_price"])<=2 for r in pairs),
+                "unresolved":sum(r.get("data_status")=="unresolved" for r in items)}
 
     def change(self, player_id, price, revision, reason, user):
         if not user or user.get("role") != "admin" or not user.get("is_superuser") or user.get("status", "active") != "active":
@@ -133,7 +179,7 @@ class T90QuotationService:
                 raise HTTPException(404, "Quotazione non trovata.")
             if row["revision"] != revision:
                 raise HTTPException(409, "La quotazione è cambiata. Aggiorna i dati prima di salvarla.")
-            if price is not None and (type(price) is not int or not 1 <= price <= 200):
+            if price is not None and (type(price) is not int or not 1 <= price <= HARD_CAP):
                 raise HTTPException(422, "Prezzo non valido.")
             if not isinstance(reason, str) or not 5 <= len(reason.strip()) <= 500:
                 raise HTTPException(422, "Inserisci una motivazione da 5 a 500 caratteri.")

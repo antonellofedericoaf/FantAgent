@@ -4,6 +4,9 @@ from collections import defaultdict
 from app.services.managed_league_common import *
 
 def enrich_roster(players,season_name,number,rules=None):
+    if current_scope.get():
+        from app.services.t90_premier_game_service import enrich_premier_roster
+        return enrich_premier_roster(players,season_name,number,rules)
     ids=[p["player_id"] for p in players]
     with engine.connect() as c:
         probabilities=rows(c,"""SELECT DISTINCT ON(player_id) player_id,probability,availability_status,generated_at,confidence
