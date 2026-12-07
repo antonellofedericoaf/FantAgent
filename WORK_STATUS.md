@@ -1,3 +1,24 @@
+# 7 dicembre 2026 — Primo import reale Premier League
+
+Importati i dati API-Football della Premier 2026/27 in un archivio separato: 20 squadre, calendario380 partite,
+140 partite concluse con eventi/2formazioni/2blocchi statistiche squadra e calciatori, 625 membri delle rose attuali,
+statistiche stagionali per546 persone (555righe per squadra), classifica, topmarcatori/assist/cartellini,
+indisponibilità storiche per partita. Anagrafiche complete per tutti625 membri delle rose; 649profili complessivi
+includono anche giocatori delle statistiche non più nella rosa attuale. 84richieste import base +103per anagrafiche mancanti;
+una chiamata preflight separata. Prova di ripresa reale: completata con0nuove richieste,57hit cache.
+
+Migrazione069 applicata e verificata idempotente: t90_competition_responses/datasets/import_runs indipendenti
+dalle tabelle/lettori SerieA e senza collegamenti automatici per nome. Chiavi provider e campionato+stagione.
+Nessuna scrittura ai dati SerieA, rosefantasy, risultati o pubblicazioni. Confrontati conteggi prima/dopo.
+Nessun riavvio web. Quota globale7500 mantenuta; limite singolo avvio1000 e lock condiviso col bulk esistente.
+CLI import_t90_competition.py: ripetere --competition premier-league --season 2026-2027 per riprendere dalla cache;
+--status non fa chiamate. Documentazione docs/t90-competition-imports.md. Report reports/premier-import-2026-12-07.json.
+17test passati (import isolato e quote), compilazionePython, migrazione e audit140partite.
+
+La Premier di /T90Leagues resta DEMO: non sono ancora collegati questi dati al gioco o al VT90.
+Servono cataloghi/ruoli/quotazioni, dati avanzati VT90 e scoping campionato nel backend leghe prima di attivare il gioco reale.
+Nessun import Liga avviato. Gli avatar restano al precedente checkpoint316/2271, non avanzati in questo task.
+
 # 7 dicembre 2026 — Riepilogo Serie A in T90 Leagues
 
 Aggiunta la voce “Il mio fantacalcio” anche alla Serie A in /T90Leagues, come pagina iniziale del campionato. Usa le API già autorizzate delle leghe reali: selezione lega/competizione/giornata, squadra assegnata (anteprima altre squadre solo commissioner), confronto con punti parziali/finali, rosa/crediti, classifica e primi cinque VT90 della rosa. Collegamenti a formazione, tabellino, calendario e gestione leghe. Nessun nuovo endpoint, migrazione o modifica a /app e ai suoi moduli condivisi. Le formazioni avversarie non vengono richieste prima della scadenza per i normali partecipanti. Assenza voti indicata con trattino. Aggiorna riepilogo rilegge i dati senza calcolare o salvare risultati.

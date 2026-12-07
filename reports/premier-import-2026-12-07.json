@@ -1,0 +1,392 @@
+{
+  "competition": "Premier League",
+  "league_id": 39,
+  "season": "2026-2027",
+  "run": {
+    "id": "13d68c151ca64102bc379d1c5c9d9af1",
+    "status": "completed",
+    "started_at": "2026-12-07 11:27:00.134695+01:00",
+    "finished_at": "2026-12-07 11:27:50.059696+01:00",
+    "requests_made": 84,
+    "cache_hits": 0,
+    "summary": {
+      "name": "Premier League",
+      "errors": [],
+      "storage": "isolated_staging",
+      "sections": {
+        "teams": {
+          "status": "completed",
+          "records": 20
+        },
+        "players": {
+          "status": "completed",
+          "records": 1101
+        },
+        "calendar": {
+          "status": "completed",
+          "records": 380,
+          "finished": 140
+        },
+        "injuries": {
+          "status": "completed",
+          "records": 1538
+        },
+        "squad:33": {
+          "status": "completed",
+          "records": 34
+        },
+        "squad:34": {
+          "status": "completed",
+          "records": 34
+        },
+        "squad:35": {
+          "status": "completed",
+          "records": 34
+        },
+        "squad:36": {
+          "status": "completed",
+          "records": 30
+        },
+        "squad:40": {
+          "status": "completed",
+          "records": 33
+        },
+        "squad:42": {
+          "status": "completed",
+          "records": 36
+        },
+        "squad:45": {
+          "status": "completed",
+          "records": 27
+        },
+        "squad:47": {
+          "status": "completed",
+          "records": 34
+        },
+        "squad:49": {
+          "status": "completed",
+          "records": 31
+        },
+        "squad:50": {
+          "status": "completed",
+          "records": 28
+        },
+        "squad:51": {
+          "status": "completed",
+          "records": 33
+        },
+        "squad:52": {
+          "status": "completed",
+          "records": 39
+        },
+        "squad:55": {
+          "status": "completed",
+          "records": 27
+        },
+        "squad:57": {
+          "status": "completed",
+          "records": 30
+        },
+        "squad:63": {
+          "status": "completed",
+          "records": 32
+        },
+        "squad:64": {
+          "status": "completed",
+          "records": 33
+        },
+        "squad:65": {
+          "status": "completed",
+          "records": 28
+        },
+        "squad:66": {
+          "status": "completed",
+          "records": 33
+        },
+        "squad:746": {
+          "status": "completed",
+          "records": 41
+        },
+        "standings": {
+          "status": "completed",
+          "records": 20
+        },
+        "squad:1346": {
+          "status": "completed",
+          "records": 28
+        },
+        "topassists": {
+          "status": "completed",
+          "records": 20
+        },
+        "topscorers": {
+          "status": "completed",
+          "records": 20
+        },
+        "topredcards": {
+          "status": "completed",
+          "records": 20
+        },
+        "topyellowcards": {
+          "status": "completed",
+          "records": 20
+        },
+        "fixture_details:1": {
+          "status": "completed",
+          "records": 1225
+        },
+        "fixture_details:2": {
+          "status": "completed",
+          "records": 1218
+        },
+        "fixture_details:3": {
+          "status": "completed",
+          "records": 1231
+        },
+        "fixture_details:4": {
+          "status": "completed",
+          "records": 1212
+        },
+        "fixture_details:5": {
+          "status": "completed",
+          "records": 1246
+        },
+        "fixture_details:6": {
+          "status": "completed",
+          "records": 1248
+        },
+        "fixture_details:7": {
+          "status": "completed",
+          "records": 1208
+        },
+        "team_statistics:33": {
+          "status": "completed",
+          "records": 1
+        },
+        "team_statistics:34": {
+          "status": "completed",
+          "records": 1
+        },
+        "team_statistics:35": {
+          "status": "completed",
+          "records": 1
+        },
+        "team_statistics:36": {
+          "status": "completed",
+          "records": 1
+        },
+        "team_statistics:40": {
+          "status": "completed",
+          "records": 1
+        },
+        "team_statistics:42": {
+          "status": "completed",
+          "records": 1
+        },
+        "team_statistics:45": {
+          "status": "completed",
+          "records": 1
+        },
+        "team_statistics:47": {
+          "status": "completed",
+          "records": 1
+        },
+        "team_statistics:49": {
+          "status": "completed",
+          "records": 1
+        },
+        "team_statistics:50": {
+          "status": "completed",
+          "records": 1
+        },
+        "team_statistics:51": {
+          "status": "completed",
+          "records": 1
+        },
+        "team_statistics:52": {
+          "status": "completed",
+          "records": 1
+        },
+        "team_statistics:55": {
+          "status": "completed",
+          "records": 1
+        },
+        "team_statistics:57": {
+          "status": "completed",
+          "records": 1
+        },
+        "team_statistics:63": {
+          "status": "completed",
+          "records": 1
+        },
+        "team_statistics:64": {
+          "status": "completed",
+          "records": 1
+        },
+        "team_statistics:65": {
+          "status": "completed",
+          "records": 1
+        },
+        "team_statistics:66": {
+          "status": "completed",
+          "records": 1
+        },
+        "team_statistics:746": {
+          "status": "completed",
+          "records": 1
+        },
+        "team_statistics:1346": {
+          "status": "completed",
+          "records": 1
+        }
+      },
+      "competition": "premier-league",
+      "stop_reason": null,
+      "official_votes": false
+    }
+  },
+  "inventory": [
+    {
+      "kind": "fixture",
+      "records": 380
+    },
+    {
+      "kind": "fixture_detail",
+      "records": 140
+    },
+    {
+      "kind": "fixture_event",
+      "records": 2288
+    },
+    {
+      "kind": "fixture_player",
+      "records": 5600
+    },
+    {
+      "kind": "fixture_team_statistics",
+      "records": 280
+    },
+    {
+      "kind": "injury",
+      "records": 1341
+    },
+    {
+      "kind": "league",
+      "records": 1
+    },
+    {
+      "kind": "lineup",
+      "records": 280
+    },
+    {
+      "kind": "player_profile",
+      "records": 649
+    },
+    {
+      "kind": "player_season",
+      "records": 555
+    },
+    {
+      "kind": "squad",
+      "records": 20
+    },
+    {
+      "kind": "squad_player",
+      "records": 625
+    },
+    {
+      "kind": "standing",
+      "records": 20
+    },
+    {
+      "kind": "team",
+      "records": 20
+    },
+    {
+      "kind": "team_season",
+      "records": 20
+    },
+    {
+      "kind": "topassists",
+      "records": 20
+    },
+    {
+      "kind": "topredcards",
+      "records": 20
+    },
+    {
+      "kind": "topscorers",
+      "records": 20
+    },
+    {
+      "kind": "topyellowcards",
+      "records": 20
+    }
+  ],
+  "distinct_squad_players": 625,
+  "distinct_statistical_players": 546,
+  "validated_finished_fixtures": 140,
+  "match_data_issues": [],
+  "existing_tables_unchanged": true,
+  "baseline_counts": {
+    "teams": 119,
+    "players": 4991,
+    "matches": 5353,
+    "appearances": 76350,
+    "player_external_identities": 5610,
+    "match_external_identities": 952,
+    "api_football_responses": 9313,
+    "api_football_datasets": 83219,
+    "league_teams": 11,
+    "league_rosters": 250,
+    "league_results": 0
+  },
+  "after_counts": {
+    "teams": 119,
+    "players": 4991,
+    "matches": 5353,
+    "appearances": 76350,
+    "player_external_identities": 5610,
+    "match_external_identities": 952,
+    "api_football_responses": 9313,
+    "api_football_datasets": 83219,
+    "league_teams": 11,
+    "league_rosters": 250,
+    "league_results": 0
+  },
+  "foreign_game_still_demo": true,
+  "official_vt90_calculated": false,
+  "source_documentation": "https://www.api-football.com/documentation_v3",
+  "replay": {
+    "id": "6613a42f28ac4113b55bf7154e42ec64",
+    "status": "completed",
+    "requests_made": 0,
+    "cache_hits": 57
+  },
+  "checks": {
+    "python_tests": 17,
+    "isolation": true,
+    "all_finished_match_details_complete": true,
+    "live_replay_without_provider_requests": true
+  },
+  "daily_quota_after": {
+    "limit": 7500,
+    "used": 362,
+    "remaining": 7138,
+    "day": "2026-12-07",
+    "provider_remaining": 7138,
+    "resets_at": "2026-12-08T00:00:00+00:00"
+  },
+  "profiles_run": {
+    "id": "9daa474818ac407fbf4117b9c3ded21f",
+    "status": "completed",
+    "requests_made": 103,
+    "cache_hits": 57,
+    "started_at": "2026-12-07 11:31:21.507476+01:00",
+    "finished_at": "2026-12-07 11:32:28.898318+01:00",
+    "errors": []
+  },
+  "total_import_requests": 187,
+  "current_squad_players_without_full_profile": 0,
+  "status": "completed"
+}
